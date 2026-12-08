@@ -1,0 +1,19 @@
+# Blocker and Risk Register
+
+| ID | Workstream | Blocker / risk | State | Exit evidence |
+|---|---|---|---|---|
+| BLK-OWNER-APPROVAL-150 | Data governance | Cristian must approve the exact canonical source subset and purpose for private local answer evaluation. | Open; 8 Dec report says pending. | Written approval naming source IDs, purpose, scope and restrictions. |
+| BLK-REAL-CORPUS-E2E | Real corpus | Real evidence/claim support and abstention not accepted by baseline; later staging report is not the same as E2E acceptance. | Open | Approved manifest, dedicated corpus, redacted query traces and benchmark. |
+| BLK-IDENTITY-READINESS | Four identities | Cristian source approval pending; Karen onboarding pending; Demian/Marcela not onboarded in app README. | Open per person | Consent, approved corpus, mapping, isolation, media rights and individual acceptance. |
+| BLK-LIVE-PROVIDER | Voice/avatar | Contracts exist; production adapter not registered; live synchronized playback unverified. | Open | Consent, provider terms, credentials, adapter, browser E2E and deletion/retention. |
+| BLK-PRIVACY-CONTRACTS | Legal/deployment | Hosting, processors, retention/deletion, backup/restore and incident operations not evidenced complete. | Open | Approved contracts, data map, retention matrix, tested controls/runbooks. |
+| BLK-LIVE-GENERATION | Core/deployment | Live OpenAI generation depends on approved credentials/network and successful runtime test. | Unverified | Dated approved-data request, sanitized response and MRM trace. |
+| BLK-MEMORY-INDEX-DRIFT | Knowledge Hub | SQLite FTS5 is a binary generated snapshot and cannot auto-update when GitHub Markdown/JSON changes. | Open after this remote content update | Local reindex, counts checked, validation and new DB commit. |
+| BLK-EMAIL-COVERAGE | Communications | All mails derivative is a 415-byte stub, not a reconstructed mailbox. | Open | Approved complete email export with threads/headers/attachments. |
+| BLK-MEDIA-TRANSCRIPTION | Media | Three audio/video items were metadata-probed only; no full transcript in Hub. | Review required | Local authorised transcription and human review with timecodes. |
+| RISK-RELEASE-TARGET-CONFLICT | Product | 31 Dec beta-ready candidate and February 2027 POC dates coexist. | Unresolved | Explicit current owner release date/class. |
+| RISK-IP-OWNERSHIP | Legal/IP | Patent title, assignment, contribution and software ownership require legal verification. | Open | Counsel review and official executed documents. |
+| RISK-CAREY-UNCONFIRMED | Commercial | Carey opportunity is discussion/outreach, not a signed pilot or customer. | Discovery | Written partner confirmation, scope, terms and data permissions. |
+
+## Operating principles
+Do not solve approval blockers by modifying source status. Do not use synthetic fixtures to close a real-corpus blocker. Do not make production or clinical claims from design documents. Preserve evidence and contradictory states.

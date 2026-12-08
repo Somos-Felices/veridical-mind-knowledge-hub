@@ -1,3 +1,3 @@
-# 07_MILESTONES
+# Milestones
 
-Canonical Knowledge Hub directory. See `../START_HERE.md` and `../REPOSITORY_MAP.md`.
+Milestones are gate-driven. A task is not complete because a directory exists, a code branch merged or a completion percentage was estimated. Each exit needs a dated artifact, scope, test/evidence and owner approval where required. The master register below distinguishes earlier milestones from current dependencies.

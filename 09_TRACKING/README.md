@@ -1,3 +1,3 @@
-# 09_TRACKING
+# Project Tracking
 
-Canonical Knowledge Hub directory. See `../START_HERE.md` and `../REPOSITORY_MAP.md`.
+Tracks blockers, risks and dependencies preventing workstreams from moving to the next verified state. A blocker status is not closed by a generic test or summary. See BLOCKER_AND_RISK_REGISTER.md.
