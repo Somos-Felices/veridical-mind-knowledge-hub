@@ -1,3 +1,3 @@
-# 03_PRODUCT
+# Product
 
-Canonical Knowledge Hub directory. See `../START_HERE.md` and `../REPOSITORY_MAP.md`.
+This directory defines product scope, requirements, non-goals and release language. Keep the long-term platform thesis separate from a specific POC or beta commitment. Start with PRODUCT_DEFINITION_AND_SCOPE.md and REQUIREMENTS_AND_NON_GOALS.md.
