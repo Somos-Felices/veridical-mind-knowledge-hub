@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Veridical Mind Knowledge Hub</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; background: #0f172a; color: #e2e8f0; }
+a { color: #38bdf8; } .card { background: #1e293b; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid #334155; }
+.meta { font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.5rem; } h1, h2 { color: #f8fafc; }
+input { width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #fff; margin-bottom: 1rem; }
+</style></head><body>
+<h1>Veridical Mind — Institutional Memory Dashboard</h1>
+<p>Generated from authoritative structured records (<code>17_STRUCTURED_MEMORY/records/master_records.json</code>).</p>
+<input id="q" placeholder="Filter cards..." oninput="for(const c of document.querySelectorAll('.card')){c.style.display=c.innerText.toLowerCase().includes(this.value.toLowerCase())?'':'none';}">
+<h2>Workstreams</h2><ul><li><a href="topics/core.html">Core Backend &amp; Evidence-Governed Engine</a> — <span>implemented_and_tested</span></li><li><a href="topics/voice_and_avatar.html">Voice &amp; Avatar</a> — <span>contracts_implemented_live_e2e_blocked</span></li><li><a href="topics/investor_application.html">Investor Demonstration Application</a> — <span>implemented_and_tested</span></li><li><a href="topics/four_identities.html">Four Identities Configuration</a> — <span>backend_ready_corpus_pending</span></li><li><a href="topics/real_corpus.html">Real Corpus &amp; R1 Ingestion</a> — <span>dry_run_ready_real_ingestion_pending</span></li><li><a href="topics/evidence_and_mcg.html">Evidence Governance, Retrieval &amp; MCG</a> — <span>implemented_and_tested</span></li><li><a href="topics/legal_and_ip.html">Legal, IP &amp; Corporate Governance</a> — <span>active_verification_required</span></li></ul>
+<h2>Active Milestones</h2><div class="card"><h3>Gate 1 Core &amp; Investor Integration</h3>
+        <div class="meta">ID: <code>MS-GATE1</code> | Status: <b>completed_synthetic_tests</b> | Confidence: <i>engineering_reported</i></div>
+        <p>Core Gate 1 integration (commit 10b1ff87), Investor demo app (commit c91b7339), four-avatar backend/frontend readiness, and provider/job lifecycle contracts.</p></div><div class="card"><h3>Real-Corpus Cristian Avatar Pilot &amp; 500-Question Benchmark</h3>
+        <div class="meta">ID: <code>MS-REAL-PILOT</code> | Status: <b>planned</b> | Confidence: <i>proposed</i></div>
+        <p>Ingest approved R1 corpus, verify live Qdrant retrieval, connect paid voice/avatar providers with consent, and pass 500-question benchmark.</p></div>
+<h2>Critical Blockers</h2><div class="card"><h3>Live Voice &amp; Avatar Provider E2E Not Yet Verified</h3>
+        <div class="meta">ID: <code>BLK-LIVE-PROVIDER</code> | Status: <b>open</b> | Confidence: <i>source_documented</i></div>
+        <p>Requires explicit consent, paid provider terms/API keys, real voice/visual assets, live adapter integration, and synchronized browser E2E verification.</p></div><div class="card"><h3>Actual R1 Knowledge ZIP Not Yet Ingested</h3>
+        <div class="meta">ID: <code>BLK-REAL-CORPUS</code> | Status: <b>open</b> | Confidence: <i>source_documented</i></div>
+        <p>Corpus_KittyKills_2026-12-06_14-57_Asia-Makassar_R1.zip must be validated on a representative sample and human-approved before full ingestion.</p></div><div class="card"><h3>Production Hosting, Processor Contracts &amp; Retention Plan Pending</h3>
+        <div class="meta">ID: <code>BLK-PRIVACY-CONTRACTS</code> | Status: <b>open</b> | Confidence: <i>source_documented</i></div>
+        <p>Actual hosting/storage access, data-processor contracts, regions, retention, backups, deletion, and incident plan are not yet finalized.</p></div>
+<h2>Key Decisions</h2><div class="card"><h3>Provider-neutral voice and avatar adapter architecture</h3>
+        <div class="meta">ID: <code>DEC-PROVIDER-NEUTRAL</code> | Status: <b>confirmed</b> | Confidence: <i>implemented</i></div>
+        <p>Decouple Core from any single TTS/avatar vendor using provider-neutral adapter interfaces and job lifecycle contracts so providers can be swapped without rewriting evidence governance.</p></div><div class="card"><h3>Strict separation of Implemented, Tested, Integrated, and Live-Verified</h3>
+        <div class="meta">ID: <code>DEC-EVIDENCE-FIRST</code> | Status: <b>confirmed</b> | Confidence: <i>source_documented</i></div>
+        <p>Never treat unit/synthetic test passes as proof of live provider E2E, real-corpus ingestion, or clinical/production readiness.</p></div>
+</body></html>

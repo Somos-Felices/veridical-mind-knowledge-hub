@@ -1,0 +1,417 @@
+[
+  {
+    "id": "WS-CORE",
+    "record_type": "workstream",
+    "title": "Core Backend & Evidence-Governed Engine",
+    "description": "FastAPI/Python backend (veridical-mind-core) implementing identity isolation, Qdrant retrieval, answerability/abstention (Category A/B/C), MCG/evidence support, and provider-neutral lifecycle contracts. 84 commits; 272 passing tests reported as of 2026-12-06.",
+    "created_at": "2026-09-18T00:00:00Z",
+    "updated_at": "2026-12-06T00:00:00Z",
+    "status": "implemented_and_tested",
+    "confidence": "engineering_reported",
+    "workstream": "core",
+    "source_ids": [
+      "SRC-BLUEPRINT-2026-12-06",
+      "GIT-CORE-1d66a757"
+    ],
+    "related_records": [
+      "REPO-CORE",
+      "MS-GATE1",
+      "BLK-REAL-CORPUS"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "WS-VOICE-AVATAR",
+    "record_type": "workstream",
+    "title": "Voice & Avatar",
+    "description": "Provider-neutral voice/TTS and talking-avatar rendering pipeline. Early experiments used SadTalker/Colab (talking-avatar-prototype, avatar-prototype-final). Current Core/Investor code implements provider-neutral adapters, job lifecycle contracts, and protected media streaming (commit 1d66a757 in Core, 7cc5b7d5 in Investor) using synthetic test providers. Live paid provider E2E (ElevenLabs/HeyGen/etc.) is NOT yet verified.",
+    "created_at": "2026-10-15T00:00:00Z",
+    "updated_at": "2026-12-06T00:00:00Z",
+    "status": "contracts_implemented_live_e2e_blocked",
+    "confidence": "engineering_reported",
+    "workstream": "voice_and_avatar",
+    "source_ids": [
+      "SRC-BLUEPRINT-2026-12-06",
+      "SRC-ASSESSMENT-2026-12-06",
+      "GIT-CORE-1d66a757",
+      "GIT-INV-7cc5b7d5"
+    ],
+    "related_records": [
+      "INST-AVATAR-01",
+      "DEC-PROVIDER-NEUTRAL",
+      "BLK-LIVE-PROVIDER"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "WS-INVESTOR-APP",
+    "record_type": "workstream",
+    "title": "Investor Demonstration Application",
+    "description": "Node.js/React/Express application (veridical-mind-investor-demos) supporting four-avatar frontend, pre-ingestion readiness mode, session/rate-limiter bounds, and protected media streaming. 14 commits; 33 passing tests reported as of 2026-12-06.",
+    "created_at": "2026-10-29T00:00:00Z",
+    "updated_at": "2026-12-06T00:00:00Z",
+    "status": "implemented_and_tested",
+    "confidence": "engineering_reported",
+    "workstream": "investor_application",
+    "source_ids": [
+      "SRC-BLUEPRINT-2026-12-06",
+      "GIT-INV-7cc5b7d5"
+    ],
+    "related_records": [
+      "REPO-INVESTOR",
+      "WS-FOUR-IDENTITIES"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "WS-FOUR-IDENTITIES",
+    "record_type": "workstream",
+    "title": "Four Identities Configuration",
+    "description": "Initial proving ground of four independently configured conversational digital identities: Cristian Jose Nunez Gana, Karen Neumann, Demian Muller, and Marcela Thais. Server-side identity/corpus isolation implemented; live real-corpus config pending.",
+    "created_at": "2026-11-28T00:00:00Z",
+    "updated_at": "2026-12-06T00:00:00Z",
+    "status": "backend_ready_corpus_pending",
+    "confidence": "source_documented",
+    "workstream": "four_identities",
+    "source_ids": [
+      "SRC-BLUEPRINT-2026-12-06",
+      "GIT-CORE-460d2622"
+    ],
+    "related_records": [
+      "WS-REAL-CORPUS",
+      "WS-CORE"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "WS-REAL-CORPUS",
+    "record_type": "workstream",
+    "title": "Real Corpus & R1 Ingestion",
+    "description": "Ingestion of Cristian's real autobiographical R1 knowledge archive (Corpus_KittyKills_2026-12-06_14-57_Asia-Makassar_R1.zip, founder-reported 45 files, 19 modules). Dry-run intake path implemented in Core (commit 75c01847), but actual R1 ZIP has not yet been ingested or validated end-to-end.",
+    "created_at": "2026-11-28T00:00:00Z",
+    "updated_at": "2026-12-06T00:00:00Z",
+    "status": "dry_run_ready_real_ingestion_pending",
+    "confidence": "source_documented",
+    "workstream": "real_corpus",
+    "source_ids": [
+      "SRC-README-FIRST",
+      "SRC-ASSESSMENT-2026-12-06",
+      "GIT-CORE-75c01847"
+    ],
+    "related_records": [
+      "BLK-REAL-CORPUS"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "WS-EVIDENCE-MCG",
+    "record_type": "workstream",
+    "title": "Evidence Governance, Retrieval & MCG",
+    "description": "Pre-generation evidence governance, Qdrant vector retrieval, multilingual NLI evidence evaluator, and Category A/B/C abstention logic. Core moat thesis: never confuse sourced memories with generated material.",
+    "created_at": "2026-09-26T00:00:00Z",
+    "updated_at": "2026-12-06T00:00:00Z",
+    "status": "implemented_and_tested",
+    "confidence": "engineering_reported",
+    "workstream": "evidence_and_mcg",
+    "source_ids": [
+      "SRC-BLUEPRINT-2026-12-06",
+      "GIT-CORE-05a2b8e1"
+    ],
+    "related_records": [
+      "WS-CORE"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "WS-LEGAL-IP",
+    "record_type": "workstream",
+    "title": "Legal, IP & Corporate Governance",
+    "description": "Entities documented: Veridical Mind SpA (operating), Veridical Vault SpA (IP holding), Asociacion Cultural Somos Felices. Public website patent disclosures were removed in somos-felices-site (commit 3080bcc0). Formal legal/IP verification and privacy processor contracts remain open.",
+    "created_at": "2026-09-19T00:00:00Z",
+    "updated_at": "2026-12-06T00:00:00Z",
+    "status": "active_verification_required",
+    "confidence": "source_documented",
+    "workstream": "legal_and_ip",
+    "source_ids": [
+      "SRC-BLUEPRINT-2026-12-06",
+      "GIT-SITE-3080bcc0"
+    ],
+    "related_records": [
+      "BLK-PRIVACY-CONTRACTS"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "INST-AVATAR-01",
+    "record_type": "instruction",
+    "title": "Build evidence-grounded conversational avatar for Cristian first",
+    "description": "Primary proof must be a real-corpus-powered Cristian avatar with source traceability, contradiction handling, uncertainty/abstention, voice/visual output, and protected delivery\u2014not a synthetic demo or clinical product.",
+    "created_at": "2026-10-15T00:00:00Z",
+    "updated_at": "2026-12-06T00:00:00Z",
+    "status": "active",
+    "confidence": "founder_confirmed",
+    "workstream": "voice_and_avatar",
+    "source_ids": [
+      "SRC-BLUEPRINT-2026-12-06",
+      "SRC-ASSESSMENT-2026-12-06"
+    ],
+    "related_records": [
+      "WS-VOICE-AVATAR",
+      "WS-REAL-CORPUS"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "DEC-PROVIDER-NEUTRAL",
+    "record_type": "decision",
+    "title": "Provider-neutral voice and avatar adapter architecture",
+    "description": "Decouple Core from any single TTS/avatar vendor using provider-neutral adapter interfaces and job lifecycle contracts so providers can be swapped without rewriting evidence governance.",
+    "created_at": "2026-11-30T00:00:00Z",
+    "updated_at": "2026-12-04T00:00:00Z",
+    "status": "confirmed",
+    "confidence": "implemented",
+    "workstream": "voice_and_avatar",
+    "source_ids": [
+      "GIT-CORE-b40b2c2d",
+      "GIT-CORE-1d66a757",
+      "SRC-BLUEPRINT-2026-12-06"
+    ],
+    "related_records": [
+      "WS-VOICE-AVATAR"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "DEC-EVIDENCE-FIRST",
+    "record_type": "decision",
+    "title": "Strict separation of Implemented, Tested, Integrated, and Live-Verified",
+    "description": "Never treat unit/synthetic test passes as proof of live provider E2E, real-corpus ingestion, or clinical/production readiness.",
+    "created_at": "2026-11-28T00:00:00Z",
+    "updated_at": "2026-12-06T00:00:00Z",
+    "status": "confirmed",
+    "confidence": "source_documented",
+    "workstream": "core",
+    "source_ids": [
+      "SRC-BLUEPRINT-2026-12-06",
+      "SRC-README-FIRST"
+    ],
+    "related_records": [
+      "WS-CORE",
+      "WS-EVIDENCE-MCG"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "MS-GATE1",
+    "record_type": "milestone",
+    "title": "Gate 1 Core & Investor Integration",
+    "description": "Core Gate 1 integration (commit 10b1ff87), Investor demo app (commit c91b7339), four-avatar backend/frontend readiness, and provider/job lifecycle contracts.",
+    "created_at": "2026-10-29T00:00:00Z",
+    "updated_at": "2026-12-04T00:00:00Z",
+    "status": "completed_synthetic_tests",
+    "confidence": "engineering_reported",
+    "workstream": "core",
+    "source_ids": [
+      "GIT-CORE-10b1ff87",
+      "GIT-CORE-1d66a757",
+      "SRC-BLUEPRINT-2026-12-06"
+    ],
+    "related_records": [
+      "WS-CORE",
+      "WS-INVESTOR-APP"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "MS-REAL-PILOT",
+    "record_type": "milestone",
+    "title": "Real-Corpus Cristian Avatar Pilot & 500-Question Benchmark",
+    "description": "Ingest approved R1 corpus, verify live Qdrant retrieval, connect paid voice/avatar providers with consent, and pass 500-question benchmark.",
+    "created_at": "2026-12-06T00:00:00Z",
+    "updated_at": "2026-12-06T00:00:00Z",
+    "status": "planned",
+    "confidence": "proposed",
+    "workstream": "real_corpus",
+    "source_ids": [
+      "SRC-ASSESSMENT-2026-12-06"
+    ],
+    "related_records": [
+      "BLK-REAL-CORPUS",
+      "BLK-LIVE-PROVIDER"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "BLK-LIVE-PROVIDER",
+    "record_type": "blocker",
+    "title": "Live Voice & Avatar Provider E2E Not Yet Verified",
+    "description": "Requires explicit consent, paid provider terms/API keys, real voice/visual assets, live adapter integration, and synchronized browser E2E verification.",
+    "created_at": "2026-12-06T00:00:00Z",
+    "updated_at": "2026-12-06T00:00:00Z",
+    "status": "open",
+    "confidence": "source_documented",
+    "workstream": "voice_and_avatar",
+    "source_ids": [
+      "SRC-ASSESSMENT-2026-12-06"
+    ],
+    "related_records": [
+      "WS-VOICE-AVATAR",
+      "MS-REAL-PILOT"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "BLK-REAL-CORPUS",
+    "record_type": "blocker",
+    "title": "Actual R1 Knowledge ZIP Not Yet Ingested",
+    "description": "Corpus_KittyKills_2026-12-06_14-57_Asia-Makassar_R1.zip must be validated on a representative sample and human-approved before full ingestion.",
+    "created_at": "2026-12-06T00:00:00Z",
+    "updated_at": "2026-12-06T00:00:00Z",
+    "status": "open",
+    "confidence": "source_documented",
+    "workstream": "real_corpus",
+    "source_ids": [
+      "SRC-README-FIRST",
+      "SRC-ASSESSMENT-2026-12-06"
+    ],
+    "related_records": [
+      "WS-REAL-CORPUS",
+      "MS-REAL-PILOT"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "BLK-PRIVACY-CONTRACTS",
+    "record_type": "blocker",
+    "title": "Production Hosting, Processor Contracts & Retention Plan Pending",
+    "description": "Actual hosting/storage access, data-processor contracts, regions, retention, backups, deletion, and incident plan are not yet finalized.",
+    "created_at": "2026-12-06T00:00:00Z",
+    "updated_at": "2026-12-06T00:00:00Z",
+    "status": "open",
+    "confidence": "source_documented",
+    "workstream": "legal_and_ip",
+    "source_ids": [
+      "SRC-ASSESSMENT-2026-12-06"
+    ],
+    "related_records": [
+      "WS-LEGAL-IP"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "TL-2026-09-19",
+    "record_type": "timeline_event",
+    "title": "NDA Executed & Initial Architecture Proposals",
+    "description": "VERIDICAL_MIND_NDA_Yashas_Sadananda_FULLY_EXECUTED.pdf signed; initial technical architecture proposals prepared.",
+    "created_at": "2026-09-19T00:00:00Z",
+    "updated_at": "2026-09-19T00:00:00Z",
+    "status": "historical",
+    "confidence": "source_documented",
+    "workstream": "legal_and_ip",
+    "source_ids": [
+      "SRC-NDA-2026-09-19"
+    ],
+    "related_records": [
+      "WS-LEGAL-IP"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "TL-2026-10-29",
+    "record_type": "timeline_event",
+    "title": "Gate 1 Core Integration & Investor Demo App Merged",
+    "description": "veridical-mind-core commit 10b1ff87 and veridical-mind-investor-demos commit c91b7339 completed Gate 1.",
+    "created_at": "2026-10-29T21:59:50Z",
+    "updated_at": "2026-10-29T21:59:50Z",
+    "status": "historical",
+    "confidence": "implemented",
+    "workstream": "core",
+    "source_ids": [
+      "GIT-CORE-10b1ff87",
+      "GIT-INV-c91b7339"
+    ],
+    "related_records": [
+      "MS-GATE1"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "TL-2026-11-02",
+    "record_type": "timeline_event",
+    "title": "Avatar Prototypes & Public Patent Disclosure Cleanup",
+    "description": "talking-avatar-prototype and avatar-project-update packages created; somos-felices-site removed public patent disclosures (commit 3080bcc0).",
+    "created_at": "2026-11-02T16:59:35Z",
+    "updated_at": "2026-11-02T16:59:35Z",
+    "status": "historical",
+    "confidence": "implemented",
+    "workstream": "voice_and_avatar",
+    "source_ids": [
+      "GIT-SITE-3080bcc0"
+    ],
+    "related_records": [
+      "WS-VOICE-AVATAR",
+      "WS-LEGAL-IP"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "TL-2026-12-04",
+    "record_type": "timeline_event",
+    "title": "Provider, Avatar & Job Lifecycle Contracts Completed",
+    "description": "Core PR #6 (1d66a757) and Investor PR #3 (7cc5b7d5) completed provider/avatar lifecycle contracts and protected media streaming.",
+    "created_at": "2026-12-04T23:31:06Z",
+    "updated_at": "2026-12-04T23:31:06Z",
+    "status": "historical",
+    "confidence": "implemented",
+    "workstream": "voice_and_avatar",
+    "source_ids": [
+      "GIT-CORE-1d66a757",
+      "GIT-INV-7cc5b7d5"
+    ],
+    "related_records": [
+      "WS-VOICE-AVATAR",
+      "DEC-PROVIDER-NEUTRAL"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "TL-2026-12-06",
+    "record_type": "timeline_event",
+    "title": "Master Blueprint & Strategic Technical Assessment Delivered",
+    "description": "Consolidated continuity snapshot and founder response package prepared for Cristian Jose Nunez Gana.",
+    "created_at": "2026-12-06T16:34:30Z",
+    "updated_at": "2026-12-06T16:34:30Z",
+    "status": "historical",
+    "confidence": "source_documented",
+    "workstream": "core",
+    "source_ids": [
+      "SRC-BLUEPRINT-2026-12-06",
+      "SRC-ASSESSMENT-2026-12-06"
+    ],
+    "related_records": [
+      "WS-CORE",
+      "WS-REAL-CORPUS"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  }
+]

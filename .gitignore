@@ -1,0 +1,8 @@
+# Ignore local secrets, raw restricted archives, and Python caches
+__pycache__/
+*.pyc
+.env
+*.key
+*.pem
+P0[1-9]*
+P10*
