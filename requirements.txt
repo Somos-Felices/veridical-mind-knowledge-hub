@@ -1,0 +1,2 @@
+# Standard library only (Python 3.10+)
+# No external pip packages required for memory_cli.py, mcp_server.py, or test_memory_system.py
