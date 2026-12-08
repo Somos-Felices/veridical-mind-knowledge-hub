@@ -106,7 +106,9 @@
       "BLK-REAL-CORPUS"
     ],
     "supersedes": [],
-    "superseded_by": []
+    "superseded_by": [
+      "WS-REAL-CORPUS-20261208"
+    ]
   },
   {
     "id": "WS-EVIDENCE-MCG",
@@ -152,7 +154,7 @@
     "id": "INST-AVATAR-01",
     "record_type": "instruction",
     "title": "Build evidence-grounded conversational avatar for Cristian first",
-    "description": "Primary proof must be a real-corpus-powered Cristian avatar with source traceability, contradiction handling, uncertainty/abstention, voice/visual output, and protected delivery\u2014not a synthetic demo or clinical product.",
+    "description": "Primary proof must be a real-corpus-powered Cristian avatar with source traceability, contradiction handling, uncertainty/abstention, voice/visual output, and protected delivery—not a synthetic demo or clinical product.",
     "created_at": "2026-10-15T00:00:00Z",
     "updated_at": "2026-12-06T00:00:00Z",
     "status": "active",
@@ -410,6 +412,328 @@
     "related_records": [
       "WS-CORE",
       "WS-REAL-CORPUS"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "WS-DATA-GOVERNANCE",
+    "record_type": "workstream",
+    "title": "Data Governance and Canonical Source Lifecycle",
+    "description": "Source identity/version, provenance, owner approval, rights, sensitivity, identity/corpus binding, exact locators, claim relations, transformation history, correction, revocation and supersession. 8 Dec message reports 104 BIO + 46 testimony records reconciled in isolated staging; approval for the private evaluation subset remains pending.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "staging_reported_owner_approval_pending",
+    "confidence": "engineering_reported",
+    "workstream": "data_governance",
+    "source_ids": [
+      "SRC-00019",
+      "SRC-00089",
+      "SRC-00090",
+      "SRC-00092",
+      "SRC-00098"
+    ],
+    "related_records": [
+      "WS-REAL-CORPUS",
+      "WS-FOUR-IDENTITIES",
+      "BLK-PRIVACY-CONTRACTS"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "WS-RETRIEVAL",
+    "record_type": "workstream",
+    "title": "Retrieval and Information Relevance",
+    "description": "Qdrant candidate retrieval with server-side identity/corpus/approval/permission filters, configured embeddings, IR ranking and source lifecycle exclusion. Real-corpus retrieval quality and claim evidence correctness remain unaccepted.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "implemented_real_corpus_validation_pending",
+    "confidence": "engineering_reported",
+    "workstream": "retrieval",
+    "source_ids": [
+      "SRC-00044",
+      "SRC-00038"
+    ],
+    "related_records": [
+      "WS-CORE",
+      "WS-EVIDENCE-MCG",
+      "BLK-REAL-CORPUS"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "WS-RESEARCH",
+    "record_type": "workstream",
+    "title": "Research and Scientific Validation",
+    "description": "Research framing covers high-integrity conversational AI, claim/evidence support, uncertainty, source dependence, contradiction and selective generation, plus separate FMT evidence context. Novelty, 500-question benchmark and clinical claims are unvalidated.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "research_active_validation_pending",
+    "confidence": "source_documented",
+    "workstream": "research",
+    "source_ids": [
+      "SRC-00018",
+      "SRC-00022",
+      "SRC-00016",
+      "SRC-00038"
+    ],
+    "related_records": [
+      "WS-EVIDENCE-MCG",
+      "WS-REAL-CORPUS"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "WS-COMMERCIAL",
+    "record_type": "workstream",
+    "title": "Commercial Strategy and Partnerships",
+    "description": "Commercial hypotheses include personal/professional/institutional knowledge preservation. A 6 Dec Carey public-source, one-practice-area pilot was discussed; no signed partnership, approved data access, paid pilot or validated pricing is evidenced.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "discovery_and_hypothesis",
+    "confidence": "source_documented",
+    "workstream": "commercial",
+    "source_ids": [
+      "SRC-00038",
+      "SRC-00044"
+    ],
+    "related_records": [
+      "WS-LEGAL-IP",
+      "WS-CORE"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "WS-REAL-CORPUS-20261208",
+    "record_type": "workstream",
+    "title": "Canonical Staging — 8 December Status",
+    "description": "Yashas reported 104 canonical BIOs plus 46 testimonies (150 total) reconciled/preserved and retrievable in isolated local staging, with security/regression reportedly passing. Cristian's approval of a defined subset for private local answer evaluation remains pending. The R1 original archive under 06_ARCHIVOS_ORIGINALES_NO_INGESTAR is an audit copy, not an additional ingest target.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "staging_reported_owner_approval_pending",
+    "confidence": "engineering_reported",
+    "workstream": "real_corpus",
+    "source_ids": [
+      "SRC-00019",
+      "SRC-00089",
+      "SRC-00092",
+      "SRC-00098",
+      "SRC-00107"
+    ],
+    "related_records": [
+      "WS-REAL-CORPUS",
+      "WS-DATA-GOVERNANCE",
+      "BLK-OWNER-APPROVAL-150"
+    ],
+    "supersedes": [
+      "WS-REAL-CORPUS"
+    ],
+    "superseded_by": []
+  },
+  {
+    "id": "INST-CANONICAL-STAGING-ADMIN-PRIVATE",
+    "record_type": "instruction",
+    "title": "Canonical Pre-Certification Data: Staging Only and ADMIN_PRIVADO",
+    "description": "Founder instruction dated 6 Dec: stage 104 BIO and 46 testimony records only in isolated staging; keep all records ADMIN_PRIVADO; no external API or third-party transfer; original ZIPs in 06_ARCHIVOS_ORIGINALES_NO_INGESTAR are audit copies; preserve NULL correction targets, unresolved Miami variants and inferred correction links pending human review.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "active",
+    "confidence": "founder_confirmed",
+    "workstream": "data_governance",
+    "source_ids": [
+      "SRC-00019",
+      "SRC-00089",
+      "SRC-00090",
+      "SRC-00092",
+      "SRC-00093",
+      "SRC-00107"
+    ],
+    "related_records": [
+      "WS-DATA-GOVERNANCE",
+      "WS-REAL-CORPUS"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "DEC-STAGING-NO-EXTERNAL-API",
+    "record_type": "decision",
+    "title": "No External API or Third-Party Transfer for Canonical Staging",
+    "description": "The 6 Dec founder instruction prohibits external API calls and third-party transfer for the canonical pre-certification data. The 8 Dec local staging report does not supersede this instruction. Any change requires new explicit written owner approval.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "confirmed_active",
+    "confidence": "founder_confirmed",
+    "workstream": "data_governance",
+    "source_ids": [
+      "SRC-00019",
+      "SRC-00096",
+      "SRC-00097"
+    ],
+    "related_records": [
+      "INST-CANONICAL-STAGING-ADMIN-PRIVATE",
+      "WS-DATA-GOVERNANCE"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "DEC-NULL-CORRECTION-TARGETS",
+    "record_type": "decision",
+    "title": "Preserve Eight NULL Correction Target BIO IDs",
+    "description": "Eight correction rows with NULL target_bio_id remain NULL. Do not infer or force a target; retain as an explicit unresolved state pending human review.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "confirmed_active",
+    "confidence": "founder_confirmed",
+    "workstream": "data_governance",
+    "source_ids": [
+      "SRC-00090",
+      "SRC-00099"
+    ],
+    "related_records": [
+      "INST-CANONICAL-STAGING-ADMIN-PRIVATE",
+      "WS-DATA-GOVERNANCE"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "DEC-MIAMI-VARIANTS-OPEN",
+    "record_type": "decision",
+    "title": "Six Miami Variants Remain Open Questions",
+    "description": "The six Miami variants are unresolved questions, not confirmed corrections or canonical facts. Preserve them as questions until approved review resolves them.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "confirmed_active",
+    "confidence": "founder_confirmed",
+    "workstream": "data_governance",
+    "source_ids": [
+      "SRC-00093"
+    ],
+    "related_records": [
+      "INST-CANONICAL-STAGING-ADMIN-PRIVATE",
+      "WS-DATA-GOVERNANCE"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "DEC-INFERRED-CORRECTION-LINKS-PENDING",
+    "record_type": "decision",
+    "title": "Six Inferred Correction Links Await Human Review",
+    "description": "Six editorially inferred correction links remain pending human review. Do not promote editorial inference to an authoritative canonical relation without approval.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "confirmed_active",
+    "confidence": "founder_confirmed",
+    "workstream": "data_governance",
+    "source_ids": [
+      "SRC-00099"
+    ],
+    "related_records": [
+      "INST-CANONICAL-STAGING-ADMIN-PRIVATE",
+      "WS-DATA-GOVERNANCE"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "BLK-OWNER-APPROVAL-150",
+    "record_type": "blocker",
+    "title": "Owner Approval Needed for Canonical Evaluation Subset",
+    "description": "The 8 Dec communication reports 150 BIO/testimony records locally retrievable in isolated staging, but Cristian's approval of a defined subset for private local answer evaluation remains pending. Data remains ADMIN_PRIVADO; no external API or third-party transfer is authorised.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "open",
+    "confidence": "engineering_reported",
+    "workstream": "real_corpus",
+    "source_ids": [
+      "SRC-00019",
+      "SRC-00089",
+      "SRC-00092"
+    ],
+    "related_records": [
+      "WS-REAL-CORPUS-20261208",
+      "WS-DATA-GOVERNANCE",
+      "INST-CANONICAL-STAGING-ADMIN-PRIVATE"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "BLK-EMAIL-COVERAGE",
+    "record_type": "blocker",
+    "title": "Complete Email Archive Not Available in Preprocessed Sources",
+    "description": "The current All mails extracted text is only a short stub and does not establish full mailbox, sender/recipient headers, message IDs, threads or attachment coverage.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "open",
+    "confidence": "source_documented",
+    "workstream": "founder_communications",
+    "source_ids": [
+      "SRC-00004"
+    ],
+    "related_records": [],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "BLK-MEDIA-TRANSCRIPTION",
+    "record_type": "blocker",
+    "title": "Three Media Items Have Metadata Only",
+    "description": "The current media metadata report covers three audio/video items that were probed but not transcribed. Full media content analysis and timecoded transcript are not present in the Knowledge Hub.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "open",
+    "confidence": "source_documented",
+    "workstream": "research",
+    "source_ids": [
+      "SRC-00055"
+    ],
+    "related_records": [],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "BLK-MEMORY-INDEX-DRIFT",
+    "record_type": "blocker",
+    "title": "SQLite FTS5 Snapshot Must Be Rebuilt After GitHub Knowledge Updates",
+    "description": "The current committed SQLite index is a generated snapshot. GitHub Markdown/JSON updates do not automatically update records_fts or documents_fts. After local retrieval is available, rebuild and reconcile record/document counts before claiming that MCP/SQLite includes the latest knowledge.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "open",
+    "confidence": "source_documented",
+    "workstream": "knowledge_infrastructure",
+    "source_ids": [],
+    "related_records": [],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "TL-2026-12-08-CANONICAL-STAGING",
+    "record_type": "timeline_event",
+    "title": "150 Canonical BIO/Testimony Records Reported in Isolated Staging",
+    "description": "On 8 Dec at 18:09 Yashas reported that 104 BIO and 46 testimony records from the 6 Dec canonical package were reconciled, preserved and locally retrievable in isolated staging, with security/regression checks reportedly passing. Cristian approval for a defined subset for private local answer evaluation remained pending. All records remain ADMIN_PRIVADO. This is a communication report, not an independently executed runtime check.",
+    "created_at": "2026-12-08T18:09:00+05:30",
+    "updated_at": "2026-12-08T18:09:00+05:30",
+    "status": "engineering_reported_pending_owner_review",
+    "confidence": "engineering_reported",
+    "workstream": "real_corpus",
+    "source_ids": [
+      "SRC-00019",
+      "SRC-00089",
+      "SRC-00092",
+      "SRC-00098"
+    ],
+    "related_records": [
+      "WS-REAL-CORPUS-20261208",
+      "BLK-OWNER-APPROVAL-150",
+      "INST-CANONICAL-STAGING-ADMIN-PRIVATE"
     ],
     "supersedes": [],
     "superseded_by": []
