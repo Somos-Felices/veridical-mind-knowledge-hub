@@ -1,3 +1,3 @@
-# 01_PROJECT_HISTORY
+# Project History
 
-Canonical Knowledge Hub directory. See `../START_HERE.md` and `../REPOSITORY_MAP.md`.
+This directory reconstructs chronology from dated source documents, communication exports and repository history. It separates the September independent proposal from the founder's later confidential technical specification, early Isidora/producer POCs from the later four-identity flagship, and engineering reports from independently verified runtime outcomes. Start with COMPLETE_PROJECT_TIMELINE.md.
