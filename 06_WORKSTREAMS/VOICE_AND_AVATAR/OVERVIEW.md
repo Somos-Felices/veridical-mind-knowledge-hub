@@ -1,3 +1,10 @@
-# VOICE_AND_AVATAR — Overview
+# Voice and Avatar — Overview
 
-Provider-neutral voice/TTS and talking-avatar rendering pipeline. Early experiments used SadTalker/Colab (talking-avatar-prototype, avatar-prototype-final). Current Core/Investor code implements provider-neutral adapters, job lifecycle contracts, and protected media streaming (commit 1d66a757 in Core, 7cc5b7d5 in Investor) using synthetic test providers. Live paid provider E2E (ElevenLabs/HeyGen/etc.) is NOT yet verified.
+## Purpose
+Render an approved Core response through participant-authorised voice/visual assets while preserving identity disclosure, evidence authority, consent, session isolation and synchronization. A provider is a renderer, not a source of knowledge or an answer authority.
+
+## Implementation
+Core src/avatar includes contracts, orchestrator, session, jobs, readiness, audio, provider adapters and synchronization contracts. Investor defines session-protected media paths, expiry/size controls, playback acknowledgements and browser adapter logic. Commits 1d66a757 (Core) and 7cc5b7d5 (Investor) record provider/avatar/job lifecycle contract work. The Investor production entrypoint does not register a production provider adapter.
+
+## Current state
+Provider-neutral contracts, job lifecycle and synthetic adapters exist. The Investor application documentation states its production entrypoint currently has no media provider registered and returns media unavailable/provider_not_configured. Live paid-provider E2E and synchronized browser conversation are not verified or accepted.

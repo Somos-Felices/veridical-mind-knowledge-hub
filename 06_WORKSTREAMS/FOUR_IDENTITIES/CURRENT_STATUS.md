@@ -1,3 +1,8 @@
-# FOUR_IDENTITIES — Current Status
+# Four Identity Governance — Current Status
 
-- **Status:** backend_ready_corpus_pending (source_documented)
+**Snapshot:** 8 December 2026.
+
+The backend supports four logical identity keys and separate server-side binding. Investor readiness labels in the inspected repo are Cristian development target, Karen onboarding pending, Demian not onboarded and Marcela not onboarded. These are app labels, not full corpus/consent acceptance.
+
+## Verification boundary
+Core IdentityResolver and avatar orchestration paths; tests/unit/test_retriever_corpus_isolation.py; tests/acceptance/test_avatar_core_authority_endpoint.py; Investor README/server readiness mapping; 6 Dec Master Blueprint SRC-00044; 8 Dec staging WhatsApp report for Cristian-related canonical records only.

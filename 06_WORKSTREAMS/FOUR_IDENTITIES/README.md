@@ -1,3 +1,5 @@
-# Workstream: FOUR_IDENTITIES
+# Four Identity Governance
 
-Authoritative records for `four_identities` derived from `17_STRUCTURED_MEMORY/records/master_records.json`.
+Ensure that a shared Core never mixes source material, personal history, permissions, voice/likeness or session context across Cristian, Karen, Demian and Marcela.
+
+Read OVERVIEW.md for the technical scope, CURRENT_STATUS.md for the evidence-classified snapshot, DECISIONS.md for permissions/design decisions, BLOCKERS.md for release dependencies and EVIDENCE_INDEX.md for concrete implementation/history sources.
