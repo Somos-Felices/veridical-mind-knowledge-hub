@@ -1,3 +1,5 @@
-# Workstream: LEGAL_AND_IP
+# Legal, Intellectual Property and Corporate Governance
 
-Authoritative records for `legal_and_ip` derived from `17_STRUCTURED_MEMORY/records/master_records.json`.
+Maintain an evidence-backed register of patent, corporate, assignment, contributor, confidentiality, personal-data and participant-rights issues without making legal conclusions. This workstream is a coordination record, not a legal opinion.
+
+This dossier is evidence-linked. Read overview, status, decisions, blockers and evidence index together; do not interpret a historical proposal as a current legal or scientific finding.
