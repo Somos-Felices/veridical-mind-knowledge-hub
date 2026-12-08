@@ -1,33 +1,37 @@
 # VERIDICAL MIND — PROJECT CONTEXT
 
-**Last Updated:** 2026-12-08T19:42:30+05:30
-**Project Owner / Founder:** Cristian José Núñez Gana
-**Technical Lead:** Yashas Sadananda
-**Entities:** Veridical Mind SpA (operating), Veridical Vault SpA (IP holding), Asociación Cultural Somos Felices
+**Snapshot:** 8 December 2026 (Asia/Kolkata)  
+**Founder/project owner:** Cristian José Núñez Gana  
+**Technical lead:** Yashas Sadananda  
+**Knowledge Hub:** Somos-Felices/veridical-mind-knowledge-hub
 
-## 1. What Veridical Mind Is
-Veridical Mind is an evidence-governed human identity and knowledge-preservation platform. Its initial proving ground is four independently configured conversational digital identities: **Cristian José Núñez Gana**, **Karen Neumann**, **Demian Müller**, and **Marcela Thais**.
+## Vision
+Veridical Mind is an evidence-governed human identity and knowledge-preservation platform. It governs what may be asserted before generation, using source provenance, versioned records, claim/evidence links, contradiction/correction history, identity permissions, uncertainty and controlled abstention. It is not merely a chatbot or avatar generator.
 
-The core thesis is that realistic faces and voices are not the enduring moat—the moat is **pre-generation evidence governance**: source preservation, claim/evidence traceability, contradiction/correction management, identity-level isolation, explicit uncertainty/abstention (Category A/B/C), and provider independence.
+The flagship direction is one shared Core/application serving four separately governed identities: Cristian, Karen Neumann, Demian Müller and Marcela Thais. Each needs its own approved corpus, consent, source permissions, disclosure and media rights.
 
-## 2. Current Architecture & Repositories
-- `veridical-mind-core` (84 commits, FastAPI/Python, Qdrant, `fastembed`): Identity isolation, retrieval, NLI evidence support, abstention, provider-neutral voice/avatar job lifecycle contracts. Reported 272 passing tests (as of 2026-12-06).
-- `veridical-mind-investor-demos` (14 commits, Node.js/React): Four-avatar frontend, pre-ingestion readiness mode, protected media streaming. Reported 33 passing tests (as of 2026-12-06).
-- `somos-felices-site` (13 commits): Public site (public patent disclosures removed in commit `3080bcc0`).
+## Architecture
+Source artifact + approved manifest → source-governance validation → immutable source version and UDV/locator → embeddings/Qdrant → filtered retrieval → IR ranking → MCG answerability/classification → generation gateway or deterministic RPA → MRM trace → application response and optional authorised media.
 
-## 3. Active Milestones & Workstream Statuses
-- **Core (`WS-CORE`):** `implemented_and_tested` (synthetic/unit tests; live real-corpus E2E pending).
-- **Voice & Avatar (`WS-VOICE-AVATAR`):** `contracts_implemented_live_e2e_blocked` (provider-neutral adapters & job lifecycle implemented in `1d66a757` / `7cc5b7d5`; live paid provider E2E blocked on consent, keys, real assets, browser E2E).
-- **Real Corpus (`WS-REAL-CORPUS`):** `dry_run_ready_real_ingestion_pending` (R1 ZIP `Corpus_KittyKills_2026-12-06_14-57_Asia-Makassar_R1.zip` not yet ingested).
-- **Four Identities (`WS-FOUR-IDENTITIES`):** `backend_ready_corpus_pending`.
-- **Legal & IP (`WS-LEGAL-IP`):** `active_verification_required`.
+Core: FastAPI/Python, Qdrant and local FastEmbed. Investor: Node.js server/browser app for authentication, sessions, Core proxying and sanitised responses. Public site: separate React/Vite static site.
 
-## 4. Critical Blockers
-1. `BLK-REAL-CORPUS`: Actual R1 knowledge ZIP not yet ingested/validated.
-2. `BLK-LIVE-PROVIDER`: Live voice/avatar provider E2E not yet verified.
-3. `BLK-PRIVACY-CONTRACTS`: Production hosting, processor contracts, and retention plan pending.
+## Separate application repositories
+- Core: Somos-Felices/veridical-mind-core, main head inspected at 1d66a757 (provider/avatar/job lifecycle contracts).
+- Investor: Somos-Felices/veridical-mind-investor-demos, main head inspected at 7cc5b7d5 (protected media/job lifecycle).
+- Public site: Somos-Felices/somos-felices-site, main head inspected at 915d7230; patent-disclosure cleanup at 3080bcc0.
+- Knowledge Hub: this repository, master branch.
 
-## 5. How to Retrieve Detailed Memory
-- Run `python 16_AUTOMATION/memory_cli.py status` or `search <query>`
-- Connect via local MCP server: `python 16_AUTOMATION/mcp_server.py`
-- Open `14_DASHBOARD/index.html` in a browser.
+## Current status snapshot
+- Core implementation and 272 tests were reported in the 6 Dec baseline; they were not rerun by this Hub review. Real approved-corpus E2E remains separate.
+- Investor implementation and 33 tests were reported in the baseline. Its production entry point does not register a media provider; its docs report media unavailable/provider_not_configured.
+- Provider-neutral avatar contracts and synthetic tests exist; live provider-backed synchronized playback is not accepted.
+- On 8 Dec at 18:09, Yashas reported 104 BIOs + 46 testimonies (150 total) reconciled and locally retrievable in isolated staging, with security/regression checks reportedly passing. Cristian's approval of a defined subset for private local answer evaluation remained pending. All records remain ADMIN_PRIVADO; no external API or third-party transfer was authorised. This is a communication report, not independent runtime verification here.
+- The R1 original ZIP is listed under 06_ARCHIVOS_ORIGINALES_NO_INGESTAR as an audit copy. Do not treat it as a fresh ingest target or conflate it with the 150-record staging representation.
+- Carey legal-institution pilot outreach was discussed as a public-source, one-practice-area proposal; no signed partnership or data access is evidenced.
+- Hosting, privacy/processor contracts, retention/deletion, backup/restore, incident controls, identity consent and legal/IP verification remain open.
+
+## Governance
+P01–P10 remain excluded. Canonical staging remains ADMIN_PRIVADO. Preserve NULL correction targets, unresolved Miami variants and pending inferred correction links. Do not reproduce protected patent details in general documentation.
+
+## Entry points
+Read START_HERE.md, KNOWLEDGE_SOURCE_OF_TRUTH.md, AI_AGENT_PROTOCOL.md, 00_PROJECT_OVERVIEW/CURRENT_STATUS.md and the relevant workstream evidence index. SQLite/FTS5 is a generated snapshot and does not automatically update when Markdown/JSON changes in GitHub.

@@ -1,7 +1,9 @@
-# AGENTS.md — Veridical Mind Knowledge Hub
+# AGENTS.md — Veridical Mind
 
-1. Always read `CONTEXT.md` first.
-2. Never treat `implemented` or `tested` (synthetic) as `live_verified` or `accepted`.
-3. Never expose or ingest `P01`–`P10` restricted correspondence.
-4. Query `17_STRUCTURED_MEMORY/indexes/veridical_memory.db` via `16_AUTOMATION/memory_cli.py` or `16_AUTOMATION/mcp_server.py`.
-5. Propose updates via `memory_cli.py update` rather than silently overwriting historical records.
+Before substantial work, read START_HERE.md, CONTEXT.md, KNOWLEDGE_SOURCE_OF_TRUTH.md, SECURITY.md and the relevant workstream dossier.
+
+Use the latest repository commit, not a cached snapshot. Retrieve source evidence, implementation and tests before asserting status. Distinguish proposed, implemented, tested, integrated, live-verified and accepted.
+
+Preserve history. Never inspect/process P01–P10. Canonical data remains ADMIN_PRIVADO; no external API without explicit permission. Keep null correction targets, unresolved Miami variants and pending inferred links. Do not reproduce NDA/patent-sensitive parameters in general docs.
+
+After changes, test the relevant scope, update workstream/evidence/change history, propose consequential memory changes for human approval, refresh generated FTS5 locally and commit only sanitised files.
