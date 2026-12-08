@@ -1,0 +1,22 @@
+--- PAGE 1 ---
+# Redacted Architecture Diagram 
+ 
+```mermaid 
+flowchart LR 
+    U[Authenticated Investor session] --> I[Investor server] 
+    I -->|identity only| C[Veridical Mind Core] 
+    C -->|server-resolved corpus and permission| R[Qdrant staging 
+collection] 
+    R --> E[Evidence and source locators] 
+    E --> M[Claim/evidence assessment] 
+    M --> D[MCG A/B/C] 
+    D -->|A or B| G[Generation Gateway] 
+    D -->|C| X[Clean abstention] 
+    G --> L[Deterministic local adapter] 
+    G -. external approval only .-> P[External provider] 
+    X --> MRM[MRM audit trace] 
+    L --> MRM 
+    P -. pending approval .-> MRM 
+    MRM --> I 
+    X -. no TTS/avatar/media/playback .-> I 
+``` 

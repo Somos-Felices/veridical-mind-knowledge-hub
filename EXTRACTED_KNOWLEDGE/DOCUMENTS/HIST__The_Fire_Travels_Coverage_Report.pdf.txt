@@ -1,0 +1,367 @@
+--- PAGE 1 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+EVIDENCE RECOVERY AUDIT
+THE FIRE TRAVELS - COVERAGE 
+REPORT
+What was searched, what was recovered, and what remains missing
+Recovery date: 15 October 2026
+Modes: Deep Recovery + Project Reconstruction + Evidence Pack
+No source files were modified or overwritten
+This report is deliberately conservative: absence of a recovered item is not treated as proof that it does not exist.
+
+--- PAGE 2 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+1. Coverage Summary
+Coverage class
+Assessment
+CONFIRMED
+Current conversation evidence; recoverable prior-chat context; 
+Project/Library files returned by Files search; key original Drive docs in the 
+connected Somos Felices AI Drive; Gmail searches in the two accounts 
+where relevant evidence was concentrated; key visual attachments; source 
+code and QR manifest artifacts.
+PARTIAL
+Prior conversations are recoverable through context/search but not 
+exposed as a demonstrably exhaustive account-wide export. Drive search 
+is query-based and can miss poorly named/unindexed items. Library 
+search returned many duplicates and related assets; not every historical 
+file was opened. Gmail evidence from other connected accounts relies in 
+part on the previously performed all-account search summarized by the 
+user; the current connector call to four additional account IDs failed 
+eligibility, so that step could not be independently repeated here.
+NOT ACCESSIBLE / NOT VERIFIED
+Live Wix dashboard/CMS/Inbox/roles, current registrar/DNS console, actual 
+deployed production code version, raw backend-fuego.jsw contents, full QR 
+ZIP as a binary archive, printer production records, physical MEF evidence, 
+and inaccessible Wix Inbox message bodies.
+2. Sources Actually Investigated
+Source family
+Search/review performed
+Coverage result
+Current chat
+Used user-provided Gmail research and project 
+requirements.
+CONFIRMED
+Prior ChatGPT conversations
+Expanded search across 
+Fire/Guardian/MEF/Wix/QR/Branches/Iceland/Fire05
+1 etc.
+PARTIAL but broad; recoverable context only
+Project / Library
+Multiple semantic/title searches; read strategic v5, 
+implementation brief, code, QR/WhatsApp extraction 
+and visual assets.
+CONFIRMED for retrieved items; not proof of all 
+Library contents
+Google Drive - Somos Felices AI
+Queries for The Fire Travels, DigiNest, MEF, code, 
+handover, stickers; fetched core docs.
+CONFIRMED for retrieved items
+Google Drive - Gana Chile / shared search surface
+Relevant Yashas portfolio PDF surfaced; primary 
+technical material concentrated in Somos Felices AI 
+Drive.
+PARTIAL
+Gmail - somosfelicesai@gmail.com
+Broad queries by project/domain/MEF/Fire/Wix; 40+ 
+unique relevant messages surfaced; key bodies read.
+CONFIRMED for retrieved query set
+Gmail - ganachile@gmail.com
+Queries surfaced printing correspondence and 
+related drafts/forwards.
+CONFIRMED for retrieved query set
+Other Gmail accounts
+Prior all-account research supplied by user reported 
+no relevant hits in Somos Felices Project, La Tua 
+Canzone, Santa Virginia, Roberta. Current attempt to 
+re-query four extra account IDs was rejected as 
+ineligible.
+PARTIAL / prior investigation only
+Images/attachments
+Four Wix-support JPGs materialized; two visually 
+inspected in detail; Library web-design image 
+inspected.
+PARTIAL image-by-image
+Web/public internet
+Not used for private reconstruction.
+INTENTIONALLY NOT USED
+
+--- PAGE 3 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+3. High-Confidence Evidence Recovered
+
+Canonical v5 strategic dossier and 31 Jul Phase-1 implementation brief.
+
+Custom element and Wix Velo page source code.
+
+QR CSV and QR batch audit evidence; Fire 056 decode failure.
+
+DigiNest technical handover and developer-chat extraction.
+
+Exact visual system from Wix email and matching custom element tokens.
+
+Original “Cultural Continuity Protocol” Gmail definition including Branches and AI rules.
+
+Domain/email/infrastructure notices and billing/suspension state.
+
+Wix traffic analytics and external interaction notifications.
+
+Mallorca printing procurement trail, including rejection/correction history.
+
+Community group and collaborator evidence.
+4. Gaps That Matter for Reactivation
+Missing evidence
+Why it matters
+Priority
+Live Wix account audit
+Need current dashboard access: site status, plan, 
+CMS rows, media, roles, automations, Inbox.
+Phase 0
+Exact deployed source
+Recovered code may be a source snapshot, not 
+final deployed build. Need Wix history/export.
+Phase 0
+backend/fuego.jsw raw code
+Asset found but connector extraction unusable.
+Phase 0
+CMS export
+Need real Fire records, traces, dates, moderation 
+states and media references.
+Phase 0
+Full QR ZIP
+Need binary archive + decode every historical 
+QR; only manifest/audit evidence is currently 
+available.
+Before print
+MEF physical outcome
+No recovered proof of final printing/distribution 
+or post-event case study.
+Historical evidence gap
+Wix Inbox messages
+21 Jul contact and 2 Aug Carla Franco contents 
+remain inside Wix Inbox.
+Optional historical recovery
+Collaborator role/work
+Email proves collaborator joined, not 
+permissions or work completed.
+Optional audit
+Printer fulfillment
+No final 971Print acceptance/production 
+confirmation recovered.
+Historical evidence gap
+Domain/DNS live status
+ICANN email proves registration context, not 
+present DNS/TLS/site health.
+Immediate technical check
+Current Workspace restoration
+Suspension notices are evidence of problem, not 
+current post-notice state.
+Immediate ops check
+5. Contradictions Requiring Preservation
+The recovery found genuine version evolution. These were not silently normalized: Fire-vs-lighter identity, 050 vs 051 
+start range, Fire 051 public naming, sticker quantity/size, visual system, languages, consent defaults, WhatsApp/contact 
+fields, city required/optional, photo upload implementation and endpoint health. The Master Dossier records each 
+conflict and explains the current development resolution.
+
+--- PAGE 4 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+6. Evidence Quality Notes
+
+The 31 Jul Implementation Brief carries special weight for Phase-1 because it explicitly states that it replaces prior 
+partial instructions where they conflict.
+
+The v5 strategic dossier is strongest for canonical concept and long-term architecture, but some sections are 
+simulated strategic review and proposed future capabilities, not implementation evidence.
+
+The 28 Jul DigiNest handover is a direct developer claim about point-in-time status; later failed QA evidence means its 
+“all functional” statements cannot be treated as permanent truth.
+
+Prototype UI numbers (notably “247 hands”) are demo values, not usage metrics.
+
+Hard-coded “launched at MEF” copy is presentation text, not proof of physical event execution.
+
+User-provided Gmail research in the current chat is valid conversation evidence, but wherever original email bodies 
+were available they were preferred and independently read.
+7. Next Recovery Actions
+1.
+Open Wix before rebuilding: duplicate site, export CMS, download/decode full QR archive, export source and inspect 
+Inbox.
+2.
+Recover raw backend/fuego.jsw and compare it with the page/custom-element snapshots.
+3.
+Create an automated route report for every legacy /fuego/051-110 endpoint and Fire 017 QA page.
+4.
+Search Wix Media Manager and Drive by QR filenames / sticker filenames to locate final print-ready PDFs/SVGs and 
+any event photos/video.
+5.
+Search Gmail/Wix Inbox specifically for 971Print follow-up, MEF organizers, post-event messages and any case-study 
+metrics.
+6.
+Only then label the historical MEF activation EXECUTED if direct evidence supports it.
+8. Source Register
+ID
+Source
+Location
+Notes
+S1
+The Fire Travels - Proyecto Final 
+Estrategico Elite v5.0, July 2026
+Library / 57-page PDF
+Canonical strategic synthesis; integrates 
+earlier master documents; explicitly 
+separates principle/MVP/future.
+S2
+The Fire Travels - Consolidated 
+Implementation Brief v2.0, 31 Jul 2026
+Library / DOCX
+Final Phase 1 delivery instructions for 
+DigiNest; explicitly supersedes conflicting 
+prior partial instructions.
+S3
+fire-travels-element.js
+Library / source code
+Custom web component: ignition, fuse, 
+chain UI, form behavior, palette and fonts.
+S4
+velo-pagina-fuego-v2.js
+Library / source code
+Wix Velo dynamic page logic for 
+/fuego/{numero}, approved traces, 
+submissions and moderation.
+S5
+DigiNest Technical Handover - The Fire 
+Travels, 28 Jul 2026
+Google Drive / Google Doc + DOCX copies
+Developer handover describing Wix/Velo 
+status, CMS, URLs, moderation, ownership 
+and pending bilingual work.
+S6
+Proyecto the f t - Protocolo Cultural de 
+Continuidad, 26/27 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Direct conceptual definition: persistent 
+Fire identity, four-step ritual, Branches, 
+Living Archive, ethical traceability and 
+curatorial AI.
+S7
+Wix support style brief, 16 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Exact current visual palette, typography, 
+atmosphere and statement that ritual 
+interaction lives in custom element.
+S8
+Wix community notifications, 17 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Direct evidence of three community 
+groups.
+S9
+Wix collaborator acceptance, 17 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Direct evidence a collaborator joined; 
+role/permissions not shown.
+
+--- PAGE 5 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+ID
+Source
+Location
+Notes
+S10
+Wix site chat notification, 21 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Direct evidence of external site 
+interaction; message content remains in 
+Wix Inbox.
+S11
+Wix pre-chat submission - Carla Franco, 2 
+Aug 2026
+Gmail / somosfelicesai@gmail.com
+Direct evidence of a named pre-chat 
+interaction; message contents unavailable 
+in email.
+S12
+Wix July analytics email, 10 Aug 2026
+Gmail / somosfelicesai@gmail.com
+103 sessions, 61 unique visitors, 94 direct 
+sessions; Tuesday highest-traffic day.
+S13
+Mallorca printer correspondence, 29-31 
+Jul 2026
+Gmail / somosfelicesai + ganachile
+Initial and corrected sticker specifications; 
+printer refusals; no recovered final 
+production confirmation.
+S14
+Domain, email, Workspace and Wix billing 
+notices, Jul-Oct 2026
+Gmail / somosfelicesai@gmail.com
+Domain purchase/ongoing registration; 
+professional mailbox; Workspace 
+suspension; Wix Core/email billing 
+failures.
+S15
+TFT Archivo Maestro / Archivo Maestro 
+V2/V3, 23 Jul 2026
+Google Drive + Library
+Earlier lighter-centric strategy, MEF 
+roadmap, commercial and operational 
+planning; useful for version trace.
+S16
+fuego_urls_qrcodes(1).csv and QR audit 
+records
+Library
+CSV evidence for Fire URLs/QR filenames; 
+operational batch 051-110; Fire 056 
+decoding issue in final implementation 
+brief.
+S17
+Extraccion_integral_Fire_Travels.md + 
+WhatsApp export
+Library
+Structured extraction of 20-28 Jul 
+developer chat, including URLs, QR ZIP 
+audit, scope and unresolved acceptance.
+S18
+Wix/Claude prototype screenshots 
+(109103-109106.jpg)
+Gmail attachments
+Visual evidence of mobile ritual prototype. 
+One screen displays demo value “247 
+hands”; it is not evidence of real 
+guardians.
+S19
+Diseño web de The Fire Travels.png
+Library image
+Early landing concept with lighter, four-
+step ritual, Mallorca chapter and 
+weareone contact; visual version differs 
+from later implementation-grounded style 
+brief.
+S20
+Cristian Nunez - Selected Projects & Vision 
+for Yashas, Sep 2026
+Google Drive / PDF
+Later concise description for Yashas: 
+phygital continuity protocol, Living 
+Archive, AI curates and does not invent.
+S21
+Recoverable prior ChatGPT project 
+conversations, Jul-Sep 2026
+ChatGPT prior-conversation recovery
+Cross-chat evidence for MEF Fire 051, Fire 
+088, Iceland, sticker fallback, music layer 
+and later operational decisions. Coverage 
+is recoverable-context, not a guaranteed 
+full account export.
+S22
+backend-fuego.jsw
+Google Drive / file metadata
+Backend source asset exists; connector 
+text extraction returned unusable null-
+filled content, so code-level contents were 
+not verified in this recovery.

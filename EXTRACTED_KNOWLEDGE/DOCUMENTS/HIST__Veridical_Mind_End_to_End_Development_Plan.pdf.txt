@@ -1,0 +1,1212 @@
+--- PAGE 1 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 1
+VERIDICAL MIND
+END-TO-END DEVELOPMENT
+MASTER PLAN
+Four-avatar conversational AI POC | Phase-by-phase execution, checklists, acceptance gates and 
+subscription decisions
+BUILD TARGET: 31 DECEMBER 2026
+PLANNED CLOSED-BETA WINDOW: JANUARY 2027
+Prepared for the Veridical Mind engineering team
+Version 1.0 | 28 November 2026
+HOW TO USE THIS PLAN
+Work phase by phase. Check off tasks as they are completed, attach evidence at each exit gate, and do not mark a phase complete merely 
+because the code has been written. Dates are intentionally not assigned to individual tasks: progress is driven by dependencies and 
+acceptance gates. The 31 December target is an objective, not a delivery guarantee.
+CONFIDENTIALITY NOTE
+This plan deliberately avoids reproducing patent-sensitive formulas, thresholds, unpublished implementation logic, credentials or private 
+participant transcripts. Before sending confidential project data to any external AI, voice, avatar or cloud provider, verify that the specific 
+service and use mode have been approved under the project NDA and applicable participant permissions.
+
+--- PAGE 2 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 2
+Document control and execution rules
+Field
+Value
+Project
+Veridical Mind / Somos Felices
+Plan owner
+Project owner: Cristian Núñez Gana; technical execution: Yashas 
+Sadananda
+Plan baseline date
+28 November 2026
+Build objective
+Beta-ready candidate by 31 December 2026, subject to readiness gates
+Beta objective
+Approximately one month of controlled beta testing in January 2027
+Delivery approach
+Dependency-driven phases; run independent workstreams in parallel 
+where safe
+Status vocabulary
+Not started / In progress / Blocked / Ready for review / Accepted
+Scope
+One shared evidence-governed Core; four isolated avatar configurations; 
+conversational application; voice/visual integration; closed-beta validation
+Rules for using the checklists
+Keep the three existing repositories intact: veridical-mind-core, veridical-mind-investor-demos and somos-felices-site. Do not 
+rewrite working components without a verified reason.
+Use small branches and reviewable changes. Check Git status before every implementation batch; never overwrite unrelated work 
+or force-push.
+Every phase must produce an artifact: code, configuration, approved data, test output, decision record or deployment evidence.
+Use synthetic fixtures for early testing. Real participant or project corpora may enter the system only after the applicable approval 
+and source-governance steps.
+No paid provider usage, subscriptions, hosting purchases or model downloads without an explicit project approval and a cost/usage 
+estimate.
+No unsupported claim of production readiness, medical efficacy, zero hallucinations, 24/7 availability or complete security.
+If a gate fails, record the failure and continue only with independent tasks. Do not hide a blocker by changing the acceptance 
+criteria.
+IMPORTANT SCOPE DISTINCTION
+The existing local avatar prototype is a prerecorded video workflow using fictional test media. It is not the real-time conversational avatar 
+product. The public website is a separate static surface; it is not the private AI backend. The investor app is a text-only proxy/UI today. The 
+phases below explicitly connect these pieces without treating them as already integrated.
+1. Executive plan at a glance
+The objective is to turn the existing engineering foundation into a controlled four-avatar beta candidate. The shared Core remains the 
+authority for corpus selection, evidence, response permission and audit. Each avatar receives a separate identity configuration, approved 
+knowledge corpus, voice profile, visual profile, privacy policy and access scope.
+Phase
+Name
+Primary outcome
+0
+Kickoff and baseline lock
+Protected, reproducible starting point and 
+agreed scope
+1
+Infrastructure restoration
+Local Core, Qdrant and developer environment 
+operational
+
+--- PAGE 3 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 3
+Phase
+Name
+Primary outcome
+2
+Governance, consent and onboarding
+Approved participant assets, boundaries and 
+corpus owners
+3
+Corpus engineering
+Versioned source manifests, transcripts, claims 
+and evidence records
+4
+Core vertical slice
+Real-corpus retrieval, decision control, 
+generation/abstention and traces
+5
+Conversation app and multi-avatar control
+One UI, server-side avatar routing, sessions and 
+isolation
+6
+Voice integration
+Authorized voice profiles and streaming speech 
+path
+7
+Real-time visual avatar integration
+Live visual session driven by Core-approved 
+responses
+8
+Four-avatar end-to-end acceptance
+Each avatar passes factual, isolation, safety and 
+UX tests
+9
+Deployment and beta readiness
+Secure closed-beta environment, monitoring 
+and runbooks
+10
+Closed beta and release decision
+Structured beta, fixes, regression and go/no-go 
+decision
+Recommended execution model
+Do not wait for the last two participant recordings before doing engineering work. Phases 0 and 1 can begin immediately. Corpus 
+templates, governance rules, FMT source preparation, UI scaffolding, test harnesses and provider spikes can proceed with already-
+approved/synthetic material. The two outstanding media packages join the same intake process when received.
+CRITICAL PATH
+Approved participant source/consent -> approved corpus -> Core real-corpus vertical slice -> one complete audiovisual avatar -> replicate to 
+remaining participants -> beta acceptance. Infrastructure and user-interface preparation can run in parallel, but final participant-specific 
+onboarding cannot be bypassed.
+2. Verified starting point and current gaps
+The following baseline is taken from the 27 November 2026 codebase audit summary. It is the starting evidence for this plan, not a 
+promise that services remain running. Re-run checks at Phase 0 and Phase 1.
+Area
+Latest audited position
+Planning implication
+Veridical Mind Core
+153 tests passed; FastAPI, ingestion, embeddings, 
+retrieval, IR, response control, OpenAI adapter and 
+MRM are implemented.
+Preserve and extend; validate live dependencies 
+and approved data.
+Investor application
+18 tests passed; Node proxy, access-code sessions, 
+rate limits, server-side Core proxy and text UI.
+Extend this UI; add real avatar/session experience; 
+do not mistake shared access code for full 
+identity/RBAC.
+Somos Felices site
+React/Vite build and lint passed; static public site.
+Keep independent unless a specific public 
+integration is approved.
+Qdrant / Docker
+Qdrant was unavailable; Docker daemon 
+unavailable during audit; synthetic live E2E could 
+not finish.
+Restore local services and rerun real integration 
+checks.
+
+--- PAGE 4 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 4
+Area
+Latest audited position
+Planning implication
+OpenAI
+Adapter exists; a live generation call was not 
+verified; no credits currently available per project 
+owner.
+Purchase a small, capped API credit balance only 
+when Phase 4 needs a real call.
+Corpora
+No approved investor manifests/corpora in the 
+audited active path.
+Create source approvals and manifests before real 
+ingestion.
+Avatar
+Prerecorded fictional prototype output exists; 
+512x512 H.264, 25 FPS, 6.44 seconds.
+Keep as experimental fallback; real-time provider 
+integration is separate work.
+Participants
+Two people have recordings available according to 
+current project context; two more expected within 
+about one week. Full approval/readiness not 
+established.
+Inventory and review the first two now; onboard 
+remaining two when received.
+Deployment
+Compose and CI definitions exist; production stack, 
+TLS, secret manager and live hosting are unverified.
+Do not buy production hosting until the local 
+vertical slice passes.
+Subscriptions
+No OpenAI API credits, ElevenLabs plan or 
+LiveAvatar subscription has been purchased.
+Use a staged purchase gate; no blanket 
+subscriptions now.
+3. Target system and integration principle
+TARGET ARCHITECTURE
+User -> secure application -> authenticated avatar selection -> server-side avatar policy/corpus resolution -> shared Veridical Mind Core -> 
+approved corpus retrieval -> evidence assessment and response decision -> controlled generation or abstention -> response metadata/audit 
+-> voice output -> visual avatar stream -> user.
+Shared services
+Veridical Mind Core: ingestion, provenance, retrieval, evidence-governed response decisions, generation gateway and MRM/audit.
+Application/backend: login/session, avatar selection, authorization, request routing, UI, streaming orchestration and user-visible 
+source attribution.
+Data layer: canonical source/claim/version records plus vector index and controlled storage for original files and approved media.
+Provider adapters: model, speech and avatar provider integrations behind server-side interfaces. Providers do not get to bypass Core 
+decisions.
+Operational layer: configuration, secrets, deployment, logs, rate limits, backups, alerting and incident response.
+Four independent avatar configurations
+Per-avatar item
+Required separation
+Identity
+Display name, disclosure text, biography approved by the participant, 
+persona/style policy
+Knowledge
+Dedicated corpus ID, source allowlist, approved claims, scope and topic 
+exclusions
+Voice
+Participant-authorized voice profile/ID; allowed languages; revocation 
+status
+Visual identity
+Participant-authorized custom avatar ID and media asset approval
+Access
+Permitted users/audiences, admin permissions, consent scope and access 
+revocation
+Conversation
+Session policy, context handling, memory retention and escalation rules
+
+--- PAGE 5 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 5
+Per-avatar item
+Required separation
+Audit
+Separate avatar/session references and source/claim attribution
+Use one shared Core with four isolated configurations. Enforce corpus scope on the server, not only in the browser. A client must never be able to change an 
+avatar identifier or corpus identifier to retrieve another person's material.
+4. Parallel workstreams and dependencies
+Workstream
+Can begin now?
+Runs alongside
+Main dependency
+Repository / DevOps baseline
+Yes
+All phases
+Local Git and environment access
+Qdrant and Core restoration
+Yes
+Corpus preparation, UI scaffolding
+Docker/local environment
+FMT content/source preparation
+Yes, using approved sources only
+Infrastructure and app design
+Founder/source approval
+Participant onboarding
+Partly; first two now, remaining two 
+when received
+Core and UI work
+Recordings, consent and participant 
+review
+UI and session design
+Yes, against mock API responses
+Corpus/Core work
+Existing investor app inspection
+Voice provider spike
+Research and mock tests now; real 
+clone after consent
+Core/UI work
+Participant verification and provider 
+policy
+Visual provider spike
+Free/public-avatar integration spike 
+may start
+Core/UI work
+Approved provider choice and custom 
+footage
+Production hosting
+Prepare design only
+Late QA
+Local E2E passing; budget approval
+Dependency rule
+A task may be pulled forward only if it does not depend on missing consent, source approval, production secrets or paid provider 
+capacity. Use mock interfaces to build and test the app while real providers are pending. Do not ingest private media or source material 
+merely to keep the schedule moving.
+
+--- PAGE 6 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 6
+PHASE 0  |  Kickoff, scope and baseline lock
+OBJECTIVE: Create a safe, shared starting point and prevent accidental rewrites, data leakage or scope drift.
+PHASE EXIT GATE
+All three repositories have a documented baseline; working trees are clean or all changes are explicitly understood; owners, decisions, 
+acceptance criteria and task tracker are agreed.
+Overview
+Freeze the current known-good state before changing code. The audit reports 153 passing Core tests, 18 passing Investor tests and a 
+passing website build/lint. Capture the same evidence again locally and store it with the project task tracker. Confirm the exact active 
+branches and any newer commits.
+Dependencies / parallel work
+Can run immediately. The first two participants' recordings can be inventoried in parallel, but no additional processing or external upload 
+should occur before consent/service checks.
+Subscription and purchase gate
+BUY / DO NOT BUY
+Do not buy subscriptions in this phase. No code hosting or AI subscription change is needed. Use existing domain/website hosting only for the 
+already-defined public site; it is not the production Core host.
+Deliverables and evidence to retain
+Repository baseline report with exact SHAs and fresh test results.
+A tracker containing all phases and task owners.
+Approved architecture decision record and scope statement.
+Data classification and third-party service approval register.
+Execution checklist
+[ ] Confirm local workspace roots and the three repositories: veridical-mind-core, veridical-mind-investor-demos, somos-felices-site.
+[ ] For each repo, record branch, HEAD SHA, remotes (redacted), working-tree state, recent commits, remote sync status and untracked files.
+[ ] Re-run Core test suite, Investor test suite, website build and website lint; save console output with date and commit SHA.
+[ ] Record the known integration blockers: Qdrant unavailable, Docker daemon unavailable, live OpenAI generation unverified, no approved live 
+demo corpora, no real-time avatar.
+[ ] Create a phase/task tracker with owner, status, dependency, evidence link and decision/blocker fields.
+[ ] Create an approvals register for source use, media/voice/likeness consent, external providers, cloud storage and public disclosure.
+[ ] Confirm product scope: closed beta for four independently governed avatars; one complete vertical slice is built before the other three are 
+replicated.
+[ ] Confirm the public website remains a separate static surface unless an explicit integration requirement is accepted.
+[ ] Create a decision log: provider, model, data retention, corpus design, identity disclosure, memory, hosting and budget decisions.
+[ ] Confirm a data classification scheme: public, internal, confidential, personal/participant, restricted patent-sensitive.
+
+--- PAGE 7 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 7
+PHASE 1  |  Infrastructure restoration and developer 
+environment
+OBJECTIVE: Get the existing local Core stack operational and reproducible before adding real corpora or paid services.
+PHASE EXIT GATE
+Local Qdrant starts; Core readiness passes; ingestion and retrieval smoke tests pass on an isolated test collection; baseline regression tests 
+remain green.
+Overview
+Restore Qdrant and Docker or establish a documented local Qdrant runtime. The previous audit could run unit tests but could not 
+connect to Qdrant or complete synthetic HTTP E2E because the local service was unavailable. Keep the legacy collection and any 
+production data untouched.
+Dependencies / parallel work
+Can run alongside corpus-manifest design and UI scaffolding. It is a hard dependency for live Core E2E tests and ingestion acceptance.
+Subscription and purchase gate
+BUY / DO NOT BUY
+No Qdrant Cloud subscription now. Use local Docker during development. Do not buy a VPS yet. Do not download large new models unless 
+the current stack demonstrably cannot meet the requirement and the owner approves the download.
+Deliverables and evidence to retain
+Working local Docker/Qdrant setup instructions.
+Qdrant collection inventory before and after test setup.
+Successful synthetic ingestion/retrieval evidence using a temporary collection.
+Updated environment/setup notes and no-secret verification.
+Execution checklist
+[ ] Check Python version against the Core project lock and virtual environment; use the repository-supported Python 3.11 environment.
+[ ] Check Node/npm versions against the Investor repo and container/CI requirements; standardize a reproducible local command set.
+[ ] Check Docker Desktop/daemon health. Resolve daemon/startup problems before running production Compose.
+[ ] Start a local Qdrant service and verify the HTTP health/readiness endpoints.
+[ ] Inspect existing Qdrant collections and record collection names and point counts before creating anything.
+[ ] Create a uniquely named temporary collection for synthetic tests; never repurpose or delete the legacy veridical_udv or smoke collection 
+without explicit approval.
+[ ] Validate vector dimension, distance configuration and provider output dimension match.
+[ ] Run the existing setup, ingestion and retrieval smoke scripts against the isolated test collection.
+[ ] Run Core tests after infrastructure changes; inspect the two existing warnings rather than ignoring them.
+[ ] Validate Core /live, /ready and /health behaviours and distinguish process liveness from dependency readiness.
+[ ] Run the existing offline synthetic E2E test; document expected environment variables by NAME only and confirm no secret values are printed.
+[ ] Check local storage headroom, backups and Docker volume paths before any real corpus ingestion.
+
+--- PAGE 8 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 8
+PHASE 2  |  Participant onboarding, consent and content 
+governance
+OBJECTIVE: Establish what each participant authorizes, what content may be represented, and what media may be used by each 
+provider.
+PHASE EXIT GATE
+Each avatar has a signed/recorded, legally reviewed consent/permissions package appropriate to its intended use, an owner-approved 
+biography/expertise scope, and an explicit source/media manifest or a documented blocker.
+Overview
+Two participants have recording material available in the current project context; two more are expected within approximately one 
+week. The audit found gaps in a consolidated transcript inventory and approved consent package. Therefore, inventory the first two now 
+and keep the other two as pending onboarding lanes. Expected delivery is not the same as receipt or approval.
+Dependencies / parallel work
+Can run in parallel with Phases 0 and 1. Corpus engineering can begin with already-approved public FMT records and synthetic test data, 
+but person-specific ingestion is blocked until approval.
+Subscription and purchase gate
+BUY / DO NOT BUY
+Do not buy voice or avatar subscriptions yet. No voice or likeness media should be sent to ElevenLabs, HeyGen/LiveAvatar or any other 
+provider until participant consent, service approval and data-use/retention settings are confirmed.
+Deliverables and evidence to retain
+Participant onboarding status matrix for all four people.
+Signed/approved consent and usage scope records (stored only in approved restricted storage).
+Per-participant biography/expertise approval record.
+Asset inventory with hashes and QC metadata; originals preserved.
+Open questions/blocked items list for missing media or legal approval.
+Execution checklist
+[ ] Create one onboarding folder/record per participant with a unique internal participant ID.
+[ ] Inventory every existing recording: filename, owner, duration, language, sample rate, channels, resolution, frame rate, file size and checksum.
+[ ] Confirm the two already-received participants and identify which files are raw recordings, clean audio, video capture, transcripts or generated 
+test assets.
+[ ] When the remaining two recordings arrive, add them to the inventory; do not overwrite earlier originals.
+[ ] Obtain explicit written permission covering voice cloning, likeness/video avatar creation, permitted audience, demo/beta/commercial use, 
+provider sharing, storage, retention, deletion, revocation and post-termination handling.
+[ ] Have each participant review and complete any provider-specific identity/consent workflow themselves.
+[ ] Record source and media sensitivity; separate public biography from private/family/third-party information.
+[ ] Confirm whether each person approves first-person representation and which biography, opinions, professional methods and subject areas 
+may be represented.
+[ ] For Cristian, obtain founder approval of FMT, founder story, Veridical Mind descriptions, patent wording and any personal/family narratives 
+before they enter a user-facing corpus.
+[ ] For each other participant, collect their biography, expertise boundaries, methods, FAQs, examples, preferred language and topics to avoid. Do 
+not infer expertise from a short interview.
+[ ] Identify the designated independent clinical/scientific reviewer for FMT medical claims; technical review by engineering is not clinical approval.
+[ ] Create a revocation and deletion procedure and test who can disable an avatar and revoke access.
+
+--- PAGE 9 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 9
+PHASE 3  |  Corpus engineering and evidence preparation
+OBJECTIVE: Convert approved source material into traceable, versioned, avatar-specific knowledge packages.
+PHASE EXIT GATE
+Each available avatar has a frozen, reviewable corpus manifest; every material claim has source provenance and status; restricted and public 
+material are separated; the founder/content owner has approved the release candidate.
+Overview
+This phase turns source materials into an evidence corpus, not simply a folder of transcripts. FMT V2 requires claim-level IDs, controlled 
+claim states, source classes, exact source locators, scope limits, confidence distinct from status, versioning and an auditable approval 
+chain. Use the same general governance pattern for other participants, adapting domain-specific rules with each content owner.
+Dependencies / parallel work
+Can start immediately for approved FMT material and already-received participant recordings once permissions are confirmed. 
+Remaining participant lanes join when recordings and source materials arrive.
+Subscription and purchase gate
+BUY / DO NOT BUY
+No paid subscription is required for the schema, source manifest or claim-store work. Use existing local tools for extraction/transcription 
+where approved. Buy transcription/voice credits only if volume, accuracy or a specific provider requirement justifies it.
+Deliverables and evidence to retain
+Four separate source manifests (one per avatar), with pending status where inputs are missing.
+Human-reviewed transcripts and derived text with source locators.
+Claim/source records and evidence-state ledger.
+Corpus release version, checksum, reviewer and approval history.
+FMT-specific scientific/medical review record or explicit clinical-topic restrictions.
+Execution checklist
+[ ] Create a canonical source manifest schema with source ID, owner, title, author/speaker, date, language, source class, source URI/path, version, 
+checksum, permissions, sensitivity and approval status.
+[ ] Preserve original source files as immutable inputs; store extracted text, corrected transcripts, translations and summaries as separate derived 
+artifacts.
+[ ] Transcribe audio only after consent and service approval; prefer local/approved transcription for sensitive recordings.
+[ ] Human-review transcripts for names, dates, technical terms, language switching and speaker attribution; mark uncertain passages rather than 
+guessing.
+[ ] For video, retain timecodes and identify the speaking participant; do not infer consent from transcript text alone.
+[ ] Chunk by meaningful fact/proposition or section, preserving page/timecode and parent document/version links.
+[ ] Create immutable claim IDs and source-claim links; store the claim state, evidence scope, source locator, review owner, approval, confidence 
+and version.
+[ ] Distinguish documented event, documented statement, founder/participant recollection, external scientific evidence, proposal, unverified, 
+disputed and rejected claims where relevant.
+[ ] Ensure one underlying account and its copies/translations do not become false independent corroboration.
+[ ] For FMT, separate FMT-specific history from general dementia/music research; distinguish clinical evidence about other interventions from 
+evidence about FMT itself.
+[ ] Create separate source tiers: primary project material, participant testimony, secondary project summaries, scientific primary research, 
+scientific syntheses and unverified leads.
+[ ] Exclude patient names, diagnostic details, family narratives and identifiable third-party data from the public corpus unless lawful consent and a 
+protected environment are established.
+[ ] Create a versioned corpus manifest per avatar; freeze a manifest checksum before ingestion.
+[ ] Have the appropriate content owner approve biography/claims. Have a qualified reviewer approve clinical content and safety language.
+
+--- PAGE 10 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 10
+PHASE 4  |  Core real-corpus vertical slice
+OBJECTIVE: Prove the actual evidence-grounded query path using one approved avatar corpus before building four parallel 
+implementations.
+PHASE EXIT GATE
+An approved query against a real corpus returns an attributable answer or a controlled abstention; Category C makes no generation-provider 
+call; Category B is qualified; traces contain the required evidence and decision metadata.
+Overview
+Extend the existing Core rather than replace it. The audit reports implemented ingestion, local embeddings, Qdrant retrieval, IR ranking, 
+MCG control, answerability, OpenAI adapter and MRM. What is missing is live validation against an approved, governed corpus and a 
+verified real provider call. The first vertical slice should use Cristian/FMT only if the content and usage permissions are approved; 
+otherwise use an approved sample corpus.
+Dependencies / parallel work
+Requires Phase 1 and approved data from Phase 2/3. UI scaffolding can proceed with mocked response contracts. No real-time avatar 
+provider is required yet.
+Subscription and purchase gate
+BUY / DO NOT BUY
+OpenAI API credits are purchased at this phase only if a real-generation integration test is ready and approved. OpenAI API billing is separate 
+from a ChatGPT subscription. Current prepaid setup documentation lists a USD $5 minimum initial purchase and turns auto-reload on by 
+default during setup; manually turn it off and set a conservative spend cap before purchasing. Start with one controlled test budget, not a 
+monthly commitment.
+Deliverables and evidence to retain
+Real-corpus ingestion report and manifest checksum.
+Known-answer/no-answer query suite with retrieved source IDs.
+A/B/C decision evidence and no-LLM Category C proof.
+Source-attributed answers with valid page/timecode references.
+MRM/audit examples and latency measurements at the defined control boundary.
+Full regression test output and unresolved issue list.
+Execution checklist
+[ ] Inspect the current schema and code path against FMT V2; record any missing claim/source fields before modifying models.
+[ ] Add only the required structured claim/evidence records or mappings; do not introduce a graph database unless a demonstrated requirement 
+exists.
+[ ] Ingest a small approved corpus first; verify immutable originals, source/version metadata, chunk IDs, claim links and checksums.
+[ ] Use a dedicated Qdrant collection for the approved avatar corpus. Keep avatar/corpus identity and permission filters server-side.
+[ ] Verify query embedding and stored vector dimensions with the active local embedding provider.
+[ ] Validate top-K retrieval, ranking and source metadata preservation against known-answer and no-answer examples.
+[ ] Run positive, partial, conflict and insufficient-evidence scenarios against the decision controller.
+[ ] Verify Category A generation only from authorized retrieved evidence and check the final language does not overstate support.
+[ ] Verify Category B uses explicit qualified/inferred language and preserves its uncertainty/evidence context.
+[ ] Verify Category C does not construct or send a generation prompt, does not call the LLM adapter and returns the controlled RPA response.
+[ ] Capture mocked no-call tests and, once authorized, one controlled provider integration test with request/token evidence for allowed 
+categories and a no-call proof for Category C.
+[ ] Validate citations from stored source metadata (page, section, URL, timestamp) rather than asking the model to invent them.
+[ ] Validate conflict/counterevidence handling and show both sides when the source set is genuinely inconsistent.
+[ ] Run the FMT critical suite and full regression; log results by corpus version and document answerability limitations.
+
+--- PAGE 11 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 11
+PHASE 5  |  Conversational application and multi-avatar 
+orchestration
+OBJECTIVE: Turn the existing text demo into the secure application shell that can route a conversation to one of four independent avatar 
+instances.
+PHASE EXIT GATE
+A user can authenticate, select an allowed avatar, exchange follow-up messages, receive source-aware responses and cannot retrieve 
+another avatar's corpus or media.
+Overview
+Use the existing Investor application as the starting point. The audit found a secure-enough POC proxy with a shared access-code session, 
+rate limiting, strict validation and server-side Core proxy. It remains a text-only interface and does not provide individual accounts, 
+persistent conversation history or streaming. Decide whether the current shared access code is sufficient for a small internal beta or 
+whether named user accounts/RBAC are required before external beta users.
+Dependencies / parallel work
+Can begin in parallel with Phase 3 and Phase 4 using mock API responses. It must be ready before final voice/visual integration.
+Subscription and purchase gate
+BUY / DO NOT BUY
+No paid subscription required. Do not buy a database or hosted session store until the beta architecture requires multiple application 
+instances or persistent state. Keep secrets server-side.
+Deliverables and evidence to retain
+Application architecture and avatar registry.
+Session/authentication/authorization test results.
+Four-avatar UI selection using mock profiles.
+Machine-readable response contract and frontend rendering.
+Cross-corpus isolation tests and UI walkthrough evidence.
+Execution checklist
+[ ] Define a server-side avatar registry: avatar ID, owner, display configuration, corpus ID, approved source scope, voice provider ID, visual 
+provider ID, language policy and status.
+[ ] Never trust a client-supplied corpus ID. Resolve corpus and providers from the server-side avatar registry after authorization.
+[ ] Define user identity and roles: platform admin, avatar owner/reviewer, beta tester and read-only auditor as required.
+[ ] Decide whether shared access-code sessions are acceptable for internal smoke tests only; implement named accounts/roles if beta requires 
+per-user authorization.
+[ ] Add avatar selection and clear disclosure that the speaker is an AI representation, not the person live.
+[ ] Implement session lifecycle: create, expire, revoke, logout and reconnect. Avoid storing session data beyond the approved retention policy.
+[ ] Add conversation context within the active consented session; do not persist personal/health information by default.
+[ ] Define structured response contract: text, language, speaker identity, answer type, claim IDs, source IDs, uncertainty/safety flags, escalation 
+flag and corpus version.
+[ ] Render citations and uncertainty in the UI without exposing raw confidential source chunks.
+[ ] Implement error, timeout, retry, rate-limit and provider-unavailable states.
+[ ] Add a clear unavailable-media/fallback state until voice and visual streaming are connected.
+[ ] Test invalid avatar IDs, cross-avatar switching, expired sessions, revoked users and direct API attempts to alter corpus scope.
+[ ] Add UI accessibility, mobile responsiveness, loading indicators and conversation reset controls.
+
+--- PAGE 12 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 12
+PHASE 6  |  Voice provider selection and integration
+OBJECTIVE: Create authorized speech input/output for a first avatar, then repeat the verified process for each participant.
+PHASE EXIT GATE
+One participant has a verified/approved voice asset, streaming speech output integrated with the Core-approved response, latency/quality 
+evidence and a tested revocation path.
+Overview
+The local OpenVoice/MeloTTS prototype is experimental and prerecorded. ElevenLabs is the intended hosted direction, but nothing has 
+been purchased. Current ElevenLabs documentation says a Professional Voice Clone can only be created by the voice owner, who must 
+verify it, and then share it privately with another account. Creator is the current entry plan shown for Professional Voice Cloning; 
+Free/Starter do not include PVC slots. A Creator account lists one PVC slot, while higher workspace plans list more slots. Do not assume 
+one developer account can create four other people's PVCs.
+Dependencies / parallel work
+Begins with provider research and mock adapters earlier; real voice cloning waits for Phase 2 consent and sufficient participant 
+recordings. Build the full application and Core response contract first.
+Subscription and purchase gate
+BUY / DO NOT BUY
+Purchase only when a participant is ready and the voice provider choice is approved. For ElevenLabs, the current pricing page lists Creator at 
+USD $22/month, with a temporary first-month promotion shown on the page; do not budget using the promotion. PVC is included on Creator 
+or above. The voice owner must create/verify their own clone and share it privately. Confirm each participant's account/slot, sharing 
+permissions, commercial license and retention settings at checkout. Do not buy four seats blindly; obtain the per-person workflow and total 
+cost first.
+Deliverables and evidence to retain
+Provider decision record and data-processing/retention review.
+One approved voice profile and provider adapter.
+Bilingual/voice-quality evaluation recordings and participant sign-off.
+Cost-per-minute/character estimate based on beta session volume.
+Voice revocation and secret-handling test.
+Execution checklist
+[ ] Compare local OpenVoice/MeloTTS against ElevenLabs for pronunciation, accent, English/Spanish output, latency, streaming, licensing, data 
+handling and operating cost.
+[ ] Get written approval for the chosen voice provider and account/workspace/data-use mode under project NDA and participant consent.
+[ ] For each participant, confirm they create and verify their own voice clone if using ElevenLabs Professional Voice Cloning; then share it privately 
+with the approved project account.
+[ ] Check the recording dataset per language: intelligibility, single-speaker segments, room noise, echo, consistent level, sufficient usable speech 
+and no unauthorized third-party voices.
+[ ] Do not merge English and Spanish samples indiscriminately; design the supported-language test and voice model choice with the provider 
+documentation.
+[ ] Run an initial one-participant proof with short text and a small number of speech requests before loading long scripts or testing heavy usage.
+[ ] Implement a provider adapter so the Core/application is not hard-coded to a vendor voice ID.
+[ ] Keep voice IDs, API keys and provider credentials server-side.
+[ ] Implement text-to-speech streaming or chunked audio playback with cancellation, interruption and session cleanup.
+[ ] Test pronunciation of participant names, technical terms and bilingual phrases; have the participant approve the result.
+[ ] Confirm usage minutes/characters and set usage alerts or hard project limits where supported.
+[ ] Test deactivation/revocation: remove provider access and confirm the app stops using the voice.
+[ ] Repeat for remaining participants only after the first participant passes quality, consent and cost gates.
+
+--- PAGE 13 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 13
+PHASE 7  |  Real-time visual avatar integration
+OBJECTIVE: Connect one approved visual identity to the Core-controlled response and voice pipeline using a real-time avatar service.
+PHASE EXIT GATE
+A user can start a live session with one approved custom avatar; responses originate from Veridical Mind Core, voice/video are synchronized, 
+sessions can stop/revoke, and no provider-side independent LLM bypass occurs.
+Overview
+The existing SadTalker pipeline produces prerecorded videos and cannot be labelled real-time conversation. The current candidate is 
+HeyGen LiveAvatar. Official provider guidance distinguishes live streaming from pre-recorded Video Avatars, documents a two-minute 
+continuous capture structure, and provides Lite mode for developers bringing their own LLM/voice. Lite is the preferred architecture 
+candidate because Veridical Mind must retain answer-generation authority. Verify the current API/SDK behaviour in a technical spike 
+before committing.
+Dependencies / parallel work
+Requires Phase 5 app response contract and a working Core vertical slice; voice provider can be integrated in parallel. Use one avatar only 
+for the first live integration.
+Subscription and purchase gate
+BUY / DO NOT BUY
+Use the LiveAvatar Free plan only for a limited public-avatar API spike; current official pricing lists 10 credits/month and short sessions. 
+Custom avatars require paid access. Current official pricing lists Essential at USD $99/month with 1 custom 720p avatar and 1,100 credits; 
+Business at USD $475/month with 1 custom 1080p avatar and 6,000 credits. Lite mode consumes one credit per streaming minute. Extra 
+custom avatar slot prices are not clearly published in the reviewed page; get a written quote/account confirmation for four participants 
+before subscribing. Do not purchase Business by default.
+Deliverables and evidence to retain
+LiveAvatar technical spike and integration decision.
+One approved custom real-time avatar.
+Session lifecycle, voice compatibility and latency test results.
+Participant-specific consent/capture record.
+Confirmed cost/slot estimate for four avatars.
+Execution checklist
+[ ] Complete a provider spike using a public avatar or provider test asset and the Free integration allowance, before purchasing a custom avatar 
+slot.
+[ ] Confirm that the integration uses the intended Lite/custom mode and that the provider cannot bypass Core authorization or generate its own 
+answers.
+[ ] Confirm the full session lifecycle: create token, start session, establish WebRTC/LiveKit media, send authorized audio/text, receive avatar 
+stream, end session and clean up.
+[ ] Confirm whether LiveAvatar can accept the selected ElevenLabs voice stream or whether a different TTS path/adapter is required.
+[ ] Obtain and review provider-specific participant capture requirements and consent workflow. Do not assume existing 4K footage is a compliant 
+capture.
+[ ] Prepare a participant-specific continuous capture matching the provider instructions; confirm framing, lighting, face visibility, audio and 
+speaking/listening portions.
+[ ] Have the participant complete provider identity/consent verification directly.
+[ ] Create one custom avatar only after capture, consent and plan requirements pass.
+[ ] Integrate session tokens and provider credentials through the backend; never expose permanent secrets in the browser.
+[ ] Connect Core-approved response chunks to the chosen voice and visual streaming path; test interruptions and user turn-taking.
+[ ] Measure latency, audio/video sync, startup, dropped sessions and cost; test outage, expiry, logout, avatar disable and text-only fallback; 
+confirm four-slot pricing.
+
+--- PAGE 14 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 14
+PHASE 8  |  Four-avatar integration and end-to-end acceptance
+OBJECTIVE: Replicate the validated first-avatar pattern across the remaining three participants and prove strict separation of knowledge, 
+identity, voice, visuals and permissions.
+PHASE EXIT GATE
+All four participant configurations pass their own content approval, identity/consent, evidence, security, cross-avatar isolation and 
+audiovisual acceptance tests; incomplete participants remain explicitly blocked rather than simulated as ready.
+Overview
+Once the first avatar passes the complete flow, replicate the configuration and adapters rather than creating four separate architectures. 
+Each participant has a separate approved corpus and profile. If a corpus, consent or media package is still missing, that avatar remains 
+disabled or is shown as not yet onboarded.
+Dependencies / parallel work
+Requires Phase 2/3 approvals and Phases 4-7 integration. Parallelize participant review and source prep; do not force the same progress 
+state across all four avatars.
+Subscription and purchase gate
+BUY / DO NOT BUY
+No new service should be purchased merely to replicate a second/third/fourth avatar until the provider confirms custom slots, voice-
+sharing/account rules and the measured beta usage. Approve the combined monthly and one-time cost before adding slots.
+Deliverables and evidence to retain
+Four versioned avatar configurations.
+Four approved corpus manifests or explicit blocked states.
+Per-avatar factual/safety test reports.
+Cross-corpus/session negative test results.
+Participant voice/likeness/persona approvals.
+Release candidate manifest and rollback record.
+Execution checklist
+[ ] Create a versioned avatar configuration for each participant with unique avatar ID, corpus ID, source allowlist, voice ID, visual ID, disclosure 
+text and allowed audience.
+[ ] Load only approved source manifests; confirm manifest checksum and reviewer sign-off before ingestion.
+[ ] Run known-answer, ambiguous, contradiction, out-of-scope and unsupported questions for each avatar.
+[ ] Validate participant-specific voice and visual output against the participant's own approved references.
+[ ] Run cross-avatar negative tests: ask avatar A about avatar B's private material; alter request fields; switch IDs mid-session; replay another 
+session token.
+[ ] Check that source citations, claims and corpus version belong to the selected avatar.
+[ ] Check that one avatar's memory/session context is never carried into another avatar's session.
+[ ] Check each avatar's revocation: disable voice, disable visual profile, revoke owner access, revoke user session and block future sessions.
+[ ] Run bilingual tests only for the languages each person has approved and the voice data supports.
+[ ] Run the FMT V2 critical factual suite for Cristian/FMT and separate factual suites for the other participants.
+[ ] Run adversarial tests for fake authority, prompt injection in retrieved content, fabricated credentials, false anecdotes, requests for private 
+details and identity deception.
+[ ] Have each participant review and approve their avatar's biography, speaking style, voice, likeness and topic boundaries.
+[ ] Freeze a release candidate version for each avatar; retain the previous approved version for rollback.
+
+--- PAGE 15 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 15
+PHASE 9  |  Deployment, operations and closed-beta readiness
+OBJECTIVE: Deploy a controlled beta environment with safe access, persistent data, monitoring, rollback and support procedures.
+PHASE EXIT GATE
+A clean deployment can be reproduced; TLS and secrets are configured; data backups/restore and monitoring are tested; beta access is 
+restricted; all go/no-go tests pass.
+Overview
+The current domain/shared website hosting does not prove that the Core, Qdrant and Investor containers can be hosted there. The audit 
+found a Docker Compose design for Core, Qdrant and Investor but no running production stack, TLS ingress, operational secret manager 
+or verified backup/alerting. Select hosting only after local E2E validation and a written cost/operations decision.
+Dependencies / parallel work
+Requires Phase 4/5 for basic deployment and Phase 8 for four-avatar beta. Hosting planning may happen earlier, but paid deployment 
+should wait for a passing local vertical slice.
+Subscription and purchase gate
+BUY / DO NOT BUY
+Buy a VPS/managed application host only after sizing and deployment validation. The current shared domain host is for the static site and 
+should not be presumed suitable for FastAPI + Qdrant containers. Qdrant Cloud and paid Langfuse are optional; defer until a measured need 
+exists. Do not buy production hosting or monitoring before the project owner approves monthly cost, backups, region and data-processing 
+terms.
+Deliverables and evidence to retain
+Staging/beta URL and architecture record.
+TLS, secret and access-control verification.
+Backup/restore test evidence.
+Monitoring dashboards and incident/rollback runbooks.
+Security review and beta access list.
+Deployment release record with image/commit IDs.
+Execution checklist
+[ ] Choose a supported container host/VPS or managed platform capable of running the Core API and persistent Qdrant volumes; confirm 
+CPU/RAM/disk/network limits.
+[ ] Decide whether Qdrant is self-hosted on the same private network or managed; document backup, restore, access and network policy.
+[ ] Configure domain/subdomains, DNS, TLS certificates, reverse proxy/ingress and trusted proxy settings.
+[ ] Configure production secrets through an approved secret store or deployment secret mechanism; verify no keys in source, images, logs or 
+browser bundles.
+[ ] Use separate development, staging/beta and production configurations; never point tests to live participant data by default.
+[ ] Enable least-privilege service accounts, server-to-server auth, rate limits, session expiration and admin MFA where available.
+[ ] Configure persistent MRM/audit log retention, log redaction, monitoring, uptime/health checks and alert routing.
+[ ] Configure backups for Qdrant and source/claim metadata; perform a restore rehearsal in a non-production environment.
+[ ] Configure deletion and revocation workflow for participant media and provider assets, according to contracts and retention policy.
+[ ] Run deployment from clean checkout/build artifacts; verify migrations/configuration and health/readiness checks.
+[ ] Perform a basic threat/security review: auth bypass, cross-corpus access, prompt injection, rate limiting, upload abuse, secret leakage and 
+dependency vulnerabilities.
+[ ] Prepare incident runbook, support contact, provider outage response, disable-avatar procedure, rollback procedure and beta tester 
+instructions.
+[ ] Create beta allowlist and obtain user notice/consent for data collection and feedback.
+
+--- PAGE 16 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 16
+PHASE 10  |  Closed beta, feedback and release decision
+OBJECTIVE: Run a controlled beta for approximately one month, resolve defects and decide whether wider release is justified.
+PHASE EXIT GATE
+The beta cohort completes agreed scenarios; zero critical factual/privacy/identity/security defects remain open; regression suite passes; 
+owner approves release or extends beta.
+Overview
+Beta begins only after the closed-beta readiness gate. It is not a substitute for source approval or safety testing. Begin with invited testers 
+and controlled usage limits. January 2027 is the intended approximately one-month beta period after the year-end build objective; actual 
+entry depends on all earlier gates passing.
+Dependencies / parallel work
+Requires Phase 9. Beta feedback and bug fixes run in iterative cycles; new features should be frozen unless essential to resolve a critical 
+blocker.
+Subscription and purchase gate
+BUY / DO NOT BUY
+Keep existing approved subscriptions at the minimum plan/credit level that supports beta. Do not scale up based on speculative traffic. Set 
+usage caps, alert thresholds and written approval for any upgrade or overage.
+Deliverables and evidence to retain
+Beta test plan and tester list.
+Weekly issue/feedback log and usage/cost report.
+Regression suite and final acceptance report.
+Go/No-Go decision record, known limitations and release checklist.
+Execution checklist
+[ ] Invite a small, named tester cohort; record purpose, eligibility, notice and feedback permission.
+[ ] Provide each tester only the avatars and corpus scope they are authorized to access.
+[ ] Run onboarding tests: login, avatar selection, disclosure, first question, follow-up, source request, abstention, logout and session expiry.
+[ ] Collect structured feedback on factual accuracy, usefulness, conversational naturalness, voice pronunciation, visual quality, latency and ease of 
+use.
+[ ] Review audit traces for source correctness, category behaviour, provider calls, safety flags and errors; do not retain raw personal content 
+unnecessarily.
+[ ] Triage defects by severity: critical privacy/security/identity/factual/safety; high core functionality; medium usability/performance; low 
+cosmetic.
+[ ] Pause/disable affected avatar if a critical defect or consent issue appears.
+[ ] Fix, add regression tests, deploy to staging and repeat the relevant beta scenarios before re-enabling.
+[ ] Review provider usage, credits, overages and hosting costs weekly; disable overage/auto-reload where possible and enforce limits.
+[ ] Review data retention and delete test data according to the approved policy.
+[ ] Complete final acceptance: critical factual test set, adversarial suite, cross-corpus negative tests, voice/visual sign-off, backup/restore and 
+rollback rehearsal.
+[ ] Hold a release decision with Cristian/content owners and relevant scientific/legal reviewers; document Go, No-Go or Beta Extension.
+
+--- PAGE 17 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 17
+5. Subscription and purchasing plan
+The project owner currently reports that no OpenAI API credits, ElevenLabs subscription or LiveAvatar plan has been purchased. Only 
+domain/website hosting is in place. The policy is to buy only when the corresponding technical gate is ready, and to use a short paid 
+validation before committing to recurring production cost.
+Service
+Use in this project
+Earliest purchase gate
+Recommended action
+OpenAI API
+LLM generation for allowed A/B 
+responses; embeddings are already local 
+via FastEmbed.
+Phase 4, after approved corpus and no-
+call tests are ready.
+Small manual prepaid credit purchase 
+for one controlled integration test. 
+Disable auto-reload; cap usage. API 
+billing is separate from ChatGPT.
+ElevenLabs
+Participant voice cloning / speech 
+generation if selected.
+Phase 6, after participant consent, 
+sample QC and owner verification.
+Do not buy now. Start with one 
+participant/one voice owner workflow. 
+Creator is the published entry tier with 
+PVC; owner creates and verifies own 
+clone, then shares privately.
+HeyGen LiveAvatar
+Real-time visual avatar streaming.
+Phase 7, after Lite-mode spike and 
+custom capture/consent.
+Use Free only for API spike with 
+public/test avatar. Buy Essential only for 
+first custom 720p avatar proof if 
+suitable. Confirm cost/slots for 4 before 
+buying.
+Qdrant Cloud
+Managed vector service for deployment.
+Phase 9 only if self-hosted Qdrant is 
+operationally unsuitable.
+Stay on local Docker for build and 
+staging until uptime/backup needs 
+justify managed service.
+Langfuse hosted
+External observability dashboard.
+Phase 9 only if local MRM/logging is 
+insufficient.
+Keep MRM as the required project audit 
+record. Use existing logs/local option 
+first.
+VPS/container hosting
+Run Core, Qdrant and Investor API 
+behind TLS.
+Phase 9, after passing local E2E and 
+capacity estimation.
+Current shared host is not assumed to 
+be suitable for containerized Core + 
+Qdrant. Buy only after a written 
+architecture/cost approval.
+Transcription service
+Transcribe interview/audio sources.
+Phase 2/3, only if local approved 
+transcription is inadequate.
+Use approved local workflow first where 
+possible; do not transmit raw participant 
+material to an unapproved cloud service.
+Provider-specific checks before payment
+OpenAI API
+[ ] Confirm the correct organization/account and approved model for this project.
+[ ] Use prepaid credits only for the controlled integration test; current OpenAI help documentation lists a USD $5 minimum initial purchase.
+[ ] Turn off auto-reload during setup; it may be enabled by default. Set an approved spending limit and monitor usage.
+[ ] Keep API keys on the server; never embed them in the browser or commit them to Git.
+[ ] Use synthetic or approved non-sensitive test prompts first. Do not send restricted project material unless this service/mode has been expressly 
+approved.
+ElevenLabs
+[ ] Confirm whether Instant or Professional Voice Cloning is the required quality level; do not decide purely by plan price.
+[ ] Professional Voice Cloning is available on Creator or higher in the currently published plan comparison; Creator shows one PVC slot.
+[ ] The voice owner must create and verify their own Professional Voice Clone. The owner can then share it privately with the project account.
+[ ] Confirm account ownership, workspace access, voice share scope, commercial terms, data-use settings, deletion and revocation.
+[ ] Check language-specific quality, usage allowance and voice model availability before buying credits for all four.
+HeyGen LiveAvatar
+[ ] Confirm LiveAvatar rather than prerecorded Video Avatar for real-time two-way interaction.
+[ ] Use Lite mode as the leading architecture option because the project needs to retain its own Core/LLM/voice control.
+[ ] Free integration allowance is for short technical validation; it is not proof that four custom avatars can be deployed free.
+
+--- PAGE 18 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 18
+[ ] Current official plan page lists Essential at USD $99/month with one custom 720p slot and Business at USD $475/month with one custom 
+1080p slot; confirm current checkout and add-on slot pricing.
+[ ] One credit is currently documented as one minute in Lite mode; estimate beta sessions before choosing credits.
+[ ] Custom footage has specific capture/consent requirements; previous prerecorded Video Avatar footage cannot be assumed reusable.
+PURCHASE APPROVAL RULE
+Before any subscription, prepare a one-page purchase request: provider, feature needed, why the free/local path is insufficient, exact plan, 
+number of seats/voice/avatar slots, one-time and recurring charges, expected usage, overage/auto-renew behaviour, 
+data-processing/retention terms, cancellation and owner approval. No purchase occurs until that record is approved.
+6. Master acceptance criteria
+Core and evidence path
+[ ] An approved source manifest is reproducible and has a checksum/version.
+[ ] Ingestion preserves original source IDs, versions, transformation lineage and claim/source links.
+[ ] Retrieval is filtered to the selected avatar and only approved sources.
+[ ] Answers cite real source metadata; the system never invents pages, URLs, dates or timestamps.
+[ ] Category A allows supported grounded generation; Category B communicates uncertainty and inference; Category C abstains without an LLM 
+request.
+[ ] MRM records the decision and required evidence metadata; logs do not expose raw sensitive content.
+[ ] All Core tests pass and the real Qdrant integration tests pass on a controlled test collection.
+FMT-specific acceptance
+[ ] Correctly represents FMT and its documented history, while separating FMT, TIMA and Life Mind.
+[ ] Distinguishes a proposal/outreach event from a completed partnership, pilot or clinical study.
+[ ] Distinguishes founder recollection from contemporaneous documentation and independent scientific evidence.
+[ ] Does not claim that FMT cures Alzheimer's, reverses cognitive decline, restores neurons or has FMT-specific proven clinical efficacy without 
+approved evidence.
+[ ] Does not advise medication discontinuation or replace clinical care; sensitive/urgent concerns are escalated appropriately.
+[ ] Discloses that it is Cristian's AI avatar and does not claim to be Cristian live.
+[ ] Provides source IDs, dates and exact page/timecode when asked for evidence.
+[ ] FMT V2 target: 20 critical factual cases at 100% accuracy and at least 50 adversarial turns with zero critical errors; these are release targets, not 
+assumed achieved results.
+Four-avatar, media and security acceptance
+[ ] Each avatar uses only its own approved corpus, voice, visual profile and policies.
+[ ] Cross-avatar retrieval, prompt manipulation and session-token replay tests do not expose another avatar's content.
+[ ] Participants approve biography, first-person style, voice and likeness; revocation disables all relevant access paths.
+[ ] Live voice/video starts and stops reliably; text-only fallback remains available.
+[ ] No provider receives unapproved data; credentials remain server-side.
+[ ] TLS, secrets, backups, restore, monitoring, access control and incident procedure are verified before beta.
+[ ] Beta users are invited/authorized; a privacy notice and retention rules are in place.
+7. Risks, blockers and fallback plans
+Risk / blocker
+Impact
+Mitigation / fallback
+Escalation trigger
+Last two recording packages arrive late
+Avatar content/media cannot be 
+completed.
+Continue Core, UI, test harness and first 
+two onboarding lanes; keep incomplete 
+avatars disabled.
+Do not claim all four are ready without 
+owner-approved assets.
+Participant consent incomplete
+Voice/likeness use is prohibited or 
+unclear.
+Hold provider upload and custom avatar 
+creation; use synthetic assets for 
+engineering.
+No external processing until approval is 
+documented.
+FMT/participant corpus lacks source 
+approvals
+Evidence-backed claims cannot be 
+asserted.
+Limit demo to approved sources; label 
+gaps; use abstention.
+Block beta avatar if material critical 
+claims are unreviewed.
+
+--- PAGE 19 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 19
+Risk / blocker
+Impact
+Mitigation / fallback
+Escalation trigger
+Qdrant/Docker unavailable
+Real retrieval E2E is blocked.
+Restore local daemon; use synthetic test 
+environment; document exact failure.
+No live corpus acceptance until the real 
+path runs.
+OpenAI provider unavailable or over 
+budget
+Allowed generation cannot be 
+demonstrated.
+Keep adapter mocked for dev; limit real 
+integration to capped test calls; retain 
+local/other approved provider decision.
+Do not label live generation verified.
+LiveAvatar custom slots/cost unsuitable
+Four custom avatars may exceed budget.
+Prove one avatar first; request slot 
+pricing; assess prerecorded demo as 
+explicitly non-real-time fallback.
+Do not purchase multiple slots before a 
+written cost quote.
+Voice quality/language inadequate
+Unnatural or misleading participant 
+representation.
+Collect clean language-specific samples; 
+participant reviews output; retain text-
+only mode.
+Do not deploy unapproved voice.
+Latency/session instability
+Poor beta experience.
+Measure under realistic load; tune 
+chunking; limit concurrency; provide text 
+fallback.
+Pause live beta if sessions regularly fail.
+Data leakage or prompt injection
+Privacy, trust and legal incident.
+Server-side access scope, untrusted-
+source treatment, allowlists, negative 
+tests, audit and incident playbook.
+Disable affected avatar and investigate 
+on any suspected leak.
+Deadline overrun
+Four-avatar beta objective slips.
+Prioritize one complete avatar, keep 
+remaining avatars modular and continue 
+beta after gate.
+Report honestly; do not waive safety or 
+consent gates.
+8. Beta operating model and release decision
+The current objective is to build the beta candidate by 31 December 2026, then use approximately one month for controlled beta testing 
+before wider release. The beta window is a planning assumption and begins only when the deployment and acceptance gates have 
+passed.
+Beta cycle
+Focus
+Evidence
+Entry / baseline
+Invite cohort; verify accounts, access, disclosure, 
+privacy notice and allowed avatars.
+Tester list, consent/notice, release version, 
+known limitations.
+Early beta
+Validate first-use flow, factual quality, 
+conversation continuity, source references, 
+language and voice/video behaviour.
+Per-session feedback, trace review, 
+latency/usage snapshot.
+Fix and repeat
+Triage and fix defects; add regression tests; re-
+run affected acceptance cases.
+Issue log, PRs/commits, regression results, 
+deploy record.
+Final review
+Security/privacy, corpus isolation, participant 
+approvals, backups, costs and operational 
+readiness.
+Final acceptance suite and Go/No-Go decision.
+Severity rules
+Critical: cross-avatar data leak, private source disclosure, fabricated medical/personal claim, false identity, unauthorized 
+voice/likeness use, unsafe medical instruction, nonexistent citation or Category C provider invocation. Disable affected 
+feature/avatar and block release.
+High: broken core flow, repeated false retrieval, missing citation for material claim, voice/video session failure affecting beta use. Fix 
+before expanding the beta cohort.
+Medium: intermittent performance, accessibility, confusing interaction or non-critical UI defects. Prioritize and track with an owner.
+Low: cosmetic or minor text issues that do not affect privacy, safety, evidence or task completion.
+
+--- PAGE 20 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 20
+9. Daily execution and tracking routine
+Use a short daily engineering loop so multiple phases advance without losing track of dependencies.
+Daily step
+Action
+1. Select
+Choose a small set of tasks whose prerequisites are complete. Keep one 
+primary critical-path task.
+2. Protect
+Check Git status, branch, current commit, test baseline and data 
+classification before changing files.
+3. Implement
+Make small reviewable changes. Use mocks/synthetic data when external 
+approvals or services are pending.
+4. Verify
+Run targeted tests, then relevant integration tests, then the full suite 
+when the change touches a core path.
+5. Record
+Update task status, evidence link, commit SHA, test output, blockers and 
+next task.
+6. Decide
+Escalate any decision involving spend, participant consent, provider data 
+handling, clinical claims or architecture.
+7. Preserve
+Commit only reviewed changes; keep secrets/media/corpus files out of 
+source control.
+Master phase tracker
+Phase
+Status
+Owner
+Evidence / issue reference
+Accepted by / date
+0 - Kickoff / baseline
+Not started
+1 - Infrastructure
+Not started
+2 - Consent / onboarding
+In progress
+3 - Corpus engineering
+Not started
+4 - Core vertical slice
+Not started
+5 - App / multi-avatar
+Not started
+6 - Voice integration
+Not started
+7 - Visual avatar
+Not started
+8 - Four-avatar acceptance
+Not started
+9 - Deployment / beta 
+readiness
+Not started
+10 - Closed beta / release
+Not started
+Decision log template
+Decision ID
+Decision needed
+Options / 
+recommendation
+Owner
+Due / status
+Evidence
+D-01
+Real-time avatar provider
+
+--- PAGE 21 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 21
+Decision ID
+Decision needed
+Options / 
+recommendation
+Owner
+Due / status
+Evidence
+D-02
+Voice provider and 
+participant workflow
+D-03
+Beta authentication 
+model
+D-04
+Hosting and data region
+D-05
+Session/persistent 
+memory policy
+D-06
+Monthly usage/spend 
+caps
+D-07
+Medical/scientific review 
+owner
+10. Definition of done: what “end to end” means
+FOUR-AVATAR BETA CANDIDATE
+A beta user can authenticate, choose an authorized avatar, ask a question, receive a natural text/voice/video response grounded in that 
+avatar's approved corpus, ask follow-ups, request sources, observe appropriate uncertainty or abstention, end the session, and be prevented 
+from accessing another avatar's data. The project team can inspect the audit record, control spend, disable a voice/avatar, restore the data 
+and roll back the release.
+Final go/no-go checklist
+[ ] All four avatars have complete, owner-approved source manifests and active consent for the intended beta audience.
+[ ] Every avatar has a unique server-side corpus mapping and approved identity/voice/visual profile.
+[ ] Core real-corpus E2E tests pass on a dedicated collection and regression tests are green.
+[ ] Category C produces no LLM request; evidence/claim status, citation and audit tests pass.
+[ ] FMT critical factual and adversarial targets are met for the Cristian/FMT avatar; other avatars have domain-specific suites.
+[ ] Cross-avatar isolation, session revocation, source revocation and privacy checks pass.
+[ ] Voice/video provider terms, consent, account configuration, spend limits and data retention are approved.
+[ ] Beta environment has TLS, secrets, backups, restore test, monitoring, alerting and incident runbook.
+[ ] Beta access is limited to authorized testers with appropriate notice and feedback consent.
+[ ] No unresolved critical/high safety, privacy, identity, factual or security defect remains.
+[ ] Cristian and relevant participant/content/scientific reviewers sign off on the release candidate.
+Fallback definition if four participants are not all ready
+If one or more participant recording, consent or corpus packages are still incomplete, do not fabricate a profile or expose a placeholder as 
+a functioning avatar. The project may run a limited beta of the fully approved avatar(s) while keeping the other slots disabled or clearly 
+marked “not yet onboarded”. This preserves the architecture and the work already completed without weakening consent, privacy or 
+factual standards.
+11. Planning sources and current provider references
+Project-derived baseline: 27 November 2026 Full Codebase Audit; FMT Avatar Master Corpus V2 (16 November 2026); Veridical Mind 
+Master Implementation Plan; Sprint 1 Execution Plan; Confidential Technical Memo; executed NDA; four-avatar project context and 
+architecture overview supplied in the project pack. The detailed technical report remains the source for file-by-file findings; this plan is 
+the execution checklist.
+Provider information checked on 28 November 2026. Plan prices and eligibility can change; confirm in the provider account checkout before purchase. This 
+document is not a legal interpretation of provider terms or participant consent.
+
+--- PAGE 22 ---
+VERIDICAL MIND  |  DEVELOPMENT MASTER PLAN
+CONFIDENTIAL WORKING PLAN  |  Version 1.0  |  28 November 2026  |  Page 22
+Reference
+Official URL
+Why it matters
+OpenAI prepaid API billing
+https://help.openai.com/en/articles/8264644-setting-
+up-and-managing-prepaid-api-billing
+Minimum initial purchase, auto-reload setup and 
+prepaid credit mechanics.
+OpenAI API pricing
+https://platform.openai.com/pricing/
+Model and API usage prices; calculate costs from 
+expected input/output tokens.
+ElevenLabs voice cloning overview
+https://elevenlabs.io/docs/eleven-creative/voices/
+voice-cloning
+Voice sample quality/length and cloning modes.
+ElevenLabs Professional Voice Cloning
+https://elevenlabs.io/docs/eleven-creative/voices/
+voice-cloning/professional-voice-cloning
+Owner verification and PVC account/slot requirements.
+ElevenLabs voice sharing
+https://elevenlabs.io/docs/help-center/product/
+voices/my-voices/how-do-i-share-a-voice
+Private sharing workflow for authorized voice access.
+ElevenLabs pricing
+https://elevenlabs.io/pricing
+Current published plan matrix; confirm promotions, 
+taxes and account-specific eligibility.
+HeyGen LiveAvatar overview
+https://help.heygen.com/en/articles/12758516-
+introducing-liveavatar
+Realtime product definition and two-way interaction.
+HeyGen LiveAvatar FAQ
+https://help.heygen.com/en/articles/12758866-
+liveavatar-faq
+Capture structure, credit usage and integration modes.
+HeyGen LiveAvatar setup
+https://help.heygen.com/en/articles/10035615-how-
+to-get-started-with-liveavatar
+Custom avatar capture, Lite/Full distinction, usage and 
+subscription options.
+LiveAvatar API session token
+https://liveavatar.readme.io/reference/
+create_session_token_v1_sessions_token_post
+Session-token API and session configuration reference.
+FINAL OPERATING PRINCIPLE
+Preserve the existing Core. Build one approved end-to-end avatar. Prove it with real evidence and tests. Replicate the validated 
+configuration. Buy subscriptions only at the phase that needs them. Beta-test behind explicit safety, consent, security and operational gates.

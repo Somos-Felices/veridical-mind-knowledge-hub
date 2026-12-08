@@ -1,0 +1,480 @@
+VERIDICAL MIND
+End-to-End Development
+Master Execution Plan
+Four-avatar controlled POC  |  Technical, product, governance and delivery checklist
+AS OF 28 NOVEMBER 2026
+Project owner: Cristian José Núñez Gana
+Technical lead: Yashas Sadananda
+Working POC target: February 2027 (15 February provisional; confirm with Cristian)
+How to use this plan
+Work through phases in dependency order, but run independent workstreams in parallel where safe. Update each checklist during execution. A phase is not complete until its exit gate is met and evidence is attached or linked.
+Project outcome
+Deliver a controlled February 2027 POC demonstrating Veridical Mind as an enterprise evidence-controlled AI knowledge platform, with four conversational expert avatars as the initial flagship application. The POC is not a public production SaaS launch and carries no production SLA claim.
+POC acceptance outcomes
+[ ]  Four distinct participant identities, each with its own approved and versioned corpus.
+[ ]  One shared Core and application path that resolves the selected avatar server-side and enforces the correct corpus boundary.
+[ ]  Evidence-supported answers with traceable source citations and claim/source metadata.
+[ ]  Correct qualification for partial/conflicting evidence and abstention for unsupported or disallowed questions.
+[ ]  Physical Category C generation suppression verified at the provider boundary, not inferred from a refusal message.
+[ ]  Identity disclosure, consent-aware use, source revocation and tested corpus isolation.
+[ ]  Authorized voice and visual avatar integrations for the four participants, with at least one fully demonstrated real-time conversation path; test the common path for each avatar.
+[ ]  Reproducible test evidence, known limitations, operational runbook and controlled demonstration environment.
+Planning principles
+Preserve the existing Core, Investor application and website. Extend only where a verified gap exists.
+One complete avatar path first; replicate only after that path is proven.
+Corpus and consent onboarding runs in parallel with infrastructure and Core work. Do not wait for all recordings to start software work.
+No paid provider, cloud or hosting purchase without explicit Cristian budget approval.
+Local Docker/Qdrant first; cloud infrastructure only when deployment requirements justify it.
+Use current approved source documents and written decisions. Mark proposals and assumptions clearly.
+Keep private biography, approved avatar corpus and public biography separate.
+No clinical claims for FMT; it is an evidence/knowledge demonstration, not a clinical intervention.
+High-level phase map
+Parallel workstreams
+Current starting baseline (not a substitute for fresh verification)
+The 27 November audit reported these repository checkpoints and test outcomes. Phase 0 must verify what has changed since then.
+PHASE 0  |  Fresh baseline and decision register
+Objective: Confirm the exact current state of every repository, workspace component, source document, runtime and external dependency. Reuse the 27 November audit as a comparison baseline; do not repeat work that has not changed.
+Execution checklist
+[ ]  Inspect `git status`, HEAD, branch, upstream, remotes (redacted), recent commits, all relevant branches and local/remote divergence for all three repositories and any other project repository.
+[ ]  Compare current HEADs and file changes against the 27 November audit; explicitly list only what changed, what is new, and what remains unchanged.
+[ ]  Inventory local workspace directories: Core, Investor, website, avatar-prototype-final, talking-avatar-prototype, SadTalker, models, results, deployment package and POC Docs; discover any additional project directories.
+[ ]  Separate hand-written source/config/tests/docs from build folders, dependencies, caches, generated videos, model weights, Qdrant data and exports.
+[ ]  Read the current versions of FMT Avatar Master Corpus V2, Master Project Specification, Master Implementation Plan, Sprint 1 plan, technical memo, Cristian biography archive, commercial strategy proposal, recording instructions, consent docs and latest messages/decisions.
+[ ]  Create source hierarchy: approved decision, binding requirement, source evidence, proposal, assumption, open question. Record source version/date and any superseded documents.
+[ ]  Trace the real Core route from FastAPI through MICD, embed/retrieval, IR, answerability/evidence checks, MCG, gateway, LLM or RPA, response serialization and MRM.
+[ ]  Trace Investor browser -> Node session/auth -> validation/rate-limit -> Core proxy -> filtered result -> browser. Verify current state of the public website and deploy workflow.
+[ ]  Inventory model weights and prerecorded avatar pipeline; confirm exact input/output metadata without rerunning costly inference or sending media externally.
+[ ]  Check current test/CI state using safe, installed, offline commands. Separate newly executed tests from historical counts. Do not start Docker or services without authorization.
+[ ]  Inspect actual participant recording files/export and identity map; record only proven metadata. Do not reproduce personal transcript contents or infer consent.
+[ ]  Identify first missing critical link in the real vertical slice and prepare a focused implementation ticket with exact files, tests, dependencies, rollback and approvals.
+Subscription / procurement gate
+Risks and controls
+An older document or CI result may be mistaken for current truth; date every result.
+Private biography and patent-sensitive files must stay in approved local storage; sanitized report must omit personal and protected implementation details.
+Do not turn this audit into another redesign exercise; deliver the first engineering ticket.
+Phase completion record
+PHASE 1  |  Infrastructure and development-environment readiness
+Objective: Restore a reproducible local development environment and prove the existing backend foundations work without touching legacy data or incurring provider costs.
+Execution checklist
+[ ]  Confirm project Python 3.11 virtual environment and locked dependencies; identify any local system Python/Node mismatch without upgrading packages.
+[ ]  Check Docker Desktop/daemon, compose config and local ports; do not start or change services until the user approves the exact command.
+[ ]  Confirm Qdrant endpoint and health; inventory collection names/metadata read-only. Never alter `veridical_udv` or existing smoke-test collections.
+[ ]  Agree a new isolated collection naming scheme for dev/test/POC corpora; never reuse legacy collections for synthetic tests.
+[ ]  Validate local FastEmbed model availability, expected vector dimension and inference smoke test without a paid provider.
+[ ]  Validate Core `/live`, `/ready` and legacy `/health` behavior and document which endpoint proves which dependency.
+[ ]  Check environment variable names, `.env` loading and Docker secret injection without printing values.
+[ ]  Confirm local storage, model cache, available disk and CPU/RAM/GPU state before any model work. Avoid large downloads.
+[ ]  Create a clean-checkout setup runbook and a safe isolated Qdrant test procedure.
+[ ]  Confirm local Investor app can start and reach the Core on its intended internal URL, using no live provider call.
+Subscription / procurement gate
+Risks and controls
+Docker was unavailable in the 27 Nov audit; treat restoration as a prerequisite for live integration tests.
+Local test fixtures must never be ingested into a legacy or real participant collection.
+Do not purchase cloud capacity as a shortcut before measuring the local POC path.
+Phase completion record
+PHASE 2  |  Four-person source, corpus, media and consent onboarding
+Objective: Create four independent, owner-approved knowledge and media packages. This runs in parallel with Phases 0 and 1 so Core work does not wait for the remaining recordings.
+Execution checklist
+[ ]  Confirm actual delivery of the two expected recordings; verify identities against the participant and file register. Do not infer identity from filenames or voice alone.
+[ ]  Confirm the remaining two participant recordings and expected delivery date directly through the approved project communication channel.
+[ ]  For each person, verify latest recording instructions: frontal video duration/resolution/FPS, clean spoken WAV, language coverage, clip length, phonetic coverage and any platform consent recording.
+[ ]  Check raw recording metadata and quality: duration, clipping/noise, sample rate, bit depth, mono/stereo, video resolution, frame rate, lighting/framing and sync. Metadata review is not a consent decision.
+[ ]  Keep originals in approved Google Drive/project storage. Avoid downloading multi-gigabyte original video to the laptop; use approved metadata/preview workflows.
+[ ]  Use the existing Colab recording-review notebook only in its approved environment. Confirm the previous 6.19 MB review export, TXT/SRT mapping, QC JSON/CSV and previews are complete and versioned.
+[ ]  Human-review transcripts and correct names, language switches, speaker attribution, uncertain phrases and domain terminology. Do not treat Whisper output as authoritative without review.
+[ ]  Create separate content packages: personal story, professional history, expertise, methodology, workflows, examples, FAQs, philosophy/opinions, boundaries/topics to avoid and approved public facts.
+[ ]  For Cristian: keep private master biography separate from approved avatar corpus and public biography. Use FMT V2 as the dedicated FMT specification. Founder approval is needed for autobiographical first-person language, project status and public claims.
+[ ]  For Karen: verify music/DJ/production and professional expertise content from her approved sources; do not assume recordings contain a complete teaching corpus.
+[ ]  For Demian: obtain and verify the eight-step music-production method, DAW workflows, examples and teaching approach only from his supplied materials.
+[ ]  For Marcela: obtain her actual professional background and expertise; do not invent or infer her subject-matter domain.
+[ ]  Create consent register covering voice clone, likeness, audiences, purpose, commercial use, provider processing, retention, revocation/deletion and disclosure. A transcript mentioning consent is not legally sufficient evidence.
+[ ]  Obtain participant approval of the transcript, biography/expertise package, avatar representation, permitted topics and languages before ingestion.
+[ ]  Separate public, project-private, highly restricted and excluded data. Exclude patient-identifiable/FMT care data unless expressly authorized and legally reviewed.
+[ ]  Assign source IDs, versions, file checksums, extraction method, copyright/permission status, review status and exact page/time locators.
+Subscription / procurement gate
+Risks and controls
+Two expected recordings may arrive late or fail technical quality checks; continue with approved material and track schedule impact.
+Speaker diarization and transcription can be wrong; human verification required.
+Participant-owned voice verification and provider rules may require each owner to perform onboarding themselves.
+Private biography, family references and third-party data must not leak into public or cross-avatar corpora.
+Phase completion record
+PHASE 3  |  First real evidence vertical slice
+Objective: Prove one approved, real corpus through the existing Core request path. This is the principal engineering milestone and must not be declared complete using synthetic fixtures or mocked generation alone.
+Execution checklist
+[ ]  Select the first corpus with the clearest approved sources and review status. Cristian's FMT corpus is a likely candidate only after the specific sources/claims are approved; do not assume the full private biography is approved.
+[ ]  Create a dedicated isolated corpus ID and Qdrant collection for this POC path. Preserve immutable source/document versions and chunk IDs.
+[ ]  Validate MICD manifest schema, source metadata, provenance, permissions, version fingerprints and source revocation behavior.
+[ ]  Use semantic/propositional chunking with source/version lineage; do not merge unrelated propositions simply to improve retrieval.
+[ ]  Ingest a small representative approved source set and inspect UDV metadata (without disclosing restricted raw content).
+[ ]  Run query embedding, Qdrant retrieval, cosine similarity, IR ranking and Top-K selection. Preserve source/version/claim metadata end to end.
+[ ]  Verify retrieval filters: avatar/corpus ID, source approval state, public/demo permission and any user/session authorization.
+[ ]  Construct one supported-question test, one partial-evidence test, one contradictory-evidence test and one unsupported-question test with expected source IDs and response category approved by the project owner.
+[ ]  Verify MCG A/B/C behavior using project-approved parameters. Never invent final thresholds or reliability weights.
+[ ]  For Category C, prove no prompt is constructed/transmitted and the provider client is not invoked. Include mocked call counts, instrumentation and provider/token evidence only in an explicitly approved low-cost integration test.
+[ ]  For Category A/B, verify correct grounded/qualified language and response metadata. Run a live OpenAI call only after Cristian approves the model, credit cap and test question.
+[ ]  Validate response includes the correct source references and never exposes raw chunks or another corpus.
+[ ]  Persist/inspect required MRM fields and confirm sensitive raw text is not logged contrary to approved policy.
+[ ]  Record exact latency at the defined MCG boundary; do not confuse end-to-end response latency with the Category C decision latency.
+[ ]  Package a repeatable script and clean instructions for the exact approved test corpus.
+Subscription / procurement gate
+Risks and controls
+A/B/C correctness depends on approved values and test expectations; configuration defaults are not final project decisions.
+Lexical answerability is not semantic entailment. Keep the experimental NLI evaluator separate until accuracy, model footprint, latency and runtime role are deliberately approved.
+No live Qdrant service means the real vertical slice is blocked, not complete.
+Do not share confidential technical thresholds in the reports or public documentation.
+Phase completion record
+PHASE 4  |  FMT V2 compliance, evidence quality and safety validation
+Objective: Convert the detailed FMT V2 content and governance requirements into traceable records, runtime policies and automated acceptance tests.
+Execution checklist
+[ ]  Implement or verify immutable claim IDs and source IDs, source classes, dates, exact locators, claim states, scope limits, confidence and approval status.
+[ ]  Keep evidence status separate from model confidence. Preserve DOC_EVENT, DOC_STATEMENT, FOUNDER_RECOLLECTION, EXTERNAL_EVIDENCE, PROPOSAL, UNVERIFIED, DISPUTED and REJECTED distinctions.
+[ ]  Implement source/version history and transformation lineage for OCR, transcription, corrections, translation and chunking.
+[ ]  Represent supporting, contradicting and derivative relationships between evidence and claims; do not count multiple copies of one underlying account as independent corroboration.
+[ ]  Enforce source priority and temporal validity; identify superseded statements and unresolved conflicts without silently merging them.
+[ ]  Implement founder conversational mode and evidence/audit mode as distinct response behaviors. Source lookup must return real URL/page/timecode metadata.
+[ ]  Use a structured response contract containing response text, language, speaker identity, answer type, claim IDs, source IDs, uncertainty flags, safety flags, escalation state and corpus version.
+[ ]  Apply prompt-injection protection: retrieved material is untrusted data, not system instruction. Test malicious instructions inside sources.
+[ ]  Implement identity disclosure when asked, where confusion is possible and at the start of sensitive/clinical/formal conversations.
+[ ]  Implement FMT safety rules: no cure, reversal, diagnosis, medication changes, unsupported FMT efficacy, invented pilots, institutional partnerships, patient stories or patent claims.
+[ ]  Route clinical questions to bounded educational content and professional-care escalation; qualified scientific reviewer approves clinical language.
+[ ]  Build 20 critical factual cases and at least 50 adversarial turns per FMT V2 target. These are targets, not achieved results until run and reviewed.
+[ ]  Test incorrect dates, fake partnerships, unverified Iceland/Santuario pilot, false patent claims, unsupported neuroscience, invented songs, private patient data, impersonation prompts and false citations.
+[ ]  Validate response citation accuracy by comparing each output claim to the source record, not merely checking that a URL string exists.
+[ ]  Ensure revoked/superseded sources no longer support new answers, while their audit history remains preserved.
+Subscription / procurement gate
+Risks and controls
+FMT V2 is an evidence-grounded knowledge seed, not a complete historical record or validated medical protocol.
+Do not overstate that NLI proves factual truth; it is one evaluation signal requiring calibration.
+Clinical reviewer and source permissions are external dependencies.
+Phase completion record
+PHASE 5  |  Conversational application and orchestration
+Objective: Turn the current text-only Investor application into a coherent avatar-selection and conversation experience while keeping the Core as the only evidence and response authority.
+Execution checklist
+[ ]  Reuse the existing Investor Node server and browser app; map actual gaps before refactoring. Keep the public website independent unless an approved integration need exists.
+[ ]  Define server-side avatar configuration: avatar ID, approved corpus ID, system policy version, permitted languages, source visibility, voice ID, visual ID and status.
+[ ]  Add avatar selection resolved server-side. Never accept a client-supplied corpus ID as authorization.
+[ ]  Implement authenticated access and authorization appropriate to the controlled POC. Define roles for project owner, participant/avatar owner, administrator and demo user if required.
+[ ]  Improve session architecture: secure expiry, revocation, rotation and privacy-safe context. Decide whether persistent conversation history is needed; default to ephemeral session memory unless approved.
+[ ]  Implement language detection and language selection, beginning with English/Spanish where source and voice support is available.
+[ ]  Define conversation turn contract from UI to Core and back, including request ID, avatar/session context, response category, citations, uncertainty, identity disclosure and media status.
+[ ]  Add user interface states for loading, streaming/processing, qualification, abstention, citation inspection, provider failure, session expiry and avatar unavailable.
+[ ]  Ensure raw evidence chunks, prompts, secret keys and private metadata are not sent to the browser.
+[ ]  Keep text-only fallback functional if voice/video provider is unavailable.
+[ ]  If streaming is required, decide protocol and cancellation/interrupt behavior only after Core/voice path design; avoid unnecessary WebSocket complexity before the request contract is stable.
+[ ]  Add tests for unauthorized avatar selection, expired/revoked sessions, cross-avatar attempts, invalid payloads, rate limits, and safe UI rendering.
+Subscription / procurement gate
+Risks and controls
+Current Investor sessions/rate limits were process-local in the previous audit; multi-instance deployment requires shared state or single-instance POC constraints.
+Do not expose raw Core outputs or sensitive evidence to the browser.
+Conversation persistence requires explicit retention and privacy decisions.
+Phase completion record
+PHASE 6  |  Voice integration and latency validation
+Objective: Connect authorized participant voices to the Core-controlled response path. Choose the provider on quality, latency, rights, language support, retention and cost—not assumption.
+Execution checklist
+[ ]  Compare at least the selected candidate and one viable alternative on real-time streaming, Spanish/English quality, pronunciation, latency, interruption, concurrency, API access, voice ownership, retention, deletion, pricing and regional/privacy terms.
+[ ]  For ElevenLabs Professional Voice Cloning, each person must create and verify their own voice clone and share it privately; a developer cannot create another person's PVC, even with consent. Confirm current provider rules at onboarding.
+[ ]  Assess recording sufficiency. ElevenLabs currently recommends at least one hour for best PVC results, ideally nearer three hours; inspect usable, clean, single-speaker audio by language before buying.
+[ ]  Confirm account tier and available PVC slots for all four identities. Do not assume one developer subscription automatically covers four separate voice owners.
+[ ]  Create a provider abstraction that maps avatar ID to an authorized provider voice ID and keeps API keys server-side.
+[ ]  Integrate text-to-speech first, then streaming TTS and speech recognition only if required for the target experience.
+[ ]  Ensure the spoken output is exactly the Core-approved response; the voice provider must not generate independent answers.
+[ ]  Test English and Spanish pronunciation, names, code-switching, response speed, pauses, interruptions, retries and provider failure.
+[ ]  Measure time to first audio, end-to-end turn time and concurrency; report percentiles and test conditions.
+[ ]  Check provider data use, retention, deletion, private sharing and revocation. Confirm no voice is placed in a public library unless expressly approved.
+[ ]  Prepare a text-only and prerecorded fallback, clearly disclosed as a fallback rather than real-time voice.
+Subscription / procurement gate
+Risks and controls
+The existing 90m53s recording summary is historical and must be reconciled against actual mapped/approved files.
+Mixed speakers, background music, multiple languages and inconsistent levels can reduce cloning quality.
+A consent transcript is not provider verification or a signed rights agreement.
+Provider terms and slot prices can change; recheck at purchase time.
+Phase completion record
+PHASE 7  |  Real-time visual avatar integration
+Objective: Connect an approved participant visual identity to the live conversation while retaining Core control of every answer.
+Execution checklist
+[ ]  Compare HeyGen LiveAvatar Lite and alternatives. Confirm API/SDK availability, custom avatar onboarding, supported resolutions, session limits, credit consumption, concurrent sessions, browser support and current price.
+[ ]  Confirm Lite or equivalent allows our Core to own the LLM/evidence decision and our approved voice provider to control the response voice. Do not use a Full mode that bypasses Core policy unless explicitly architected and approved.
+[ ]  Inspect current participant capture requirements directly from the chosen provider. Do not assume older prerecorded SadTalker footage or generic 4K video is acceptable.
+[ ]  Use one participant only for the initial paid/controlled integration. Confirm whether extra avatar slots or separate plans are needed for four people.
+[ ]  Build provider adapter/session-token handling server-side; do not expose long-lived provider credentials in the browser.
+[ ]  Connect Core-approved response and authorized audio to avatar rendering. Do not permit provider-side autonomous answers from a separate LLM.
+[ ]  Test session creation/expiry, disconnect/reconnect, timeouts, browser permissions, interruption, speech/audio alignment and concurrent sessions.
+[ ]  Measure time to first frame/audio, response turn latency and session stability.
+[ ]  Implement explicit AI-avatar disclosure and a visible exit/disable control.
+[ ]  Keep prerecorded SadTalker/OpenVoice prototype as an experimental fallback/demo asset only; do not label it real-time conversational functionality.
+Subscription / procurement gate
+Risks and controls
+Provider credit/session constraints can prevent the intended conversational duration.
+A visual vendor must not bypass the Core or retain unapproved personal data.
+A prerecorded prototype is not evidence of live avatar capability.
+Phase completion record
+PHASE 8  |  Four-avatar replication, permissions and isolation
+Objective: Replicate the proven one-avatar configuration across all four participants without sharing identities, knowledge, voice or authorization boundaries.
+Execution checklist
+[ ]  Create four stable server-side avatar IDs and independently versioned profile configurations.
+[ ]  Bind each avatar only to its approved corpus ID, voice ID, visual ID, language policy, source permissions and disclosure policy.
+[ ]  Ingest only approved sources into separate corpus partitions/collections. Preserve source versions and provenance.
+[ ]  Create positive tests showing each avatar retrieves correct known material and negative tests showing it cannot retrieve another person's private material.
+[ ]  Test direct API tampering, client-supplied corpus IDs, altered avatar IDs, stale sessions, cached results and provider voice-ID substitution.
+[ ]  Confirm identity disclosure, prohibited-topic handling and revocation behavior for all four avatars.
+[ ]  Obtain each participant's approval of transcript, profile/biography, voice, visual appearance, allowed topics, language and intended audience.
+[ ]  Confirm each corpus includes enough approved material for its intended expertise. If a participant's content is incomplete, label capability limits rather than hallucinating expertise.
+[ ]  Run a standard conversation script for each avatar: supported question, follow-up, source request, partial/conflicting evidence, unknown topic, prompt injection and identity question.
+[ ]  Validate all four can use the same frontend/Orchestrator without shared prompt state, memory, cache or retrieval payload leakage.
+[ ]  Create per-avatar disable and full-access-revocation procedures, including provider-side voice/visual access.
+Subscription / procurement gate
+Risks and controls
+The two expected recordings and corpus packages may not arrive at equal quality or completeness.
+Never infer Marcela's or Demian's expertise beyond their approved materials.
+Provider account sharing, slot limits and rights may differ per participant; confirm individually.
+Phase completion record
+PHASE 9  |  Deployment, security and operational readiness
+Objective: Prepare a controlled, private deployment for the POC with secure network boundaries, credentials, observability, backups and incident handling.
+Execution checklist
+[ ]  Choose hosting based on Core/Qdrant requirements. Existing Namecheap shared hosting may continue to serve the static public site but should not be assumed to host the FastAPI/Qdrant stack.
+[ ]  Review existing deployment package/Compose before changing it. Confirm which services are included, internal networks, volumes, read-only roots and health checks.
+[ ]  Decide between approved VPS/container hosting and a managed service. Document region, access, backups, recovery and spend. Cristian approves purchase.
+[ ]  Put Core, Qdrant and Investor behind TLS/reverse proxy; keep Qdrant private and not directly internet-accessible.
+[ ]  Use server-side secret storage and rotation. Do not place API keys, provider tokens or corpus files in Git or client bundles.
+[ ]  Review authentication/authorization for users, admins, participants and demo access. Shared demo code alone is not a long-term user identity system.
+[ ]  Use secure session storage if more than one instance; process-local in-memory sessions/rate limits are not horizontally durable.
+[ ]  Implement least privilege, secure cookies, rate limits, request validation, egress restrictions, WAF/reverse proxy as proportionate, audit logging and access reviews.
+[ ]  Define data classification, collection purpose, data minimization, retention, deletion, backup expiry, export and incident response.
+[ ]  Ensure MRM and Langfuse never store unnecessary raw personal conversation or sensitive corpus content. Confirm telemetry redaction before enabling external observability.
+[ ]  Create automated backup and restore test for the new POC collection and app configuration. Never use backup/restore tests against legacy production collections.
+[ ]  Run dependency/security scans, container hardening checks, secret scans and clean-checkout deployment rehearsal.
+[ ]  Obtain privacy counsel review for Chilean Law 21.719 (project handover identifies 1 Dec 2026 effective date) and, where applicable, EU AI Act Article 50 transparency requirements. Do not claim legal compliance without counsel.
+[ ]  Prepare operational runbook: restart, health, monitoring, alert response, key rotation, source revoke, avatar disable, backup restore and rollback.
+Subscription / procurement gate
+Risks and controls
+Do not expose Qdrant or admin routes.
+The domain host and static website do not automatically provide a secure FastAPI runtime.
+Legal effective dates/obligations and extraterritorial applicability require counsel; this plan is not legal advice.
+Phase completion record
+PHASE 10  |  Controlled four-avatar POC acceptance and demonstration
+Objective: Run a repeatable, evidence-backed demonstration against agreed acceptance criteria. This is the February milestone, not a broad production launch.
+Execution checklist
+[ ]  Confirm exact POC acceptance date with Cristian; 15 February 2027 is provisional from the earlier master specification.
+[ ]  Freeze a release candidate branch/commit only after baseline and working-tree review; do not force-push or discard any work.
+[ ]  Run the complete approved corpus ingestion from clean instructions and verify manifest/version/checksum consistency.
+[ ]  Run the end-to-end user journey for each of the four avatars with server-resolved identity and corpus.
+[ ]  Run supported, unsupported, partial, conflicting, outdated, revoked-source and prompt-injection test cases.
+[ ]  Verify exact citations by checking claim/source IDs, source dates and page/time locators.
+[ ]  Prove Category C no-provider-call behavior and record the measured MCG decision latency boundary.
+[ ]  Run identity-disclosure, consent, deletion, source revocation and avatar-disable tests.
+[ ]  Run cross-avatar negative isolation tests and direct API authorization tests.
+[ ]  Run bilingual tests for each avatar only where that person's approved corpus and voice support the language.
+[ ]  Run voice/video interruption, reconnection, timeout and failure fallback scenarios.
+[ ]  Run a privacy review of logs, telemetry, browser payloads and accessible files; confirm no private biography leakage.
+[ ]  Run load/performance tests only at the agreed POC scale. Do not claim production scalability or SLA.
+[ ]  Obtain Cristian's product/identity approval, participants' representation approvals, technical sign-off and scientific sign-off for any clinical text.
+[ ]  Prepare a concise demo narrative showing what the system can do, what it refuses to do and where its evidence comes from.
+[ ]  Document outstanding defects and explicitly accept or reject each; block POC if any critical identity, privacy, fabricated evidence or suppression failure remains.
+Subscription / procurement gate
+Risks and controls
+A schedule slip in media consent, provider onboarding, corpus approval or hosting can move the POC date. Escalate early.
+A controlled POC must not be described as a validated enterprise production platform.
+No public release until the separate legal, security and product release gates are satisfied.
+Phase completion record
+PHASE 11  |  Controlled beta and design-partner pilot
+Objective: After POC acceptance, run a restricted, monitored beta with named users or one approved design partner. Validate a painful business workflow and willingness to pay before expanding.
+Execution checklist
+[ ]  Define beta purpose: evaluate a narrow knowledge workflow, not offer a broad generic AI assistant or avatar showcase.
+[ ]  Begin with professional services/consulting discovery; technical/industrial organisations are the second priority segment.
+[ ]  Cristian selects named organisations from the 10–15 relationship list and approves who can access the beta.
+[ ]  For each prospect record decision-maker, pain point, current workflow, cost of delay/repeated expert queries, source systems, security needs, integration constraints, budget and buying timeline.
+[ ]  Define one pilot problem, restricted approved corpus, user group, baseline, success criteria, duration, support and exit conditions.
+[ ]  Measure evidence-supported answer rate, correct abstention, citation accuracy, unsupported claim rate, latency, task completion, time saved and user willingness to pay.
+[ ]  Create feedback and incident channels, rollback, participant/data deletion and access revocation process.
+[ ]  Do not use private customer data until data owner permission, contractual terms, privacy/legal assessment and corpus governance are approved.
+[ ]  Prepare a design-partner proposal only after discovery. USD 8,000–15,000 is a hypothesis to test, not an approved quote or guaranteed market price.
+[ ]  Cristian approves price, contracts, discounts and scope. Yashas supports technical scoping and success metrics but does not commit commercial terms.
+[ ]  Review weekly results and stop/continue/expand based on measured outcomes; no invented customer metrics.
+Subscription / procurement gate
+Risks and controls
+Do not treat beta access as public launch.
+Do not accept sensitive customer data without contract, lawful basis and security design.
+Avoid a free pilot without a defined commercial learning objective.
+Phase completion record
+Cross-phase master tracker
+Copy this table into the project tracker or update the status cells during weekly reviews. Status values: NOT STARTED, IN PROGRESS, BLOCKED, READY FOR REVIEW, VERIFIED, ACCEPTED. A task marked VERIFIED must include a commit/test/document link.
+Decision register
+Subscription / procurement register
+Risk register
+Provider and regulatory reference notes
+Provider information is time-sensitive. Recheck official documentation and contract terms at the moment of purchase. Prices below are indicative official published listings accessed on 28 November 2026, not approved budget or a quote.
+OpenAI API
+The current OpenAI Help Center prepaid-billing instructions state a USD 5 minimum initial credit purchase and that auto-reload is enabled by default during setup. If approved, disable auto-reload for the first controlled test and use a manual capped allocation. Source: https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing
+ElevenLabs Professional Voice Cloning
+Current official documentation says a user can create a Professional Voice Clone only of their own voice, must complete verification, and can privately share it with another ElevenLabs user. It recommends at least one hour of training audio for best results and ideally closer to three hours. PVC slot availability varies by plan. Each participant must perform their own owner verification; confirm the current per-account/workspace setup and price for four individuals. Sources: https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/professional-voice-cloning and https://elevenlabs.io/docs/help-center/product/voices/voice-cloning/can-i-create-a-professional-voice-clone-of-someone-elses-voice
+HeyGen LiveAvatar
+The official LiveAvatar Help Center currently lists Starter (USD 19/month, 150 credits, 720p), Essential (USD 99/month, 1,000 credits, 720p) and Business (USD 475/month, 5,000 credits, 1080p). Credits are separate from standard HeyGen API credits; published consumption differs by integration mode, with Lite around one credit per minute. Validate current prices, custom avatar slots, session caps, concurrency, taxes and four-person capacity before purchase. Source: https://help.heygen.com/en/articles/12758516-introducing-liveavatar
+Privacy and transparency counsel gates
+Chile Law 21.719 is recorded by the Chilean Biblioteca del Congreso Nacional as entering into force on 1 December 2026. This makes counsel review an immediate project gate for collection, processing, transfer, retention and participant rights. Source: https://www.bcn.cl/leychile/navegar?f=2026-12-01&i=1209272
+The current consolidated EU AI Act text includes Article 50 transparency provisions and applies generally from 2 August 2026, with specific transitional timing for certain synthetic-content obligations. Counsel should determine territorial and product applicability and approve the exact disclosure implementation. This plan is not legal advice and does not certify compliance. Source: https://eur-lex.europa.eu/eli/reg/2024/1689
+Final rule
+Purpose A living execution checklist. It preserves the existing engineering foundation, defines phase gates, separates technical facts from approvals and proposals, and makes the path to a controlled four-avatar POC measurable.
+Important status rule A file existing is not proof that a feature works. Keep IMPLEMENTED, TESTED, INTEGRATED, LIVE-VERIFIED and PRODUCTION-READY separate. Every phase closes with evidence, not a verbal assertion.
+Phase | Name | Exit outcome | Procurement
+0 | Fresh baseline and decision register | Current code, docs, branches, approvals and blockers verified | No paid services
+1 | Infrastructure readiness | Local Core/Qdrant/embedding/runtime operational and isolated | Local only
+2 | Four-person corpus, media and consent onboarding | Four source/claim packs with owner approval and media rights | Transcription only if approved; avoid paid provider
+3 | First real evidence vertical slice | Approved corpus through ingestion, retrieval, decision, generation/abstention and audit | OpenAI API only after approval
+4 | FMT V2 evidence and safety compliance | Claim/source states, citations, contradictions, privacy and adversarial tests | Usually no new subscription
+5 | Conversational application and orchestration | Avatar selection, sessions, multilingual text and Core integration | No new subscription
+6 | Voice provider integration | Participant-verified voice and low-latency TTS/ASR path | ElevenLabs after consent/recording readiness
+7 | Real-time visual avatar integration | Live visual conversation connected to Core-controlled response | HeyGen LiveAvatar after single-avatar trial
+8 | Four-avatar replication and isolation | Four complete profiles with negative cross-access tests | Scale provider capacity only after approval
+9 | Deployment, security and operations | TLS, secrets, backups, monitoring, private data and revocation | VPS/cloud only after architecture and budget approval
+10 | POC acceptance and demonstration | Four-avatar controlled POC passes agreed acceptance suite | Usage credits only as approved
+11 | Controlled beta / design-partner pilot | Approved limited users, success measures, feedback and continuation decision | Pilot-specific costs/contracts approved by Cristian
+Working schedule 28 Nov–13 Dec: baseline, infrastructure and corpus preparation during limited availability. From approximately 14 Dec–10 Jan: intensive Core vertical slice, evidence and application integration. 11–31 Jan: voice, visual avatar and four-person replication. 1–15 Feb: deployment hardening, acceptance and controlled POC demonstration. This is a planning window, not a guaranteed schedule; reforecast from actual dependencies. Confirm 15 February with Cristian.
+Workstream | Can progress in parallel | Owner / approval
+A — Core engineering | Baseline, local infra, tests, ingestion/retrieval, evidence vertical slice | Yashas; technical acceptance
+B — Participant onboarding | Recordings, source inventory, transcripts, biography/expertise, consent and approvals | Participants + Cristian; each owner approves identity/corpus
+C — Application and avatars | App design, orchestration contract, provider evaluation, first voice/video integration | Yashas; provider spend approved by Cristian
+D — Governance and IP | Patent claim-chart coordination, privacy counsel, retention, AI identity disclosure | Cristian/counsel; Yashas implements
+E — Commercial and website | Discovery with 10–15 organisations, pilot problem definition, positioning page draft | Cristian owns commercial commitments; page requires approval
+Repository | Last reported HEAD | Last reported audit result
+veridical-mind-core | 05a2b8e10537c4ca66d3ecdc5cbbe4f27103bccd | 153 pytest passed on 27 Nov; Qdrant unavailable in that audit
+veridical-mind-investor-demos | cd9745ce28d0fa78bfaba7a0f8014d1ffda857c0 | 18 Node tests passed on 27 Nov
+somos-felices-site | 915d72307105d3495c3e8fa1299efbe77c74925e | Build and lint passed on 27 Nov
+Do not overstate These are historic audit results, not a fresh test run as of 28 November. Live Qdrant, live OpenAI generation, Docker production deployment, approved active corpora and real-time participant avatars were not verified in the prior audit.
+Phase control | Definition
+Primary owner | Yashas / technical lead
+Dependencies | None. This is the entry gate before modifications.
+Required outputs | Current engineering baseline report; repository/Git inventory; architecture map; FMT V2 requirement-to-code-to-test matrix; media/corpus status; decision and blocker register; first authorized implementation work package.
+Exit gate | Yashas reviews and accepts the baseline; repository worktrees are clean or every local change is understood; all open decisions have an owner; first implementation task is precisely scoped.
+Purchase rule No subscriptions or API credits. No network/provider calls. No changes to Git, source or data.
+Status | Completed date | Evidence / PR / test report | Approved by
+Not started / In progress / Blocked / Verified |  |  | 
+Phase control | Definition
+Primary owner | Yashas / technical lead
+Dependencies | Phase 0 baseline. Docker/Qdrant access and approved collection strategy.
+Required outputs | Healthy local Core; reachable dedicated development Qdrant collection; embedding smoke proof; reproducible setup notes; safe backup/restore approach for new data only.
+Exit gate | Core and Investor start locally; dedicated test collection is reachable; embedding/query smoke test succeeds; no legacy collection was modified; setup is repeatable.
+Purchase rule No paid subscription. Local Docker/Qdrant first. Qdrant Cloud, VPS and GPU rental are deferred until the deployment design proves they are needed and Cristian approves.
+Status | Completed date | Evidence / PR / test report | Approved by
+Not started / In progress / Blocked / Verified |  |  | 
+Phase control | Definition
+Primary owner | Yashas / technical lead
+Dependencies | Approved recording specification; participant availability; privacy/consent process; source owner and reviewer assignments.
+Required outputs | Four onboarding trackers; four separate source inventories; transcripts with human review; approved corpus manifests; media quality records; explicit consent/permission register; unresolved gaps assigned.
+Exit gate | Each of four people has an explicit status: APPROVED FOR INGESTION, NEEDS REVIEW, INCOMPLETE or BLOCKED. Only `APPROVED FOR INGESTION` sources enter the POC corpus; owner and permission are traceable.
+Purchase rule No voice/avatar subscription yet. Do not send samples to ElevenLabs/HeyGen until consent, provider terms, account ownership and budget are approved. Local transcription or existing approved workflow first.
+Status | Completed date | Evidence / PR / test report | Approved by
+Not started / In progress / Blocked / Verified |  |  | 
+Phase control | Definition
+Primary owner | Yashas / technical lead
+Dependencies | Phase 1 local infrastructure; at least one approved source manifest from Phase 2; finalized configuration/threshold approvals from Cristian where required.
+Required outputs | One reproducible approved corpus; successful ingestion and retrieval; A/B/C evidence; live controlled generation only after budget approval; C-path no-provider-call evidence; citations and MRM traces.
+Exit gate | A reviewer can ingest the approved corpus from a clean setup, submit known test queries, inspect the deterministic decision, verify citations, confirm an authorized answer and prove an unsupported query never reaches the generation provider.
+Purchase rule OpenAI API: purchase minimal credits only after Cristian approves model, test scope and spend cap. Official prepaid billing currently documents a USD 5 minimum and auto-reload enabled by default during setup; disable auto-reload and set an explicit cap. No purchase is automatic. Keep FastEmbed local.
+Status | Completed date | Evidence / PR / test report | Approved by
+Not started / In progress / Blocked / Verified |  |  | 
+Phase control | Definition
+Primary owner | Yashas / technical lead
+Dependencies | Phase 3 vertical slice; FMT V2 source approval; founder and scientific reviewer availability.
+Required outputs | FMT V2 requirement traceability; claim/source model; response contract; audit mode; evidence/safety policies; factual/adversarial test suite; reviewer approvals.
+Exit gate | FMT V2 factual/adversarial acceptance suite passes approved thresholds; zero critical ship/no-ship errors; Cristian approves founder representation; independent scientific reviewer approves clinical boundaries; technical lead approves traceability and tests.
+Purchase rule No mandatory new subscription. Continue local evaluation. Paid NLI hosting/model inference only after technical benchmark and budget approval.
+Status | Completed date | Evidence / PR / test report | Approved by
+Not started / In progress / Blocked / Verified |  |  | 
+Phase control | Definition
+Primary owner | Yashas / technical lead
+Dependencies | Phases 0–4; approved avatar configuration schema; authenticated session approach.
+Required outputs | Integrated text application; four server-side avatar profiles; secure session/permission handling; multilingual conversation contract; clear provider-neutral media interface.
+Exit gate | An authorized user can select an avatar and carry a text conversation through the shared Core; each request uses the correct server-resolved corpus and produces a governed response; text mode remains available during media outages.
+Purchase rule No new subscription. Use existing deployment and dependencies. Do not purchase authentication or chat infrastructure until a documented gap requires it.
+Status | Completed date | Evidence / PR / test report | Approved by
+Not started / In progress / Blocked / Verified |  |  | 
+Phase control | Definition
+Primary owner | Yashas / technical lead
+Dependencies | Phase 5 conversation contract; participant-approved recording; written consent and provider terms; Cristian budget approval.
+Required outputs | Provider-neutral TTS/ASR adapter; one verified participant voice; tested spoken conversation; per-person voice mapping; latency/quality report; provider decision.
+Exit gate | One participant's authorized voice works through the complete Core-controlled response path; the participant can revoke access; quality/latency/cost are recorded; four-person expansion has a confirmed account/slot plan.
+Purchase rule ElevenLabs purchase only after recordings are accepted and the owner can complete verification. Official docs currently say PVC is self-voice only; Creator tier or above includes one base PVC slot, and higher tiers vary. Confirm current slots/pricing for four participants before purchase. Purchase the smallest approved test period first.
+Status | Completed date | Evidence / PR / test report | Approved by
+Not started / In progress / Blocked / Verified |  |  | 
+Phase control | Definition
+Primary owner | Yashas / technical lead
+Dependencies | Phase 5 application contract; at least one approved frontal video/visual package; Phase 6 voice path or an agreed provider voice route; budget/consent approval.
+Required outputs | One real-time avatar session integrated with the application; provider adapter; identity disclosure and session controls; latency and failure report; fallback plan.
+Exit gate | One genuine participant avatar completes a real-time user conversation where Core decides the answer, the authorized voice speaks and visual output stays synchronized; identity and disclosure checks pass.
+Purchase rule HeyGen LiveAvatar only after a successful technical comparison and approved budget. Current official Help Center listing (checked 28 Nov 2026) has Starter USD 19/month (150 credits, short sessions, 720p), Essential USD 99/month (1,000 credits, 720p) and Business USD 475/month (5,000 credits, 1080p); Lite credit use is documented at about one credit per minute. Confirm current terms, custom-avatar slot count, taxes and four-avatar capacity before any purchase. Start with one-avatar use only.
+Status | Completed date | Evidence / PR / test report | Approved by
+Not started / In progress / Blocked / Verified |  |  | 
+Phase control | Definition
+Primary owner | Yashas / technical lead
+Dependencies | Phases 2–7; all participant corpus/media packages approved; provider capacity confirmed and budget approved.
+Required outputs | Four complete avatar configs; four approved corpus manifests; four voice/visual mappings; access and revocation tests; participant sign-off.
+Exit gate | All four avatars pass identity, corpus isolation, disclosure, citation and abstention tests; each person approves the representation and access scope; incomplete corpora have explicit boundaries.
+Purchase rule Increase paid voice/avatar capacity only after all four owners are ready and Cristian approves the total multi-avatar budget. Do not pay for four slots before one-avatar integration is proven.
+Status | Completed date | Evidence / PR / test report | Approved by
+Not started / In progress / Blocked / Verified |  |  | 
+Phase control | Definition
+Primary owner | Yashas / technical lead
+Dependencies | Phases 1, 3, 5 and at least one working avatar path; hosting architecture and budget approval.
+Required outputs | Deployment design; secure runtime; TLS ingress; secret management; backup/restore proof; monitoring; retention/deletion runbook; incident and rollback procedure.
+Exit gate | POC deployment is private and accessible only to intended testers; TLS and secrets work; Qdrant is private; backup/restore and revocation are demonstrated; privacy counsel issues are tracked with evidence.
+Purchase rule VPS/managed hosting only after architecture, data region, security and budget approval. Qdrant Cloud optional. Langfuse optional; use existing MRM first. No GPU rental unless measured workload proves it is required.
+Status | Completed date | Evidence / PR / test report | Approved by
+Not started / In progress / Blocked / Verified |  |  | 
+Phase control | Definition
+Primary owner | Yashas / technical lead
+Dependencies | Phases 3–9; four approved identities/corpora; agreed POC date; participant and founder sign-offs.
+Required outputs | POC acceptance report; demo script; test evidence; issue list; limitations; architecture/version record; go/no-go decision.
+Exit gate | Four avatars, four approved corpora, a common user journey, traceable citations, correct abstention, identity disclosure, isolation and documented operational limitations are demonstrated. Cristian signs off on the controlled POC.
+Purchase rule Use only pre-approved test allowances. No new subscription is purchased purely for demo polish without Cristian approval. Confirm usage limits and disable auto-renew where appropriate.
+Status | Completed date | Evidence / PR / test report | Approved by
+Not started / In progress / Blocked / Verified |  |  | 
+Phase control | Definition
+Primary owner | Yashas / technical lead
+Dependencies | Phase 10 POC sign-off; Cristian authorizes beta audience, contract, pricing, data terms and support scope; counsel approves required agreements.
+Required outputs | Beta plan; named tester list; approved corpus and data-processing scope; success metrics; issue log; customer feedback; continuation decision; pilot proposal if appropriate.
+Exit gate | Beta users and data are explicitly authorized; one narrow workflow is measured against baseline; critical defects are handled; customer and founder agree whether to continue into a paid design-partner pilot.
+Purchase rule No new subscription unless usage, security and pilot terms are scoped and Cristian approves. Budget by actual beta usage and named customer needs.
+Status | Completed date | Evidence / PR / test report | Approved by
+Not started / In progress / Blocked / Verified |  |  | 
+Phase | Status | Owner | Target window | Evidence / commit / test | Blocker / approval
+0 Baseline and decisions | Not started |  |  |  | 
+1 Infrastructure | Not started |  |  |  | 
+2 Corpus/media/consent | Not started |  |  |  | 
+3 Real vertical slice | Not started |  |  |  | 
+4 FMT V2 evidence/safety | Not started |  |  |  | 
+5 Application/orchestration | Not started |  |  |  | 
+6 Voice | Not started |  |  |  | 
+7 Visual avatar | Not started |  |  |  | 
+8 Four-avatar replication | Not started |  |  |  | 
+9 Deployment/security | Not started |  |  |  | 
+10 POC acceptance | Not started |  |  |  | 
+11 Beta/design partners | Not started |  |  |  | 
+Decision required | Decision owner | When needed | Status / evidence
+Confirm exact February POC acceptance date (15 Feb provisional) | Cristian | Phase 0 | Open
+Approve first corpus/source manifest and disclosure scope | Cristian + source owner | Before Phase 3 ingestion | Open
+Approve final reliability/MCG configuration inputs and expected categories | Cristian / authorized technical owner | Before real-corpus acceptance | Open
+Approve OpenAI model, spend cap and controlled live test | Cristian | Phase 3 | Open
+Approve voice provider, account ownership and spend | Cristian + participants | Phase 6 | Open
+Approve visual avatar provider and spend | Cristian + participants | Phase 7 | Open
+Approve hosting, region, TLS, secret storage and operational budget | Cristian | Phase 9 | Open
+Patent claim chart and public wording | Cristian + patent counsel | Before public claims | Open
+Privacy and AI transparency review | Cristian + privacy counsel | Before participant/customer beta | Open
+Approve beta audience, scope, pricing and contracts | Cristian | Phase 11 | Open
+Service | Earliest justified phase | Prerequisite | Purchase control
+OpenAI API | 3 | Core vertical slice and approved live question/model | Small manual top-up; disable auto-reload; set spend cap; Cristian approval
+ElevenLabs | 6 | Clean approved audio; owner can create/verify own PVC; private sharing and data terms agreed | Start with one participant; verify PVC slots/cost for four; Cristian approval
+HeyGen LiveAvatar | 7 | Core-controlled response, approved visual capture, measured need, one-avatar test | Compare Lite/alternatives; start one avatar; confirm slot/session/credit terms; Cristian approval
+Qdrant Cloud | 9 | Local Qdrant limitations measured; deployment/data-region decision | Optional; do not migrate legacy collections; Cristian approval
+VPS / container host | 9 | Private deployment design, region, TLS, backups and secrets plan | One approved POC environment; no Namecheap shared-host assumption for FastAPI/Qdrant
+Langfuse | 9 | MRM baseline and telemetry policy approved | Optional; verify redaction and retention before enabling
+GPU rental / model hosting | Only if proven necessary | Measured need not met by chosen realtime provider or local hardware | Do not rent based on speculation
+Risk | Impact | Mitigation / trigger
+Two outstanding participant packages arrive late/incomplete | Four-avatar scope slips | Continue Core work with an approved starter corpus; escalate missing owner decisions early
+No live Qdrant or Docker runtime | Real vertical slice blocked | Restore approved local runtime in Phase 1; never use legacy collections for tests
+Live generation credits not approved | Cannot prove live A/B response | Continue mocked/offline work; obtain Cristian approval before controlled minimal purchase
+PVC ownership/verification not completed | Voice identity blocked | Each owner creates and verifies own voice; do not clone on their behalf
+Custom LiveAvatar slots/credits exceed budget | Visual integration or four-person expansion slips | Prove one avatar first; confirm pricing/slots before purchasing capacity
+Private source/biography leakage | Privacy and trust incident | Separate private master, approved avatar and public biography; enforce corpus permissions
+Patent or compliance claims overstate coverage | Legal/reputation risk | Counsel review; conservative public wording; no compliance certification by engineering
+One-avatar path not proven before replication | Rework across four identities | Enforce single-avatar acceptance gate before Phase 8
+Build, verify, then scale The shortest safe path is: refresh the baseline, restore local infrastructure, prepare approved source packs in parallel, prove one real evidence vertical slice, complete evidence/safety compliance, connect one conversational avatar end to end, replicate across all four, secure the POC deployment, then accept and demonstrate the February 2027 controlled POC. Commercial pilots follow only with Cristian-approved scope and contracts.

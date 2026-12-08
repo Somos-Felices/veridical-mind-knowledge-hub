@@ -1,0 +1,268 @@
+--- PAGE 1 ---
+Veridical Mind / Somos Felices — Confidential POC Planning Document
+Page 1
+VERIDICAL MIND
+Investor Ready Proof of Concept (POC)
+Detailed Requirements, Existing Implementation Baseline, Execution Plan & Acceptance Criteria
+Project: Veridical Mind / Somos Felices
+Subject: Isidora Goyenechea
+Phase: Lean investor validation POC
+Target: approximately 50 engineering hours
+Engineering: $500 USD + external infrastructure costs
+This document defines the lean POC to be built on the completed Sprint 1 foundation. It is deliberately narrower
+than the full Sprint 2 MVP. Its purpose is to produce a real, functional and visually credible demonstration that can
+be shown to historians, investors and the museum board while preserving the evidence governed behavior that
+differentiates Veridical Mind from a generic historical chatbot.
+
+--- PAGE 2 ---
+Veridical Mind / Somos Felices — Confidential POC Planning Document
+Page 2
+1. Executive Summary
+The Sprint 2 strategy is intentionally staged. Instead of immediately implementing the entire previously defined
+MVP, the first deliverable is a lean investor ready POC.
+The POC demonstrates the core product loop using the Sprint 1 technology: user question, documentary retrieval,
+evidence/control evaluation, grounded character response when permitted, and visible refusal when the verified
+record is insufficient.
+The target is approximately 50 engineering hours. The agreed engineering fee is $500, with external
+infrastructure/API costs separate. The planned payment structure is $100 engineering plus approximately $80
+initial infrastructure, followed by $200 at the first major functional milestone and $200 at final investor ready
+completion.
+The full Sprint 2 MVP remains a later phase at the agreed $1,650 engineering fee.
+2. Existing Sprint 1 Implementation to Reuse
+MICD/UDV ingestion, source governance, provenance metadata and immutable document versioning.
+Local embeddings, Qdrant vector storage, cosine similarity retrieval and TOP_K retrieval.
+Information Relevance scoring and MCG A/B/C classification.
+Generation Gateway with Category C physical LLM suppression, RPA fallback and Category B handling.
+MRM structured tracing, optional JSONL persistence and Langfuse observability.
+FastAPI /health and /query integration with source filtering.
+Security/NDA hygiene, regression tests and acceptance validation.
+These components should be reused rather than rebuilt.
+3. Sprint 1 Validation Baseline
+71 automated tests passed in final Sprint 1 validation.
+Qdrant was validated with the veridical_udv collection and 384 dimensional local embeddings.
+Direct embedding validation produced a 384 dimensional vector and retrieval returned 10 results under
+TOP_K=10.
+Live API validation demonstrated Category C behavior with llm_invoked=false and an intentional
+insufficient-evidence response.
+Langfuse observer creation and a smoke record/flush were validated.
+MCG control latency was benchmarked at approximately 0.0035 ms mean over 1000 iterations, with p95 around
+0.0045 ms, below the 50 ms control boundary.
+These are the Sprint 1 baseline, not a guarantee of final end-to-end POC latency.
+4. Investor POC Objective
+The POC must quickly answer why Veridical Mind is a defensible historical AI product rather than a generic chatbot
+with a historical persona.
+It should visibly demonstrate grounded answering when evidence exists, traceable evidence presentation, and
+controlled refusal when the verified record is insufficient.
+The experience should be understandable to a non-technical investor without exposing internal architecture.
+
+--- PAGE 3 ---
+Veridical Mind / Somos Felices — Confidential POC Planning Document
+Page 3
+5. POC Scope
+Use approved real Isidora source material rather than placeholder-only records.
+Use a strategically selected subset of the corpus; all 12 finalized documents belong to the broader Sprint 2 MVP
+unless needed earlier.
+Reuse the Sprint 1 retrieval, relevance, MCG and Gateway pipeline.
+Build a simple polished web chat interface.
+Present responses in Isidora's character while remaining constrained by the verified record.
+Show understandable evidence/source indication.
+Make Category C refusal a visible product feature.
+Integrate ElevenLabs voice only if it can be done efficiently without derailing the core POC.
+Prepare a short repeatable investor demonstration.
+6. Explicit POC Exclusions
+Full 12-document corpus integration.
+Full production deployment, CDN, scaling and production infrastructure.
+Multi-user authentication.
+Mobile application.
+Multi-language support.
+Payment/monetization.
+Complete production analytics/dashboard.
+Advanced avatar animation.
+Large scale load testing.
+Full enterprise production hardening.
+Comprehensive STT/TTS productization.
+Any feature not necessary for investor validation.
+7. End to End POC Architecture
+Target flow: User → Web Chat UI → FastAPI → local embedding → Qdrant retrieval → IR → MCG A/B/C →
+Generation Gateway → grounded response or controlled Category C refusal → evidence metadata → UI.
+The Sprint 1 backend remains the control foundation. The POC adds the minimum presentation layer required to
+make that capability understandable and compelling.
+Internal formulas, confidential thresholds and patent sensitive mechanisms must not be exposed in the investor
+interface.
+8. Corpus Strategy
+Select a small set of strong approved Isidora sources capable of supporting several meaningful questions.
+Preserve source IDs and provenance through the existing UDV/MREC pipeline.
+Do not fill research gaps with generic web knowledge.
+
+--- PAGE 4 ---
+Veridical Mind / Somos Felices — Confidential POC Planning Document
+Page 4
+Where the research corpus has unresolved contradictions or missing evidence, preserve the uncertainty rather
+than inventing a resolution.
+9. Character and Grounding
+The character layer is presentation, not an authority layer.
+Historical claims remain grounded in retrieved documentary evidence.
+Do not invent memories, quotations, motivations or facts simply because they sound plausible for the persona.
+When evidence is insufficient, the system defers rather than hallucinates.
+The tone should be dignified and suitable for a museum/investor demonstration.
+10. Category C Experience
+Category C is a central POC demonstration feature.
+The interface should make refusal feel deliberate and trustworthy rather than broken.
+When the verified record is insufficient, show a clear explanation that the information cannot be responsibly
+answered from available evidence.
+The exact internal classification formula and thresholds remain confidential.
+11. Evidence and Provenance Presentation
+Expose source references at a user-understandable level.
+A practical pattern is a response followed by an Evidence section listing source titles/identifiers and evidence
+status.
+Do not expose private corpus text unnecessarily.
+Do not reveal patent sensitive internal metrics, formulas or thresholds.
+The purpose is to demonstrate traceability, not turn the POC into a research database.
+12. Web Interface
+Minimum UI: project identity, Isidora identity treatment if approved, chat history, input box, response panel and
+evidence/status area.
+The interface should be credible on a desktop browser and optimized for investor demonstration.
+A simple polished interface is preferable to a feature-heavy interface.
+Clearly distinguish grounded responses from controlled refusals.
+13. Voice
+ElevenLabs is the intended provider from the broader Sprint 2 requirements.
+Voice is secondary to evidence-grounded chat.
+If integration is efficient and stable, responses can be voiced.
+If voice introduces disproportionate setup, debugging or recurring cost, defer it without compromising the core
+POC.
+14. Investor Demo Flow
+Demo 1: supported historical question → grounded response.
+
+--- PAGE 5 ---
+Veridical Mind / Somos Felices — Confidential POC Planning Document
+Page 5
+Demo 2: question requiring evidence from multiple records → grounded response with source indication.
+Demo 3: unsupported question → Category C controlled refusal.
+Demo 4, optional: play a supported response using synthesized voice.
+The sequence should be repeatable in a short investor meeting.
+15. Milestones and Payment Gates
+Milestone 0: repository inspection, Sprint 1 health check, services/configuration, corpus review and scope freeze.
+Milestone 1: selected real corpus connected, query-to-response flow working through the UI, initial character
+behavior and Category C behavior demonstrable. Review point for the second $200 payment.
+Milestone 2: UI polish, evidence presentation, reliable demo flow, optional voice if feasible, regression testing,
+documentation and final handoff. Final $200 payment.
+16. Approximate 50 Hour Engineering Allocation
+Requirements freeze and repository inspection: 3 hours.
+Real corpus selection, ingestion and validation: 8 hours.
+Backend/pipeline integration and POC-specific adjustments: 7 hours.
+Character response layer and grounding behavior: 5 hours.
+Web chat interface: 10 hours.
+Evidence and Category C presentation: 4 hours.
+Optional voice integration and fallback handling: 3 hours.
+Testing, debugging and regression validation: 5 hours.
+Investor demo flow, documentation and handoff: 3 hours.
+Contingency/integration buffer: 2 hours.
+Total planning target: 50 hours.
+17. External Resource Estimate
+Initial external resource budget discussed: approximately $80.
+Expected categories include voice/API usage, model/API usage where applicable and lightweight deployment.
+Qdrant can remain local/self-hosted where practical.
+Langfuse can remain on the existing/free setup where suitable.
+Do not purchase unnecessary annual subscriptions.
+Activate external services only when their workstream is reached.
+Actual external cost is usage dependent and should be kept lean and transparent.
+18. Acceptance Criteria
+• AC1: POC runs using real approved historical source material.
+• AC2: User can submit a question through a browser interface.
+• AC3: Query reaches the real Sprint 1 retrieval/control pipeline.
+• AC4: Supported question produces a grounded response.
+
+--- PAGE 6 ---
+Veridical Mind / Somos Felices — Confidential POC Planning Document
+Page 6
+• AC5: Response presents understandable evidence/source indication.
+• AC6: Unsupported question visibly produces controlled Category C behavior.
+• AC7: Category C does not invoke the LLM generation path.
+• AC8: Interface is sufficiently polished for investor demonstration.
+• AC9: Demo can be repeated reliably from a documented procedure.
+• AC10: No secrets or NDA-protected implementation details are exposed.
+• AC11: Existing Sprint 1 regression tests remain passing, plus focused POC validation.
+• AC12: Final POC documentation explains setup, demo flow, limitations and transition to full Sprint 2.
+19. Testing Strategy
+Run the existing Sprint 1 regression suite after integration.
+Add focused tests for POC-specific backend/API boundaries where practical.
+Test supported grounded questions.
+Test unsupported Category C questions.
+Test evidence display and relevant service failure behavior.
+Verify credentials are not committed.
+Perform a clean end-to-end demo run before handoff.
+20. Security and NDA Boundary
+Inherit Sprint 1 security hygiene.
+Keep secrets in environment configuration and outside Git.
+Do not disclose patent sensitive formulas, thresholds, confidential corpus contents or private evaluation data in
+investor materials.
+Surface only the minimum evidence necessary for the demonstration.
+Curate public demo content intentionally.
+21. Definition of Done
+A non-technical investor can open the demo, ask a supported historical question, receive a convincing grounded
+response with understandable evidence, ask an unsupported question and see an intentional refusal, and
+understand the product differentiation without access to internal engineering details.
+The POC must be documented, tested, reproducible and ready for controlled investor demonstration.
+22. Transition to Full Sprint 2
+After investor validation/funding, expand the POC into the full agreed Sprint 2 MVP.
+Expected expansion includes all 12 finalized source documents, finalized ICD/configuration, complete avatar/chat
+experience, ElevenLabs voice, basic metrics dashboard, broader testing and demo deployment.
+Full Sprint 2 engineering fee: $1,650.
+The POC should be modular so useful work is retained rather than discarded.
+23. Risks and Scope Controls
+
+--- PAGE 7 ---
+Veridical Mind / Somos Felices — Confidential POC Planning Document
+Page 7
+POC becomes a hidden full MVP → enforce explicit exclusions.
+Corpus quality slows implementation → use a small approved high-quality subset.
+Voice consumes excessive time → treat voice as secondary/optional.
+UI polish consumes backend time → prioritize investor path.
+Confidential implementation is exposed → keep formulas/thresholds out of UI.
+Unsupported claims appear persuasive → retain evidence governance and Category C behavior.
+24. Immediate Execution Sequence
+• 1. Inspect veridical-mind-core and confirm Sprint 1 baseline.
+• 2. Read attached POC documents and reconcile with repository.
+• 3. Identify approved corpus files available locally.
+• 4. Define first POC corpus subset.
+• 5. Establish UI/integration boundary.
+• 6. Freeze POC acceptance checklist.
+• 7. Implement Milestone 1 first.
+• 8. Review functional build before polish and optional voice.
+• 9. Complete investor-ready polish, testing and handoff.
+25. Commercial Boundary
+POC: approximately 50 engineering hours for $500 plus external costs.
+Full Sprint 2 MVP: separate $1,650 engineering phase.
+Equity/stake is outside the current POC commercial agreement and will be revisited after demonstrated
+traction/fundraising when legal and valuation structure are clearer.
+Scope additions beyond this POC should be explicitly agreed rather than absorbed into the 50-hour target.
+26. Final POC Statement
+The investor POC is not intended to prove that Veridical Mind is already a complete commercial platform. It is
+intended to prove that the core concept works in a real interaction: documentary evidence can govern a historical
+AI experience, supported questions can be answered in character with traceable grounding, and unsupported
+questions can be deliberately refused.
+The strongest POC is therefore not the one with the most features. It is the one that communicates the core
+differentiation clearly, reliably and convincingly while preserving the technical foundation already built in Sprint 1.
+
+--- PAGE 8 ---
+Veridical Mind / Somos Felices — Confidential POC Planning Document
+Page 8
+Appendix A — Final Investor POC Checklist
+I Sprint 1 baseline verified
+I Approved corpus subset selected
+I Real retrieval/control pipeline connected
+I Browser chat works
+I Grounded response works
+I Evidence/source indication works
+I Category C refusal works and suppresses LLM
+I Character behavior is appropriate
+I Voice integrated only if efficient
+I Regression tests pass
+I Investor demo script works end to end
+I Documentation and handoff complete
+Appendix B — Phase Relationship
+Sprint 1: completed technical foundation and evidence/control vertical slice.
+Investor POC: lean presentation and validation layer, approximately 50 engineering hours and $500 engineering
+fee.
+Full Sprint 2: broader demo-ready MVP at the agreed $1,650 engineering scope.
+Future production: separate phase after validation/funding.

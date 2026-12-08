@@ -1,0 +1,569 @@
+--- PAGE 1 ---
+Veridical Mind | Sprint 2 MVP Requirements
+Page 1
+VERIDICAL MIND
+Sprint 2 Requirements Specification & Engineering Estimate
+Demo Ready MVP | Isidora Goyenechea Historical Corpus
+Detailed planning baseline based on the approved Sprint 2 scope and project research materials.
+Scope: Demo ready MVP / prototype, not market ready and not full production.
+Planning estimate: 140 to 170 engineering hours; approximately 155 hours as the working estimate.
+Commercial boundary: Third party API, voice, hosting and infrastructure expenses are separate unless explicitly
+agreed otherwise.
+
+--- PAGE 2 ---
+Veridical Mind | Sprint 2 MVP Requirements
+Page 2
+1. Executive Summary
+Sprint 2 transforms the validated Sprint 1 Veridical Mind control path into a real, visually credible, end to end MVP
+suitable for demonstrations to historians, potential investors and museum stakeholders.
+The MVP is deliberately constrained. It must be convincing and usable in a live demonstration, but it is not intended to
+be the final commercial product or a production scale platform.
+The central experience is a web based Isidora Goyenechea interface where a non technical user can ask a historical
+question, have the request processed through the governed retrieval and decision pipeline, receive a corpus grounded
+response, hear synthesized voice and see intentional Category C behavior when the verified record is insufficient.
+A basic metrics dashboard will show query volume, A/B/C category distribution and latency. Existing Sprint 1 MRM and
+Langfuse foundations should be reused.
+2. Sprint 2 Objective
+Objective: deliver a working prototype that is real and convincing enough for live demonstrations to historians,
+investors and the museum board.
+• Use the real 12 document Isidora corpus instead of Sprint 1 placeholders.
+• Lock and use approved A/C/K weights and θA/θB thresholds.
+• Provide a usable web interface rather than a raw API.
+• Present Isidora as the interaction character.
+• Provide ElevenLabs synthesized voice.
+• Make Category C visible and intentional.
+• Provide a basic operational metrics dashboard.
+• Preserve Sprint 1 governance and evidence boundaries.
+• Finish with regression and end to end demonstration coverage.
+3. Product Scope
+3.1 Included
+• 12 approved Isidora Goyenechea source documents.
+• Final ICD values using the approved configuration.
+• Final A/C/K weights and θA/θB thresholds after project approval.
+• Real retrieval and governed response generation.
+• Web chat/avatar interface.
+• Text input and response display.
+• ElevenLabs voice output.
+• Intentional Category C UI.
+• Basic metrics dashboard.
+• Regression, integration and end to end tests.
+• Demo deployment or reproducible demo setup.
+3.2 Explicitly excluded
+• Multi user authentication and account management.
+• Native mobile application.
+
+--- PAGE 3 ---
+Veridical Mind | Sprint 2 MVP Requirements
+Page 3
+• Full production deployment, CDN and production scaling infrastructure.
+• Enterprise availability and horizontal scaling.
+• Multi language support.
+• Payments, billing and monetization.
+• Full commercial research management platform.
+• Automated archival acquisition workflows unless separately approved.
+• Enterprise security/compliance certification unless separately scoped.
+4. Sprint 1 Foundation
+Sprint 2 extends the existing Sprint 1 implementation rather than rebuilding the core.
+• MICD / UDV ingestion and provenance.
+• Immutable document/version representation.
+• ICD propagation.
+• Local embeddings.
+• Qdrant retrieval.
+• Cosine similarity and IR ranking.
+• TOP_K retrieval.
+• MCG A/B/C classification.
+• Generation Gateway.
+• Category C physical LLM suppression and RPA fallback.
+• Category B handling and ICR foundation.
+• MRM structured traces.
+• Optional JSONL persistence.
+• FastAPI query interface.
+• Source filtering.
+• Langfuse observability.
+• MCG latency instrumentation.
+• Regression and acceptance tests.
+5. Real Corpus Integration
+The Sprint 2 demo path must use the 12 approved Isidora Goyenechea source documents. The research material
+distinguishes original documents, transformations such as OCR/transcription/translation, and claims derived from
+those sources. Those relationships must remain represented.
+• Register approved source records.
+• Preserve source identity and provenance.
+• Preserve document versions and status.
+• Create or update UDV records.
+• Generate embeddings using the established pipeline unless an approved change is required.
+• Populate the existing Qdrant collection.
+• Remove placeholder records from the normal demo path.
+
+--- PAGE 4 ---
+Veridical Mind | Sprint 2 MVP Requirements
+Page 4
+• Validate representative historical retrieval.
+• Expose useful source/provenance context where appropriate.
+5.1 Acceptance
+Representative MVP queries must retrieve from the real Isidora corpus and must not depend on Sprint 1 placeholder
+data.
+6. Final ICD and MCG Configuration
+Final A/C/K weights and θA/θB thresholds are project inputs to be locked with Cristian. Engineering must not invent or
+silently substitute these values.
+• Persist the approved configuration.
+• Identify/version the configuration used by the demo.
+• Apply the same configuration consistently.
+• Remove temporary demo values from the final configuration.
+• Add regression tests around decision boundaries.
+• Document the approved values and approval point.
+7. End to End Architecture
+User
+|
+v
+Isidora web interface
+|
+v
+FastAPI / Query Service
+|
++--> Local Embedding
++--> Qdrant Retrieval
++--> IR Ranking
++--> MCG A/B/C
++--> Generation Gateway / RPA
++--> MRM / Langfuse
+|
+v
+Governed Response
+|
++--> Text
++--> ElevenLabs Voice
+|
+v
+User
+The frontend is a presentation layer. The backend remains authoritative for retrieval, classification and response
+control.
+8. Avatar and Chat Interface
+Create a basic but visually credible web experience that a non technical person can use immediately and that looks
+appropriate for a museum/research demonstration.
+• Primary interaction view.
+• Isidora visual/avatar representation.
+• Question input.
+• Conversation/response area.
+• Loading state.
+
+--- PAGE 5 ---
+Veridical Mind | Sprint 2 MVP Requirements
+Page 5
+• Category indication.
+• Evidence/provenance context where appropriate.
+• Voice playback control.
+• Clear Category C state.
+• Graceful error handling.
+• Basic desktop responsive behavior.
+8.1 Design boundary
+The interface must be credible and polished enough for demonstration, but it is not required to become a production
+design system.
+9. Character and Grounding Rules
+The character layer must not weaken the evidence boundary. Isidora presentation sits on top of the governed Veridical
+Mind pipeline.
+• Do not convert unsupported claims into confident character responses.
+• Preserve evidence/provenance context where applicable.
+• Do not silently resolve conflicting evidence into certainty.
+• Keep Category C as a genuine abstention state.
+• Allow tone/presentation refinement without changing factual control logic.
+10. ElevenLabs Voice
+• Use ElevenLabs for synthesized Isidora responses.
+• Keep credentials server side.
+• Provide browser playback.
+• Handle provider failures without destroying the text response.
+• Do not block the complete interaction on TTS failure.
+• Do not introduce real time bidirectional voice unless separately approved.
+Response text
+|
+v
+ElevenLabs TTS
+|
+v
+Audio
+|
+v
+Browser playback
+11. Category C Visible Behavior
+Category C is a product feature, not a failure state. The interface must communicate that the verified historical record
+is insufficient rather than presenting an application error.
+• No LLM generation when suppression is required.
+• Clear visual Category C state.
+• Dignified human readable explanation.
+• No fabricated or speculative answer.
+• Consistent text and voice behavior.
+
+--- PAGE 6 ---
+Veridical Mind | Sprint 2 MVP Requirements
+Page 6
+• Optional source context when useful.
+• Final wording reviewed for museum/historical appropriateness.
+CATEGORY C
+"I don't have sufficient verified information in the
+historical record to answer this question."
+[Verified record / source context where appropriate]
+12. Basic Metrics Dashboard
+The dashboard is intended for demonstration, not enterprise analytics.
+• Total query volume.
+• Category A count.
+• Category B count.
+• Category C count.
+• A/B/C percentage distribution.
+• Latency.
+• Basic request timing information.
+VERIDICAL MIND
+Queries
+1,248
+Category Distribution
+A 62%
+B 21%
+C 17%
+Latency
+P50 XX ms
+P95 XX ms
+P99 XX ms
+13. Evidence and Provenance Presentation
+The research material requires traceability between claims and sources and distinguishes original sources,
+transformations and derived claims. The MVP should expose this principle without requiring a complete research
+management platform.
+• Indicate when a response is based on the verified corpus.
+• Show source references or identifiers where useful.
+• Do not present derived claims as though they were original documents.
+• Preserve source/version relationships in backend data.
+• Do not imply historical completeness where the corpus has known gaps.
+14. Backend Integration
+The frontend must call the backend and must not implement governance logic itself.
+Frontend
+|
+v
+FastAPI
+|
+v
+QueryService
+|
++--> Embedding Provider
+
+--- PAGE 7 ---
+Veridical Mind | Sprint 2 MVP Requirements
+Page 7
++--> Qdrant
++--> IR
++--> MCG A/B/C
++--> Generation Gateway / RPA
++--> MRM
++--> Langfuse
+|
+v
+Frontend response
+15. MRM and Observability
+Reuse the Sprint 1 MRM and Langfuse foundations.
+• Continue recording category.
+• Continue recording IR metrics.
+• Continue recording ICR where applicable.
+• Continue recording latency.
+• Continue recording whether the LLM was invoked.
+• Continue recording source identifiers through the existing trace mechanism.
+• Use Langfuse for developer observability where available.
+• Aggregate dashboard metrics from structured records.
+16. Testing Strategy
+16.1 Corpus and configuration
+• All 12 source records load.
+• Expected source identifiers exist.
+• ICD values are generated from approved configuration.
+• Approved thresholds load.
+• Qdrant contains the expected demo corpus.
+16.2 Application
+• Representative A query.
+• Representative B query.
+• Representative C query.
+• Category C does not invoke the LLM where suppression applies.
+• Voice playback works.
+• Voice failure preserves text response.
+• Dashboard counts match recorded interactions.
+• Frontend/backend integration works.
+16.3 Regression
+Sprint 1 tests remain passing after Sprint 2 changes unless an intentional approved behavior change is introduced and
+documented.
+17. Demonstration Acceptance Test
+
+--- PAGE 8 ---
+Veridical Mind | Sprint 2 MVP Requirements
+Page 8
+1. Open the Veridical Mind web application.
+2. Show the Isidora interface.
+3. Ask a representative supported historical question.
+4. Process through the governed backend.
+5. Receive a corpus grounded response.
+6. Show the response category.
+7. Play synthesized Isidora voice.
+8. Ask a question outside the verified record.
+9. Demonstrate intentional Category C abstention.
+10. Show that Category C is not a generic application error.
+11. Open the metrics dashboard.
+12. Show query volume, A/B/C distribution and latency.
+18. Deployment and Demo Environment
+Full production infrastructure is explicitly outside Sprint 2. A reliable demo deployment or reproducible local
+deployment is sufficient.
+• Frontend build/serve procedure.
+• Backend startup procedure.
+• Qdrant availability procedure.
+• Environment variable documentation.
+• ElevenLabs credential configuration.
+• Langfuse configuration if enabled.
+• Corpus initialization procedure.
+• Health checks.
+• Demo reset/reseed procedure if needed.
+19. Security and NDA Boundary
+• Do not commit provider credentials.
+• Keep secrets in environment configuration.
+• Do not expose private corpus files through the frontend unless approved.
+• Keep confidential project configuration out of public repositories.
+• Do not place private research files into client side bundles.
+• Preserve public/private repository separation.
+• Review deployment configuration before public exposure.
+20. Deliverables
+Category
+Deliverable
+Corpus
+12 approved Isidora source documents integrated into the real demo path.
+Governance
+Final ICD using approved A/C/K and threshold configuration.
+
+--- PAGE 9 ---
+Veridical Mind | Sprint 2 MVP Requirements
+Page 9
+Category
+Deliverable
+Backend
+Sprint 1 control path extended and integrated with the real corpus.
+Frontend
+Working Isidora avatar/chat web interface.
+Voice
+ElevenLabs synthesized voice integration.
+Safety UX
+Intentional Category C presentation.
+Metrics
+Query volume, A/B/C distribution and latency dashboard.
+Testing
+Corpus, integration, regression and end to end acceptance coverage.
+Deployment
+Demo deployment or reproducible demonstration setup.
+Documentation
+Setup, configuration, demo and handoff documentation.
+21. Engineering Effort Estimate
+Workstream
+Estimated hours
+Real corpus integration
+18
+Final ICD/configuration
+8
+Avatar/chat frontend
+30
+Character/response UX
+10
+ElevenLabs integration
+10
+Category C UX
+6
+Basic metrics dashboard
+12
+Backend/frontend integration
+15
+Testing/regression
+15
+Demo deployment
+8
+Documentation
+8
+Integration/debugging buffer
+15
+Planning estimate
+155
+Recommended range: 140 to 170 engineering hours.
+The 155 hour number is a planning estimate. The range allows for final configuration, corpus preparation, visual/avatar
+requirements, voice behavior and deployment details.
+22. Estimate Assumptions
+• Sprint 1 architecture remains reusable.
+• The 12 documents are available digitally in a workable form.
+• Final A/C/K and thresholds are approved without a major redesign.
+• The MVP uses one primary language.
+• Avatar is a basic web presentation, not a sophisticated real time 3D/human avatar.
+• ElevenLabs provides required voice capability.
+• Metrics remain lightweight.
+• No authentication or multi tenant architecture is introduced.
+
+--- PAGE 10 ---
+Veridical Mind | Sprint 2 MVP Requirements
+Page 10
+• No large scale production load requirement is imposed.
+• No major corpus expansion occurs during Sprint 2.
+23. Scope Expansion Triggers
+The following should trigger a new estimate or change request if introduced after scope lock:
+• Production cloud architecture.
+• High availability/horizontal scaling.
+• Authentication and roles.
+• Mobile apps.
+• Multi language.
+• Real time bidirectional voice.
+• Advanced 3D/photorealistic avatar behavior.
+• Automated archive acquisition.
+• Large scale corpus expansion.
+• Complex evidence/claim graph UI.
+• Enterprise analytics.
+• Payments/monetization.
+• Extensive compliance certification.
+• New model training/fine tuning.
+• Major architectural changes.
+24. MVP Versus Future Product
+Sprint 2 MVP
+Future production phase
+Demo ready
+Market ready
+Defined 12-document corpus
+Large continuously expanding corpus
+Basic web interface
+Full product UX system
+Basic synthesized voice
+Advanced real time voice/avatar
+Basic dashboard
+Enterprise analytics
+Limited demo deployment
+Production scale infrastructure
+No authentication
+Identity, roles and permissions
+Single language
+Multi language
+No payments
+Commercial/monetization layer
+Prototype boundary
+Production security/compliance
+25. Definition of Done
+Sprint 2 is complete when a non technical user can open the Veridical Mind MVP, interact with an Isidora Goyenechea
+avatar, ask questions against the real verified corpus, receive governed A/B/C responses, hear synthesized responses
+through ElevenLabs, see intentional Category C abstention behavior, and view basic system metrics through a
+dashboard.
+
+--- PAGE 11 ---
+Veridical Mind | Sprint 2 MVP Requirements
+Page 11
+The implementation must preserve the Sprint 1 evidence and control path. The avatar and conversational presentation
+must not become an unrestricted chatbot.
+26. Research and Corpus Constraints
+The supplied research dossier describes an intentionally incomplete research state, including missing complete
+transcriptions of certain primary materials, pending archival requests and unresolved historical discrepancies. Sprint 2
+must represent the current verified corpus faithfully rather than imply that the entire historical record has been
+exhaustively reconstructed.
+• Do not manufacture missing archival evidence.
+• Do not silently resolve conflicting historical evidence by majority vote.
+• Keep unsupported questions capable of reaching Category C.
+• Preserve provenance between source, transformation and derived claim.
+• Treat new institutional/archive material as future corpus updates unless already approved.
+27. Recommended Execution Sequence
+Phase
+Focus
+Hours
+1
+Sprint 2 setup, corpus preparation and configuration lock
+20–25
+2
+Real corpus + backend integration
+25–30
+3
+Avatar/chat interface
+35–45
+4
+Voice + Category C UX
+15–20
+5
+Metrics dashboard + integration
+15–20
+6
+Testing, deployment and documentation
+25–30
+Total
+Full MVP
+140–170
+28. Commercial Scope Boundary
+The engineering estimate covers the implementation work described in this document. Third party provider charges,
+cloud hosting, voice/API usage and infrastructure expenses should be treated separately unless the final commercial
+agreement explicitly includes them.
+This is a prototype/demo scope. If the project later moves toward a market ready production platform, that work should
+be a new phase with its own requirements, timeline and budget.
+29. Approval Checklist
+• Confirm the 12-document corpus.
+• Approve final A/C/K weights.
+• Approve θA/θB thresholds.
+• Confirm Isidora visual/avatar direction.
+• Confirm desired ElevenLabs voice.
+• Confirm primary demo questions.
+• Review the 140–170 hour estimate.
+• Confirm commercial budget.
+• Lock scope before implementation.
+
+--- PAGE 12 ---
+Veridical Mind | Sprint 2 MVP Requirements
+Page 12
+30. Final Sprint 2 Statement
+Sprint 2 is a demo-ready Veridical Mind MVP. It is not the final commercial product. Its purpose is to prove the
+complete product experience using the real Isidora Goyenechea corpus: governed retrieval, A/B/C decision behavior,
+character presentation, synthesized voice, visible abstention and basic operational metrics.
+Current planning estimate: 140–170 engineering hours, with approximately 155 hours as the working estimate.
+Revalidate if corpus, configuration, avatar/voice requirements or deployment expectations materially change.
+Appendix A. Proposed Demo Script
+Demo 1: Verified historical question
+• Open the application.
+• Ask a question supported by the approved corpus.
+• Show governed response.
+• Show source/evidence context where appropriate.
+• Play Isidora voice.
+Demo 2: Qualified/inferred question
+• Ask a question reaching Category B.
+• Show qualified response behavior.
+• Expose relevant metadata if included in the UI.
+Demo 3: Unsupported question
+• Ask a question outside the verified record.
+• Show Category C.
+• Show intentional abstention message.
+• Verify LLM suppression where required.
+Demo 4: Metrics
+• Open dashboard.
+• Show total queries.
+• Show A/B/C distribution.
+• Show latency.
+• Connect values to demo interactions.
+Appendix B. Final Engineering Checklist
+• Repository/Sprint 1 baseline verified.
+• 12-document corpus prepared.
+• Provenance/version metadata validated.
+• UDVs generated/updated.
+• Embeddings generated.
+• Qdrant demo collection validated.
+• Final ICD loaded.
+
+--- PAGE 13 ---
+Veridical Mind | Sprint 2 MVP Requirements
+Page 13
+• Final thresholds loaded.
+• Representative A query validated.
+• Representative B query validated.
+• Representative C query validated.
+• Category C suppression verified.
+• Frontend connected.
+• Isidora interface reviewed.
+• ElevenLabs integration verified.
+• TTS failure path verified.
+• Metrics collection verified.
+• Dashboard calculations verified.
+• Regression suite passes.
+• End to end demo passes.
+• Environment variables documented.
+• Secrets excluded from source control.
+• Demo deployment/reproduction verified.
+• Final documentation completed.
+• Acceptance review completed.
+Appendix C. Source Basis and Interpretation
+This planning document is based on the Sprint 2 scope supplied by the project owner and the Isidora Goyenechea
+research/corpus materials available in the project. Requirements explicitly supplied by the project owner are treated as
+scope. Explicit exclusions are treated as out of scope. Values that still require project approval are marked as inputs
+rather than invented.
+The document should serve as the Sprint 2 planning baseline. Material changes to the MVP objective, corpus size,
+configuration, avatar/voice requirements or deployment expectations should trigger an estimate review.

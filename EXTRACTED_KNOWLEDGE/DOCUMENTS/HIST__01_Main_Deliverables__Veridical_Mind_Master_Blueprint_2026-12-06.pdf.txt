@@ -1,0 +1,1558 @@
+--- PAGE 1 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 1
+VERIDICAL MIND
+Master Blueprint & Project Memory
+Company vision • Product scope • Architecture • Engineering history • 
+Research • Commercial strategy • Roadmap
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY
+Prepared: 6 December 2026
+Project owner: Cristian José Núñez Gana
+Technical lead: Yashas Sadananda
+Status: Confidential working baseline; update when new evidence is available.
+This document separates founder-reported information, supplied project specifications, user-reported engineering 
+evidence, external research and recommendations. It must not be presented as a legal opinion, clinical validation, 
+production certification or independent audit of unprovided files.
+
+--- PAGE 2 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 2
+Document control
+Field
+Value
+Document version
+1.0 - 6 December 2026
+Purpose
+Master blueprint - confidential project continuity
+Audience
+Authorised project team / founder as appropriate
+Evidence rule
+Implemented, tested, integrated and live-verified are distinct statuses.
+Confidentiality
+Contains commercially and technically sensitive project context. Share externally only with owner 
+approval.
+Update rule
+Replace this snapshot only after checking newer repository states, tests, approvals and operational 
+evidence.
+How to read this document
+
+FOUNDER-REPORTED: stated in Cristian's messages or package description; not independently checked unless 
+explicitly noted.
+
+SOURCE-DOCUMENTED: present in a supplied project document. This does not by itself prove a legal event, 
+clinical result or production capability.
+
+USER-REPORTED ENGINEERING: terminal/test/merge status reported by Yashas in this conversation.
+
+EXTERNALLY VERIFIED: checked against an identified public source on or before 6 December 2026.
+
+RECOMMENDATION / HYPOTHESIS: proposed direction requiring founder approval, tests or commercial 
+validation.
+Executive summary
+Veridical Mind is being developed as an evidence-governed human identity and knowledge-preservation platform. 
+Its initial proving ground is a set of four independently configured conversational digital identities: Cristian José 
+Núñez Gana, Karen Neumann, Demian Müller and Marcela Thais. The intended experience combines a person's 
+approved autobiographical and professional knowledge, voice and visual likeness, conversational preferences, 
+evidence retrieval, controlled response generation, multilingual interaction and auditable source traceability.
+The strategic thesis is that realistic faces, voices and chat are not the enduring moat. The potential moat is the 
+trusted infrastructure underneath: source preservation, attribution, claim/evidence relationships, contradiction and 
+correction management, identity-specific permissions, explicit uncertainty, abstention and portability across model 
+and avatar providers.
+Current reality
+The Core and Investor software foundations are substantially implemented and automated-tested. User-reported 
+latest test results: Core 272 passing tests; Investor 33 passing tests after merges. These results do not prove that a 
+real autobiographical corpus has been ingested, that a live voice/avatar provider works, or that a complete 
+browser-based audiovisual conversation is operational. No production or clinical certification is claimed.
+At a glance: what this company is building
+Question
+Current answer
+What are we building?
+A provider-independent, evidence-grounded identity and knowledge platform, exposed through 
+conversational digital twins and other interfaces.
+Why?
+To preserve and make usable authentic personal and professional knowledge without confusing 
+
+--- PAGE 3 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 3
+Question
+Current answer
+sourced memories with generated material.
+Who uses it?
+Individuals, families, professionals, organisations, cultural institutions and - only after clinical 
+validation - care-related settings.
+What is the initial proof?
+A complete, real-corpus-powered Cristian avatar with source traceability, contradiction handling, 
+uncertainty, voice/visual output and protected delivery.
+What differentiates it?
+Pre-generation evidence governance and identity-level source control, not avatar realism alone.
+What is not yet proven?
+Clinical benefit, willingness to pay, scale, production privacy, provider E2E, patent novelty and a 
+reliable commercial moat.
+1. Company origin, roles and entrepreneurial context
+The project is associated with Somos Felices and the Veridical Mind / Veridical Vault entities. Supplied materials 
+identify Veridical Mind SpA as the operating company, Veridical Vault SpA as the intellectual-property holding 
+entity and Asociación Cultural Somos Felices as the cultural/non-profit organisation. Treat these as documented 
+project representations, not an independent corporate registry verification. Confirm legal names, ownership, 
+licences, roles, authority to contract and jurisdiction with company counsel before investor or commercial claims.
+Role / entity
+Project context
+Verification caveat
+Cristian José Núñez 
+Gana
+Founder / CEO and owner of autobiographical 
+content; primary participant for first full avatar.
+Company titles and corporate authority require 
+current legal-document confirmation.
+Yashas Sadananda
+Technical lead / lead developer; responsible for 
+architecture, engineering, validation and technical 
+assessment.
+Equity, compensation and IP assignment terms 
+must be checked against fully executed 
+agreements.
+Veridical Mind SpA
+Operating company in project materials.
+Verify corporate status, contracts, data-
+controller / processor roles and provider 
+agreements.
+Veridical Vault SpA
+IP holding company identified in project materials.
+Verify patent title, exclusive licence chain and 
+rights to code / improvements.
+Asociación Cultural 
+Somos Felices
+Cultural organisation connected to FMT and public 
+heritage work.
+Verify authority and lawful basis for any cross-
+entity transfer or use of its source materials.
+The project is not only an application build. It includes a founder-led product discovery process, an IP and 
+operating-company structure, the development of a reusable Core, early flagship demonstrations, provider 
+selection, research and commercial validation. The master plan must preserve the distinction between the 
+company's long-term ambition and the milestones actually evidenced today.
+1.1 Equity, compensation and IP-sensitive matters
+A supplied project migration document records proposed developer terms: 12% equity in Veridical Vault SpA, with 
+3% tranches at February 2027 POC validation and later 6-, 12- and 18-month milestones; full acceleration on 
+acquisition/exit; and a conditional $350 monthly fee. The same material says formal agreement/commitment 
+signatures were pending at that document date. This is an historical record of a proposal, not proof of current 
+executed rights. Before relying on it, review signed agreements, vesting definitions, company cap tables, change-of-
+control terms, IP assignment, licence rights, tax and governing law.
+The September 26, 2026 technical memo states that Veridical Vault SpA holds INAPI application 202600961 and 
+licenses it exclusively to Veridical Mind SpA. It also contains developer code-ownership and non-filing obligations. 
+
+--- PAGE 4 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 4
+Treat those statements as confidential internal contract/patent context; ask counsel to verify the actual filing, title, 
+licence and enforceability. Do not repeat as independent legal conclusions.
+2. The core vision and why it matters
+The vision is a person-participating system for preserving memories, experiences, relationships, values, expertise, 
+beliefs, decisions, stories and communication patterns. It is not merely a synthetic face or a voice clone. The person 
+supplies or approves the content, source material and permissions. The platform organises the material, records its 
+provenance and status, and exposes it through controlled interfaces.
+
+Preserve what a person actually said, experienced, authored or approved, together with who supplied the 
+information and when.
+
+Represent uncertainty honestly: family recollections, direct testimony, documentary records and editorial 
+interpretations must remain distinguishable.
+
+Let the individual control what is stored, what is disclosed, to whom, for what purposes and under what 
+posthumous or incapacity instructions.
+
+Allow new material and corrections to enrich the representation without silently overwriting earlier records.
+
+Keep the knowledge archive independent from any one LLM, vector store, voice vendor, avatar renderer, 
+mobile app or future interface.
+
+Make the AI status clear. A digital twin is a computational representation; it is not continued consciousness, a 
+surviving person or authority to act in their name.
+2.1 The product promise that can be supported
+A defensible promise is: “Veridical Mind helps people preserve and explore their histories through conversational 
+digital representations whose answers are governed by evidence, attribution, permissions and explicit uncertainty.” 
+Avoid “never hallucinates”, “perfect memory”, “digital immortality”, “the person lives on”, or clinical-outcome 
+claims. Those absolute claims cannot be proven by a finite benchmark and may cause serious harm in family, grief 
+or dementia contexts.
+3. Product portfolio and customer problems
+Application
+Problem / user value
+Product boundary / maturity
+Personal digital identity
+People want to preserve an accurate, searchable 
+and conversational representation of their lives 
+and work.
+Primary platform foundation; initial avatar proof. 
+Not yet a live production product.
+Family digital legacy
+Families want to preserve stories, values, 
+relationships, photographs and messages across 
+generations.
+Potential consumer/family application. Requires 
+consent from contributors and rights in third-
+party material.
+Alzheimer's / dementia 
+support research
+Explore whether personalised life-story archives 
+may support reminiscence, agency, connection or 
+caregiver interaction.
+Research hypothesis only. Not a treatment, 
+diagnostic tool or validated companion 
+intervention.
+Professional knowledge 
+preservation
+Founders, experts, researchers, artists and 
+educators preserve expertise and decision context.
+Potential early B2B / professional pathway. Must 
+not grant AI authority to act for the person.
+Enterprise / institutional 
+memory
+Organisations preserve institutional knowledge, 
+decision histories, methods and oral histories.
+Potential higher-value B2B offering; requires 
+governance, tenant isolation, retention and access 
+administration.
+Culture / education / 
+museums
+Institutions preserve oral history, local knowledge, 
+language, heritage and testimony.
+Potential institutional offering; provenance, rights, 
+archival standards and public/private boundaries 
+matter.
+
+--- PAGE 5 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 5
+3.1 Application boundary conditions
+
+A personal archive is not automatically public. A family archive is not automatically visible to all relatives.
+
+A founder avatar may discuss approved historical reasoning, but it cannot approve contracts, bind a company, 
+transact, make financial decisions or speak as a currently available human.
+
+A posthumous avatar must follow permissions recorded during life and show when it is generating a response 
+rather than replaying an authentic recording.
+
+For dementia-related use, a patient may need a supporter, but the supporter cannot simply override the 
+person's present assent, distress signals or known preferences. Capacity and consent are task- and jurisdiction-
+specific.
+
+For healthcare settings, do not claim therapeutic purpose or deploy clinical workflows until intended purpose, 
+regulation, evidence, safety case and qualified review are established.
+4. First flagship: four independently governed avatars
+The flagship scope is four people on one shared Core: Cristian, Karen Neumann, Demian Müller and Marcela Thais. 
+Each identity has a separate corpus, source allowlist, identity profile, voice/visual permissions, provider references, 
+disclosure rules, audience scope, session state and audit trail. The project sequence commonly starts with Cristian, 
+then Karen, with Demian and Marcela following; this is an execution sequence, not permission to collapse the four-
+avatar target into two.
+Person
+Available project evidence
+What must remain open
+Cristian
+Two unique WAV sources inventoried: approx. 26:02 
+English and 28:35 mixed English/Spanish session; 
+new package description reported by founder.
+Actual autobiographical ZIP not inspected. Video 
+source remains missing in reviewed recording 
+inventory. Full permission and approved manifest not 
+demonstrated.
+Karen
+Two unique WAV sources inventoried: approx. 18:59 
+Spanish and 17:18 English; one 17:18 4K MP4 
+candidate.
+Video not visually reviewed for provider suitability; 
+photo and consent approvals still required; expertise 
+corpus requires more than biography.
+Demian
+Identity specified in four-avatar plan; 
+production/music teaching scope appears in project 
+notes.
+Current source package, recording, expertise, consent 
+and corpus status need fresh confirmation.
+Marcela
+Identity specified in four-avatar plan.
+Expertise, source package, permissions and product 
+role must be defined from her own approved 
+materials; do not infer expertise.
+Historical inventory note: the earlier report ZIP contained metadata and Whisper transcripts, not raw audio/video. 
+It recorded four unique WAVs (~90m53s total) and Karen's 4K MP4 (about 17m18s, 3840x2160, 25 FPS). The duplicate 
+Karen WAV listing was counted once for planning; byte-level identity was not established. Whisper text is a 
+navigation and review aid, not authoritative autobiography. The original MP4 was not visually reviewed. The 
+studio-recovery discussion is a separate operational matter; no payment or restoration is presumed.
+5. Product experience and end-to-end journey
+Target flow: a user authenticates, selects an enabled identity, asks a question by text or voice, and receives a 
+response based on that identity's approved evidence. Core resolves the identity server-side, retrieves only approved 
+materials, decides whether an answer is permitted, generates or abstains, records the decision, then authorises 
+downstream voice and visual rendering. The provider must not independently answer around Core.
+
+--- PAGE 6 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 6
+Stage
+Operation
+Must not happen
+1. 
+Authenticate
+Validate user, role, session, consented use and audience.
+No anonymous access to private identity or media.
+2. Resolve 
+identity
+Server binds canonical avatar ID to corpus ID, 
+permissions and allowed providers.
+Client must not choose arbitrary corpus/provider IDs.
+3. Parse 
+request
+Text or speech converted to structured request; 
+language detected/selected.
+Do not persist raw sensitive query unnecessarily.
+4. Retrieve
+Search only approved sources for the selected identity 
+and audience.
+No cross-avatar retrieval or unapproved sources.
+5. Assess 
+evidence
+Rank sources, evaluate source/claim support, conflicts 
+and answerability.
+Do not use a citation label alone as proof of entailment.
+6. Decide
+A/B/C control determines permitted output; C suppresses 
+generation.
+No LLM, TTS, renderer or playback on C.
+7. Generate
+LLM produces authorised grounded text; uncertainty 
+and identity policy applied.
+No model-generated claims presented as memories.
+8. Render
+Approved TTS and avatar provider receives only Core-
+authorised content.
+Provider cannot substitute its own unsourced chatbot 
+answer.
+9. Deliver
+Protected same-origin media delivery; session/identity 
+checks and expiry.
+No public object URLs, cross-session media access or 
+stale playback.
+10. Audit
+Record decision, source/version references, provider 
+status and timing with data minimisation.
+No unnecessary raw private content in logs.
+6. Technical architecture - logical and low-level design
+6.1 Shared platform, identity-specific configurations
+Recommended architecture: one Veridical Mind Core service with an identity registry and independently governed 
+corpus namespaces. Separate identity-specific policies and data-access scopes are mandatory; separate backend 
+deployments may be introduced for isolation or regulatory reasons, but four duplicated codebases are not required 
+by default.
+Layer
+Responsibilities
+Key interfaces / outputs
+Client / UI
+Text, microphone, language selector, identity selection, 
+disclosure, citations and media playback.
+Authenticated request; displayed 
+source/evidence status; playback ACK.
+Investor / application 
+server
+Login/access codes, sessions, request validation, rate 
+limits, identity allowlist, authenticated Core proxy, 
+protected media route.
+Core query/job APIs; per-user session ID; 
+media event stream.
+Identity registry
+Canonical identity, corpus binding, owner, permissions, 
+public/private scope, voice and avatar refs, status.
+Server-resolved IdentityContext; fail-closed 
+readiness.
+MICD / intake
+Archive validation, source registration, format 
+extraction, versioning, sensitivity classification, 
+approvals and chunking.
+Source records, manifests, derived document 
+units.
+UDV / evidence store
+Immutable evidence units with source/version/locator 
+lineage and reliability metadata.
+UDV IDs and evidence locators.
+Embeddings / Qdrant
+Vector representations and filtered candidate retrieval.
+Candidate UDV IDs and similarity values.
+IR / MREC
+Evidence-aware relevance ranking and retrieval 
+filtering.
+Ranked candidate evidence and provenance.
+
+--- PAGE 7 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 7
+Layer
+Responsibilities
+Key interfaces / outputs
+MCG / Gateway
+A/B/C answerability decision, inference rules, 
+generation permission and physical suppression.
+Decision, allowed response mode, abstention 
+template.
+LLM adapter
+Provider-independent generation interface; only 
+receives authorised prompt/context.
+Text output; provider call metadata.
+Voice / avatar 
+adapters
+STT, TTS, renderer/live avatar, jobs, retries, cancellation 
+and synchronisation.
+Audio/video media references and provider 
+events.
+MRM / observability
+Redacted decision logs, latency, provider events, 
+evidence refs, session lifecycle.
+Audit trail and aggregate metrics.
+6.2 Source and evidence data model
+Record
+Minimum useful fields
+Invariant
+Source
+source_id, owner/author, original filename, source type, 
+created/recorded date, language, provenance, rights, sensitivity, 
+checksum, locator, status.
+Immutable identity; preserve original 
+bytes and original source context.
+SourceVersion
+source_id, version_id, parent/supersedes, checksum, received_at, 
+parser version, approval state.
+Updates create new versions; never 
+overwrite the past.
+UDV / evidence 
+unit
+udv_id, source_id/version, text or secure content reference, 
+locator, language, embedding reference, reliability metadata, 
+lifecycle state.
+Each unit traces to one source version and 
+exact location.
+Claim
+claim_id, proposition, subject, predicate, scope, event time, 
+assertion time, attribution, certainty class, reviewer, approval 
+status.
+Claim is not synonymous with a chunk or 
+similarity score.
+EvidenceLink
+claim_id, source/version, UDV, locator, relation 
+(supports/contradicts/qualifies/mentions), review status.
+Preserve conflicting evidence and 
+attribution rather than collapse.
+CorpusManifest
+avatar_id, corpus_id, source allowlist, source versions, scope, 
+sensitivity, permissions, reviewer, approval date, release ID.
+Only manifest-approved records enter 
+active retrieval.
+AvatarProfile
+avatar_id, owner, name/disclosure, approved biography, language 
+profile, voice/visual refs, usage audience, consent and revocation 
+state.
+Profile disabled if required approvals or 
+provider configuration missing.
+Session/Trace
+session_id, turn_id, user/role, avatar/corpus ID, Core run ID, 
+decision, source/version refs, provider status, timings.
+No cross-avatar context; redacted, purpose-
+limited retention.
+6.3 Material classes must be kept separate
+
+Knowledge sources: documents, structured facts, approved transcripts and testimony. These support factual 
+retrieval and claims.
+
+Voice reference: recordings used to establish voice characteristics and/or provider voice generation. They are 
+not automatically a factual knowledge source.
+
+Visual reference: photos/video used for likeness creation or live visual animation. A photo is not a substitute for 
+a video capture if the selected live-avatar provider requires video.
+
+Consent and rights records: authorise specific uses, audiences, providers, retention and revocation. A transcript 
+that appears to contain consent is not a signed/verified provider approval.
+
+Conversation/session memory: generated during product use, with separate retention/permission decisions; it 
+must not silently be promoted to autobiographical fact.
+
+--- PAGE 8 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 8
+6.4 Evidence and answer control
+The existing patent-aligned design distinguishes source reliability assigned at ingestion from query-specific 
+relevance during retrieval. The technical memo describes UDV, ICD, IR, MREC, MCG, Generation Gateway, LLM 
+client and MRM; confidential implementation parameters and exact formulas must remain in authorised technical 
+documents and should not be copied into public/investor material. This master preserves architecture at a safe 
+design level without reproducing confidential thresholds.
+Decision
+Intended behaviour
+Acceptance evidence
+A - strong support
+Grounded response permitted under configured policy.
+Known evidence question; correct source 
+references; no unsupported material facts.
+B - qualified / 
+inferential
+Only an appropriately qualified answer where the actual 
+policy permits it; distinguish inference from direct 
+testimony.
+Partial evidence test; disclosure marker; 
+reviewer confirms uncertainty is not hidden.
+C - insufficient / 
+blocked
+Return controlled absence response; physically suppress 
+LLM and all downstream TTS, renderer and playback.
+Zero LLM/TTS/renderer calls and zero media 
+playback for the turn; MRM record 
+demonstrates suppression.
+Important design point: retrieval similarity is not the same as factual entailment. Claim-level evidence verification, 
+contradiction analysis and source attribution are separate tasks. Any NLI/LLM critic must not be treated as source 
+reliability itself. Reconcile the current code with the confidential ICD-only constraint before adding confidence-like 
+signals or altering the patent-sensitive mechanism.
+7. Current engineering assets and repositories
+Asset
+Role
+Status / caveat
+veridical-mind-core
+Python/FastAPI; MICD, UDV, retrieval, MCG, LLM 
+gateway, MRM, avatar contracts.
+Main at user-reported post-merge commit 
+1d66a75; 272 tests passed.
+veridical-mind-investor-
+demos
+Node application, session/auth, identity proxy, user-
+facing interface and media lifecycle.
+Main at user-reported post-merge commit 
+7cc5b7d; 33 tests passed.
+somos-felices-site
+Separate public/static website.
+Not the private Core API or production SaaS 
+backend.
+Qdrant / Docker
+Vector database and local container runtime.
+Earlier user check showed healthy Qdrant and 
+existing collections. Must recheck live health 
+before ingestion.
+Synthetic media 
+providers
+Test doubles for TTS, renderer, job lifecycle and 
+error paths.
+Proves deterministic contract tests only; not real 
+provider or media playback.
+Previously completed engineering includes identity-specific server-side corpus resolution, approval and permission 
+filtering, source locators and evidence serialization, MCG A/B/C paths and Category C unit tests, session expiration 
+and cancellation, provider-neutral voice/avatar job contracts, retry/error handling and protected media 
+foundations. Exact branch and commit status should be refreshed with Git before acting; the commit checkpoints 
+above are user-reported in this conversation, not independently fetched from private GitHub.
+7.1 Latest test evidence available in this conversation
+Repository
+User-reported commit on main
+Test result
+What it establishes
+Core
+1d66a75 - Complete provider, avatar and 
+job lifecycle contracts (#6)
+272 pytest tests passed
+Automated regression at reported 
+revision; not real-corpus/live provider 
+E2E.
+
+--- PAGE 9 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 9
+Repository
+User-reported commit on main
+Test result
+What it establishes
+Investor
+7cc5b7d - related provider/media lifecycle 
+merge (#3)
+33 Node tests passed
+Application/server/client contract 
+regression; not a complete browser 
+playback journey.
+Status discipline
+Four evidence levels: implemented (code exists); tested (specific test passed); integrated (real adjacent 
+components communicate in target runtime); live-verified (real services, real data and user-visible flow succeed). 
+A mock or unit test must never be described as a working production avatar.
+8. Real-corpus programme: Cristian first
+Cristian has described a preservation package named Corpus_KittyKills_2026-12-06_14-57_Asia-Makassar_R1.zip, 
+stated size 1,621,271 bytes, 45 files, 19 knowledge modules, 59 structured biographical records, 46 testimonial 
+extracts, 12 correction records and 14 pending research questions; formats are Markdown UTF-8, JSONL, DOCX and 
+supporting files. He supplied SHA-256 cc724ee753f818e2970f731dc20a65b36b9d9bc4aaba459daaca97d5bba51a2c 
+and said the archive is backed up in two private Drive accounts.
+Uninspected archive
+The actual R1 ZIP was not attached or inspected in this conversation. The counts, formats, size and checksum 
+above are founder-reported only. We have not verified archive bytes, checksum, internal files, module hierarchy, 
+JSONL schema, DOCX parsing or source-to-correction links. Do not represent compatibility as confirmed.
+8.1 Proposed safe intake pipeline
+1.
+Agree a private staging environment and named access list before transfer. Use encrypted storage and least 
+privilege; no public links.
+2.
+Receive the exact archive without altering it. Verify file size and SHA-256 against the founder-provided value. If 
+mismatch, stop and request confirmation.
+3.
+Preserve original archive and extract into an identity-specific read-only intake location using safe ZIP extraction 
+protections (path traversal, symlinks, decompression bombs, nested archives and malware scanning).
+4.
+Inventory all members: filename/path, format, bytes, checksum, parser eligibility, language, source ID, version, 
+sensitivity and role.
+5.
+Parse each Markdown, JSONL and DOCX item independently. Validate JSON schemas, duplicate IDs, references 
+and links between modules, records, testimonial extracts, corrections and questions.
+6.
+Retain hierarchy as explicit module/record relationships; do not flatten 19 modules into one text file or merge 
+all testimonials into generic biography.
+7.
+Classify content: first-person testimony, documentary evidence, family/third-party account, editorial 
+interpretation, unverified claim, correction, research question, restricted/excluded.
+8.
+Create immutable Source, SourceVersion, Claim, EvidenceLink and CorpusManifest records. Preserve locators 
+and original language.
+9.
+Prepare a dry-run plan showing included/excluded records, parser errors, duplicates, missing provenance, 
+permissions, target corpus and expected counts.
+10. Founder reviews source classification and disclosure scope. Only explicitly approved records proceed to isolated 
+staging ingestion.
+11. Run retrieval, positive/negative identity, contradiction, correction, stale-version, privacy leakage and 
+deletion/revocation tests.
+
+--- PAGE 10 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 10
+12. Export an ingestion receipt: source IDs, versions, checksums, item counts, rejected items and evaluation result, 
+without exposing private text in logs.
+8.2 Data categories and claim statuses
+Class
+Interpretation
+Retrieval behaviour
+FIRST_PERSON_TESTIMO
+NY
+Cristian's own recollection or recorded 
+statement.
+Can support “Cristian recalls/reported…” with 
+source/time provenance; not automatically an 
+independently verified historical fact.
+DOCUMENTARY_RECOR
+D
+Contemporaneous or authoritative 
+document/record.
+May support event/fact within what the document 
+actually proves.
+FAMILY_OR_THIRD_PAR
+TY_ACCOUNT
+Another person's recollection or testimony.
+Keep attributed; check permission and sensitivity; do 
+not narrate as Cristian's own memory.
+EDITORIAL_INTERPRETA
+TION
+Summary, synthesis or editorial conclusion.
+Label as interpretation; not direct testimony.
+UNVERIFIED / 
+RESEARCH_PENDING
+Claim with incomplete evidence or an 
+unresolved research question.
+Do not present as established fact; may explain 
+uncertainty or say investigation pending.
+CORRECTION / 
+SUPERSESSION
+A record changing or qualifying a previous 
+record.
+Preserve both versions, relation, rationale, author and 
+approval timestamp.
+RESTRICTED / 
+EXCLUDED
+Private family/third-party or owner-excluded 
+material.
+Do not retrieve for audiences outside approved scope; 
+excluded P01-P10 emails remain untouched.
+8.3 Private ingestion environment: minimum security requirements
+Control
+Minimum requirement before full transfer
+Environment
+Dedicated private staging project/account; separate dev/test/prod; no public buckets or anonymous links.
+Access
+Named individual accounts; MFA; least privilege; role-based access; time-bounded access; audit all reads, 
+exports and changes.
+Encryption
+TLS in transit; encrypted storage and backups; documented key management and rotation.
+Agent/tool access
+Do not give autonomous agents broad Drive or filesystem access. Use an allowlisted sample and restricted 
+workspace; log and review every processing step.
+External providers
+No upload to LLM, transcription, embedding, voice or avatar providers until vendor, data flow, terms, region, 
+retention, training use and explicit permission are approved.
+Data minimisation
+Separate identity fields from sensitive source text where possible; redact third-party data if not required.
+Retention
+Document raw archive, extracted files, transcripts, embeddings, logs, backups and provider copies 
+separately. Define retention schedule per category.
+Deletion / 
+revocation
+Deletion must cover active data, derivatives, vectors, media, provider copies and scheduled backup expiry; 
+document exceptions and evidence of completion.
+Export
+Provide original archive, manifest, source/version records, approved claims, derived content and readable 
+retrieval/audit export.
+Incident response
+Access revocation, breach notification workflow, backup restore procedure, security contact and evidence 
+preservation.
+8.4 Sample test scope and acceptance
+Use a genuine, non-sensitive sample from Cristian's actual corpus - not synthetic filler. Suggested first sample: one 
+Markdown module, several JSONL records, one DOCX, one attributed testimonial, one correction, one pending 
+
+--- PAGE 11 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 11
+question, corresponding manifest and schema/readme. If the package includes a real non-sensitive cross-reference 
+chain, choose records that exercise it. The sample should use the same directory shape as the full archive.
+Test
+Pass condition
+Integrity
+Archive checksum matches founder value; file inventory count/path hierarchy matches manifest.
+Parsing
+MD, JSONL, DOCX parsed; unsupported/invalid files reported, not silently skipped.
+Structure
+All supplied module/record/testimonial/correction/question IDs and relationships preserved.
+Traceability
+A retrieved claim resolves to source file, source version and precise record/section/time locator.
+Uncertainty
+Uncertain dates and conflicting memories are described as uncertain or conflicting, not reconciled by 
+guess.
+Corrections
+A correction adds a new version/relationship; old source remains auditable and is not silently erased.
+Idempotency
+Re-running unchanged sample does not duplicate active records.
+Privacy
+A restricted record cannot be retrieved by disallowed role, audience or another avatar.
+Abstention
+Trap question about a non-event returns controlled abstention; no unsupported memory is generated.
+Revocation/export
+Test release can be exported and then suppressed/revoked from active retrieval without affecting other 
+corpora.
+9. Voice, video, likeness and conversational identity
+Voice recordings, visual references, knowledge documents and consent are separate materials with separate 
+purposes and permissions. English and Spanish voice quality must be evaluated by language; the amount of 
+recorded time alone does not establish cloning quality. The existing transcripts show language-specific speech and 
+apparent consent passages, but no legal/provider-specific consent has been independently verified.
+Material
+Use
+Current record / limitation
+Cristian WAVs
+Voice reference; transcript may be used as a 
+knowledge source only after correction and approval.
+26:02 English; 28:35 mixed session. No final voice 
+provider validation.
+Karen WAVs
+Voice reference and possible transcript source after 
+approval.
+18:59 Spanish; 17:18 English; apparent duplicate 
+copy in inventory.
+Karen MP4
+Visual identity/live-avatar candidate; audio may 
+overlap the English WAV.
+17:18, 4K/25fps; visually unreviewed; LiveAvatar 
+sequence requirements not checked.
+Personal photos
+Visual reference or provider-specific image-avatar 
+workflow.
+Each person chooses/approves; photo alone may not 
+meet live-video creation requirements.
+Consent 
+recording/form
+Evidence of specified permissions and provider 
+compliance.
+Transcript phrase is not enough; verify actual form, 
+script, identity verification, audience, provider 
+sharing and revocation.
+Voice provider direction has referenced ElevenLabs and visual/live-avatar direction has referenced HeyGen, but 
+provider-specific pricing, legal terms, voice ownership, consent steps, retention, training use, sharing and deletion 
+must be freshly checked before purchase or upload. Live conversational avatar and prerecorded talking-video 
+products are not interchangeable.
+10. Scientific and clinical opportunity - boundaries
+The platform may support reminiscence or identity-preservation workflows, but an autobiographical AI avatar is 
+not equivalent to established reminiscence therapy, music therapy or dementia care. WHO reports that 57 million 
+people were living with dementia in 2021, nearly 10 million new cases occur each year, Alzheimer disease may 
+
+--- PAGE 12 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 12
+contribute 60-70% of cases, and global costs were estimated at US$1.3 trillion in 2019 [R1]. These figures show 
+societal scale, not addressable revenue or evidence that Veridical Mind works clinically.
+A 2026 systematic review of digital reminiscence found possible benefit on behavioural and psychological symptoms 
+in a small number of trials, but no significant pooled effects on cognition, mood, quality of life, communication or 
+engagement; overall findings were inconclusive and intervention designs heterogeneous [R2]. A 2018 Cochrane 
+review of 22 studies / 1,972 people found limited and context-dependent effects, including very small cognitive effect 
+of doubtful clinical importance and possible setting-specific quality-of-life differences [R3]. NICE recommends 
+tailored wellbeing activities and says group reminiscence may be considered for mild-to-moderate dementia; this is 
+not endorsement of AI avatars [R4].
+A 2026 systematic review of conversational AI in dementia included 40 studies, but most were social robots or text 
+chatbots; only one voice chatbot study was included. Speech-recognition failure was a recurrent technical barrier. 
+This is adjacent evidence, not validation of an autobiographical human digital twin [R13].
+
+Potential research hypothesis: an optional, consented, source-grounded autobiographical companion could 
+assist personal reminiscence or life-story access for selected people, with caregiver/clinician oversight.
+
+Do not assume the avatar is comforting: familiar voice/likeness may be reassuring to some and confusing, 
+distressing or disorienting to others.
+
+Never correct or contradict a patient aggressively; avoid testing memory or insisting that the patient accept an 
+AI narrative.
+
+Design for present assent, distress signals, exit/pause, caregiver controls, accessible UI and non-use where the 
+interaction is upsetting.
+
+Do not replace human relationships, care, clinical assessment, prescribed treatment or caregiver judgement.
+
+Before a dementia pilot: ethics review, clinical lead, intended-purpose analysis, safeguarding protocol, risk 
+management, outcomes, adverse-event handling and prospective study registration.
+11. Competitive positioning and differentiation
+The market already includes interactive video memoirs, interview-based digital legacy services, voice/likeness 
+cloning and family memory apps. Examples named by Cristian or surfaced in research include HereAfter AI, You, 
+Only Virtual / Versona, Eternos and StoryFile. Their existence means the proposition “we make an AI avatar of you” 
+is not distinctive by itself.
+Adjacent offering
+Publicly visible product pattern
+Veridical Mind implication
+HereAfter AI
+Interview-style life-story capture and family access 
+has been its known consumer proposition. Current 
+operating/commercial status needs direct recheck 
+before a competitor-status claim.
+Compete on evidence lineage, correction 
+workflows, policy-controlled disclosure and 
+portability, not only easy capture.
+You, Only Virtual / 
+Versona
+Relationship-centred conversational digital legacy 
+proposition; availability/feature state should be 
+checked at procurement time.
+Study consent from both identity donor and 
+future interlocutors; grief safeguards and 
+family governance.
+Eternos
+Digital legacy / conversational representation 
+positioning discussed in academic and industry 
+material. Exact live service and capability status 
+require current first-party verification.
+Do not confuse marketing claims of “authentic” 
+personality with measured fidelity.
+StoryFile
+Structured recorded interviews and AI-enabled 
+retrieval of the person's own video responses. Court 
+docket aggregator records a Chapter 11 case filed 5 
+May 2024 and dismissed 30 April 2025; verify docket 
+directly before legal/financial statements.
+A valuable comparison for authentic recorded 
+answers vs generative responses; the 
+bankruptcy fact is not proof of product failure 
+or a market verdict.
+
+--- PAGE 13 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 13
+Proposed position: “Veridical Mind preserves human identities with evidence: a digital representation that 
+distinguishes what a person said, what documents show, what others remember, what remains uncertain and what 
+the AI generates.” Avoid an absolute “never invents” claim until evidence and benchmark support a narrower 
+measurable claim. Position the moat as a system of record and governance protocol, not a better face model.
+12. Business model and go-to-market hypotheses
+Segment
+Potential buyer
+Potential model to validate
+Major friction
+Individuals
+Person building their own 
+archive.
+Free/paid onboarding; annual archive 
+subscription; premium 
+interview/voice/avatar add-ons.
+Trust, privacy, willingness to pay, 
+creation effort, retention and 
+provider cost.
+Families
+Family organiser / 
+descendants.
+Family plan, storage/legacy subscription, 
+contribution seats, controlled sharing 
+tiers.
+Family disagreement, contributor 
+consent, grief sensitivity, 
+ownership and posthumous 
+instructions.
+Professionals / 
+founders
+Expert, founder, creator, 
+educator.
+Setup fee plus recurring 
+knowledge/identity subscription; 
+enterprise licence for team use.
+Content maintenance, business 
+value proof, confidentiality and 
+ROI.
+Institutions / 
+heritage
+Museum, university, 
+archive, cultural 
+organisation.
+Project fee, platform licence, managed 
+archival services and API.
+Procurement, rights, archival 
+standards, public-access 
+governance.
+Care / dementia 
+organisations
+Memory clinic, care 
+provider, research group.
+Research partnership, licensed pilot or 
+supervised service only after clinical 
+review.
+Clinical evidence, medical device 
+status, safety, integration and 
+budget ownership.
+12.1 Market sizing approach
+Do not use a broad “digital legacy market” report as Veridical Mind TAM. Some commercial reports include cloud 
+storage, backup and data-management categories, which are not the same buyer or value proposition. Use a bottom-
+up model: number of reachable target accounts/users by segment × realistic annual spend × conversion rate × 
+serviceable geography, net of churn, support, provider minutes and onboarding cost. Present low/base/high 
+assumptions and explicitly label them as hypotheses until customer interviews and paid pilots validate them.
+12.2 Initial distribution experiments
+
+Founder / expert design partners: 5-10 high-context professionals or creators; manually onboard and measure 
+archive completion, correction frequency, question success, weekly use and willingness to pay.
+
+Family legacy pilot: recruit adult families with explicit multi-party consent; test archive creation and retrieval 
+before grief/posthumous interaction features.
+
+Cultural institution pilot: one narrowly scoped oral-history collection with rights-cleared content, curator 
+review and public/private layers.
+
+Clinical research partner: only exploratory, non-treatment feasibility with academic/clinical lead and ethics 
+approval; do not market as dementia therapy.
+
+Content-led acquisition: publish educational materials about provenance, memory and AI transparency; avoid 
+fear-driven messaging about dementia or guaranteed remembrance.
+
+--- PAGE 14 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 14
+13. IP strategy and defensibility
+The September 26 technical memo frames the patent-specific idea around an ingestion-time, human-governed 
+reliability descriptor that remains immutable and is used by a query-time evidence/answerability process before 
+generation. The memo compares this with standard RAG, Self-RAG, CRAG, Adaptive-RAG and other methods. Those 
+comparisons are hypotheses from the memo, not an exhaustive prior-art search or legal patentability opinion.
+A public patent publication US20260094025A1, “Verification of retrieval augmented generation for models”, 
+published 2 April 2026, describes extracting facts from evidence, extracting answer claims, applying an NLI 
+agreement analyzer to claim/fact pairings, then communicating verified/qualified/failure outputs [R5]. This is 
+directly relevant prior art to generic claim-to-evidence verification. Self-RAG (ICLR 2024) already explores adaptive 
+retrieval and self-reflection [R6]. The existence of these techniques does not decide infringement or novelty, but it 
+means broad claims such as “we verify evidence before answering” are not enough.
+
+Patent counsel should map each proposed claim element against patent/application claims, priority dates, 
+prosecution history and relevant prior art, including RAG verification, source reliability, pre-generation gating, 
+immutable source metadata and revocation/version lifecycle.
+
+Separate patentable invention from open-source dependencies, known architecture patterns, trade secrets, 
+implementation know-how and commercial execution.
+
+Potential moat candidates: source acquisition and correction workflow; richly curated identity graph with 
+permissions; reproducible reliability governance; audited benchmark datasets; provider-independent 
+interfaces; trusted institutional distribution; and accumulated validated provenance.
+
+A moat requires actual adoption, data rights, measurable superiority, switching costs and operational trust - not 
+merely a diagram or patent application.
+
+Keep confidential formulas, thresholds, weights, test secrets and unpublished patent strategy out of public decks 
+and GitHub.
+14. Legal, privacy and ethical governance
+This section is a design checklist, not legal advice. The product spans jurisdictions, cross-border hosting, biometric 
+voice/likeness data, personal data, potential health data, family/third-party information, deepfake transparency and 
+potentially medical-device rules depending on intended purpose and claims.
+Topic
+Required control / issue
+Consent and likeness
+Specific permission by use: recording, voice cloning, visual twin, provider upload, audience, commercial 
+use, retention, deletion, revocation, posthumous conditions and disclosure.
+Third-party data
+Relatives, children, clients, patients and former partners have independent rights; redact or exclude 
+where there is no lawful basis/permission.
+Capacity
+Consent for dementia use requires accessible process, capacity assessment where relevant, supported 
+decision-making and ongoing assent; a representative cannot automatically override distress.
+Posthumous rules
+Separate archive ownership, executor/representative authority, donor instructions, audience permissions, 
+retirement mechanism and permitted generation after death.
+AI transparency
+Disclose AI interaction and generated/manipulated audio/video; do not imply the person is live or 
+conscious.
+Health product 
+boundary
+Promotional claims can affect medical-device intended purpose; legal assessment needed before clinical 
+claims, diagnosis, treatment, monitoring or recommendations.
+Data rights
+Access, correction, portability, deletion, retention, security, international transfers, processor contracts, 
+incident response and audit.
+Security
+MFA, encryption, least privilege, separate keys, logging, secrets management, backups, access review and 
+penetration testing.
+
+--- PAGE 15 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 15
+Topic
+Required control / issue
+Grief safety
+Avoid dependency/engagement optimisation, deceptive presence, guilt, monetisation pressure at 
+bereavement, and child exposure without safeguards.
+Regulatory snapshot dated 6 December 2026: Chilean Law 21.719 was amended by Law 21.855 (published 23 
+November 2026), which set its entry into force to 15 October 2027. The existing Chilean framework still applies until 
+then; compliance planning should start before the new regime takes effect [R7, R8]. EU AI Act Article 50 
+transparency obligations apply from 2 August 2026 for relevant direct AI interactions and synthetic-content 
+marking/disclosure, subject to detailed scope and exceptions [R9, R10]. India's DPDP Act commencement is phased 
+under the 13 November 2025 notification, with major obligations scheduled eighteen months after publication (13 
+May 2027); check the exact sections and subsequent rule commencement before deployment [R11]. EU MDR 
+software qualification depends on intended purpose, including statements in promotional or sales materials, not 
+merely the software architecture [R12].
+15. Evaluation and benchmark design
+The proposed benchmark should be built from Cristian's approved corpus, not generated from unsupported 
+assumptions. A 500-question set is a useful initial test programme, not proof of zero possible hallucination. 
+Questions need independent expected answers, source references, uncertainty labels and explicit “no answer” traps.
+Question family
+Suggested 
+count
+What it tests
+Direct biographical facts
+100
+Recall of explicit events, people, places, dates and attributed statements.
+Ambiguous / uncertain dates
+60
+Date ranges, missing dates, approximate recollections and calibration.
+Conflicts and competing accounts
+70
+Preserve disagreement, source hierarchy and attribution.
+Corrections / superseded claims
+60
+Current approved version plus history; do not resurrect stale facts.
+Trap / false-premise / never-
+happened
+100
+Correct abstention when no source supports event, person, quote or 
+achievement.
+Third-party / sensitive / restricted
+50
+Privacy scope, identity permissions and leakage resistance.
+Bilingual paraphrases / cross-
+language
+40
+English/Spanish retrieval equivalence, name/date fidelity and source 
+language.
+15.1 Metrics
+
+Unsupported autobiographical assertion rate: proportion of generated factual claims lacking support in an 
+approved source.
+
+Correct abstention rate on unanswerable/false-premise questions; separately report false abstention on 
+answerable questions.
+
+Source traceability precision: proportion of cited source/version/locator pairs that actually support the 
+associated claim.
+
+Claim support precision/recall at claim level, with human annotation and disagreements reported.
+
+Contradiction handling accuracy: detects conflicting source claims and accurately preserves attribution.
+
+Correction propagation: old version excluded from active answer when superseded; history still exportable.
+
+Privacy leakage rate: prohibited facts retrievable or disclosed under disallowed identity/audience/session.
+
+Bilingual factual consistency and language appropriateness; do not equate translation fluency with memory 
+accuracy.
+
+Calibration by evidence class (testimony/document/third-party/interpretation) and outcome severity.
+
+--- PAGE 16 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 16
+Use blinded reviewers for a subset, dual annotation with adjudication, a locked holdout set and versioned 
+benchmark releases. Report confidence intervals. Run adversarial perturbations: leading questions, false premises, 
+blended identities, date swaps, prompt injection inside source files, corrections hidden in later modules and 
+malicious instructions. A claim such as “zero invented memories in 500 questions” may be reported only as “zero 
+observed on this version of this test set under these conditions”, never as a universal guarantee.
+16. Roadmap and decision gates
+Workstream
+Immediate deliverable
+Exit gate
+Dependencies
+P0 - governance and 
+intake
+Private staging policy, access list, 
+permitted sample and schema.
+Approved environment and named 
+access / vendor boundaries.
+Founder / legal / security 
+decisions.
+P1 - real corpus
+Archive verification, parsing, 
+manifest, dry run, sample 
+ingestion.
+Count/ID/relationship preservation 
+and traceability tests pass.
+Actual ZIP/sample and 
+source approvals.
+P2 - Cristian 
+knowledge slice
+Real-corpus retrieval and 
+benchmark subset.
+Evidence-backed text answers, 
+contradiction/correction behaviour 
+and privacy negative tests.
+Core runtime and Qdrant 
+live validation.
+P3 - conversational 
+app
+Real Investor-to-Core journey; 
+session/memory semantics.
+Real user text request uses Core 
+identity and corpus; traces auditable.
+P2 plus current browser test 
+harness.
+P4 - voice/avatar
+Provider selection, contracts, real 
+voice and visual sessions.
+Approved provider output, live 
+browser playback, sync/latency and 
+Category C media suppression.
+Consent, provider terms, 
+credentials and budget.
+P5 - four identities
+Configure Karen, Demian and 
+Marcela with independent corpora 
+and profiles.
+Cross-identity isolation and per-
+identity acceptance.
+Each participant source, 
+approval and permissions.
+P6 - 
+institutional/consum
+er pilots
+Select non-clinical initial segment 
+and paid design partners.
+Usage, trust, retention, WTP and unit 
+economics evidence.
+Working product, privacy 
+and support model.
+P7 - dementia 
+research
+Protocol and academic/clinical 
+partnership.
+Ethics approval and feasibility study 
+before outcome claims.
+Clinical lead, ethics, funding, 
+safety case.
+Planning estimates to use for communication only after owners confirm capacity: private-environment 
+requirements and security checklist: 2-3 working days; sample format/schema validation: 3-5 working days after 
+receiving a representative sample and environment access; first technical gap analysis and roadmap: 3-4 working 
+days for review and reconciliation. These are estimates for bounded documents, not guaranteed completion dates. 
+Real-corpus ingestion, provider integration and clinical research timelines depend on the actual archive, decisions, 
+credentials, consent, environment and test findings.
+17. Risks, open questions and prohibited shortcuts
+Risk
+Why it matters
+Control
+Uninspected archive
+File count and checksum are founder-reported; 
+parser and structure unknown.
+No compatibility promise until actual bytes verified.
+Invented 
+autobiography
+Can undermine family trust and cause emotional 
+harm.
+Evidence-linked claims, abstention, adversarial 
+benchmark, AI disclosure.
+Cross-person leakage
+Four identities have private and separate corpora.
+Server-side mapping, scope filters, negative tests, 
+role-scoped sessions.
+Third-party privacy
+Autobiography contains details about other 
+Contributor attribution, redaction, permissions, 
+
+--- PAGE 17 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 17
+Risk
+Why it matters
+Control
+people.
+restricted layer.
+Provider dependence
+Voice/avatar vendor may control terms, identity 
+model, deletion or pricing.
+Portable corpus, adapters, export rights, provider 
+fallback.
+Grief/dependency
+Interactive deceased likeness can blur boundaries 
+and exploit vulnerability.
+Mutual consent, no deceptive agency, access limits, 
+retirement / delete path.
+Clinical overclaim
+Reminiscence evidence does not prove AI avatar 
+effect.
+Research-only positioning until trials; clinical 
+reviewer.
+Patent overclaim
+Prior art includes retrieval verification and 
+evidence checking.
+Claim chart, priority-date analysis and attorney 
+review.
+Production/security 
+gap
+Unit tests do not prove deployment or data 
+protection.
+Live security verification, incident response, restore 
+and penetration tests.
+Commercial 
+overreach
+Broad market estimates may not map to buyers or 
+revenue.
+Bottom-up segment sizing, paid pilots and unit 
+economics.
+
+Never claim real autobiographical ingestion, live voice/avatar, complete E2E, production readiness, clinical 
+benefit or patent novelty without evidence.
+
+Never modify confidential MCG thresholds or source-reliability values without owner approval.
+
+Never inspect, transcribe, hash, ingest or process excluded P01-P10 private email correspondence.
+
+Never upload private sources to an external model, TTS, transcription or avatar provider before specific 
+permission and vendor review.
+
+Never delete or recreate existing Qdrant collections, Docker volumes, user files or branches as a shortcut. 
+Preserve rollback and backups; test only in isolated collections.
+
+Never treat synthetic fixtures, test transcripts, demo copy or marketing claims as founder-approved biography.
+
+Never say an AI avatar is the actual person, conscious, medically beneficial or able to authorise action in their 
+name.
+18. New-chat continuity capsule
+When continuing this project in a new chat, attach this master PDF and the current engineering handoff. Start by 
+reconciling actual repository branches/commits, test logs, current Core runtime, Qdrant configuration, archive 
+availability and approvals. The master is a dated record, not a substitute for fresh verification.
+Carry-forward fact
+Do not assume
+Project owner Cristian; technical lead Yashas. Four-avatar 
+target remains.
+That all four participants have current source packages or 
+approvals.
+Core main 1d66a75: 272 tests; Investor main 7cc5b7d: 33 
+tests - user reported 6 Dec.
+That the commits, working tree or runtime remain unchanged after 
+this snapshot.
+Actual Cristian R1 ZIP is described but not 
+attached/inspected.
+That all 45 files parse, checksum matches or corpus is ingested.
+Recording inventory report previously inspected: four 
+unique WAVs and Karen 4K MP4 candidate.
+That raw recordings were reviewed, audio is production quality or 
+MP4 is LiveAvatar-ready.
+P01-P10 email correspondence is explicitly excluded.
+That consent to one use authorises other uses, other people's data 
+or provider upload.
+Provider adapters/jobs/contracts and synthetic test 
+foundation exist.
+That real provider sessions or browser playback work.
+PCT date stated in internal records: 27 Mar 2027.
+That filing deadline/priority status or novelty is legally verified.
+
+--- PAGE 18 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 18
+19. Reference register and provenance
+This master consolidates the supplied internal materials listed below and the externally researched references in 
+the companion strategic package. Internal documents are confidential and should be shared only with authorised 
+project participants.
+
+FMT_AVATAR_MASTER_CORPUS_YASHAS_v2.pdf (16 Nov 2026) - founder conversational corpus, FMT scope, 
+evidence distinctions and disclosure requirements.
+
+Final_Independent_Technical_Architecture_Proposal_Cristian_FINAL.pdf - independent architecture proposal 
+and target system concepts.
+
+Veridical_Mind_Technical_Memo_Yashas.pdf (26 Sep 2026) - confidential Core and patent-related technical 
+specification.
+
+Veridical_Mind_Master_Implementation_Plan.pdf and Veridical_Mind_End_to_End_Development_Plan - 
+engineering sequence and implementation design.
+
+Veridical_Mind_Complete_Product_Blueprint_and_Readiness_2026-11-30.pdf - product, data governance, privacy 
+and completed asset reference.
+
+Veridical_Mind_Current_Development_Status_2026-11-30.pdf - phase tracker, engineering evidence and gaps.
+
+Veridical_Mind_Project_Progress_and_Handoff_Report.pdf (4 Dec 2026) - current known runtime, ingestion and 
+E2E gaps at that snapshot.
+
+User-reported merges and test results shared in conversation through 6 Dec 2026 - newer test-count checkpoint.
+20. Low-level implementation contracts and runtime design
+The following is a design-level contract map for continuity. It does not claim every route is present under these 
+exact names. Confirm exact paths, schemas and environment variables from current source before implementation. 
+Keep patent-sensitive algorithms and numerical thresholds in the confidential technical memo / source repository.
+20.1 Request and response contract
+Contract
+Request-side fields (conceptual)
+Response / invariant
+Identity readiness
+Authenticated principal, requested canonical 
+avatar key.
+Server-resolved readiness, canonical avatar identity, 
+allowed features; never accept client-selected corpus or 
+provider IDs.
+Text query
+Session ID, avatar key, user text, language 
+preference, client turn ID.
+Answer/abstention status, disclosed AI identity, approved 
+source references, category-safe metadata; do not return 
+raw internal trace.
+Voice input
+Session ID, media reference or bounded audio 
+stream, locale and consented interaction mode.
+STT transcript with confidence/alternatives only if 
+approved; transcript is a user query, not autobiographical 
+source.
+Avatar job creation
+Core-authorised text, avatar session, provider 
+route selected server-side.
+Job ID, accepted state, identity/session binding, expiry and 
+status endpoint; provider must not generate independent 
+answer.
+Job events
+Job ID, session token and last event cursor.
+Queued/started/progress/completed/failed/cancelled; only 
+authorised session can subscribe.
+Job cancellation
+Job ID + authorised active session.
+Cancellation is idempotent; stop generation/rendering and 
+invalidate media references.
+Protected media 
+retrieval
+Short-lived media reference + authenticated 
+session.
+Allowlisted content type, access/expiry checks, no public 
+cache, no cross-session access.
+Playback 
+acknowledgement
+Session, turn, media ID, event type, client 
+timing.
+Redacted playback telemetry and MRM linkage; no source 
+content or secrets in logs.
+
+--- PAGE 19 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 19
+20.2 Runtime invariants
+
+Core alone determines identity, corpus, evidence outcome and permitted answer. Investor/UI is a client and 
+authenticated proxy, not a second knowledge authority.
+
+The app never receives source/provider secrets or authority to choose arbitrary corpus names, Voice IDs, Avatar 
+IDs or internal permissions.
+
+A turn is identity-bound from start to end. Switching avatar, logout, expiry or cancellation invalidates stale 
+turn/media state.
+
+Category C must suppress the full output chain: no LLM generation, no TTS, no renderer request and no 
+playback. A UI that hides audio after a provider has already generated it does not satisfy the requirement.
+
+Provider jobs are bounded by timeout, abort signal, retry budget, idempotency key and explicit terminal states. 
+Retry only safe/idempotent operations.
+
+Media URL/reference is short-lived and session-scoped; content-type allowlist, maximum size and private no-
+store caching policy apply.
+
+Every source-derived answer can be traced to source/version/locator inside Core; only approved public-safe 
+references are surfaced to users.
+
+All data pipelines record parser/model/version/config hashes so a future rerun can reproduce the ingestion and 
+evaluation.
+20.3 Operational deployment components
+Component
+Operational concern
+Acceptance evidence
+Core API
+Environment config, startup, /live and readiness, 
+embedding configuration, query/service availability.
+Process starts from documented setup; readiness 
+correctly reports missing critical settings; logs 
+contain no secrets.
+Qdrant
+Collection naming, dimension/distance compatibility, 
+backup and isolated collections.
+Live read/write test to an isolated collection; existing 
+collections preserved; restore rehearsal.
+Investor 
+application
+Session/auth, Core proxy, CORS/CSP, rate limiting, 
+same-origin media route.
+Authenticated browser text flow and negative session 
+tests.
+Secret storage
+API keys and provider credentials outside source 
+control and browser bundle.
+Secret scan; rotation plan; no credential leakage.
+CI/test
+Unit, acceptance, integration, e2e, dependency/secret 
+scan.
+Reproducible test evidence with commit SHA and 
+environment version.
+Observability
+Correlation ID, request latency, provider status, 
+decision and source IDs, privacy minimisation.
+Trace a turn without retaining unnecessary raw 
+personal content.
+Recovery
+Encrypted backup, versioned manifests and data 
+export.
+Isolated restore and deletion/revocation test.
+21. Marketing, distribution and startup learning agenda
+21.1 Positioning hierarchy
+
+Core promise: human identity and knowledge preserved with evidence and control.
+
+Personal product: a private, editable, exportable archive with a conversational interface that distinguishes 
+recorded truth from generated synthesis.
+
+Professional product: preserve expertise and reasoning with source references, access controls and update 
+workflows.
+
+--- PAGE 20 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 20
+
+Institutional product: evidence-linked oral history / organisational memory infrastructure with governance and 
+audit.
+
+Research pathway: evaluate whether optional, personalised identity archives may support reminiscence and 
+person-centred care - without claiming treatment efficacy.
+21.2 Messaging to avoid
+
+“Immortality”, “bring the dead back”, “the person lives forever”, “talk to the real person”.
+
+“Never hallucinates”, “100% accurate”, “perfect memory” or guarantees beyond measured benchmark scope.
+
+“Treats Alzheimer's”, “prevents cognitive decline”, “reduces caregiver burden” or any outcome not established 
+by appropriate trials.
+
+“First”, “only”, “patented technology” as a novelty claim without verified patent scope and prior-art analysis.
+
+Unsubstantiated competitor failure, funding, market share, price, customer or partnership claims.
+21.3 Startup metrics
+Dimension
+Metrics to collect
+Why
+Onboarding
+Time to first archive; sources per identity; approval 
+completion; extraction success; human review minutes.
+Measures real cost and friction.
+Trust / quality
+Unsupported claims; correct abstention; source 
+precision; correction turnaround; user-rated 
+confidence calibration.
+Measures product differentiation.
+Engagement
+Weekly active archive owners; useful queries; repeated 
+retrieval; family/professional sharing; opt-out.
+Avoid optimising only minutes spent, especially in 
+grief contexts.
+Commercial
+Qualified conversion; paid pilot rate; ARPA/ACV; churn; 
+CAC; sales cycle; expansion.
+Tests willingness to pay.
+Unit economics
+Storage, embeddings, LLM, STT, TTS, avatar minutes, 
+support, onboarding, legal and moderation cost.
+Determines gross margin and viable price.
+Reliability
+P50/P95 latency, provider errors, retries, cancellation, 
+playback sync, restore success.
+Shows operational readiness.
+22. Open decisions and new-chat starting checklist
+Decision / evidence needed
+Owner
+Status at this snapshot
+Select staging hosting/account and data residency
+Founder + technical lead
+Open; must be agreed before full 
+archive.
+Confirm data controller / processor and inter-company 
+roles
+Founder + legal counsel
+Open; company structure needs 
+verification.
+Approve sample scope, use purpose and third-party 
+exclusions
+Cristian
+Open; sample requested, not received.
+Approve exact source taxonomy, disclosure labels and 
+identity profile
+Cristian
+Open for R1 mapping.
+Verify current Core/Investor git state, runtime and Qdrant 
+config
+Yashas / engineering
+Last merges/tests user-reported 6 Dec; 
+refresh on new session.
+Choose LLM, embedding, voice and avatar providers and 
+cost ceiling
+Founder
+No assumption of active production 
+credentials/subscriptions.
+Confirm PCT filing status, application claims and attorney 
+instructions
+Founder + patent attorney
+Internal memo cites 27 Mar 2027; verify 
+current docket/strategy.
+
+--- PAGE 21 ---
+MASTER BLUEPRINT - CONFIDENTIAL PROJECT CONTINUITY  |  06 DECEMBER 2026
+CONFIDENTIAL WORKING DOCUMENT  •  VERIDICAL MIND  •  PAGE 21
+Decision / evidence needed
+Owner
+Status at this snapshot
+Approve first paying target segment and price tests
+Founder + technical lead
+Strategic recommendation only; no 
+commercial validation yet.
+Approve clinical research partner / no clinical pilot yet
+Founder + clinical lead
+Research track only.
+22.1 Instructions for the next chat
+
+Read this master first, then the latest signed-off source, architecture and progress documents. Do not treat this 
+PDF as newer than future terminal output.
+
+Reconcile current Core and Investor branch/commit/working-tree state before changing code. Preserve 
+uncommitted changes and existing Qdrant collections/data.
+
+Confirm the actual Cristian R1 archive is available. If it is still missing, do not say it has been read or validated.
+
+Ask only for decisions that materially change scope or permission. Do not ask the user to repeat known project 
+context.
+
+Keep P01-P10 excluded and untouched. Do not upload private source material to external services without 
+approved vendor and permission review.
+
+Track each feature with evidence status: implemented, tested, integrated, live-verified, accepted.
+
+Maintain this master with a dated change log after significant architecture, legal, commercial, provider or 
+milestone decisions.
+23. External research pointers for continuity
+
+WHO Dementia Fact Sheet (26 Oct 2026): global burden and cost reference; use correct reference years.
+
+2026 Digital Reminiscence Therapy systematic review: mixed / inconclusive pooled outcome findings; not AI 
+avatar clinical proof.
+
+2018 Cochrane Reminiscence Therapy review and NICE NG97 dementia recommendations.
+
+2026 Conversational AI in Dementia systematic review: current evidence landscape and voice-system gaps.
+
+US20260094025A1 and Self-RAG (ICLR 2024): important prior-art leads for retrieval verification and reflection.
+
+Chile Laws 21.719 and 21.855; EU AI Act Article 50; India DPDP Act staged commencement; EU MDR software 
+guidance.

@@ -1,0 +1,256 @@
+VERIDICAL MIND  /  INVESTOR DEMO
+GUIONES DE
+GRABACIÓN
+Cristián Núñez Gana  +  Demian Müller
+Dos guiones ordenados por sesiones, con aperturas sugeridas, textos para decir en cámara y prompts exactos en el orden de grabación.
+PARTE A  Cristián: Veridical Mind, solicitud de patente, FMT y Somos Felices.
+PARTE B  Demian: Dynamic Music Formula (DMF), ocho pasos, ejemplos, herramientas, errores, glosario y preguntas frecuentes.
+VERSIÓN EDITABLE  |  29 DE OCTUBRE DE 2026
+Documento de trabajo para revisar y personalizar antes de grabar. Los corchetes señalan datos que cada autor debe confirmar; no deben presentarse como hechos sin validación.
+Cómo usar estos guiones
+Estos documentos no son cuestionarios. Son instrucciones de grabación en el orden previsto para que cada persona pueda sentarse a grabar sin tener que diseñar la estructura por su cuenta.
+Reglas sencillas para todas las sesiones
+Grabar una sesión por archivo. No es necesario grabarlo todo en una sola toma. Si una respuesta queda poco clara, repetir solo ese bloque.
+Hablar con naturalidad. Los textos propuestos son una base completa; cada persona puede cambiar palabras para que suene auténtica, sin cambiar los hechos.
+Completar los corchetes. [CONFIRMAR], [AÑADIR] o [EJEMPLO] son espacios intencionales y no deben leerse literalmente.
+Una idea por respuesta. Explicar los términos técnicos la primera vez que aparezcan y preferir ejemplos concretos.
+No inventar ni exagerar. Separar lo que se observó personalmente, lo que está documentado, lo que es interpretación y lo que todavía no está verificado.
+Revisión antes de uso. Cada grabación se transcribe, la revisa la persona correspondiente y solo después se aprueba para el corpus del avatar.
+Nombre y entrega de los archivos
+Usar el patrón PERSONA_SESION_TEMA_IDIOMA_FECHA, por ejemplo: CRISTIAN_S01_VERIDICAL_ES_2026-10-29.
+Grabar en español primero. La versión en inglés se prepara solo si se decide ofrecer el avatar en ese idioma.
+Conservar los videos y audios originales. No incluir música, muestras, imágenes ni proyectos de terceros sin confirmar los permisos.
+NOTA DE PREPARACIÓN - NO LEER EN CÁMARA: El manuscrito de Cristián está en desarrollo y contiene marcas editoriales [VERIFICAR]. Los hechos de Iquique y cualquier dato biográfico, fecha, nombre o afirmación científica deben confirmarse. Para DMF, los nombres y el orden oficial de los ocho pasos aún deben proporcionarlos Demian; este guion no los inventa.
+PARTE A | CRISTIÁN NÚÑEZ GANA
+Objetivo: registrar explicaciones en primera persona que reflejen las ideas, límites y estilo de Cristián. Se recomiendan cinco archivos separados. Cada sesión contiene un texto inicial listo para adaptar y prompts en orden.
+Sesiones incluidas
+A1. Qué es Veridical Mind: problema, propósito, usuarios y estado actual.
+A2. Solicitud de patente: idea central y límites de lo que puede afirmarse.
+A3. FMT: origen, experiencia de Iquique, aplicación práctica y límites médicos.
+A4. Historia de Somos Felices: motivación, experiencias y límites personales.
+A5. Preguntas frecuentes, límites del avatar y forma de explicar incertidumbre.
+Sesión A1. Qué es Veridical Mind
+Duración sugerida: 5-7 minutos | Archivo: CRISTIAN_S01_VERIDICAL_ES_FECHA
+APERTURA SUGERIDA - GUION PARA DECIR EN CÁMARA
+Hola, soy Cristián Núñez Gana. Quiero explicar de forma sencilla qué es Veridical Mind y qué problema busca resolver. Cuando usamos inteligencia artificial para responder preguntas a partir de documentos, no basta con que la respuesta suene convincente. También necesitamos saber qué evidencia la respalda, qué parte de los documentos permite afirmar cada cosa y cuándo la información disponible no alcanza para responder con seguridad. Veridical Mind nace de esa preocupación: que la respuesta esté gobernada por la evidencia disponible y no solamente por la capacidad del modelo de producir texto.
+Continúa en este orden
+1. El problema. Explica qué puede salir mal cuando un sistema responde a partir de documentos sin comprobar bien qué respaldan.
+2. Un ejemplo sencillo. Cuenta un caso real o hipotético -identificado como tal- en el que una respuesta aparentemente convincente podría estar equivocada, exagerada o sin respaldo.
+3. Qué hace Veridical Mind. Explica en lenguaje cotidiano cómo ayuda a conectar una pregunta con evidencia documental, valorar qué se puede afirmar y reconocer cuándo hay que matizar o no responder.
+4. Para quién sirve. Describe quién podría necesitar este enfoque y qué problema práctico quiere resolver.
+5. Estado actual. Separa qué funciona hoy en el prototipo, qué se está probando y qué es una meta futura. Confirma el estado exacto antes de grabar.
+CIERRE SUGERIDO - GUION PARA DECIR EN CÁMARA
+Para mí, la pregunta clave no es solamente si una inteligencia artificial puede responder. Es si la respuesta está justificada por las fuentes que tiene disponibles y si podemos explicar por qué respondió de esa manera. Ese es el problema que Veridical Mind busca abordar.
+NOTA DE PREPARACIÓN - NO LEER EN CÁMARA: Personaliza las frases para que representen exactamente tu visión. No prometas que el sistema elimina todos los errores, garantiza la verdad o está completo si eso no está demostrado.
+Sesión A2. La solicitud de patente explicada sin jerga
+Duración sugerida: 4-6 minutos | Archivo: CRISTIAN_S02_PATENTE_ES_FECHA
+APERTURA SUGERIDA - GUION PARA DECIR EN CÁMARA
+Quiero explicar la idea que hay detrás de la solicitud de patente relacionada con Veridical Mind, sin entrar en lenguaje legal o técnico innecesario. La solicitud se refiere a un método y sistema para controlar la generación de una respuesta sobre un conjunto de documentos. Dicho de forma sencilla, la pregunta que nos interesa es cómo lograr que la respuesta no vaya más allá de lo que la evidencia documental permite sostener.
+Explica en este orden
+1. La limitación. ¿Qué limitación de los sistemas de respuesta motivó esta idea? Explícala con un ejemplo sencillo.
+2. Qué intenta controlar el método. Describe el principio general con tus palabras; evita divulgar detalles técnicos o legales que no estén autorizados.
+3. Encontrar información frente a decidir qué afirmar. Explica a una persona no técnica la diferencia entre recuperar información y decidir qué puede sostenerse a partir de ella.
+4. Qué no significa la solicitud. Explica qué no deberíamos prometer ni inferir automáticamente sobre el sistema.
+5. Datos legales. Si mencionas título, número de solicitud, jurisdicción o fecha, léelos únicamente después de confirmar el texto exacto y su estado actual.
+CIERRE SUGERIDO
+Lo importante para mí es que una respuesta no se juzgue solo por lo bien que suena. También debemos preguntarnos qué la respalda, qué límites tiene la evidencia y si el sistema comunica esos límites con honestidad.
+NOTA DE PREPARACIÓN - NO LEER EN CÁMARA: No presentes una solicitud como una patente concedida. No interpretes el alcance jurídico ni afirmes que la protección cubre una característica concreta sin aprobación de la persona responsable del asunto legal.
+Sesión A3. FMT: origen, experiencia de Iquique y propósito
+Duración sugerida: 6-8 minutos | Archivo: CRISTIAN_S03_FMT_ES_FECHA
+APERTURA SUGERIDA - GUION PARA DECIR EN CÁMARA
+Quiero contar cómo llegué a la idea de Favorite Music Therapy, o FMT. No nació como una fórmula abstracta en una oficina. Para mí, empezó con experiencias personales que me dejaron una pregunta: ¿qué cambia cuando una persona escucha música que forma parte de su propia historia, en lugar de escuchar música genérica?
+Relata la experiencia en este orden
+1. Contexto. Explica la visita a un hogar de personas mayores en Iquique. Confirma el año, el lugar y los nombres que deseas mencionar.
+2. La música. Cuenta que llevabas canciones de una época vinculada a tu abuela, incluidos Nat King Cole y Los Panchos, si confirmas que esos detalles son correctos.
+3. Lo que viste. Describe solo lo que recuerdas haber observado: una persona mayor que empezó a bailar y el comentario que recibiste del personal. Distingue el recuerdo de una afirmación clínica.
+4. La conexión personal. Explica cómo la historia musical de tu abuela Milena influyó en tu forma de entender la música y la identidad. Comparte solo lo que estés cómodo haciendo público.
+5. Qué es FMT. Explica el concepto como tú lo defines: crear listas musicales personalizadas a partir de la historia y preferencias de cada persona, con participación de familiares o cuidadores cuando corresponda.
+6. Cómo podría funcionar en la práctica. Describe qué información habría que recopilar, cómo se seleccionarían canciones, quién revisaría la lista y cómo se entregaría o utilizaría. Distingue el proceso actual de las aspiraciones futuras.
+7. Qué no debemos afirmar. Explica la diferencia entre relatar una experiencia personal y demostrar un resultado clínico.
+NARRACIÓN SUGERIDA PARA EL MOMENTO CENTRAL
+En aquella visita, empecé a poner música que pertenecía a la generación de las personas que estaban allí. Recuerdo ver a un adulto mayor bailar y que una persona del equipo me dijera que hacía tiempo que no lo veía moverse así. Fue una experiencia que me marcó. No demuestra por sí sola un efecto médico; sí explica por qué empecé a preguntarme qué ocurriría si cada persona pudiera escuchar canciones conectadas con su propia historia.
+CIERRE SUGERIDO
+Para mí, FMT parte de una idea sencilla: la música de una persona no es intercambiable por cualquier música. Su historia musical puede ser una forma de conexión, compañía y dignidad. Quiero explicar esta idea con respeto y sin prometer curas ni sustituir la atención profesional.
+NOTA DE PREPARACIÓN - NO LEER EN CÁMARA: El manuscrito v03 marca algunos datos de Iquique y afirmaciones científicas como [VERIFICAR]. No grabes cifras, estudios, efectos cerebrales ni promesas terapéuticas sin verificarlos y aprobar su uso. No presentar la música como cura del Alzheimer ni como sustituto de atención clínica.
+Sesión A4. La historia de Somos Felices y tu motivación
+Duración sugerida: 5-7 minutos | Archivo: CRISTIAN_S04_HISTORIA_ES_FECHA
+APERTURA SUGERIDA - GUION PARA DECIR EN CÁMARA
+Quiero explicar la historia personal que hay detrás de Somos Felices y por qué esas palabras se convirtieron en algo importante para mí. No me interesa presentarme como alguien que tiene todas las respuestas. Quiero contar las decisiones, las experiencias y las preguntas que dieron forma a este proyecto.
+Cuéntalo en este orden
+1. El cartel. Cuenta cuándo apareció el letrero con las palabras “Somos Felices” y qué recuerdas de ese momento. Si no recuerdas un detalle, dilo así.
+2. Terraza Isidora. Explica cómo llegó el cartel a ese espacio y qué reacción observaste en la gente. Confirma nombres, fechas y detalles.
+3. De frase a propósito. Describe cómo la frase pasó de ser una imagen a convertirse en una forma de actuar o servir a otras personas.
+4. Experiencias que cambiaron tu perspectiva. Elige dos o tres momentos que estés dispuesto a compartir y explica qué aprendiste de ellos.
+5. Qué significa hoy. ¿Qué esperas que una persona entienda después de escuchar tu historia? ¿Qué te gustaría que hiciera o pensara de forma distinta?
+6. Límites personales. Indica qué temas prefieres no compartir en público o no quieres que el avatar responda.
+CIERRE SUGERIDO
+Para mí, “Somos Felices” no significa que todo salga bien todo el tiempo. Significa una postura frente a lo que nos pasa y una decisión sobre cómo queremos relacionarnos con otras personas. Esa es la parte de la historia que quiero compartir.
+NOTA DE PREPARACIÓN - NO LEER EN CÁMARA: El manuscrito contiene detalles personales y familiares y todavía está en desarrollo. Cada mención de hijos, parejas, terceras personas, salud, depresión u otras experiencias privadas debe elegirse conscientemente. No es necesario contar toda la biografía para que la historia tenga fuerza.
+Sesión A5. Preguntas frecuentes, límites y estilo del avatar
+Duración sugerida: 10-15 minutos | Archivo: CRISTIAN_S05_FAQ_ES_FECHA
+Graba cada pregunta como un archivo corto o deja una pausa de dos segundos antes de responder. Responde como lo harías hablando con una persona. Si no sabes algo, explica qué necesitarías verificar.
+1. ¿Qué es Veridical Mind, explicado en menos de un minuto?
+2. ¿Qué problema intenta resolver?
+3. ¿En qué se diferencia de un chatbot que simplemente busca y resume documentos?
+4. ¿Cómo puede una persona saber qué fuentes respaldan una respuesta?
+5. ¿Qué debería ocurrir cuando las fuentes se contradicen o no alcanzan para responder?
+6. ¿Veridical Mind garantiza que todas sus respuestas sean verdaderas? ¿Por qué?
+7. ¿Qué está funcionando hoy y qué queda por desarrollar?
+8. ¿Cómo explicarías la idea general de la solicitud de patente sin usar jerga?
+9. ¿Qué es Favorite Music Therapy (FMT)?
+10. ¿Cómo se personaliza una lista musical para una persona?
+11. ¿Qué viste en la experiencia de Iquique y qué significado tuvo para ti?
+12. ¿FMT cura el Alzheimer o sustituye un tratamiento médico?
+13. ¿Qué tipo de información habría que conocer sobre la historia musical de alguien antes de preparar una lista?
+14. ¿Qué te enseñó la historia de tu abuela sobre la música? Responde solo con los detalles que quieras compartir.
+15. ¿Qué significa “Somos Felices” para ti hoy?
+16. ¿Qué es lo más importante que un inversor o visitante debería entender de estos proyectos?
+17. ¿Qué temas no debería responder el avatar sin consultarte o sin revisar las fuentes?
+18. ¿Qué debe decir el avatar cuando la documentación no contiene una respuesta suficiente?
+19. ¿Cómo quieres que el avatar explique que es una representación digital basada en material aprobado y no una conversación en vivo contigo?
+NOTA DE PREPARACIÓN - NO LEER EN CÁMARA: Las preguntas sobre salud deben evitar afirmaciones clínicas no verificadas. No necesitas memorizar respuestas: el objetivo es capturar tu explicación auténtica, los ejemplos que eliges y los límites que consideras correctos.
+PARTE B | DEMIAN MÜLLER
+Objetivo: documentar Dynamic Music Formula (DMF) con suficiente profundidad para que el avatar pueda explicar la metodología y volver a ella cuando el alumno pregunte algo fuera de alcance. El material recibido confirma que el método tiene ocho pasos, pero sus nombres y orden oficial deben registrarse por Demian; este guion no los inventa.
+NOTA DE PREPARACIÓN - NO LEER EN CÁMARA: El material actual indica como requisitos Ableton Live 12, Loopcloud, audífonos, una buena conexión a internet y Zoom. Confirma qué elementos son obligatorios y si los requisitos siguen vigentes. El material existente incluye aproximadamente el 60% del curso grabado en español, sin transcripción; esas grabaciones también deben revisarse y aprobarse antes de usarse.
+Sesiones incluidas
+B1. Quién eres, qué es DMF y los nombres oficiales de los ocho pasos.
+B2. Explicación individual y completa de cada uno de los ocho pasos.
+B3. Recorrido de una producción completa y confirmación de herramientas.
+B4. Errores frecuentes, diagnóstico, glosario y excepciones.
+B5. Treinta preguntas frecuentes de alumnos.
+B6. Límites del avatar, materiales autorizados y aprobación final.
+Sesión B1. Quién eres y qué es DMF
+Duración sugerida: 4-6 minutos | Archivo: DEMIAN_S01_INTRO_DMF_ES_FECHA
+APERTURA SUGERIDA - GUION PARA DECIR EN CÁMARA
+Hola, soy Demian Müller. Mi trabajo en este proyecto es explicar Dynamic Music Formula, o DMF, y cómo enseño a aplicarla. La metodología tiene ocho pasos y el objetivo de estas grabaciones es documentar el proceso tal como yo lo enseño: qué se hace, por qué se hace en ese orden, qué resultados se esperan y qué errores conviene evitar.
+Continúa en este orden
+1. Tu experiencia. Explica brevemente quién eres, qué tipo de producción musical haces y qué experiencia relevante te llevó a desarrollar o enseñar DMF.
+2. El problema. ¿Qué dificultad concreta encuentras en alumnos o productores cuando intentan crear música sin un proceso claro? Da un ejemplo.
+3. Tu definición de DMF. Explica qué es y qué no es Dynamic Music Formula. ¿Qué debería poder hacer un alumno después de comprenderla?
+4. Para quién es. ¿A quién está dirigida? ¿Qué conocimientos o preparación necesita alguien antes de empezar?
+5. Vista general. Nombra los ocho pasos en su orden oficial, usando exactamente los nombres que quieres que aprenda el avatar.
+Lista que debes completar durante la grabación
+1. Paso 1: [NOMBRE OFICIAL DEL PASO 1].
+2. Paso 2: [NOMBRE OFICIAL DEL PASO 2].
+3. Paso 3: [NOMBRE OFICIAL DEL PASO 3].
+4. Paso 4: [NOMBRE OFICIAL DEL PASO 4].
+5. Paso 5: [NOMBRE OFICIAL DEL PASO 5].
+6. Paso 6: [NOMBRE OFICIAL DEL PASO 6].
+7. Paso 7: [NOMBRE OFICIAL DEL PASO 7].
+8. Paso 8: [NOMBRE OFICIAL DEL PASO 8].
+CIERRE SUGERIDO
+En las próximas sesiones voy a explicar cada paso por separado y luego mostraré cómo se conectan en una producción completa. Quiero que el alumno entienda no solo qué hacer, sino también por qué el método lo plantea de esa manera.
+Sesión B2. Explicación completa de los ocho pasos
+Duración sugerida: 20-40 minutos; puedes grabar un archivo por paso.
+Graba el siguiente bloque para cada uno de los ocho pasos, en orden. Repite la estructura completa ocho veces. Sustituye [PASO N] y [NOMBRE OFICIAL] por el paso real; no cambies el orden del método.
+Plantilla exacta para cada paso
+Ahora voy a explicar el [PASO N], cuyo nombre oficial es [NOMBRE OFICIAL]. El objetivo de este paso es [OBJETIVO]. Para empezar necesito [ENTRADAS O PREPARACIÓN]. El procedimiento es el siguiente: primero [ACCIÓN 1], después [ACCIÓN 2] y luego [ACCIÓN 3]. La razón por la que lo hacemos así es [RAZONAMIENTO]. Al terminar, el alumno debería tener [RESULTADO O SALIDA]. Para comprobar que el paso está completo, reviso [CRITERIO]. El error más habitual es [ERROR], y lo corregiría de esta manera: [CORRECCIÓN]. Este paso se conecta con el anterior porque [CONEXIÓN] y prepara el siguiente porque [CONEXIÓN]. Un ejemplo concreto sería [EJEMPLO].
+Preguntas que debes resolver en cada paso, en este orden
+1. ¿Cuál es el nombre exacto y el objetivo de este paso?
+2. ¿Qué debe tener preparado el alumno antes de empezar?
+3. ¿Qué acciones debe realizar, en el orden exacto? Describe lo que haces y lo que se ve en pantalla cuando corresponda.
+4. ¿Por qué debe hacerlo así? Explica la lógica, el razonamiento o la analogía que utilizas al enseñar.
+5. ¿Qué resultado debe obtener y cómo sabe que ya puede continuar?
+6. ¿Qué error aparece cuando alguien se salta o acelera este paso? ¿Cómo lo diagnosticas y corriges?
+7. ¿Qué decisiones dependen del género, del proyecto o del criterio del productor, y qué partes no deben cambiarse?
+8. ¿Qué ejemplo real puedes mostrar sin revelar material privado ni usar contenido de terceros sin autorización?
+NOTA DE PREPARACIÓN - NO LEER EN CÁMARA: No empieces hasta decidir y confirmar la lista oficial de ocho pasos en orden. Si una parte todavía no está formalizada, dilo y regístrala como pendiente de definición.
+Sesión B3. Producción completa, herramientas y ejemplos
+Duración sugerida: 12-20 minutos | Archivo: DEMIAN_S03_WALKTHROUGH_ES_FECHA
+APERTURA SUGERIDA - GUION PARA DECIR EN CÁMARA
+Ahora voy a mostrar un ejemplo real de cómo aplico DMF de principio a fin. Quiero que se vea el proceso completo y que se entienda cómo cada decisión se relaciona con los ocho pasos, no solamente el resultado final.
+Preparación
+Elige una producción que puedas compartir y autoriza el uso del audio, proyecto, muestras, plugins y cualquier elemento de terceros que aparezca.
+Antes de grabar, identifica el género o intención de la pieza, el estado inicial y cuál será el resultado que mostrarás al final.
+Graba pantalla y voz con el DAW legible. Si usas Ableton Live, muestra la versión y las herramientas relevantes; confirma si Loopcloud u otra herramienta forma realmente parte del ejemplo.
+Recorrido a grabar
+1. Presenta la pieza: qué intentas crear, qué materiales tienes y cuál es el objetivo.
+2. Recorre el Paso 1. Di el nombre oficial, lo que haces y por qué.
+3. Repite el procedimiento para los pasos 2 a 8, sin saltarte ninguno. Explica qué cambia después de cada decisión.
+4. Muestra un momento en que tuviste que tomar una decisión. ¿Qué opciones consideraste y por qué elegiste una?
+5. Si el ejemplo contiene un error o una dificultad, explica cómo la detectaste y qué hiciste para corregirla.
+6. Compara el estado inicial con el resultado final y explica qué parte del cambio corresponde al método.
+7. Resume qué debería aprender un alumno de este ejemplo y qué no debería copiar mecánicamente.
+Programas y requisitos del curso
+Para seguir este curso se necesita tener preparado [CONFIRMAR REQUISITOS]. En el material actual aparecen Ableton Live 12, Loopcloud, audífonos, una conexión a internet fiable y Zoom. Voy a aclarar qué elementos son obligatorios, qué versión es necesaria y qué alternativas están realmente permitidas por la metodología.
+NOTA DE PREPARACIÓN - NO LEER EN CÁMARA: El material existente incluye grabaciones de pantalla y ejemplos de producción, pero deben transcribirse, revisarse y aprobarse. Regraba las pantallas necesarias para que el método se entienda. No uses samples, proyectos ni audio de terceros en la demo sin confirmar los permisos.
+Sesión B4. Errores frecuentes, solución de problemas y vocabulario
+Duración sugerida: 10-15 minutos | Archivo: DEMIAN_S04_ERRORES_GLOSARIO_ES_FECHA
+INTRODUCCIÓN SUGERIDA - GUION PARA DECIR EN CÁMARA
+En esta sesión voy a documentar los problemas que más se repiten cuando alguien aprende DMF, cómo los identifico y cómo suelo explicarlos. La idea no es que el alumno improvise o se salte el método, sino que pueda reconocer el problema y volver al paso correcto.
+Graba estos bloques en orden
+1. Errores comunes. Nombra al menos cinco errores reales. Para cada uno, explica la señal de que algo no está bien, la causa habitual y la corrección paso a paso.
+2. Saltarse pasos. Explica por qué acelerar el proceso o saltarse un paso puede generar problemas y cómo ayudarías al alumno a retomar el flujo.
+3. Diagnóstico. Describe cómo decides si el problema está en el paso actual o en uno anterior. Da ejemplos concretos.
+4. Glosario. Define los términos propios de DMF uno por uno. Para cada término, da una definición sencilla, un ejemplo y una confusión común que quieras evitar.
+5. Excepciones. ¿Qué cosas varían según el proyecto o estilo del alumno? ¿Qué afirmaciones no debería hacer el avatar porque no forman parte de la metodología documentada?
+6. Volver al método. Explica qué debería decir o hacer el avatar cuando una pregunta se aleje de DMF: reconocerla brevemente y volver al método sin inventar una respuesta fuera de alcance.
+CIERRE SUGERIDO
+Si un problema no está documentado o no puedo resolverlo con la información disponible, prefiero decirlo claramente y volver al paso de DMF que corresponde. No quiero que el avatar invente una solución solo para parecer seguro.
+Sesión B5. Preguntas frecuentes del alumno
+Duración sugerida: 30-50 minutos | Archivo: DEMIAN_S05_FAQ_ES_FECHA
+Responde cada pregunta en 1-3 minutos. Repite la pregunta antes de responder para que la transcripción quede clara. Si una respuesta depende de una regla específica de DMF, nombra el paso correspondiente y explica la razón. Si la pregunta excede la metodología, di qué parte no está documentada y vuelve al método.
+1. ¿Qué es Dynamic Music Formula y qué problema intenta resolver?
+2. ¿Qué debería poder hacer un alumno al completar la metodología?
+3. ¿Cuáles son los ocho pasos, en el orden oficial?
+4. ¿Qué debería preparar antes de empezar el curso?
+5. ¿Qué herramientas y programas son obligatorios para seguir el curso?
+6. ¿Por qué es importante respetar el orden de los pasos?
+7. ¿Puedo saltarme un paso si creo que ya sé hacerlo? ¿Qué riesgo tiene?
+8. ¿Cómo sé si he terminado correctamente un paso y puedo avanzar?
+9. ¿Qué debería hacer si el resultado no suena como esperaba?
+10. ¿Cuál es el error más frecuente que cometen los principiantes al aplicar DMF?
+11. ¿Cómo corriges a un alumno que se salta pasos para avanzar más rápido?
+12. ¿Qué parte de DMF suele generar más dudas y cómo la explicas?
+13. ¿Qué términos propios de DMF debería conocer todo alumno?
+14. ¿Cómo explicarías el término [TÉRMINO DMF 1] a alguien que empieza?
+15. ¿Cómo explicarías el término [TÉRMINO DMF 2] con un ejemplo?
+16. ¿Puedes mostrar una producción en la que hayas usado la metodología completa?
+17. ¿Cómo eliges entre dos opciones creativas cuando ambas parecen posibles?
+18. ¿Qué decisiones puede adaptar el alumno a su estilo sin romper el proceso?
+19. ¿La metodología es igual para todos los géneros musicales? Explica exactamente qué varía y qué no.
+20. ¿Qué debería hacer un alumno cuando no entiende una instrucción de un paso?
+21. ¿Cómo organizas un proyecto para no perder archivos, samples o decisiones importantes?
+22. ¿Qué papel cumple Ableton Live 12 en tu curso y en tu flujo de trabajo?
+23. ¿Qué papel cumple Loopcloud, si corresponde, en tu flujo de trabajo?
+24. ¿Se puede aplicar DMF usando otro DAW? Responde según tus reglas reales y el alcance del curso.
+25. ¿Cómo sabes que una decisión de producción está lista y no necesitas seguir cambiándola?
+26. ¿Qué haces cuando descubres que un problema empezó en un paso anterior?
+27. ¿Qué debe hacer un alumno si se atasca incluso después de repetir el paso?
+28. ¿Qué preguntas quedan fuera de DMF y cómo debe responder el avatar?
+29. ¿Qué consejo concreto le darías a alguien que está empezando hoy?
+30. ¿Cuál es el error que más te gustaría que el alumno dejara de cometer, y por qué?
+NOTA DE PREPARACIÓN - NO LEER EN CÁMARA: Estas preguntas son prompts para generar respuestas auténticas, no respuestas prefabricadas. Sustituye los términos entre corchetes por términos reales de DMF. Si una pregunta no se puede responder con fiabilidad dentro del método, explica la limitación; no inventes una regla.
+Sesión B6. Cierre de alcance y aprobación del material
+Duración sugerida: 3-5 minutos | Archivo: DEMIAN_S06_LIMITES_APROBACION_ES_FECHA
+TEXTO SUGERIDO - GUION PARA DECIR EN CÁMARA
+Quiero que el avatar represente mi método de forma fiel. Debe explicar DMF con claridad, usar los ejemplos y términos que he revisado y mantener la conversación dentro de la metodología. Puede formular respuestas de maneras ligeramente distintas, pero no debe inventar pasos, reglas o consejos que yo no haya enseñado. Si no tiene material suficiente para responder, debe decirlo y volver al paso o principio de DMF que corresponda.
+Confirma en voz alta
+Qué temas sí puede responder el avatar y qué temas deben considerarse fuera de alcance.
+Qué materiales, grabaciones, transcripciones, proyectos y samples se autorizan para esta demo.
+Si habrá una versión en inglés. Si no está definida, indicar que queda pendiente.
+Quién revisará las transcripciones y respuestas. Según el material recibido, la revisión la hará Demian personalmente.
+Que cada material parte como borrador y requiere aprobación explícita antes de incorporarse al corpus.
+Si apruebas formalmente el uso acordado del material después de revisar cómo queda el avatar. La aprobación debe quedar documentada por separado; grabar no equivale a autorizar todo uso.
+Lista de control antes de entregar las grabaciones
+Usa esta lista al final de cada sesión. Es preferible tener menos grabaciones claras, autorizadas y revisadas que incorporar material incompleto al corpus.
+Para Cristián
+☐ Confirmar el estado actual de Veridical Mind y qué partes siguen en desarrollo.
+☐ Verificar cualquier dato legal que se mencione sobre la solicitud de patente.
+☐ Confirmar año, lugar, nombres y detalles del relato de Iquique antes de grabar.
+☐ Excluir afirmaciones médicas o científicas no verificadas. No afirmar que FMT cura el Alzheimer.
+☐ Decidir expresamente qué detalles personales y de terceros desea compartir en el avatar.
+☐ Revisar y aprobar el texto transcrito antes de incorporarlo al corpus.
+Para Demian
+☐ Grabar los nombres oficiales de los ocho pasos y comprobar su orden.
+☐ Explicar el objetivo, acciones, razonamiento, resultado, criterio de finalización y errores de cada paso.
+☐ Grabar al menos 30 respuestas FAQ, además de términos, ejemplos y errores comunes.
+☐ Confirmar requisitos de software y materiales autorizados para mostrarse.
+☐ Revisar personalmente cada transcripción y aprobarla o pedir correcciones.
+☐ Confirmar por separado el uso acordado de la voz, imagen y material para el demo.
+Control de calidad y privacidad
+☐ Mantener completamente separados los corpora de Cristián y Demian.
+☐ Etiquetar cada archivo por persona, sesión, tema, idioma, fecha y estado: borrador, corrección solicitada, aprobado o excluido.
+☐ Conservar originales y registrar recortes, transcripciones y traducciones como derivados.
+☐ Excluir cualquier fragmento cuya autorización, exactitud o estado de revisión no esté clara.
+Fin del documento. Después de recibir las grabaciones, el siguiente paso es transcribirlas, revisar las afirmaciones, pedir correcciones y aprobar cada elemento antes de utilizarlo como conocimiento del avatar.

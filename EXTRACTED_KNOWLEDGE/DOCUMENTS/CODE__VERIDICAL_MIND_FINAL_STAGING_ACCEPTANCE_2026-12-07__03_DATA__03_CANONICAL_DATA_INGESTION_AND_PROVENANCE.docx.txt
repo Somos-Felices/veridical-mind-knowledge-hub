@@ -1,0 +1,18 @@
+# Canonical Data Ingestion and Provenance
+Verified aggregate counts:
+- BIO: 104
+- Testimonials: 46
+- Staging points: 150
+- Corrections: 15
+- Research questions: 14
+- Knowledge modules: 19
+- Miami variants: 6
+Preserved:
+- 8 NULL correction targets
+- 6 editorially inferred correction links pending review
+- 1 archive-verified correction
+- 6 unresolved Miami variants
+- 14 original research-question states
+- 19 module metadata records
+- Original language uncertainty
+No audit-only original ZIP was ingested as additional evidence.

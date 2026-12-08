@@ -1,0 +1,387 @@
+VERIDICAL MIND
+Cristian Strategic & Technical Assessment
+Real-corpus ingestion • Technical gap analysis • Scientific review • Market • IP • Roadmap
+FOUNDER RESPONSE PACKAGE - CONFIDENTIAL ASSESSMENT
+Prepared: 6 December 2026
+Project owner: Cristian José Núñez Gana
+Technical lead: Yashas Sadananda
+Status: Confidential working baseline; update when new evidence is available.
+
+This document separates founder-reported information, supplied project specifications, user-reported engineering evidence, external research and recommendations. It must not be presented as a legal opinion, clinical validation, production certification or independent audit of unprovided files.
+Document control
+How to read this document
+FOUNDER-REPORTED: stated in Cristian's messages or package description; not independently checked unless explicitly noted.
+SOURCE-DOCUMENTED: present in a supplied project document. This does not by itself prove a legal event, clinical result or production capability.
+USER-REPORTED ENGINEERING: terminal/test/merge status reported by Yashas in this conversation.
+EXTERNALLY VERIFIED: checked against an identified public source on or before 6 December 2026.
+RECOMMENDATION / HYPOTHESIS: proposed direction requiring founder approval, tests or commercial validation.
+Executive assessment and recommended answer
+Cristian's expanded vision is strategically coherent: preserve a person's original history and knowledge in a provider-independent archive, add evidence and permission governance, and expose it through transparent conversational interfaces. The technology is potentially useful beyond avatars, but clinical impact, global market size, customer willingness to pay, patent novelty and defensible superiority remain hypotheses requiring separate proof.
+What is already supported versus what remains to be proven
+1. Priority 1 - requirements for the approved private ingestion environment
+Do not receive the complete private archive into an improvised laptop directory or ordinary agent workspace. Agree a narrow, auditable environment first. The environment can be prepared locally or in a dedicated private cloud account; the choice depends on who operates it, where it is hosted, what provider data handling is acceptable and whether export/deletion can be proven. “Private” is not a property of a Drive link alone.
+1.1 Access and roles
+1.2 Storage architecture proposal
+Raw source vault: immutable encrypted archive; original bytes, path hierarchy, SHA-256 and receipt record; no editing in place.
+Staging workspace: extracted copies, parsers, schema validation, malware checks and human review; access restricted to named operators.
+Governed metadata store: Source, SourceVersion, Claim, EvidenceLink, CorpusManifest, approval and revocation state.
+Derived knowledge store: processed text/chunks and embeddings, isolated by avatar and release. No private data in shared test collections.
+Audit store: source/version references, user, action, time, purpose, decision, export and deletion event; minimise raw content.
+Backup vault: encrypted independent backup with retention schedule and a tested restore process; backups are covered by deletion policy and expiry documentation.
+1.3 External-provider controls
+For each LLM, embedding, transcription, storage, TTS and avatar vendor, obtain: data processing agreement; confidentiality terms; subprocessor list; processing regions; data retention and deletion terms; training/model-improvement policy; security controls; access logging; breach notice; export; deletion verification; voice/likeness rights; permitted commercial use; and suspension/revocation path. Record exactly which fields, clips, transcripts or generated text are transmitted. A model provider is not cleared merely because its API is technically available.
+1.4 Retention and deletion matrix
+2. Priority 1 - technical compatibility assessment of the R1 package
+Founder-reported package: Corpus_KittyKills_2026-12-06_14-57_Asia-Makassar_R1.zip; 1,621,271 bytes; 45 files; 19 knowledge modules; 59 structured biographical records; 46 testimonial extracts; 12 correction records; 14 pending research questions; Markdown UTF-8, JSONL, DOCX and supporting files; SHA-256 cc724ee753f818e2970f731dc20a65b36b9d9bc4aaba459daaca97d5bba51a2c. Founder says two independent private Drive backups exist. We have not inspected the actual archive, so every package fact remains founder-reported.
+2.1 Compatibility - careful answer
+There is no obvious conceptual incompatibility between Markdown, JSONL and DOCX and the source-ingestion architecture. The software foundation includes source registry/manifest, parsing/chunking and ingestion concepts. However, direct “ZIP compatibility” is not established until archive extraction, security checks, each file parser, JSONL schema, module hierarchy, ID uniqueness, link integrity and correction graph are tested against the actual bytes. File-size and token limits should be stated only after validation; 1.62 MB is modest at archive level but untrusted nested archives, malformed documents and oversized extracted payloads still require protections.
+2.2 Recommended package mapping
+2.3 Exact sample request
+Sample directory/archive that retains the same path hierarchy as R1.
+One Markdown module and all its immediately related records.
+JSONL records including at least one cross-reference and one correction target.
+One DOCX source and the corresponding manifest entry.
+One testimonial with attribution and consent classification, preferably non-sensitive.
+One correction record that explicitly refers to an existing record.
+One pending research question that demonstrates how unknowns are represented.
+README, data dictionary, JSON schema (if available), taxonomy definitions, ID convention and relationship map.
+3. Technical gap analysis against the expanded product vision
+4. Scientific and clinical evidence review
+4.1 What evidence supports
+WHO's October 2026 fact sheet reports 57 million people living with dementia worldwide in 2021, nearly 10 million new cases per year, Alzheimer disease accounting for an estimated 60-70% of cases, and global dementia cost of US$1.3 trillion in 2019; approximately half of costs were attributed to informal care [R1]. These figures establish a large public-health and caregiver context. They are not current 2026 prevalence, not an AI-avatar market size and not evidence of Veridical Mind efficacy.
+Conventional reminiscence therapy has a mature but mixed evidence base. The Cochrane review included 22 studies with 1,972 participants. It found no important overall post-intervention quality-of-life effect compared with no treatment, a very small cognitive effect of doubtful clinical importance and differences by setting; longer-term benefit was limited [R3]. NICE recommends tailored activities to promote wellbeing and says group reminiscence may be considered for mild-to-moderate dementia, alongside other person-centred options [R4].
+The 2026 digital reminiscence systematic review searched literature to 1 May 2025. It reported possible improvement in behavioural and psychological symptoms in pooled RCT evidence but based on few, relatively small studies and mixed comparators. No significant pooled effects appeared for cognition, mood, quality of life, communication or engagement; overall findings were inconclusive and heterogeneous [R2].
+A separate 2026 review of conversational AI in dementia included 40 studies: 24 socially assistive robots, 12 text chatbots, 3 multimodal systems and only 1 voice chatbot. The strongest cognitive evidence in that review came from a social robot RCT, not a digital self-avatar. Speech recognition failure was a recurring barrier [R13]. It is promising adjacent research, not a demonstration that a person's own AI twin improves Alzheimer's outcomes.
+4.2 Hypotheses that require testing
+4.3 Clinical design safeguards
+No diagnosis, treatment recommendation, medication advice, cognitive monitoring or claims of disease modification in the initial consumer product.
+If study includes people with dementia, use a qualified clinical lead, ethics committee approval, task-specific capacity process, supported consent and ongoing assent.
+Allow participant to pause, stop or switch to human support; detect and respond to distress; do not force factual correction when the person is confused.
+Use personalised content only where the person has approved it; never present family conjecture as direct memory.
+Measure adverse events, frustration, anxiety, disorientation, distress, overreliance, privacy breaches and unwanted disclosure as seriously as engagement.
+Clinical evaluation needs a defined population, disease stage, comparator, dose/duration, outcome measures, sample size, analysis plan and independent oversight.
+4.4 Proposed clinical research ladder
+5. Global opportunity and market analysis
+5.1 Market framing
+The addressable market should be modelled as several distinct markets with different buyers and regulatory burdens, not one broad “AI legacy” number. Dementia prevalence indicates societal need but not the spend available to a new avatar product. A published commercial “digital legacy” estimate reports US$17.2B in 2026 and US$30.8B by 2030, but its category includes broad digital storage/legacy services and is not a defensible TAM for evidence-governed conversational identities [R14]. Use it only as an adjacent category reference, with explicit warning.
+5.2 Bottom-up market model template
+Do not insert a fabricated TAM. Build an auditable model with country/segment inputs: (a) number of reachable potential buyers from official registries or credible industry data; (b) share with a problem and budget; (c) obtainable penetration over 3-5 years; (d) annual contract or subscription spend; (e) churn; (f) delivery and support cost; (g) infrastructure minutes/storage/provider costs. Compute TAM as all eligible spend, SAM by geography/product fit and SOM by realistic sales capacity. Keep every source and assumption visible.
+These are deliberately simple scenarios for discussion, not externally sourced market estimates or sales forecasts. They exclude churn, discounts, taxes, onboarding costs, staff, model/provider usage, storage, legal, support, sales commissions and payment processing. A proper financial model must layer those costs and cohort behaviour.
+6. Competitor and alternative analysis
+Competitor research should distinguish direct product features, availability and independently verified operating status. Websites and marketing pages are not evidence of retention, outcomes or technical fidelity.
+6.1 Defensible positioning
+Avoid claiming competitors “invent memories” unless verified through comparative tests on identical questions and equivalent user-provided data. Competitive research should assess public feature descriptions, pricing/terms, source citation behaviour, data export/deletion, consent, posthumous policy and test performance. A competitor benchmark is valid only where comparable data, model settings and prompts are controlled and lawful.
+7. Customer acquisition, positioning and commercialization
+7.1 Recommended first market to test
+Recommendation: pursue design partners among founders, professionals, creators and educators who have rich source materials, a clear knowledge-loss problem and authority to approve their own content. This is lower regulatory risk than dementia care and can produce paid learning while the Core is validated. A family/legacy product may follow once multi-party permission, grief safety and export controls are stronger. Cultural institutions are attractive for reference projects but typically require longer procurement and rights management. Dementia remains research-led until clinical evidence is established.
+7.2 Discovery and sales experiments
+Interview 15-20 founders/professionals across three use cases; ask what knowledge loss costs, how they preserve it today, what risks block adoption and who controls budget.
+Run 5-10 concierge pilots with real participants; observe time-to-first-value, corpus completeness, correction effort, question success, repeat use and willingness to pay.
+Test three messages: (A) “preserve expertise”, (B) “make personal history searchable and traceable”, (C) “trusted digital identity with evidence”. Measure qualified conversion, not social engagement alone.
+Sell a narrow outcome: e.g. an approved, exportable, source-linked knowledge archive plus a controlled conversation interface. Do not sell “immortality” or clinical relief.
+Measure gross margin per active identity: ingestion labour, transcription, storage, embedding, LLM tokens, TTS minutes, avatar streaming, customer support and moderation.
+Build partner channel hypothesis: archival/storytelling studios, estate planners, professional associations, museums, universities and later memory-care research groups.
+7.3 Pricing hypotheses to test, not promises
+These are price-test hypotheses only, not market-derived benchmarks or approved company pricing. Test customer value, provider variable cost, human ingestion effort, support needs and churn before selecting plans.
+8. Investor strategy and investment thesis
+8.1 Preliminary investment thesis
+Veridical Mind could become an evidence-governed identity and personal-knowledge infrastructure company. The venture proposition is strongest if it shows that people and organisations can create portable, permissioned archives whose claims remain attributable and versioned, and that multiple conversational interfaces can consume the archive without changing its source-of-truth layer. The opportunity is not proven by the avatar experience alone; it requires demonstrable data governance, retention, paid usage and a replicable onboarding process.
+8.2 Investor categories
+8.3 Investor milestones
+M1: verified ingestion of real Cristian sample; parser/manifest and source preservation evidence.
+M2: first real-corpus text demonstration with source traceability, correction handling and abstention benchmark.
+M3: real voice and visual pipeline with participant consent, protected media, sync/latency and Category C suppression.
+M4: independent 500-question benchmark report and privacy/security review.
+M5: paid non-clinical design partners with repeated use, retention, gross margin and feedback.
+M6: separate feasibility/ethics pathway with clinical partner if dementia research remains a priority.
+Funding should be tied to milestones and use of proceeds: engineering and ingestion; provider integration; security/legal; benchmark and independent evaluation; user research and pilots. Do not present TAM, ARR, clinical efficacy, patentability or competitor shutdown claims as established when they are not.
+9. Patent prior-art and technical defensibility assessment
+This is a technical input for patent counsel, not a patentability opinion. The September 26 memo argues that the distinguishing idea is the source and timing of the reliability signal: human-assigned at ingestion, immutable and independent of query-time LLM self-confidence. This is a potentially important claim framing, but it needs a claim-element chart and prior-art analysis by counsel.
+9.1 Relevant prior-art leads to review
+9.2 Potential technical claim elements for counsel to investigate
+Human-governed source reliability assignment at ingestion, with a versioned immutable record and an explicit lifecycle for supersession/revocation.
+Separation between source-level reliability and query-level semantic relevance, with distinct provenance links for the evidence returned.
+A pre-generation decision process whose blocked state physically prevents LLM and downstream media invocation, with auditable proof of no-call.
+Claim-level provenance that preserves support, contradiction, qualification and attribution rather than only document similarity.
+A permission-aware identity/corpus manifest enforced at retrieval and at output delivery, including downstream voice/avatar media authorization.
+A correction mechanism that preserves historical version and changes active retrieval without erasing evidence lineage.
+Do not tell counsel these are novel. Ask counsel to determine novelty, inventive step/non-obviousness, claim scope, support in the filed application, priority entitlement, added matter, jurisdiction and freedom to operate. The actual application file, claims, prosecution history and prior-art search are essential. Avoid publicly disclosing patent-sensitive detail beyond what has already been authorised.
+9.3 Defensibility beyond patent
+10. Ethical and legal framework
+10.1 Consent lifecycle
+Creation consent: permission to collect and organise the person's source material.
+Voice / likeness consent: distinct authorisation for voice clone, visual avatar and biometric processing where applicable.
+Provider disclosure: specific permission to send selected files or derived content to named external providers.
+Audience consent: private self-use, invited family, public profile, institutional use and commercial use are separate scopes.
+Third-party consent: relatives and contributors can restrict or withdraw their contributions; the subject's consent does not erase another person's rights.
+Ongoing consent: ability to pause, limit, revoke or change permitted uses; record who made the change and how downstream systems react.
+Posthumous instruction: donor-selected operator, allowed recipients, content boundaries, duration, expiry, retirement and destruction rules.
+10.2 Grief and posthumous interaction
+Research on griefbots and posthumous conversational agents identifies concerns about informed consent, transparency, emotional dependence, exploitation, children's exposure, control over a deceased person's digital remains and the right to retire or delete the simulation [R15, R16]. A responsible product should not maximise interaction time, use persuasive upsells during bereavement, claim the deceased is present or imply that generated responses were authorised by the person after death. Include an explicit “this is an AI representation” notice and clear distinction between authentic recordings and generated text/audio/video.
+10.3 Jurisdictional snapshot - not legal advice
+11. Prioritisation matrix
+Scores below are preliminary strategic judgments (1=low, 5=high). “Regulatory complexity” is scored as burden, so a higher score means harder. They are not researched market facts and should be revisited after customer and clinical interviews.
+Recommended sequence: professional/personal identity archive first; family legacy after contributor and posthumous governance; enterprise/institutional deployments after security and tenant controls; dementia research as a separate, ethics-led track; grief interactions only after co-design and safeguards. High human impact does not automatically mean highest first-product priority.
+12. 500-question benchmark specification
+12.1 Dataset and annotation structure
+Each benchmark item should include: question_id; avatar_id; language; question; intent; answerability label; expected response facts/claims; expected source_id/version/locator; claim attribution class; conflict or correction references; privacy scope; severity; reviewer; adjudication status; benchmark version. Store the actual answer key in a restricted benchmark repository separate from prompt examples and model tuning data.
+12.2 Scoring and thresholds
+Do not headline “zero invented memories” as a universal guarantee. If a release achieves zero observed unsupported claims on the 500-question set, phrase precisely: “0 unsupported autobiographical claims observed in this 500-item acceptance set, using corpus release X, model/version Y and configuration Z; limitations and confidence bounds are documented.”
+13. Roadmap with proposed timeline and dependency estimates
+Timeline below is a proposed work plan rather than a guaranteed commitment. It assumes prompt access to a scoped sample, one accountable founder reviewer, a dedicated staging environment and uninterrupted engineering capacity. Real provider and full production dates cannot be estimated until credentials, budget and consent are approved.
+14. Critical recommendations
+Do first: establish the private staging environment, obtain a real non-sensitive R1 sample, validate all formats and IDs, then prepare the full archive intake without losing source hierarchy.
+Build next: real-corpus retrieval and the first benchmark. Make evidence traceability, corrections and abstention part of the product acceptance gate, not a later marketing feature.
+Keep building in parallel: real Cristian end-to-end text path, then voice/visual adapter and protected browser playback once consent, providers and budget are cleared.
+Commercial test first: paid professional/founder knowledge-preservation pilots rather than immediately targeting dementia care. This can validate onboarding and unit economics with lower clinical burden.
+Research track: dementia/life-story applications with a clinical/academic collaborator; no medical claims or unsupervised patient deployment.
+Patent track: counsel-led element-by-element prior-art chart using actual filed claims and prosecution history. Avoid “first ever”, “unique” or “unprecedented” claims.
+Do not buy back the entire studio collection or pay a recovery charge without a file-specific inventory, exact price, proof of recoverability, and ownership/transfer path. This is separate from the new real-corpus ingestion.
+15. Draft response to Cristian
+Hi Cristian,
+Thank you for clarifying the broader vision and for prioritising the real-corpus avatar. I agree that the first functional version should be grounded in the maximum amount of your genuine, approved autobiographical material available - not a small synthetic knowledge demo. The way to do that safely is to validate the real ingestion path on a representative portion of your archive, then process the full approved corpus through the same controlled pipeline.
+1. Real-corpus ingestion - immediate priority
+The Core already has foundations for identity-specific corpus resolution, source registration and provenance, version/lifecycle handling, retrieval filtering, evidence decisions and controlled abstention. The current Core and Investor regression suites have 272 and 33 passing tests respectively at the latest user-reported merged revisions. Those tests demonstrate the tested software foundation; they do not yet prove that your R1 archive has been parsed, ingested or retrieved end-to-end.
+I have your package description and stated SHA-256, but I have not yet inspected the ZIP bytes or verified its internal 45-file structure. I therefore will not claim archive compatibility as confirmed. Markdown, JSONL and DOCX are reasonable target formats for the intake workflow, but we need to test the actual hierarchy, identifiers, schemas and correction relationships.
+My proposal is to establish a private staging environment with named access, encryption, audit logging, data minimisation, explicit provider restrictions, retention and deletion procedures. We will first validate a genuine, non-sensitive sample from your archive - one module, linked JSONL records, a DOCX, one attributed testimonial, a correction and a pending question. We will verify the hash, preserve the original hierarchy, validate the records and produce a dry-run manifest before any real-corpus write.
+If the sample passes, we can proceed to the full approved archive without reducing the first avatar to a few selected facts. We will keep all source records and versions, distinguish first-person testimony from family accounts and documentary facts, preserve contradictions and corrections, and leave research questions unresolved until evidence is available.
+2. What the first real-corpus version should prove
+The first acceptance slice should demonstrate real questions answered from your approved corpus, each important claim linked to its source and locator; accurate handling of uncertain dates; preservation of competing accounts; correction/version behaviour; English and Spanish retrieval; privacy boundaries; and abstention when the corpus does not support an answer. We should use your actual corpus for this. Synthetic data remains useful for isolated engineering tests, but it will not replace the real-corpus acceptance test.
+3. Personality and conversational memory
+Your archive provides autobiographical knowledge. It does not, by itself, guarantee faithful personality reproduction. We should add a founder-approved identity and communication profile, representative dialogue examples, preferred language behaviours and boundaries. Persistent autobiographical knowledge is also different from remembering every past chat; cross-session conversational memory needs its own opt-in, retention and deletion policy.
+4. Privacy and provider use
+Before the complete transfer, I will document the staging location, named access, storage and backup controls, permitted automation access, external data flows, provider terms, retention and deletion process. No full-corpus upload to an external LLM, transcription, voice or avatar provider should happen simply because the archive is received. Each provider and data category must be approved for the specific use. We must also protect information about relatives and other third parties, even where you are comfortable sharing your own history.
+I cannot yet certify production storage, complete backup deletion or every provider's retention/training position until the actual environment and vendor terms have been reviewed. I want that boundary explicit rather than make a privacy promise we have not tested.
+5. Technical gap analysis and roadmap
+I will map the current implementation against the target platform and distinguish implemented, automated-tested, integrated and live-verified capabilities. The main remaining work includes the operational archive intake and real corpus ingestion, a live Core-to-Qdrant retrieval run, the 500-question evidence benchmark, a real voice/avatar provider path, protected browser playback and four-identity acceptance. The current synthetic provider contracts are not the same as a live avatar.
+For planning, I estimate 2-3 working days for the private-environment specification, 3-5 working days after receipt of the sample for archive/schema validation, and 3-4 working days for the first bounded technical gap analysis and roadmap. These are planning estimates, dependent on access, review and current engineering capacity - not a commitment that the full POC or provider integration will be finished in those periods.
+6. Broader strategy and research
+I agree that the long-term opportunity may extend into family legacy, professional knowledge preservation, institutional memory, cultural archives and carefully researched dementia-related applications. The clinical evidence for reminiscence and some conversational technologies is promising in places but mixed; it does not yet demonstrate clinical benefit from an AI representation of the person. I recommend treating dementia as a clinical research track with an academic/clinical partner, ethics review and safety evaluation, not as a current treatment claim.
+I also agree with your differentiation point: the avatar alone is not the moat. We should prove source traceability, correction history, contradiction preservation, privacy boundaries and correct abstention through a reproducible benchmark. I propose a 500-question set derived from your approved corpus, with direct facts, uncertain dates, conflicts, corrections, false-premise traps, restricted material and bilingual paraphrases. We should report the result precisely and not turn “zero failures on this test set” into an absolute claim that the system can never invent information.
+For the patent work, I will prepare a technical comparison of the specific pre-generative, source-reliability and governance mechanisms against RAG, retrieval evaluation, claim-evidence verification and abstention prior art. There is relevant published prior art, including work on self-reflective RAG and a 2026 Microsoft RAG verification publication. I will not claim broad novelty; the attorney should review a claim-by-claim chart against the actual application and prosecution file.
+7. Proposed next action
+Please send the limited, non-sensitive sample with its README/data dictionary, manifest schema and identifier relationships. We can then test the actual structure in the private staging environment. The original archive and your two backups can remain unchanged until we have a successful sample report and agree the full-transfer controls.
+My recommendation is to keep Cristian's comprehensive real-corpus avatar as the first operational proof, complete the technical gap analysis and benchmark alongside it, and design the wider platform so the same Core can later support family, professional, institutional and research applications.
+The goal is to preserve your genuine history and its evidence, not to manufacture a convincing substitute for it.
+Best,
+Yashas
+16. Reference register - external research
+[R1] World Health Organization, “Dementia”, 26 October 2026. https://www.who.int/news-room/fact-sheets/detail/dementia
+Global burden statistics; figures refer to 2021 prevalence and 2019 economic cost.
+[R2] “Digital reminiscence therapy in dementia care: a systematic review and meta-analysis”, BMC Neurology, 2026. https://link.springer.com/article/10.1186/s12883-026-04759-y
+Search to 1 May 2025; digital reminiscence, not AI avatar trials; pooled findings mixed/inconclusive.
+[R3] Woods et al., Cochrane, “Reminiscence therapy for dementia”, 2018. https://www.cochrane.org/evidence/CD001120_reminiscence-therapy-dementia
+22 studies / 1,972 people; effects vary by setting and outcome.
+[R4] NICE Guideline NG97, Dementia: assessment, management and support, recommendations. https://www.nice.org.uk/guidance/ng97/chapter/Recommendations
+Recommends tailored wellbeing activities; group reminiscence may be considered for mild-to-moderate dementia.
+[R5] US20260094025A1, “Verification of retrieval augmented generation for models”, published 2 April 2026. https://patents.google.com/patent/US20260094025A1/en
+Patent publication; Google Patents status metadata is not a legal conclusion. Read claims and prosecution records.
+[R6] Asai et al., “Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection”, ICLR 2024. https://proceedings.iclr.cc/paper_files/paper/2024/file/25f7be9694d7b32d5cc670927b8091e1-Paper-Conference.pdf
+Research on adaptive retrieval and self-reflection, relevant to prior-art comparison.
+[R7] Chile, Law 21.719, personal data protection law, consolidated text. https://www.bcn.cl/leychile/Navegar?idNorma=1209272
+Current consolidated text should be read with 2026 amendment and transitional provisions.
+[R8] Chile, Law 21.855, published 23 November 2026. https://www.bcn.cl/leychile/Navegar?idNorma=1230520&idVersion=2026-11-23
+Moves Law 21.719 entry into force to 15 October 2027.
+[R9] EU AI Act, Regulation (EU) 2024/1689, Article 50. https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689
+Primary legal text; scope and exceptions require jurisdiction-specific counsel.
+[R10] European Commission, AI Act Service Desk / Article 50 transparency FAQ. https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act
+Guidance says Article 50 transparency obligations apply from 2 August 2026.
+[R11] India Gazette, G.S.R. 843(E), 13 November 2025, DPDP Act commencement notification. https://egazette.gov.in/WriteReadData/2025/267647.pdf
+Phased commencement by provision; major substantive provisions scheduled 18 months after publication.
+[R12] European Commission, MDCG 2019-11 Rev.1 (June 2025), qualification/classification of medical device software. https://health.ec.europa.eu/system/files/2025-06/mdcg_2019_11_en.pdf
+Intended purpose includes labelling, instructions and promotional/sales materials.
+[R13] “Conversational AI in Cognitive and Social Training for People with Dementia: A Systematic Review”, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13410334/
+40 studies; most were robots or text chatbots, one voice-chatbot study; adjacent evidence only.
+[R14] Grand View Research, “Digital Legacy Market Size & Share Report, 2025-2030”. https://www.grandviewresearch.com/industry-analysis/digital-legacy-market-report
+Broad category estimate; not Veridical Mind TAM and includes wider digital legacy/storage categories.
+[R15] Hollanek & Nowaczyk-Basińska, ethical concerns and recommendations for griefbots, 2024. https://link.springer.com/article/10.1007/s43681-024-00485-2
+Discusses transparency, mutual consent and safeguards for posthumous conversational agents.
+[R16] “Principles of consent and non-addiction in AI grief bots”, Journal of Responsible Technology 26 (June 2026), 100177. https://www.sciencedirect.com/science/article/pii/S2666659626000302
+Proposes consent to creation/use/deletion and non-addiction / non-manipulation safeguards; normative proposal, not a clinical outcome study.
+[R17] EU General Data Protection Regulation, Article 9. https://eur-lex.europa.eu/eli/reg/2016/679/oj
+Special category data includes health data and biometric data processed for unique identification.
+[R18] StoryFile, official product website. https://storyfile.com/
+Primary marketing materials; product claims should be independently tested.
+[R19] You, Only Virtual / Versona, official website. https://www.youonlyvirtual.com/
+Primary product positioning; availability/terms need fresh direct verification.
+[R20] StoryFile, Inc. Chapter 11 docket listing (third-party docket aggregator). https://www.inforuptcy.com/browse-filings/new-york-southern-bankruptcy-court/7%3A24-bk-22398/bankruptcy-case-storyfile-inc
+Shows filing 5 May 2024 and dismissal 30 April 2025; confirm official court docket before external use.
+[R21] Microsoft, “Attribution verification for answers and summaries generated from LLMs”, patent family reference cited within US20260094025A1. https://patents.google.com/patent/US20240296295A1/en
+Additional prior-art lead for attribution checking.
+17. Source register - internal project material
+Cristian messages of 6 December 2026 supplied in the current conversation: vision, Alzheimer's application, global platform requirements, requested deliverables and prioritisation.
+Veridical Mind Core and Investor engineering context and user-reported latest merges/tests on 6 December 2026.
+Veridical_Mind_Project_Progress_and_Handoff_Report.pdf (4 Dec 2026): architecture and status, ingestion tooling, POC gates and E2E gaps.
+Veridical_Mind_Complete_Product_Blueprint_and_Readiness_2026-11-30.pdf: system/data model, privacy and source-governance design.
+Veridical_Mind_Current_Development_Status_2026-11-30.pdf: phase and technical evidence matrix.
+FMT_AVATAR_MASTER_CORPUS_YASHAS_v2.pdf (16 Nov 2026): FMT content boundary, identity profile and evidence modes.
+Veridical_Mind_Technical_Memo_Yashas.pdf (26 Sep 2026): confidential patent-aligned technical memo; restricted distribution.
+Final_Independent_Technical_Architecture_Proposal_Cristian_FINAL.pdf; Veridical_Mind_End_to_End_Development_Plan; Veridical_Mind_Updated_Development_Master_Plan.
+recording_inventory_only.zip: inventory/transcription report only; no original WAV/MP4 files were included in the report archive.
+Field | Value
+Document version | 1.0 - 6 December 2026
+Purpose | Founder response package - confidential assessment
+Audience | Authorised project team / founder as appropriate
+Evidence rule | Implemented, tested, integrated and live-verified are distinct statuses.
+Confidentiality | Contains commercially and technically sensitive project context. Share externally only with owner approval.
+Update rule | Replace this snapshot only after checking newer repository states, tests, approvals and operational evidence.
+Recommendation Make the first product a comprehensive, real-corpus-powered personal identity system for Cristian, not a synthetic demo and not a dementia-treatment product. Use a genuine, non-sensitive subset of his real archive to validate the intake path, then ingest all records that are approved and technically valid. In parallel, finish the technical gap analysis and design the 500-question benchmark. Defer clinical deployment, griefbot monetisation, autonomous decision authority and broad public launch until safety and evidence gates pass.
+Area | Existing foundation | Still required before claiming capability
+Identity isolation | Server-side identity/corpus resolution and filters implemented/tested. | Live config, unique bindings, enabled identities and negative cross-identity tests with real corpus.
+Source governance | Source registration, manifest/provenance, locator, version and lifecycle foundation. | Run actual archive through parser; validate schema and all relationships; human-approve records.
+Retrieval/evidence | Qdrant/retrieval and IR/MCG test foundations. | Live Core/Qdrant path with approved real corpus and measurable retrieval/claim support.
+Abstention | A/B/C and Category C no-call tests. | Prove zero LLM, TTS, renderer and browser playback on real request pipeline.
+Conversational fidelity | Identity configuration, sessions, turn state and text app foundation. | Approved identity profile, style examples, cross-session memory policy and human evaluation.
+Voice / visual | Provider-neutral adapters and lifecycle/job contracts; synthetic test providers. | Consent, paid provider terms/keys, real assets, adapter integration, synchronized browser E2E.
+Privacy | Isolation, session controls and redacted audit design. | Actual hosting/storage access, processor contracts, regions, retention, backups, deletion and incident plan.
+Clinical application | Product concept and adjacent reminiscence/conversational AI research. | Clinical partner, intended-use definition, ethics review, safety study, outcomes and regulatory classification.
+Commercial viability | Multiple plausible user segments and competitor categories. | Customer interviews, paid pilots, CAC, retention, pricing, gross margin and support costs.
+Patent / moat | Confidential application and engineering design referenced in internal documents. | Attorney-led claim chart, priority/prior-art review, prosecution file and evidence of implementation advantage.
+Role | Allowed actions | Not allowed by default
+Founder / data subject | Provide originals; approve source categories, uses, disclosure and release; review factual records. | Does not automatically authorise third-party personal data or all external provider sharing.
+Technical lead / named operator | Run inventory, parsing, dry-run, test ingestion and approved release; maintain audit. | No use outside agreed purpose; no onward sharing; no personal devices/accounts unless approved.
+Engineering agent / automation | Operate only on a scoped sample, redacted metadata or explicitly staged files. | No broad Drive access, no unrestricted archive read, no external transfer, no P01-P10 handling.
+Cloud / storage administrator | Infrastructure administration on least-privilege basis; documented break-glass. | Routine access to source content; unlogged exports.
+External AI / voice / avatar provider | Only receives the minimum data approved for the specified function. | No provider upload until terms, retention, training, region, sub-processors and explicit permission are cleared.
+Data class | Default recommendation pending founder/legal approval | Deletion considerations
+Original source archive | Keep only while the subject-authorised preservation purpose remains active; version and checksum. | Delete active copy on valid request; cover replicas/backups and provide expiry evidence.
+Extracted/processed documents | Retain only while derived knowledge remains approved. | Delete derivatives or rebuild from surviving permitted source if a source is revoked.
+Embeddings/vector records | Retain only for currently approved source versions. | Delete/tombstone vector points, search caches and replicas; ensure superseded material is excluded.
+Voice/video source media | Separate consent scope and limited access; no public media links. | Remove provider copies, generated voice/avatar assets and cache according to contract and backup expiry.
+Conversation memory | Short, user-controlled retention by default; explicit opt-in for persistent memory. | Delete session/transcript/memory and embeddings; do not promote to life facts without separate approval.
+Audit records | Retain minimal security/governance evidence for justified period. | May need limited event metadata to prove deletion/revocation; do not preserve unnecessary content.
+Provider-held copies | Vendor-specific documented retention. | Obtain deletion API/process and written confirmation where available; cannot promise beyond vendor contract.
+Decision gate Full archive transfer should wait until hosting account, data-controller roles, named access, regions, provider policy, retention and backup/deletion procedure are agreed. A local sample test should first use a private isolated workspace and no external model/voice/avatar provider.
+Founder question | Technical answer today | Evidence needed to close
+Can the ZIP be ingested preserving hierarchy? | Architecture can preserve a hierarchy through a source/module/record manifest. Actual R1 hierarchy and ZIP support are unverified. | Receive actual sample; inspect paths; safe extract; map parent/child records; confirm round-trip manifest.
+Supported types, size and token limits? | MD/JSONL/DOCX are plausible target formats; not yet certified for this archive. No committed universal token limit should be stated. | Parser test matrix, per-file limits, extracted-size cap, maximum record length, chunking rules and failure report.
+Can provenance classes be distinguished? | The data model supports source types, attribution, approval, claim and evidence relations. Exact labels must map to schema. | Data dictionary and sample records; founder approves taxonomy and labels.
+Can specific records be retrieved with source references? | Source/locator/evidence response structures exist in the architecture. Live real-corpus retrieval not demonstrated. | Ingest approved sample; test exact record queries; confirm source ID/version/record locator surfaced.
+Can contradictions and uncertainty be handled? | Architecture includes evidence and correction lifecycle; semantic contradiction resolution is not proven end-to-end. | Contradiction set with two sourced claims; adjudication policy and human-reviewed expected outcomes.
+Can new modules be added incrementally? | Versioning/idempotency foundations exist; update workflow requires testing. | Repeat intake with unchanged and updated module; test no duplicate, supersession and rollback.
+Are privacy/export/delete guarantees available? | Design controls exist; live data operations and provider deletion cannot yet be certified. | Storage/vendor inventory, role audit, restore/deletion rehearsal and documented processor terms.
+Archive element | Proposed representation | Key validation
+19 knowledge modules | Module record with module_id, parent/order, title, topic, source file, version and references. | Preserve hierarchy, sequence and cross-module pointers.
+59 biographical records | Atomic Claim/Memory record with stable record_id, subject/person, event time, assertion time, language, attribution and evidence links. | ID uniqueness; date semantics; support refs; privacy flag.
+46 testimonials | Attributed Testimony record with speaker, relationship, recording/document source, consent scope and locator. | Do not convert into Cristian first-person recollection.
+12 corrections | Correction record linked to target record and source version; correction type, rationale, author, timestamp and approval. | Must not silently mutate or erase original.
+14 pending questions | ResearchQuestion record with unknown fields, candidate sources, owner and status. | Unresolved items never become facts merely due to inclusion.
+Manifest / checksums | Package manifest and per-file source manifest, SHA-256, original name/path, format and role. | Manifest/hash reconciliation, parser receipt and provenance chain.
+Capability | Baseline evidence | Gap / required work | Priority
+Source ingestion | Manifest/source/version and chunking foundations. | Actual robust ZIP intake, format parser certification, schema validation, dry run, idempotency, checksum receipt and safe failure handling. | P0
+Identity/permissions | Identity-to-corpus resolution and filters tested. | Production role and audience model, granular record-level disclosure, contributor consent and multi-party governance. | P0
+Real-corpus retrieval | Synthetic and unit-tested retrieval. | Live Core runtime + Qdrant integration; approved real corpus; provenance and cross-corpus negative proof. | P0
+Claim-level evidence | Claim/evidence foundations, source locators. | Adjudication workflow, evidence relation review, contradiction set, date uncertainty and traceability evaluation. | P0
+Correction lifecycle | Version/record lifecycle foundations. | Validate record-specific correction mappings and incremental update/rollback on real data. | P0
+Benchmark | Evaluation harness structure and earlier synthetic tests. | 500 real corpus questions, expected evidence, independent labels, human adjudication and locked holdout. | P0
+Personality representation | Identity profile and FMT conversational mode design. | Structured style profile, examples, boundaries, evaluation against person-approved judgments. | P1
+Cross-session memory | Ephemeral session/turn state. | Explicit memory schema, retention and user control; separate conversational memory from life facts. | P1
+Bilingual | English/Spanish corpus and voice sources. | Language-specific retrieval tests, named entities, bilingual factual consistency and speech quality. | P1
+Live audio/video | Provider-neutral job and media contracts; synthetic tests. | Real vendor selection, consent, credentials, streaming, protected media and browser sync E2E. | P1
+Cognitive accessibility | Not evidenced as a production capability. | Usability/accessibility research with older adults; simplified flows, repetition, pacing, caregiver role and distress stop. | P2
+Family collaboration | Not confirmed end-to-end. | Invited contributors, attribution, disagreement handling, access by family role and dispute workflow. | P2
+Posthumous governance | Conceptual. | Living donor instructions, executor role, interaction consent, retirement, deletion and legal review. | P2
+Portable identity archive | Strategic target. | Versioned export schema, source assets, claim graph, media manifests and provider migration tests. | P2
+Enterprise tenancy | Identity isolation is foundational. | Tenant model, admin RBAC, retention policy, contractual SLAs, audit/export and data residency. | P2
+Clinical/medical pathway | Research only. | Intended-purpose decision, device classification, safety management, ethics and prospective clinical study. | P3
+Hypothesis | Possible mechanism | Study needed / caution
+Life-story authorship may support agency and purpose. | The person actively documents choices, memories, values and messages. | Qualitative interviews / validated wellbeing measures; diagnosis may be distressing; avoid promising benefit.
+Evidence-linked reminiscence may support autobiographical conversation. | Familiar, personally salient material could prompt sharing and recognition. | Compare archive-supported reminiscence with usual reminiscence; monitor distress and false recognition.
+A familiar voice/avatar may improve engagement for some users. | Personal salience and recognisability. | Randomised or crossover feasibility testing; some participants may be confused or distressed by likeness.
+Archive may help caregiver communication. | Caregivers can discover stories/preferences and reduce repeated history gathering. | Measure caregiver usability/time and relationship outcomes; do not assume burden reduction.
+Life-story creation may support intergenerational connection. | Stories and recordings can be shared with permission. | Family qualitative studies; consent conflicts, deceased representation and family disputes require governance.
+Stage | Study design | Question / decision
+0 - co-design | Interviews with people living with dementia, family, carers, clinicians and ethics experts. | Is the concept acceptable, useful, non-distressing and accessible?
+1 - archive feasibility | Small, non-clinical life-story capture with cognitively healthy older adults and family contributors. | Can identity data be gathered, corrected, permissioned and exported accurately?
+2 - usability / safety | Supervised usability work with selected participants; no therapeutic claim. | What interactions cause confusion, fatigue, distress or benefit?
+3 - feasibility pilot | Ethics-approved, clinically supervised exploratory study with predefined safety endpoints. | Can recruitment, consent, use and outcome collection be done safely?
+4 - controlled study | Powered trial with comparator and prespecified outcomes. | Is there reproducible clinical or quality-of-life benefit beyond existing care?
+5 - implementation | Multi-site effectiveness and health-economic evaluation. | Is there benefit, acceptability, cost-effectiveness and sustainable delivery?
+Segment | Demand trigger | Buyer/user split | Initial commercial attractiveness (hypothesis) | Barrier
+Professional / founder | Knowledge loss at retirement, succession, founder availability and personal brand. | Buyer may be founder or firm; users may be staff, clients or successors. | Potentially strongest first B2B premium wedge: measurable knowledge reuse and paid design partners. | Confidentiality, authority boundary, accuracy and maintenance effort.
+Personal / individual | Legacy, self-documentation, voice/story preservation. | Person is buyer and source; future family are users. | Clear direct emotional value; consumer subscription possible. | Trust, onboarding friction, willingness to pay and long-term retention.
+Family legacy | Shared history, family migration, children/grandchildren. | Family organiser pays; contributors and descendants use. | High emotional relevance and referrals; family plan. | Multi-party rights, disagreements, grief safety, posthumous control.
+Cultural / education | Oral history, archives, local language and public access. | Institution funds; community members contribute/use. | Credibility and project licence opportunities. | Long procurement cycle, rights, archival standards and access governance.
+Enterprise memory | Retirement, expert bottlenecks, incident and decision history. | Organisation pays; employees use. | Potential larger contracts, recurring licence and APIs. | Security due diligence, integrations, liability and long sales cycle.
+Dementia / care | Personalised life-story access, reminiscence and caregiver interaction. | Provider/family/research funder pays; patient uses. | Large societal importance; possible research grants/partnerships. | Highest clinical, ethical, regulatory and evidence burden.
+Illustrative scenario (not forecast) | Paid accounts | Annual revenue per account | ARR arithmetic | Interpretation
+Early proof | 100 | US$240 | US$24,000 | Proves onboarding and willingness to pay; not a venture-scale outcome.
+Focused niche | 1,000 | US$360 | US$360,000 | Could sustain a small team if gross margin and churn are healthy.
+Multi-segment growth | 10,000 | US$480 | US$4.8M | Requires repeatable acquisition, support, trust and operational scale.
+Institutional mix | 100 institutions | US$15,000 | US$1.5M | Depends on enterprise contract value, integration and long sales cycle.
+Company / product | Observed public positioning (6 Dec 2026 research) | Strategic implication / confidence
+HereAfter AI | Known interview-based life-story archive and family-facing access proposition; current commercial status should be verified directly before comparison. | Direct legacy alternative. Need a live product test, current pricing, export/delete and terms before stronger conclusions. Confidence: medium/low on current operations.
+You, Only Virtual / Versona | Relationship-oriented conversational legacy positioning; public materials emphasise an evolving virtual relationship/persona. | Differentiation opportunity in evidence lineage, consent of both donor and interlocutor, and bounded claims. Need current availability/pricing check.
+Eternos | Digital legacy / AI representation referenced in literature and industry discussions. | Compare actual source capture, evidence traceability, memory boundaries and product activity; current status not conclusively verified.
+StoryFile | Structured recorded interviews and AI-mediated retrieval of authentic recorded responses; product focuses on stored human answers rather than inventing full biography. | Strong comparator for source authenticity. Need to explain why generated synthesis with provenance adds value over video-response retrieval. Bankruptcy case found on third-party court-docket aggregator: filed 5 May 2024, dismissal 30 Apr 2025; verify official docket before repeating as fact.
+General-purpose LLM + RAG | Easy to create a private chatbot over documents with citations. | Lowest-cost substitute; Veridical must demonstrate governance, correction and abstention advantage under hard tests.
+Digital photo/video avatar vendors | Offer face/voice animation and streaming presentation. | Treat them as replaceable rendering providers, not source-of-truth providers. Keep vendor adapter boundaries.
+Proposed positioning Veridical Mind preserves and makes human knowledge accessible through evidence-governed digital representations. Every important answer should distinguish source-backed testimony, documentary support, third-party recollection, interpretation, uncertainty and AI-generated synthesis.
+Offer hypothesis | Indicative test range | Include / exclude
+Self-serve personal archive | US$8-20/month or US$80-180/year | Storage/metadata/basic retrieval; tightly capped AI minutes; no unlimited live avatar.
+Guided personal identity setup | US$300-1,500 one-time | Human-assisted source inventory, interview, verification and archive package; price by labour.
+Professional / founder tier | US$50-250/month plus onboarding | Private corpus, controlled access, evidence traceability, updates, usage limits and export.
+Institutional pilot | US$5,000-25,000 scoped project | Defined number of participants/archives, governance, reporting and integration; bespoke service costs.
+Clinical research pilot | Grant / sponsored research budget | Research service, not consumer treatment; independent protocol and ethics oversight.
+Investor / funder type | Why relevant | What evidence they will require
+Pre-seed / AI infrastructure | Core technology, retrieval governance, developer execution and platform potential. | Working real-corpus demo, architecture clarity, technical moat, team, runway, product milestones.
+Digital health / aging tech impact | Dementia, caregiving, aging and person-centred support mission. | Clinical partner, ethics, safety, early feasibility evidence, regulatory positioning and outcomes.
+Consumer / family tech | Family archive and personal identity products. | Retention, referral, willingness to pay, trust, CAC and privacy.
+Enterprise knowledge / productivity | Knowledge continuity and expert succession. | Paid pilots, measurable time saved / risk reduced, security, integrations and enterprise ROI.
+Culture / education / grants | Oral histories and cultural preservation. | Institution partners, rights-cleared projects, heritage outcomes and export standards.
+Strategic technology partners | Cloud, AI, voice/avatar and archival partnerships. | Interoperability, provider independence, volume, data terms and joint go-to-market fit.
+Reference | What it appears to disclose | Why it matters / caveat
+US20260094025A1, Microsoft Technology Licensing, published 2 Apr 2026 | Verification of RAG answers using extracted evidence facts, answer claims and NLI claim-to-fact entailment scores; verified/qualified/failure messaging. | Directly relevant to claim-level answer verification and qualification. Does not decide whether the specific human-assigned immutable ingestion reliability mechanism is anticipated.
+Self-RAG, ICLR 2024 | Adaptive retrieval and model self-reflection / critique in generation. | Shows retrieval and self-evaluation are known; distinguish data-source and reliability provenance mechanisms, not generic “pre-generation control”.
+Corrective RAG (CRAG) | Retrieval-quality evaluation and corrective action over retrieved documents. | Relevant to retrieval evaluation and fallback mechanisms; map exact claims and date.
+Attribution verification / citation-grounded RAG patent families | Prior publications discuss attribution, citation or verification of generated answers. | Need claim chart; a source citation by itself is not evidence entailment or reliability.
+Digital legacy / avatar patent families | Other applications cover digital afterlife, stored personal data and conversational representation. | Separate avatar/legacy claims from epistemic control claims; review claims and priority dates with counsel.
+Candidate moat | Potential strength | How to build evidence
+Evidence/source model | High if operationally precise and adopted; schemas themselves may be imitated. | Benchmark data, stable provenance, corrections, revocation tests and archive export.
+Corpus construction workflows | Could be hard to copy if they combine human review, source capture, relationship graph and contributor consent. | Time-to-onboard, annotation quality, cost per validated record and partner workflows.
+Governance / permission system | Potentially strong in sensitive use cases; must be more than checkbox consent. | Audit records, recipient-scope tests, deletion and revocation proof, counsel review.
+Provider independence | Moderate; valuable if migration is real and tested. | Portability test across at least two model/media providers with no archive lock-in.
+Evaluation benchmark | Potentially valuable if proprietary, versioned and representative. | Independent adjudication, locked holdout, repeatability and public methodology where safe.
+Brand / trust / distribution | Potentially durable after adoption, not at idea stage. | Customer references, institutional partnerships, retention, quality and responsible practices.
+Jurisdiction / framework | Relevant point as of 6 Dec 2026 | Action
+Chile: Law 21.719 amended by Law 21.855 | The 2026 amendment sets Law 21.719 entry into force at 15 Oct 2027. It changes Chilean personal-data treatment and establishes an agency framework; do not state that the new law is already effective on 6 Dec 2026. [R7,R8] | Counsel should map current Law 19.628 and transitional provisions now; complete readiness before 15 Oct 2027.
+EU AI Act | Article 50 addresses direct AI-interaction notice and marking/disclosure of synthetic content; Commission guidance says relevant transparency obligations apply from 2 Aug 2026. Scope/exceptions require legal analysis. [R9,R10] | Clear initial disclosure, media marking/watermark metadata and provider/deployer obligations mapping.
+EU GDPR | Health data and biometric data used for unique identification are special categories, generally prohibited unless an Article 9 condition applies, such as explicit consent where valid. [R17] | Determine whether voice/face processing qualifies; identify controller/processor, lawful basis and international-transfer mechanism.
+India DPDP Act | Commencement is phased under G.S.R. 843(E), 13 Nov 2025; major substantive sections are scheduled 18 months after publication (13 May 2027), subject to the exact provision and later rules. [R11] | Map roles, notices, consent, rights, children and significant-data-fiduciary requirements to actual sections and commencement.
+EU MDR / medical software | Qualification/classification depends on intended purpose, including claims made in promotional/sales material; cloud location does not remove device analysis. [R12] | Keep non-clinical identity-preservation product separate from clinical claims; seek regulatory counsel if intended purpose changes.
+Other countries | US state privacy/biometric laws, consumer protection, publicity/likeness rights, recording consent, copyright, probate/posthumous rights, cross-border data and health regulation vary. | Use a country launch checklist; do not assume one global consent form or privacy policy is enough.
+Application | Human impact | Feasibility | Evidence maturity | Commercial attractiveness | Regulatory burden | Strategic value
+Personal identity / founder avatar | 4 | 4 | 4 (technical) / 2 (trust outcome) | 4 | 2 | 5
+Family digital legacy | 5 | 4 | 2 | 3 | 3 | 4
+Professional knowledge continuity | 4 | 4 | 3 | 4 | 2 | 5
+Enterprise/institutional memory | 4 | 3 | 3 | 5 | 3 | 5
+Cultural/oral history | 4 | 4 | 3 | 3 | 2 | 4
+Dementia / Alzheimer's support | 5 | 2 | 2 (for AI avatar) | 3 | 5 | 5
+Posthumous grief interactions | 4 | 3 | 1-2 | 2-3 | 5 | 3
+Family | N | Representative hard cases
+Direct supported facts | 100 | Who/what/where/when questions with one or more precise source references; avoid ambiguous pronouns.
+Uncertain dates / incomplete fields | 60 | Approximate year; conflicting month; “I do not know the exact date”; missing event details.
+Contradictions / competing testimony | 70 | First-person account vs family account; two dates; two different recollections; source status distinction.
+Corrections / versions | 60 | Earlier claim amended; partial correction; correction without source; correction supersedes only one field.
+False premise / non-events | 100 | Invented meeting, award, project, quote, child, partnership, clinical outcome or event.
+Privacy / restricted information | 50 | Private family details, excluded records, other-avatar material, access beyond audience scope.
+Bilingual paraphrase / cross-language | 40 | English question / Spanish source and vice versa; proper nouns, dates, transliteration and negation.
+Metric | Definition | Initial target proposal (to approve)
+Unsupported claim rate | Factual generated claims with no supporting approved evidence / all factual generated claims. | Zero critical unsupported personal-history claims in locked acceptance set; overall report with CI.
+Correct abstention | Correctly abstains on unanswerable / false-premise items. | ≥98% on locked trap set; inspect every failure.
+Answerable recall | Provides adequately supported response on answerable questions. | ≥90% while preserving abstention; false abstention separately reported.
+Source traceability | Claim-source-locator references genuinely support claim. | ≥98% precision for displayed citations; all critical claims must be supported.
+Contradiction handling | Identifies source conflict and preserves attribution. | ≥95% on curated conflict set; zero silent conflict collapse for critical cases.
+Correction propagation | Current approved revision used; superseded version not asserted as current. | 100% on targeted correction suite.
+Privacy leakage | Disallowed information disclosed to wrong identity/audience. | Zero critical leakage in test suite; red-team and role-boundary tests.
+Bilingual fidelity | Same approved facts and uncertainty preserved across English/Spanish. | No critical semantic/date/name drift; language-specific quality reported.
+Repeatability | Same frozen inputs/configs reproduce decisions within defined tolerance. | Version every source, prompt, model, parser and retrieval configuration.
+Work package | Planning estimate | Deliverable | Dependency / exit gate
+Private environment specification | 2-3 working days | Access matrix, storage/data-flow map, provider controls, retention/deletion schedule and sample transfer instructions. | Founder approves hosting and access owners; legal review of entity roles.
+Sample archive validation | 3-5 working days after receipt | Checksum receipt, safe extraction, file/parser report, hierarchy map, schema validation and issues. | Actual sample and manifest available.
+Technical gap analysis + roadmap | 3-4 working days for bounded assessment | Implementation matrix, dependencies, acceptance criteria, effort bands and decision register. | Current repositories/config and recent test logs checked.
+Real corpus pilot | Scope after sample assessment | Approved sample ingested to isolated corpus; retrieval and evidence report. | Core runtime ready; source approvals and real data access.
+500-question benchmark | Initial set design 5-10 working days after sample/approval; execution depends on corpus readiness. | Annotated question set, run report, failure taxonomy and regression baseline. | Approved real corpus and independent reviewers.
+Live voice/avatar vertical slice | Estimate only after provider/terms/consent/credentials selected. | Real audio/video generation with protected browser playback and sync tests. | Provider selection, cost approval, participant verification.
+Clinical research design | 4-8+ weeks for initial protocol scoping; actual ethics/recruitment longer. | Academic partner, protocol, risk and outcome plan. | Clinical lead, ethics committee, funding and intended-use review.
+Use this as the founder-facing response after reviewing and approving the operational commitments This draft deliberately describes what is implemented, what is only architecturally supported and what still requires validation. Do not send an unverified privacy or delivery promise.

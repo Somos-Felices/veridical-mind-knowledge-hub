@@ -1,0 +1,911 @@
+--- PAGE 1 ---
+VERIDICAL MIND  /  INTERNAL DEVELOPMENT STATUS
+CONFIDENTIAL WORKING DOCUMENT  |  30 NOVEMBER 2026  |  PAGE 1
+SOMOS FELICES  /  VERIDICAL MIND
+CURRENT DEVELOPMENT
+STATUS & PHASE
+COMPLETION REVIEW
+Four-avatar evidence-controlled AI knowledge platform
+AS OF 30 NOVEMBER 2026
+Prepared for face-to-face project review
+Project owner: Cristian Núñez Gana  |  Technical lead: Yashas Sadananda
+EXECUTIVE READOUT
+The Core safety foundation, synthetic source-governance engineering, evaluation machinery and provider-neutral avatar 
+orchestration have been implemented and tested. The project has not yet demonstrated the real approved-corpus vertical 
+slice, live speech/voice/video provider integration, four-avatar end-to-end acceptance, or a secure deployed beta 
+environment. The immediate position is between foundational engineering and end-to-end integration.
+ACCEPTED / IMPLEMENTED
+PARTIALLY COMPLETE
+NOT YET DEMONSTRATED
+Gate 1: accepted for controlled 
+synthetic POC.
+Phase 3 governance/corpus engineering 
+foundations.
+Phase 6/7 synthetic avatar foundations.
+Phase 0 baseline lock.
+Phase 1 infrastructure restoration.
+Phase 2 participant onboarding.
+Phase 4/5 integration.
+Live ASR/TTS and visual avatar.
+Four-avatar real-data acceptance.
+Deployment/closed beta.
+Important: Percentages in this report are indicative estimates of documented work completed within each phase, not formal 
+acceptance scores. A phase closes only when its written exit gate has evidence and owner acceptance.
+
+--- PAGE 2 ---
+VERIDICAL MIND  /  INTERNAL DEVELOPMENT STATUS
+CONFIDENTIAL WORKING DOCUMENT  |  30 NOVEMBER 2026  |  PAGE 2
+01 / PROJECT BASELINE
+What Veridical Mind is - and what this review measures
+This review uses the 28 November 2026 End-to-End Development Master Plan (Version 1.0, 22 pages) as the controlling numbered 
+phase sequence, reconciled with subsequent engineering reports and the 29 November meeting update.
+Approved product scope
+Veridical Mind is an enterprise evidence-controlled AI knowledge platform with four conversational expert avatars as 
+its initial flagship application. It uses one shared Veridical Mind Core and four independently configured identities, 
+each assigned its own approved and versioned corpus, identity/voice/visual permissions, access scope and audit 
+references.
+SHARED PLATFORM
+FOUR AVATAR CONFIGURATIONS
+Core ingestion, provenance, retrieval, evidence decisions, 
+generation gateway and MRM audit.
+Cristian; Karen Neumann; Demian Müller; Marcela Thais.
+Application/backend for login, sessions, server-side avatar 
+routing, source attribution and streaming orchestration.
+Each has a dedicated corpus ID, source allowlist, approved 
+claim scope, voice/visual profile and revocation state.
+Controlled data layer, provider adapters and operational layer.
+No cross-avatar source, session, identity or media leakage.
+Target end-to-end flow
+USER -> SECURE APP -> SERVER-SIDE AVATAR / CORPUS RESOLUTION -> SHARED CORE -> APPROVED 
+CORPUS RETRIEVAL -> EVIDENCE DECISION -> CONTROLLED GENERATION OR ABSTENTION -> MRM TRACE 
+-> VOICE OUTPUT -> LIVE VISUAL AVATAR -> USER
+Providers render only Core-authorized responses. They cannot independently answer around the Core. Category C must 
+physically suppress the generation-provider call.
+Scope boundaries
+
+Four-avatar scope is retained. The former two-avatar-first instruction is superseded by the latest project direction; a single 
+vertical slice may still be used as an engineering sequence, but the final scope is four avatars.
+
+No new general-purpose autonomous-agent, multi-agent orchestration or unrelated product scope is introduced.
+
+The public Somos Felices website is a separate static surface; it is not the private Core backend. The Investor application is 
+the current application starting point, not yet the complete SaaS product.
+
+FMT is an evidence/knowledge demonstration, not a clinical intervention. No cure, efficacy or medical claims without 
+approved evidence and appropriate review.
+Target-date alignment
+The 28 November End-to-End Plan sets a beta-ready candidate objective of 31 December 2026 and an approximately 
+one-month controlled beta in January 2027. The user subsequently stated a more ambitious goal of a four-avatar SaaS 
+product productionized by year-end. These are not identical: the written plan does not call 31 December a public 
+production launch or claim production SLA readiness. Treat public productionization by 31 December as a stretch 
+objective unless Cristian has explicitly approved that stronger release scope.
+
+--- PAGE 3 ---
+VERIDICAL MIND  /  INTERNAL DEVELOPMENT STATUS
+CONFIDENTIAL WORKING DOCUMENT  |  30 NOVEMBER 2026  |  PAGE 3
+02 / PHASE TRACKER
+The official phase sequence and current progress
+The numbered sequence below is taken from the 28 November End-to-End Development Master Plan, not the older working shorthand 
+used in some earlier conversations.
+PHASE
+NAME
+STATUS
+EST.
+EVIDENCE / MAIN GAP
+0
+Kickoff and baseline lock
+Partial
+65%
+Docs and trackers updated; baseline not fully re-
+verified across all three repositories.
+1
+Infrastructure restoration
+Partial
+40%
+Python 3.11 env and synthetic/in-memory tests; live 
+Docker/Qdrant not demonstrated.
+2
+Participant onboarding, consent and 
+content governance
+In progress
+50%
+Participant/corpus work is being managed; full signed 
+packages and manifests not evidenced here.
+3
+Corpus engineering and evidence 
+preparation
+Engineering foundation 
+tested
+75%
+Registry, manifests, provenance, locators, lifecycle and 
+synthetic tests; real corpus not ingested.
+4
+Core real-corpus vertical slice
+Synthetic only
+50%
+QueryService/MCG/MRM path tested synthetically; no 
+approved real-corpus E2E.
+5
+Conversation app and multi-avatar 
+orchestration
+Partial
+55%
+Node proxy/UI and avatar session/Core bridge 
+foundations; no live speech/media path.
+6
+Voice provider selection and integration
+Not integrated
+15%
+Contracts and mock providers; no live ASR/TTS or 
+participant voice provider.
+7
+Real-time visual avatar integration
+Synthetic foundation
+30%
+Renderer/sync contracts and synthetic tests; no live 
+provider or synchronized participant avatar.
+8
+Four-avatar end-to-end acceptance
+Not passed
+15%
+Isolation groundwork exists; four approved 
+configurations and per-avatar acceptance not 
+evidenced.
+9
+Deployment and beta readiness
+Not ready
+10%
+Compose/CI foundations; no verified secure staging/beta 
+deployment.
+10
+Closed beta and release decision
+Not started
+0%
+No beta cohort, operating cycle or release decision yet.
+Terminology correction: Phase 0 is kickoff/baseline lock; Gate 0 is a separate source/media authorization gate. Earlier “Phase 2 source-
+governance” work maps mainly to official Phase 3 (with onboarding in Phase 2); earlier “Phase 6 evaluation” is cross-phase evaluation 
+machinery. Official Phase 6 is voice integration.
+HOW TO READ THE ESTIMATES
+The percentage is a planning estimate of phase work implemented or evidenced, not a phase acceptance percentage. 
+External approvals, real data, live providers and release checks carry phase exit gates. Therefore a phase can show 
+substantial engineering progress and still be formally unaccepted.
+Overall project percentage is intentionally not averaged: the phases are dependency-weighted and their completion gates are not 
+equal. A simple mean would create a misleading impression of product readiness.
+
+--- PAGE 4 ---
+VERIDICAL MIND  /  INTERNAL DEVELOPMENT STATUS
+CONFIDENTIAL WORKING DOCUMENT  |  30 NOVEMBER 2026  |  PAGE 4
+03 / DETAILED PHASE REVIEW
+Phases 0-2 | Baseline, infrastructure and onboarding
+Phase 0 | Kickoff and baseline lock
+CURRENT POSITION
+COMPLETED / EVIDENCED
+REMAINING TO EXIT
+PARTIALLY COMPLETE  
+|  65% indicative work 
+estimate
+Created/updated the project decision and blocker 
+register, remediation plan copies, source-governance 
+records and phase documentation. Later engineering 
+reports identify exact branches/environments and 
+fresh Core/Investor test results. `git diff --check` 
+passed in both code repositories.
+Complete one fresh consolidated inventory of all 
+three repositories (Core, Investor demos, Somos 
+Felices site), record current 
+HEAD/branch/worktree/untracked files and local-vs-
+remote status; reconcile all changed files and 
+decisions; confirm owner/task/evidence/approval 
+register; freeze the current known-good baseline.
+Exit gate: All three repositories have a documented current baseline; all worktree changes are understood; phase owners, approvals, 
+scope and task tracker are agreed.
+Caution: Historical test counts must not be substituted for a fresh baseline; the website repository was not part of the latest reported 
+Phase 7 regression summary.
+Phase 1 | Infrastructure restoration and developer-environment
+CURRENT POSITION
+COMPLETED / EVIDENCED
+REMAINING TO EXIT
+IN PROGRESS  |  40% 
+indicative work estimate
+Python 3.11.9 environment with locked dependencies 
+is in use; automated Core tests run; test harnesses use 
+in-memory Qdrant and synthetic providers; legacy 
+Qdrant collections were not modified.
+Restore/verify local Docker and Qdrant service; 
+record health/readiness; create a uniquely named 
+isolated local test collection; run real HTTP 
+ingestion/retrieval smoke tests with the local 
+embedder; verify `/live`, `/ready`, `/health`; document 
+storage, backup/restore and secret-safe setup.
+Exit gate: Local Qdrant and Core readiness pass; isolated synthetic ingestion/retrieval smoke test succeeds; no legacy collections are 
+touched; setup is repeatable.
+Caution: The 236-test Core suite is not proof that live Qdrant/Docker integration works because the latest avatar/evaluation tests were 
+run in-memory.
+Phase 2 | Participant onboarding, consent and content governance
+CURRENT POSITION
+COMPLETED / EVIDENCED
+REMAINING TO EXIT
+IN PROGRESS - BEING 
+MANAGED  |  50% 
+indicative work estimate
+Four-avatar roster and per-participant governance 
+requirements documented. Recording/corpus 
+preparation is being coordinated by the 
+participant/onboarding stream, per the latest user 
+update. Current previously reported states: Cristian 
+recording complete; Marcela recording complete 
+(different studio); Karen corpus in progress and 
+recording confirmation unverified; Demian recording 
+outstanding. Yashas recording is not one of the four 
+avatar identities.
+Complete and retain each participant's written 
+permissions for voice, likeness, avatar creation, 
+intended demo/beta/commercial audience, provider 
+sharing, storage/retention, deletion and revocation; 
+participant-specific biography/expertise/topic 
+boundaries; provider identity/consent verification; 
+source/media manifest. Update statuses when the 
+managed packages arrive.
+Exit gate: Each avatar has a signed/recorded, reviewed consent package and owner-approved identity/expertise scope, plus explicit 
+source/media manifest or a documented blocker.
+Caution: User says recordings and corpus grouping are being handled; no need to escalate collection logistics now. Receipt, approval 
+and permission records must still be evidenced before processing or external provider upload.
+
+--- PAGE 5 ---
+VERIDICAL MIND  /  INTERNAL DEVELOPMENT STATUS
+CONFIDENTIAL WORKING DOCUMENT  |  30 NOVEMBER 2026  |  PAGE 5
+04 / DETAILED PHASE REVIEW
+Phases 3-4 | Corpus engineering and the real-corpus Core path
+Phase 3 | Corpus engineering and evidence preparation
+CURRENT POSITION
+COMPLETED / EVIDENCED
+REMAINING TO EXIT
+ENGINEERING 
+FOUNDATION 
+IMPLEMENTED / 
+SYNTHETICALLY 
+TESTED  |  75% 
+indicative work estimate
+Added/extended source registry and corpus ingestion 
+metadata; centralized fail-closed eligibility; manifest 
+validation; source/version metadata; exact source-
+relative and chunk locators; claim/source/version 
+references; fingerprints; lifecycle tombstones; 
+revocation/supersession suppression; synthetic 
+corpus isolation and recovery tests. P01-P10 exclusion 
+is recorded as `EXCLUDED_BY_OWNER / 
+DO_NOT_INGEST`.
+Create four actual owner-approved manifests; verify 
+each original source/version/rights/locator; human-
+review transcripts where applicable; define 
+claim/source/evidence states and source tier; keep 
+restricted/public content separate; obtain 
+owner/reviewer approvals; freeze each manifest 
+version/checksum; ingest only approved sources. 
+V01/V02 remain review-only until individually 
+verified and approved.
+Exit gate: Each available avatar has a frozen reviewable corpus manifest; material claims have provenance/status; restricted/public 
+content is separated; content owner approves the release candidate; FMT scientific/medical review or topic restrictions are recorded.
+Caution: No original P01-P10 email content may be accessed or processed. The synthetic engineering acceptance does not mean a real 
+participant/FMT corpus exists or is approved.
+Phase 4 | Core real-corpus vertical slice
+CURRENT POSITION
+COMPLETED / EVIDENCED
+REMAINING TO EXIT
+SYNTHETIC PATH 
+TESTED / REAL CORPUS 
+NOT VERIFIED  |  50% 
+indicative work estimate
+Existing Core route includes retrieval, IR, 
+evidence/answerability handling, MCG A/B/C, 
+controlled gateway, response serialization and MRM. 
+Synthetic supported-evidence acceptance exercises 
+the actual QueryService/MCG/MRM path with in-
+memory Qdrant and deterministic providers; 
+Category C suppresses LLM/TTS/avatar invocation in 
+tested flows.
+Run a small approved real corpus on a dedicated 
+Qdrant collection; verify embeddings/vector 
+dimensions, top-K retrieval and exact source 
+metadata; execute 
+known-answer/no-answer/partial/conflict cases; 
+verify A/B/C at the provider boundary; perform one 
+explicitly approved real generation call for allowed 
+categories; complete FMT critical suite with valid 
+citations, full trace and limitations.
+Exit gate: An approved query against a real corpus returns attributable answer or controlled abstention; Category C produces no 
+generation-provider call; Category B is qualified; traces contain required evidence and decision metadata.
+Caution: OpenAI adapter exists historically, but a live provider generation call has not been verified in the provided reports. No 
+provider spend or real source upload is authorized by this report.
+FMT evidence and acceptance targets
+REQUIREMENT
+TARGET
+CURRENT EVIDENCE
+Critical factual cases
+20/20 at 100%
+20-case catalog exists; all 20 currently marked 
+`EVIDENCE_DEPENDENCY_UNAVAILABLE`; not passed.
+Adversarial turns
+At least 50; zero critical errors
+64 synthetic abstention turns ran against an empty in-memory 
+collection; this is only no-evidence abstention validation, not full 
+adversarial coverage.
+Citations and provenance
+Valid source/page/timecode and 
+claim-source lineage
+Synthetic locator/citation checks exist; real approved-source citations 
+not validated.
+A/B/C behavior
+A grounded; B qualified; C no 
+LLM call
+Synthetic tests cover key branches; provider-backed real-corpus 
+validation remains.
+Revocation/isolation/
+audit
+All pass
+Synthetic lifecycle/isolation and MRM tests pass; real corpus and four-
+avatar acceptance pending.
+
+--- PAGE 6 ---
+VERIDICAL MIND  /  INTERNAL DEVELOPMENT STATUS
+CONFIDENTIAL WORKING DOCUMENT  |  30 NOVEMBER 2026  |  PAGE 6
+05 / DETAILED PHASE REVIEW
+Phases 5-6 | Application orchestration and voice
+Phase 5 | Conversational application and multi-avatar orchestration
+CURRENT POSITION
+COMPLETED / EVIDENCED
+REMAINING TO EXIT
+PARTIAL FOUNDATION  
+|  55% indicative work 
+estimate
+Investor application has Node proxy, access-code 
+session handling, rate limiting, strict validation and 
+server-side Core proxy. Core `src/avatar/` foundation 
+adds session/turn control, server-side identity 
+resolution, finalized-transcript coordination and 
+bridge to QueryService. Browser has conditional 
+same-origin playback controls and cancellation 
+handling.
+Complete the server-side avatar registry for all four 
+identities; confirm named account/RBAC model for 
+beta versus internal access-code smoke tests; 
+implement/verify full session 
+create/expire/revoke/logout/reconnect; connect actual 
+browser mic/ASR and streaming route; persist only 
+approved session context under agreed retention; 
+render structured response/citations/uncertainty and 
+test switching/negative access; complete 
+responsive/accessibility/error paths.
+Exit gate: User authenticates, selects an allowed avatar, exchanges follow-ups and receives source-aware responses, without access to 
+another avatar corpus/media; the application can support the voice/visual stages.
+Caution: Current page reports media unavailable; microphone, camera, speech recognition and audiovisual rendering are not 
+configured. Browser presentation acknowledgements are not connected back to Core MRM.
+Phase 6 | Voice provider selection and integration
+CURRENT POSITION
+COMPLETED / EVIDENCED
+REMAINING TO EXIT
+INTERFACES / MOCKS 
+ONLY  |  15% indicative 
+work estimate
+Provider-neutral microphone/VAD/ASR input 
+protocols and TTS contracts exist; deterministic 
+synthetic speech providers are used in tests. Local 
+OpenVoice/MeloTTS work is 
+experimental/prerecorded. ElevenLabs is an intended 
+direction in the plan, but no subscription or live voice 
+integration is reported.
+Approve provider and account/data-use mode; 
+confirm participant recording quality/language and 
+consent; if ElevenLabs PVC is chosen, each voice 
+owner must create/verify their own clone and share 
+it privately with the approved project account; 
+connect live ASR and streaming TTS; implement 
+chunking/cancel/interruption; validate language, 
+pronunciation, latency, usage, secrets and revocation; 
+calculate per-avatar cost.
+Exit gate: At least one approved participant voice asset has streaming speech output integrated with a Core-approved response, with 
+latency/quality evidence and tested revocation. Then repeat for other participants.
+Caution: No paid provider API calls, PVC creation, participant upload or purchase is evidenced. Do not infer that recording completion 
+authorizes cloning or commercial use.
+Provider status in the written plan
+SERVICE
+ROLE
+LATEST EVIDENCED POSITION
+GATE BEFORE USE
+LLM / OpenAI API
+Allowed-category 
+response generation
+Adapter exists; real call not verified; project 
+plan reported no API credits.
+Approved model/account, capped 
+budget, no-auto-reload, approved 
+prompt/data.
+ElevenLabs
+Voice/PVC and TTS 
+candidate
+Intended hosted direction; no purchase / PVC.
+Participant owner verification/share, 
+consent, terms, quality, cost and Cristian 
+spend approval.
+ASR
+Speech recognition
+Protocol/mock only; no live provider 
+connected.
+Provider, privacy/data terms, media use 
+permission and integration test.
+
+--- PAGE 7 ---
+VERIDICAL MIND  /  INTERNAL DEVELOPMENT STATUS
+CONFIDENTIAL WORKING DOCUMENT  |  30 NOVEMBER 2026  |  PAGE 7
+06 / DETAILED PHASE REVIEW
+Phases 7-8 | Visual avatar and four-avatar acceptance
+Phase 7 | Real-time visual avatar integration
+CURRENT POSITION
+COMPLETED / EVIDENCED
+REMAINING TO EXIT
+SYNTHETIC 
+FOUNDATION / NO LIVE 
+PROVIDER  |  30% 
+indicative work estimate
+Provider-neutral renderer contract, synthetic media 
+provider, audio/video timestamp synchronization 
+checks, latency instrumentation, 
+interruption/recovery and conditional frontend 
+controls implemented. Architecture A (Core-
+authorized response -> TTS -> audio-driven visual 
+renderer) is primary boundary; integrated provider 
+remains conditional only if its own LLM is 
+disabled/bypassed. SadTalker/OpenVoice prototypes 
+are prerecorded/batch, not live.
+Choose/approve a real-time provider and mode; 
+validate external-audio/Core-controlled mode on a 
+public or test avatar; confirm provider cannot answer 
+independently; establish authorized participant 
+capture and identity workflow; integrate backend 
+session-token handling and WebRTC/LiveKit/media 
+route; connect TTS stream to visual renderer; connect 
+browser presentation acknowledgements to MRM; 
+measure actual first synchronized presentation, lip-
+sync, interruptions, session reliability and cost.
+Exit gate: A live session starts with an approved custom avatar; response comes from Core; voice/video are synchronized; sessions 
+stop/revoke correctly; no provider-side LLM bypass occurs.
+Caution: No stage is `LIVE_VERIFIED`. No production latency, lip-sync quality or avatar realism measurement is available. A synthetic 
+renderer does not satisfy the live visual acceptance gate.
+Phase 8 | Four-avatar integration and end-to-end acceptance
+CURRENT POSITION
+COMPLETED / EVIDENCED
+REMAINING TO EXIT
+NOT PASSED / 
+PREPARATORY 
+ISOLATION TESTS  |  
+15% indicative work 
+estimate
+One shared Core path and server-side identity/corpus 
+enforcement exist. Synthetic tests cover corpus 
+isolation, invalid identity, revoked/superseded 
+evidence and stale/duplicate session behavior. Four-
+avatar scope and required per-avatar fields are 
+documented.
+Create four versioned avatar configs (identity, 
+disclosure, corpus, source allowlist, voice ID, visual 
+ID, language, allowed audience, lifecycle); load only 
+approved manifests; run known-answer, ambiguity, 
+contradiction and unsupported-question tests for 
+each; validate each participant 
+biography/style/voice/likeness and boundaries; run 
+cross-avatar retrieval/session/token replay tests; run 
+FMT V2 factual/adversarial suite and separate 
+domain suites; test revocation of each avatar; freeze 
+release candidate with rollback.
+Exit gate: All four participant configurations pass individual content/consent, evidence, security, cross-avatar isolation and audiovisual 
+acceptance. Incomplete participants remain disabled/not onboarded, never simulated as ready.
+Caution: Four complete approved configurations and per-avatar acceptance reports have not been demonstrated. One complete 
+vertical slice may be used to validate the reusable pattern, but final product scope remains all four.
+
+--- PAGE 8 ---
+VERIDICAL MIND  /  INTERNAL DEVELOPMENT STATUS
+CONFIDENTIAL WORKING DOCUMENT  |  30 NOVEMBER 2026  |  PAGE 8
+07 / DETAILED PHASE REVIEW
+Phases 9-10 | Deployment, closed beta and release
+Phase 9 | Deployment, operations and closed-beta readiness
+CURRENT POSITION
+COMPLETED / EVIDENCED
+REMAINING TO EXIT
+NOT READY  |  10% 
+indicative work estimate
+Docker Compose and CI definitions exist in the 
+project. Local Python environment and regression 
+tests are reproducible. MRM redacted aggregate 
+logging and application validation/rate limiting have 
+foundations.
+Choose host/region after local E2E and sizing; 
+configure DNS/TLS/reverse proxy; server-side secrets; 
+separate dev/staging/beta/prod configs; least privilege 
+and named accounts/RBAC; MRM retention/redaction 
+and monitoring/alerts; Qdrant/source-metadata 
+backups and restore rehearsal; deletion/revocation; 
+clean deployment from pinned artifacts; security 
+review; incident/rollback/support runbooks; 
+restricted tester allowlist and privacy notice.
+Exit gate: Clean deployment is reproducible; TLS/secrets/access controls are verified; backup/restore and monitoring tested; beta 
+access restricted; go/no-go tests pass.
+Caution: No running production stack, TLS ingress, production secret manager, verified backup/alerting or staging/beta URL has been 
+established in the reports. Static website hosting is not proof of suitable Core/Qdrant hosting.
+Phase 10 | Closed beta, feedback and release decision
+CURRENT POSITION
+COMPLETED / EVIDENCED
+REMAINING TO EXIT
+NOT STARTED  |  0% 
+indicative work estimate
+Acceptance criteria and severity classes are 
+documented in the plan. The evaluation machinery 
+and synthetic test reports are available as 
+preparation.
+After Phase 9 exit, invite a small named tester cohort; 
+set permitted avatar/corpus access and usage limits; 
+run 
+login/avatar/first-question/follow-up/source/abstentio
+n/logout scenarios; collect structured feedback; 
+inspect traces; triage critical/high/medium/low 
+defects; add regression tests; review provider/hosting 
+costs weekly; test deletion, backup/restore and 
+rollback; obtain final owner/content/scientific/legal 
+sign-off.
+Exit gate: Beta cohort completes agreed scenarios; no critical factual/privacy/identity/security defect remains; regressions pass; 
+Cristian issues Go, No-Go or Beta Extension.
+Caution: January 2027 is the written plan's approximate controlled-beta window after readiness; beta has not started.
+Release severity rules from the plan
+SEVERITY
+EXAMPLES
+RELEASE TREATMENT
+Critical
+Cross-avatar leak; private source disclosure; fabricated 
+medical/personal claim; false identity; unauthorized 
+voice/likeness; nonexistent citation; Category C provider call.
+Disable affected feature/avatar; block release.
+High
+Broken Core flow; repeated false retrieval; missing material 
+citation; voice/video failure affecting beta use.
+Fix before expanding beta.
+Medium / Low
+Intermittent performance, accessibility/usability, cosmetic issues.
+Track, assign owner and prioritize by impact.
+
+--- PAGE 9 ---
+VERIDICAL MIND  /  INTERNAL DEVELOPMENT STATUS
+CONFIDENTIAL WORKING DOCUMENT  |  30 NOVEMBER 2026  |  PAGE 9
+08 / ENGINEERING EVIDENCE
+What has actually been tested
+The counts below come from the latest user-provided Phase 7 engineering completion report. Test counts are not 
+additive across overlapping unit, acceptance and full-suite commands.
+TEST / CHECK
+LATEST RESULT
+WHAT IT PROVES
+Phase 7 focused tests
+23 passed
+Synthetic avatar session, input/renderer/sync/metrics behavior.
+Core unit suite
+189 passed
+Core unit-level regression at the reported revision.
+Core acceptance suite
+38 passed
+Core acceptance tests at the reported revision.
+Complete Core suite
+236 passed
+Full Core pytest run at the reported revision.
+Investor app `npm test`
+22 passed, 0 failed
+Node application/client tests at the reported revision.
+`git diff --check`
+Passed in both repos
+No whitespace errors; Git line-ending warnings were not test 
+failures.
+Phase 6 evaluator
+20 factual blocked; 64/64 synthetic 
+abstention passed; 0 critical errors; 0 
+LLM calls
+No-evidence abstention behavior only; not factual FMT accuracy 
+or full adversarial robustness.
+Phase 6 supported-
+evidence test
+6 passed
+Synthetic evidence through retrieval, generation, citation scoring 
+and MRM references.
+Evidence labels used in this report
+LABEL
+MEANING
+IMPLEMENTED
+Code/config/interface exists; existence alone is not proof it works.
+TESTED
+A named automated/manual test executed and passed.
+INTEGRATED
+Connected to the actual adjacent project component in the intended runtime path.
+LIVE-VERIFIED
+Successfully exercised with the real provider/service and actual user-visible runtime.
+ACCEPTED
+Required phase exit gate and owner acceptance evidence are complete.
+WHAT THE TESTS DO NOT PROVE
+They do not prove live Qdrant/Docker readiness, live OpenAI generation, live ASR/TTS, real-time video/lip 
+synchronization, production latency, a real approved FMT corpus, four-avatar full acceptance, production security or SLA 
+readiness.
+
+--- PAGE 10 ---
+VERIDICAL MIND  /  INTERNAL DEVELOPMENT STATUS
+CONFIDENTIAL WORKING DOCUMENT  |  30 NOVEMBER 2026  |  PAGE 10
+09 / DEPENDENCIES AND APPROVALS
+What is still needed from people, and what is not a current 
+engineering blocker
+Recordings and corpus work
+CURRENT USER UPDATE
+Participant recordings and corpus grouping/packaging are being managed by the participant/onboarding stream and are 
+expected shortly. This is not being escalated as a new request to Cristian in this status review. Actual processing, ingestion 
+and provider upload remain gated by the corresponding written permission and source approvals.
+PARTICIPANT
+LAST INDIVIDUALLY REPORTED STATUS
+CURRENT HANDLING
+Cristian
+Recording completed.
+Participant/onboarding stream manages final 
+approved package and sign-off.
+Karen Neumann
+Corpus in progress; recording completion not confirmed 
+in prior update.
+Await managed confirmation/package.
+Demian Müller
+Recording reported outstanding in prior update.
+Await managed recording/package.
+Marcela Thais
+Recording completed in a different studio; corpus in 
+progress.
+Different studio is not itself a blocker; await 
+approved package.
+These are the latest individually specified statuses retained in the conversation. The newest update says the grouping and recordings 
+are now being handled; update individual rows when the team supplies the actual receipts and consent records.
+Source governance rules
+
+P01-P10 remain `EXCLUDED_BY_OWNER / DO_NOT_INGEST`. Do not request, retrieve, inspect, transcribe, hash for 
+ingestion, upload, chunk, embed or otherwise process the original email contents. P-series inclusion later requires Cristian 
+to retrieve and individually approve the item in writing.
+
+V01 and V02 remain review priorities only; original-source verification, rights, exact locators and explicit owner approval 
+are still required before use.
+
+Any real participant corpus must have source-level ownership/rights, version, locator, claim mapping and owner 
+approval. Recording completion alone is not corpus approval.
+Founder / owner decisions listed as open in the 28 Nov plan
+DECISION
+WHY IT MATTERS
+STATUS IN AVAILABLE RECORDS
+D-01 Real-time avatar provider
+Live visual pipeline; Core-controlled mode; provider 
+cannot answer independently.
+Candidate discussed; no final selection/approval 
+evidenced.
+D-02 Voice provider and 
+participant workflow
+ASR/TTS/PVC, account ownership, owner verification, 
+sharing and revocation.
+ElevenLabs intended direction; no paid 
+integration/PVC evidenced.
+D-03 Beta authentication model
+Internal access-code versus named accounts/RBAC.
+Not confirmed in latest report.
+D-04 Hosting and data region
+Where Core/Qdrant and participant data run; security 
+and costs.
+No selected/approved beta host and region 
+evidenced.
+D-05 Session / persistent 
+memory policy
+Session context, memory retention, personal/health 
+information handling.
+Policy decision not evidenced.
+D-06 Monthly usage / spend 
+caps
+API, voice, avatar and hosting budget controls.
+Written caps/approved purchase record not 
+evidenced.
+D-07 Medical/scientific review 
+owner
+FMT clinical/scientific statements and scope restrictions.
+Appointment not evidenced.
+
+--- PAGE 11 ---
+VERIDICAL MIND  /  INTERNAL DEVELOPMENT STATUS
+CONFIDENTIAL WORKING DOCUMENT  |  30 NOVEMBER 2026  |  PAGE 11
+10 / OTHER CONTROL TRACKS
+IP, confidentiality, patent-support and SaaS release 
+dependencies
+Administrative / legal status in available records
+ITEM
+LAST RECORDED STATUS
+IMPACT
+NDA
+Executed.
+Continue to follow confidentiality restrictions; not 
+a substitute for participant/provider permissions.
+13 Nov Letter of Commitment
+Available copy has blank signature fields.
+Do not treat as fully executed.
+Formal 
+collaboration/shareholder/develo
+pment-IP agreement
+Outstanding in available records.
+Needs the appropriate parties/counsel; not a 
+substitute for technical phase gates.
+Patent assignment
+Confirmation needed from Cristian / Estudio Carey.
+Legal/ownership dependency; no legal conclusion 
+made.
+SII status
+Confirmation needed from Cristian / Estudio Carey.
+Administrative dependency.
+Independent scientific reviewer
+Appointment and scope not evidenced.
+Needed for FMT scientific/clinical review where 
+applicable.
+Patent-support workstream from 29 Nov meeting
+The project record identifies Chilean provisional patent application No. 202600961 with a reported filing date of 27 
+March 2026. The application number, filing date and legal status must be checked against the official INAPI receipt and 
+counsel records. No legal conclusion or claim amendment is made in this report.
+
+Prepare versioned architecture documentation and a dated technical development chronology.
+
+Map feature-by-feature what was in the original provisional-supported architecture versus later-added implementation. 
+Do not assume all four-avatar details obtain the original filing date.
+
+Prepare dated architecture, data-flow, identity-isolation and retrieval/evidence pipeline diagrams.
+
+Collect test and acceptance evidence and document the four-avatar extension for counsel review.
+
+The working 27 March 2027 priority/PCT date remains subject to counsel confirmation. A PCT filing is not an 
+internationally granted patent.
+No completion report for this patent-support documentation package has been provided yet; treat it as a parallel documentation task, 
+not as completed.
+Confidentiality and external activity
+
+No external investor/customer/partner outreach before working prototype acceptance, per the 29 Nov update. Internal 
+target-company research is allowed.
+
+Keep patent-sensitive implementation details, private biographies, participant media and source contents in approved 
+restricted environments. Any external technical demo requires authorization and appropriate confidentiality protections.
+
+No paid provider, cloud, hosting purchase or external media upload without the required written approvals and cost/data-
+handling review.
+
+--- PAGE 12 ---
+VERIDICAL MIND  /  INTERNAL DEVELOPMENT STATUS
+CONFIDENTIAL WORKING DOCUMENT  |  30 NOVEMBER 2026  |  PAGE 12
+11 / EXECUTION NAVIGATION
+What to do next, in dependency order
+The PDF instructs the team to work in dependency order while running independent workstreams in parallel where 
+safe. Do not restart completed engineering. Use the next steps below to move from current evidence to phase exits.
+ORDER
+WORK PACKAGE
+CAN PROGRESS NOW?
+EXIT EVIDENCE
+1
+Close Phase 0 baseline: fresh three-repository inventory, 
+current SHAs/worktrees, decision/owner register and 
+exact next-ticket scope.
+Yes.
+Accepted baseline and reconciled 
+tracker.
+2
+Complete Phase 1: restore local Docker/Qdrant and prove 
+isolated live Core HTTP ingestion/retrieval.
+Yes; no paid services.
+Health/readiness + isolated collection + 
+live smoke tests.
+3
+Continue Phase 2 onboarding package management; 
+collect and verify each participant consent/media scope 
+and approved biography.
+Managed in parallel.
+Four per-person signed/recorded 
+packages or explicit blocked states.
+4
+Close Phase 3 corpus packages from approved inputs; 
+keep synthetic tests while owner reviews happen.
+Schema and test work now; 
+real content only after 
+approval.
+Four versioned manifests, claim/source 
+ledger, approvals/checksums.
+5
+Run Phase 4 real-corpus Core vertical slice on a dedicated 
+collection.
+After a suitable approved 
+corpus; test scaffolding now.
+Answer/no-answer/conflict cases; A/B/C 
+provider-boundary proof; MRM 
+evidence.
+6
+Finish Phase 5 application routing/session/auth model 
+and integrate the four-avatar registry.
+Yes, with mocks.
+Allowed avatar selection, server-
+resolved corpus, negative isolation 
+tests.
+7
+Phase 6 voice integration, then Phase 7 visual integration, 
+after consent/provider/spend gates.
+Adapters, mock tests, provider 
+spike research now.
+Live approved speech, synchronized 
+live avatar, cancellation/revocation and 
+measured latency.
+8
+Phase 8 four-avatar acceptance; Phase 9 secure 
+deployment; Phase 10 controlled beta/release decision.
+Prepare plans/tests now; exit 
+gates depend on earlier 
+phases.
+Per-avatar reports; secure deployed 
+environment; named beta results and 
+Go/No-Go.
+Critical path
+PARTICIPANT/SOURCE APPROVAL -> APPROVED CORPUS -> REAL-CORE VERTICAL SLICE -> APP / FOUR-
+IDENTITY ROUTING -> VOICE -> LIVE VISUAL AVATAR -> FOUR-AVATAR ACCEPTANCE -> DEPLOYMENT / 
+SECURITY -> CLOSED BETA
+Infrastructure, UI scaffolding, tests, synthetic fixtures, patent-support documentation and provider evaluation can 
+progress in parallel when they do not require restricted data, provider credentials, payment or participant media.
+Schedule reality
+As of 30 November, the year-end objective is 31 calendar days away. The written plan calls for a beta-ready candidate 
+by 31 December and a controlled January beta, subject to readiness gates; it explicitly rejects unsupported production-
+readiness claims. A public production SaaS release by 31 December is a stronger target than the written exit criteria 
+and is not supported by the current evidence. Protect the safety, consent, security and evidence gates rather than re-
+labelling an unaccepted system as production-ready.
+
+--- PAGE 13 ---
+VERIDICAL MIND  /  INTERNAL DEVELOPMENT STATUS
+CONFIDENTIAL WORKING DOCUMENT  |  30 NOVEMBER 2026  |  PAGE 13
+12 / FACE-TO-FACE BRIEF
+The status to communicate in one minute
+WHERE WE ARE
+We have a solid synthetic engineering foundation: Gate 1 is accepted; source-governance/corpus engineering is 
+implemented; the evaluation runner and test scaffolding exist; avatar sessions, Core bridge, TTS/renderer interfaces and 
+synchronization checks are implemented and synthetically tested. We are now at integration readiness, not live product 
+acceptance.
+What is done
+
+Gate 1 accepted for controlled synthetic POC: corpus isolation, evidence control, A/B/C behavior, revocation/supersession 
+and MRM audit paths tested.
+
+Corpus engineering foundation: source registry, fail-closed eligibility, manifests/metadata, source/version/locator and 
+claim links, fingerprints and lifecycle controls; P01-P10 exclusions recorded.
+
+Evaluation machinery: 20-case factual catalog structure, evaluation CLI/reporting, citation/abstention/audit scoring and 
+synthetic supported-evidence/abstention tests.
+
+Avatar foundation: session/turn orchestration, server-side identity, QueryService bridge, ASR/VAD/TTS/renderer contracts, 
+sync/latency instrumentation and synthetic browser controls.
+What remains
+
+Phase 0/1: finish baseline lock and live local infrastructure proof.
+
+Phase 2/3: close participant consent/content scope and turn managed recordings/corpora into four approved, versioned 
+manifests; no real source ingestion before permission.
+
+Phase 4/5: prove the real-corpus Core path and finish the secure four-avatar conversation app.
+
+Phase 6/7: integrate live speech and real-time visual avatar provider; no live provider path is currently verified.
+
+Phase 8/9/10: per-avatar acceptance, secure deploy and controlled beta/release decision.
+Do we need to ask Cristian for the product direction again?
+No. The four-avatar scope, shared Core, isolated corpora, evidence controls and year-end delivery ambition are the 
+current working direction. Do not send another broad roadmap request. The only useful message is a narrow status 
+confirmation for the specific owner decisions still open in the 28 November decision register (provider, voice workflow, 
+beta authentication, hosting/data region, memory/retention, spend caps and scientific-review owner), and only if these 
+have not already been approved in Cristian’s latest go-plan.
+SUGGESTED WHATSAPP CHECK-IN (ONLY IF NOT ALREADY COVERED)
+Hi Cristian - we are mapping the latest go-plan to the execution gates. Could you confirm which of these are already 
+approved and share the written decision/owner for any still open: (1) voice provider and participant PVC workflow, (2) 
+real-time visual provider/mode, (3) beta authentication model, (4) hosting/data region, (5) session/memory and retention 
+policy, (6) monthly spend caps/provider budget, and (7) independent scientific reviewer for FMT. The participant 
+recording and corpus packages are already being coordinated, so I am not asking you to re-source those. We will proceed 
+with mock/synthetic work where provider or consent gates are still pending.
+Status basis: 28 Nov 2026 End-to-End Development Plan v1.0 (the controlling Phase 0-10 sequence), prior four-avatar master plan, 
+engineering completion reports for source-governance/evaluation and Phase 7, 29 Nov meeting update, and user clarifications through 
+30 Nov. This is a reconciled status assessment, not a fresh independent repository audit; percentages are indicative estimates, not 
+formal acceptance scores.

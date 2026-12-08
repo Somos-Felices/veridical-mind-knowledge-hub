@@ -1,0 +1,1765 @@
+--- PAGE 1 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+TECHNICAL / CREATIVE / OPERATIONAL EVIDENCE PACK
+THE FIRE TRAVELS - MASTER 
+DOSSIER
+Development handover for Yasha
+Prepared for: Yasha (developer, India)
+Prepared for: Cristian Nunez / Asociacion Cultural Somos Felices
+Recovery date: 15 October 2026
+Status: Evidence-based reconstruction - not a claim of total historical completeness
+Purpose: enable an informed audit, recovery and relaunch of the platform before any new QR stickers are printed.
+
+--- PAGE 2 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+Document Control & Evidence Standard
+This dossier distinguishes what is documented, what was implemented, what was proposed, and what remains 
+unverified. A more recent document is not treated as correct merely because of date; later instructions are preferred only 
+when they explicitly supersede earlier ones or when implementation evidence corroborates them.
+Label
+Meaning
+DIRECT EVIDENCE
+Original source is available: code, document, email, asset, CSV or 
+platform notice.
+CORROBORATED
+Two or more independent accessible sources align.
+INFERENCE
+Reasonable conclusion drawn from evidence; not treated as a 
+historical fact.
+UNVERIFIED
+Mentioned, planned or claimed, but original execution/result 
+evidence is missing.
+Most important canonical rule
+The Fire is the persistent narrative identity. A lighter, medal or other physical object is only a temporary carrier. If the 
+carrier changes, the Fire, its identity, genealogy and Living Archive must remain. [S1][S2][S6]
+1. Executive Summary
+The Fire Travels is a Cultural Continuity Protocol: a phygital system designed to create, transmit and preserve human 
+stories through persistent “Fires” that move between people using physical carriers. Each guardian receives a mission, 
+discovers what came before, leaves a voluntary trace, and passes the Fire onward. The project is explicitly not a social 
+network, souvenir campaign, NFT or ownership system. Its cultural proposition is continuity through responsibility: 
+people become temporary custodians of a shared memory rather than owners of an object. [S1][S6]
+The cultural problem it addresses is not lack of digital storage. It is lack of meaningful transmission. Digital culture can 
+store almost everything while creating few deliberate acts in which one person receives a story, cares for it, contributes 
+something true and chooses to pass it to someone else. The Fire Travels tests whether that chain can continue 
+autonomously beyond the founders or event that started it. [S1]
+The project reached materially beyond ideation. Evidence shows a purchased domain, professional email, Wix site, 
+custom web component, Velo/CMS implementation, dynamic Fire URLs, QR batch assets, moderation logic, community 
+groups, collaborator access, visitor traffic, external contacts, a developer handover and printing preparations for 
+Mallorca. However, available evidence does not prove that the Mallorca physical activation was completed as planned or 
+that the platform remains operational today. [S2-S18]
+North-star test
+A Fire is not “successful” because it is scanned. The proof is autonomous continuity: a next guardian understands the 
+mission, leaves a valid trace and passes it again without direct intervention from the project team. [S1]
+2. Canonical Definition of the Project
+Canonical working definition (paraphrased from the v5 strategic synthesis): The Fire Travels is a Cultural Continuity 
+Protocol that enables human stories to be created, transmitted and preserved through Fires with persistent identities 
+
+--- PAGE 3 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+travelling via physical carriers. Each guardian receives a mission, discovers prior traces, contributes voluntarily and 
+passes the Fire on. The carrier can change; identity, lineage and the Living Archive persist. [S1]
+Concept
+Canonical meaning
+Implementation implication
+Fire
+Persistent narrative identity with canonical 
+ID/number, name, origin, mission, state, page, 
+genealogy and memory.
+Must not be keyed to an editable object 
+description or page title.
+Physical Carrier
+Temporary physical object transporting one Fire 
+at a time; may be repaired/replaced.
+Carrier history must be separable from Fire 
+identity.
+Guardian / Custodian
+Person accepting temporary custody; never an 
+owner.
+No ownership language in UX or data model.
+Mission
+Purpose guiding the Fire’s journey and the kind 
+of contribution requested.
+Must be first-class structured content, not buried 
+in body copy.
+Trace
+Authorized contribution such as message, photo, 
+song/audio, city/area or other relevant artifact.
+Moderated object with permissions and 
+provenance.
+Transfer / Handoff
+Conscious act of passing and accepting the Fire.
+Should be represented as an event distinct from 
+a Trace.
+Chain
+Ordered sequence of custodianships, traces and 
+events.
+Timeline must not equate “number of traces” 
+with confirmed guardians.
+Living Archive
+System preserving identities, permissions, traces, 
+journeys, repairs and genealogies.
+Data export, backup and migration are part of 
+the product promise.
+Branch / Descendant
+New Fire with its own identity and QR, 
+genealogically linked to a mature parent Fire.
+Requires parent-child relation and 
+maturity/authorization logic.
+Transfer of Flame
+Migration of the same Fire to a replacement 
+carrier.
+Must preserve the same Fire ID and history.
+Evidence: S1 v5 strategic definition and terminology; S6 project email independently corroborates four-step ritual, Branches, Living Archive and 
+persistent identity.
+3. Complete User Journey
+Stage
+User experience
+Platform behavior
+0 - Physical encounter
+A person receives, borrows, finds or is handed a 
+carrier. The object should create curiosity but not 
+require lighting or ownership.
+Carrier shows high-contrast QR + human-
+readable recovery code + short instruction.
+1 - Scan / resolve
+The phone scans the printed QR.
+The QR must resolve through a permanent 
+project-controlled address to the correct Fire; no 
+app install or account.
+2 - Ignition / reveal
+The page opens into an immersive Fire cover.
+Current prototype uses an ignition control, warm 
+ember effects and a scroll-linked “fuse”. The 
+ritual should be fast and accessible.
+3 - Understand identity
+User sees Fire number/name, mission, origin, 
+state and most recent city/area.
+Identity and mission appear before requests for 
+personal data.
+4 - Explore prior history
+User can see approved traces and chain context.
+Messages, images and songs must show 
+provenance/order without implying unsupported 
+guardian counts.
+5 - Leave a trace
+User optionally/according to edition submits 
+required message + general city/area and 
+optional alias, photo and song link.
+No account. Consent active, unchecked by 
+default. Submission becomes pending.
+
+--- PAGE 4 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+Stage
+User experience
+Platform behavior
+6 - Human moderation
+Moderator reviews the complete trace.
+Pending content remains private; 
+approval/rejection is atomic for the complete 
+trace.
+7 - Confirmation
+User is told the trace was received and will 
+appear after review.
+Do not falsely claim publication before approval.
+8 - Handoff
+Guardian receives clear instruction to pass the 
+carrier.
+A dedicated transfer/handoff record should 
+connect custody events; do not rely only on free-
+text “who I give it to”.
+9 - Next guardian acceptance
+Next person scans and repeats the journey.
+Acceptance is the key event for autonomous 
+continuity metrics.
+10 - Continuity / recovery
+If QR/carrier is damaged, lost or replaced, Fire 
+identity survives.
+Reprint same QR or Transfer of Flame to 
+authorized new carrier; dormant/recovered 
+states preserved.
+4. Functional Product Architecture
+Layer
+Documented original scope
+Relaunch interpretation
+Identity
+Canonical ID, stable URL, QR, number, name, 
+mission, edition, state, genealogy.
+Preserve as immutable domain model; editable 
+presentation fields must not alter identity.
+Experience
+Fire page, history, chain, trace, handoff, 
+playlist/map/follow as roadmap.
+Start with scan -> Fire -> history -> trace -> 
+moderation -> handoff.
+Operations
+Admin, inventory, moderation, analytics, 
+incidents, export, support.
+Required from day one for safe QR circulation.
+Preservation
+Open formats, redundancy, integrity, migration, 
+retention, withdrawal.
+Treat export/backup and stable QR routing as 
+core, not future polish.
+
+Unique Fire identity and lifecycle states
+
+Permanent QR routing and human recovery code
+
+Individual Fire page and approved chain
+
+Guardian/trace contribution flow without login
+
+Media upload/storage and song links
+
+General city/region context; no precise public tracking
+
+Manual moderation and audit history
+
+Admin/CMS for Fires, traces, carriers and incidents
+
+Genealogy/branches as later capability
+
+Transfer-of-Flame / carrier replacement
+
+Translation of interface; user-generated content preserved in original language
+
+Analytics focused on continuity rather than vanity metrics
+
+Backup/export/migration and recovery procedures
+5. Data Architecture - Original vs Recommendation
+5.1 Originally documented entities
+Entity
+Documented essential fields / role
+Fire
+ID, number, name, mission, state, edition, date, parent/children; 
+relates to guardians, traces, carriers and transfers.
+
+--- PAGE 5 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+Entity
+Documented essential fields / role
+Carrier
+Physical ID, type, batch, QR, state, active/retired; transports one Fire 
+at a time and preserves carrier history.
+Guardian
+Alias, city, permissions, optional following.
+Trace
+Message, song, photo, audio, date, moderation and order.
+Transfer
+Declared origin/destination (optional), date and context connecting 
+custodianships.
+Artist Base
+Founding cultural node, page/mission and relationships.
+Edition
+Partner/event/territory/visual rules and Fire range.
+Incident
+Type, severity, evidence, decision and closure.
+Direct evidence: S1. Phase-1 CMS mapping in S2 is narrower: Fires + Traces, with explicit canonical keys and moderation rules.
+5.2 RECOMMENDATION for rebuild
+The recommended model below is new implementation guidance, not a claim about what the Wix system historically 
+contained.
+Recommended entity
+Key fields
+Relationships / rationale
+Fire
+fire_id UUID, human_code, display_number, name, 
+mission, state, edition_id, parent_fire_id, created_at, 
+founded_at
+Immutable identity root. `display_number` can 
+preserve historical numbering while UUID remains 
+internal.
+QRToken
+qr_token, fire_id, status, issued_at, revoked_at, 
+destination_policy, checksum
+Decouples printed code from framework URL; token 
+never changes after print.
+PhysicalCarrier
+carrier_id, fire_id, type, batch, material, status, 
+activated_at, retired_at
+Supports replacement/recovery without creating a 
+new Fire.
+Custody / GuardianSession
+custody_id, fire_id, alias, location_id, accepted_at, 
+released_at, privacy flags
+Pseudonymous custody event; avoids treating 
+people as permanent accounts.
+Transfer
+transfer_id, fire_id, from_custody_id, to_custody_id, 
+declared_at, accepted_at, context
+Creates verified chain; next scan/acceptance can 
+close the handoff.
+Trace
+trace_id, fire_id, custody_id, message, song_ref, 
+submitted_at, moderation_state, published_at
+Trace is contribution, not proof of transfer.
+MediaAsset
+media_id, trace_id, storage_key, mime, dimensions, 
+stripped_metadata, moderation_state
+Separates media lifecycle and privacy handling.
+Location
+location_id, city, region, country, precision_level
+Only general public location; precise data not 
+required for MVP.
+Consent
+consent_id, trace_id/custody_id, purpose, granted, 
+version, timestamp
+Versioned evidence of active consent.
+ModerationDecision
+object_type/id, state, reason, moderator_id, 
+timestamp
+Auditability.
+MissionVersion
+mission_version_id, fire_id, text, effective_at, 
+changed_by
+Optional if mission evolution must be historically 
+traceable.
+Edition / Activation
+edition_id, name, partner, event, range/rules, 
+start/end
+Groups MEF or future cohorts without replacing Fire 
+identity.
+Incident
+incident_id, scope, severity, evidence, action, 
+closed_at
+Safety, rights, loss, abuse and recovery.
+FollowSubscription
+fire_id, channel, encrypted contact ref, consent_id
+Later only; must not leak into public Fire data.
+
+--- PAGE 6 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+Recommended entity
+Key fields
+Relationships / rationale
+AuditEvent
+event_type, actor, fire_id, object_id, timestamp, 
+metadata
+Supports analytics and forensic traceability.
+6. QR and Sticker Logic
+6.1 Historical evidence
+Topic
+Recovered evidence
+Status
+Operational QR batch
+Final 31 Jul brief: Fires 001-050 reserved; 
+operational batch 051-110 inclusive (60 Fires). 
+CSV/QR package 051-110.
+DIRECT; final brief explicitly supersedes 
+conflicting earlier partial instructions.
+Fire 056
+Automated decode found 59/60 readable; 
+fuego_056_qr.png did not decode and had to be 
+regenerated/tested.
+DIRECT.
+MEF model
+Final brief: one QR, one Fire, one public page for 
+entire MEF family; chosen Fire must be pre-
+founded.
+DIRECT.
+MEF number
+Later project conversations and sticker work 
+repeatedly use Fire 051 / MEF Family Fire.
+CORROBORATED as design/operational intent; 
+final deployed mapping still UNVERIFIED.
+Initial printer request
+Approx. 200-220 stickers, estimated 20 x 50 mm; 
+early wording led printer to assume variable QR 
+codes.
+DIRECT.
+Corrected printer spec
+3 fixed designs x 200 = 600, 22 x 48 mm, rounded 
+corners, vinyl for plastic, matte laminate, 
+individually cut, vector PDF with 2 mm bleed. 
+Design A x 200 was priority if full order 
+impossible.
+DIRECT from prior Gmail recovery summarized in 
+current chat; print completion not recovered.
+Printer outcome
+Vinilos Palma declined; 971Print initially declined 
+due presumed variable QR complexity; 
+correction sent.
+DIRECT; no recovered acceptance/production 
+confirmation.
+Fallback
+Project conversation documents a handmade 22 
+x 48 mm paper/tape/clear-tape fallback for Fire 
+051.
+DIRECT conversation evidence of fallback design 
+work, not proof of distribution.
+6.2 Recommended robust QR architecture for relaunch
+Do not mass-print framework-bound URLs
+The original package encoded /fuego/{number} directly. For relaunch, print an immutable project-controlled resolver 
+URL, e.g. https://thefiretravels.com/q/{opaque-token}. The token maps to a Fire ID in the database. The resolver can 
+send the visitor to Wix today and a new application tomorrow without changing the printed code.
+1.
+Keep the domain under project ownership and renew it before production. DNS and TLS are part of the physical 
+product dependency chain.
+2.
+Create an immutable QRToken for every printed identity. Never reuse a token for a different Fire.
+3.
+Map QRToken -> Fire internally. The human-readable Fire code printed below the QR is a recovery path, not the 
+primary database key.
+
+--- PAGE 7 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+4.
+Resolver endpoint returns or routes to the current canonical Fire experience. Avoid third-party dynamic-QR vendors 
+as a critical dependency.
+5.
+Maintain a signed/exported print manifest: design_id, batch_id, qr_token, Fire ID/number, encoded URL, filename, 
+status and checksum.
+6.
+Before printing, automate HTTP validation and QR decode tests for every image, then perform real-device scans on 
+physical proofs.
+7.
+Preserve historical direct /fuego/051-110 URLs as redirects so old QR assets keep working if the stack is migrated.
+6.3 Print acceptance gate
+Gate
+Acceptance criterion
+Domain/DNS
+Domain paid/controlled; TLS valid; resolver reachable from at least two 
+mobile networks.
+Mapping
+Every token exists exactly once and maps to the intended Fire. No 
+orphan/duplicate mappings.
+Application
+Every mapped Fire loads correct identity/state without login and records 
+`fire_view`.
+Decode
+Automated decode passes 100% of production QR images; no repeat of 
+Fire 056 failure.
+Physical proof
+At least 5-10 sample stickers scanned on Android + iPhone, low light, angle, 
+glare, distance; matte stock verified.
+Adhesion
+24-72h pocket/heat/humidity/abrasion test on the actual lighter/carrier 
+material.
+Recovery
+Human code can retrieve Fire if camera scanning fails.
+Backup
+Database + QR manifest + source code + DNS/hosting config exported 
+before mass print.
+7. Official Visual Identity
+The implementation-grounded visual system is best supported by two independent sources: the 16 July Wix style brief 
+and the custom element source code. Earlier documents contain a different serif-led identity. For platform reconstruction, 
+the system below is the strongest current implementation reference, not merely the latest-looking proposal. [S3][S7]
+Token
+HEX
+Role
+Main background
+#14110D
+Warm near-black / ink
+Alternate background
+#1C1813
+Section depth
+Ember
+#C9491F
+Primary accent
+Flame
+#F2762E
+Bright accent / gradient
+Warm gold
+#FFD79A
+Rare highlight
+Smoke text
+#EDE7DD
+Primary text
+Ash
+#8B8378
+Secondary text
+Dim ash
+#5C564D
+Tertiary/disabled
+Blue flame
+#4A7FB5
+Extremely restricted cool accent
+
+--- PAGE 8 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+Typography role
+Canonical web font
+Use
+Display / headings
+Space Grotesk
+Large ritual statements; bold; slightly tight 
+tracking.
+Body
+IBM Plex Sans
+Readable editorial copy.
+Data / labels
+IBM Plex Mono
+Dates, IDs, logs, microcopy, uppercase 
+labels.
+Visual concept: dark, nocturnal, ceremonial, editorial and minimalist. The mental image is a travel diary written beside a 
+fire at night: dark, warm, intimate and precise. Fire is scarce, therefore valuable; glow should not become generic “neon”. 
+Avoid corporate landing-page language, stock imagery, generic iconography, pure white and unrelated saturated colors. 
+[S7]
+Design lock
+“The site is a ritual, not a marketing landing page.” [S7]
+Version note: the 23 July marketing master used #0C0907 / #E8752A / #FFB067 / #EFE6D8 / #C9BCA9 and Cinzel + Jost. 
+The early Mallorca landing image also uses a serif/gold treatment. These remain historical brand versions, not deleted 
+evidence. [S15][S19]
+8. UX/UI and the Interactive Ritual
+The interactive ritual was intentionally separated from ordinary Wix page design. The Wix support brief states that Wix 
+could style surrounding pages, but “ignition, fuse and living chain” belonged inside a custom element and should not be 
+replaced. [S7]
+Element
+Evidence of existence
+Assessment
+Ignition
+Custom element implements an ignition button, 
+pressed state, ripple, optional haptic vibration 
+and “lit” transition.
+BUILT IN SOURCE; production status requires re-
+test.
+Fuse / mecha
+Custom element computes scroll progress and 
+grows a page fuse.
+BUILT IN SOURCE.
+Living chain
+Custom element renders contribution entries 
+and a current/you entry.
+BUILT IN SOURCE; semantic chain quality limited 
+by current data model.
+Embers/reveals
+Particle/ember layer and intersection-based 
+reveal animations in source.
+BUILT IN SOURCE.
+Founder mode
+Custom element contains founder-only Fire 
+name + initial playlist UI.
+BUILT IN SOURCE; final Phase 1 brief 
+narrowed/changed this flow.
+Wix dynamic page
+Velo code loads Fire dataset, approved traces 
+and submits pending traces.
+BUILT IN SOURCE.
+Mobile corrections
+31 Jul brief requires chat widget removal, 
+consent defaults false, higher contrast, no 
+truncation and shorter Fire page.
+REQUIRED / not proven completed.
+Bilingual switcher
+31 Jul brief requires controlled ES/EN interface 
+translation, no machine translation.
+REQUIRED; DigiNest handover on 28 Jul still 
+marked bilingual as pending.
+Prototype caution: one recovered mobile screenshot displays “247 hands”. The custom element demo data also contains 
+a 247 count. This is a demo/prototype value and must not be treated as real traction or guardian evidence. [S3][S18]
+
+--- PAGE 9 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+9. Artificial Intelligence
+AI is curatorial, not a license to manufacture human memory. The project email and v5 strategy agree on this. AI may 
+observe, summarize, translate, organize, connect patterns, assist curation and create narrative presentations from 
+existing authorized traces. It must not invent memories, emotions, voices, authors, testimonies, guardians, routes or 
+events. [S1][S6]
+Allowed
+Not allowed
+Summarize a Fire’s verified timeline and contributions.
+Invent a missing chapter of a Fire’s journey.
+Translate interface or approved archival summaries with clear 
+provenance/human review where needed.
+Silently rewrite a guardian’s original contribution and present it as 
+theirs.
+Cluster themes in messages, songs or locations.
+Create fake guardians, cities, handoffs or metrics.
+Generate a narrative recap based only on actual records.
+Fill missing dates or transfers because they “seem likely”.
+Assist moderation/flagging while human review remains 
+authoritative.
+Auto-approve sensitive content or fabricate evidence.
+10. Privacy and Ethics
+
+Use city or general area for public journey context; do not publish precise location by default.
+
+Alias is allowed; legal name and account are not required for core participation.
+
+Consent purposes should be separated and default to false: publication, identity/image reuse, notifications/contact.
+
+Pending content is private until human moderation approves the complete trace.
+
+The author should be able to request correction, withdrawal or anonymization without falsifying the historical fact 
+that an event occurred.
+
+Strip or neutralize image EXIF/GPS metadata before public delivery where the stack supports it; document limitations 
+when it does not.
+
+Sponsors/partners cannot buy editorial control over stories or access to guardian data.
+
+Lighters are an adult-context Era 1 carrier; safety, venue, transport and jurisdiction may require alternatives.
+
+Never create rankings/rewards that incentivize fake handoffs or fabricated travel.
+11. Real Project Status as of the Recovery
+Component
+Evidence-based status
+Notes / risk
+Domain thefiretravels.com
+REGISTERED / control evidenced
+Wix ICANN review received 14 Oct 2026. 
+Registration existence does not prove website 
+service is active.
+Wix Premium Core
+AT RISK / payment failure
+Wix failed to renew USD 29.75 transaction dated 
+15 Sep. Current live status must be checked 
+directly.
+Google Workspace / business email
+SUSPENDED per Google notice
+Sep notice states Business Starter services 
+inaccessible. Wix also failed USD 9.99 email 
+renewal.
+Wix site / homepage
+BUILT historically
+28 Jul handover said complete/tested; present 
+availability not established by recovery.
+Dynamic Fire pages
+BUILT historically / must re-audit
+Handover claimed 050-110 functional; final 31 Jul 
+brief defines 051-110 batch and later tests 
+reported failures.
+
+--- PAGE 10 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+Component
+Evidence-based status
+Notes / risk
+Custom element ritual
+SOURCE RECOVERED
+Code exists in Library; contains older 
+fields/options conflicting with final brief.
+Velo dynamic page
+SOURCE RECOVERED
+Code exists; must be reconciled with final brief 
+and current CMS schema.
+Backend fuego.jsw
+ASSET EXISTS / CONTENT NOT VERIFIED
+Drive asset found; connector extraction 
+unusable. Recover raw source from Wix/Drive 
+before rebuilding.
+CMS data
+HISTORICALLY PRESENT
+Handover documents Fire records and 
+moderation; current data/export not recovered.
+QR package
+PARTIALLY RECOVERED
+CSV exists for 051-110; final brief flagged Fire 056 
+QR; full ZIP/images should be 
+retrieved/validated.
+MEF activation
+PREPARED / EXECUTION UNVERIFIED
+Strong prep evidence; no recovered post-event 
+case study or distribution proof.
+Community groups
+BUILT in Wix
+Three named groups evidenced by Wix 
+notifications.
+AI curation
+DESIGNED / NOT VERIFIED AS BUILT
+Clear principles and future capability; no 
+production AI implementation recovered.
+Branches/genealogy
+DESIGNED / NOT VERIFIED AS BUILT
+Canonical concept; implementation belongs to 
+later phases.
+12. Evidence of Real Implementation
+Evidence
+What it proves
+What it does not prove
+Wix July analytics: 103 sessions / 61 unique / 94 
+direct
+Site received real traffic in July.
+Does not identify meaningful participation or 
+completed handoffs.
+Site chat contact 21 Jul + Carla Franco pre-chat 2 
+Aug
+External visitors interacted with Wix chat.
+Email does not contain their message content or 
+intent.
+Wix collaborator acceptance
+A collaborator joined the site.
+Role, permissions and work performed are 
+unknown.
+DigiNest handover
+A base Wix/Velo system and dynamic Fire 
+records were claimed complete/tested on 28 Jul.
+Does not supersede later failed QA or prove 
+present operation.
+Custom element + Velo source
+Substantial implementation artifacts exist, 
+including moderation submission flow.
+Does not prove this exact source equals last 
+deployed production version.
+QR CSV / implementation brief
+Operational QR assets existed and were audited.
+Full 100% production-readiness not achieved 
+because Fire 056 failed decode.
+Printer correspondence
+Physical activation logistics moved into 
+production procurement.
+No recovered proof that 600 stickers were 
+printed or distributed.
+Community groups
+Community layer was configured in Wix.
+No evidence of active membership/community 
+outcomes recovered.
+
+--- PAGE 11 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+13. Timeline - Reconstructed with Source Basis
+Date
+Event
+Source
+Class
+15 Jul 2026
+Domain and professional mailbox 
+purchased/configured through Wix.
+S13
+DIRECT
+16 Jul
+Wix support thread; exact visual style 
+brief; interactive ritual explicitly 
+assigned to custom element.
+S7
+DIRECT
+17 Jul
+Three Wix community groups 
+created/notified; collaborator 
+invitation accepted; backend file 
+metadata dates to this day.
+S8,S9,S22
+DIRECT
+20-28 Jul
+Developer WhatsApp period: Fire 
+states, CMS, QR ranges, acceptance 
+criteria and implementation disputes.
+S17
+DIRECT
+21 Jul
+First recovered Wix site-chat 
+interaction notification.
+S10
+DIRECT
+23 Jul
+Master strategy V2/V3 and marketing 
+roadmap; MEF framed as planned 
+debut/pilot.
+S15
+DIRECT
+26/27 Jul
+Project email formalizes “Cultural 
+Continuity Protocol”, Branches, Living 
+Archive and curatorial AI.
+S6
+DIRECT
+28 Jul
+DigiNest technical handover: 
+published base/version frozen; 050-
+110 claimed functional; bilingual 
+pending.
+S5
+DIRECT
+29-31 Jul
+Mallorca print procurement; initial 
+200-220 sticker request corrected 
+later; at least one printer declined.
+S13
+DIRECT
+31 Jul
+Consolidated Implementation Brief 
+v2.0 explicitly supersedes conflicting 
+partial instructions; 001-050 reserved, 
+051-110 operational; Fire 056 QR bad; 
+MEF one shared pre-founded Fire.
+S2
+DIRECT
+1-2 Aug
+Later project conversations converge 
+on MEF Family Fire / Fire 051 and 22 x 
+48 mm sticker work; Carla Franco 
+submits Wix pre-chat on 2 Aug.
+S11,S21
+CORROBORATED
+10 Aug
+Wix reports July analytics: 103 
+sessions, 61 unique, 94 direct.
+S12
+DIRECT
+15 Aug
+Google Workspace suspension notice.
+S14
+DIRECT
+15-19 Sep
+Workspace suspended again; Wix 
+Premium Core and business email 
+billing failures.
+S14
+DIRECT
+19 Sep
+Yashas vision deck includes concise 
+Fire Travels concept, showing project 
+remained part of current portfolio.
+S20
+DIRECT
+14 Oct
+Wix sends ICANN contact review for 
+thefiretravels.com, evidence domain 
+remains registered under account.
+S14
+DIRECT
+
+--- PAGE 12 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+14. Existing Asset Inventory
+Type
+Asset
+Where
+Recovery status
+Strategic master
+Proyecto Final Estrategico Elite v5.0 
+(57p)
+Library
+Recovered/read
+Implementation spec
+Consolidated Implementation Brief 
+v2.0 (31 Jul, 12p)
+Library
+Recovered/read; strongest Phase-1 
+instruction set
+Code
+fire-travels-element.js
+Library
+Recovered/read
+Code
+velo-pagina-fuego-v2.js
+Library
+Recovered/read
+Backend code
+backend-fuego.jsw
+Google Drive
+Found; content extraction failed - 
+recover raw source
+QR manifest
+fuego_urls_qrcodes(1).csv
+Library
+Recovered; range evidence 051-110
+QR archive
+fuego_qr_codes.zip
+Referenced in WhatsApp extraction
+Existence documented; not fully 
+inspected as raw archive in this run
+Developer archive
+Extraccion_integral_Fire_Travels.md + 
+WhatsApp export
+Library
+Recovered/read
+Earlier masters
+Archivo Maestro V2/V3; TFT Archivo 
+Maestro
+Drive + Library
+Recovered; historical versions
+Technical handover
+DigiNest Technical Handover Clean
+Google Drive
+Recovered/read
+Visual prototype
+Design web PNG
+Library
+Recovered/visually inspected in Files
+Visual prototype attachments
+109103-109106 JPG
+Gmail attachments
+Recovered; 109103/109104 visually 
+inspected; prototype/demo context
+MEF graphic
+Fuego y simbolos en espiral.png
+Library
+Found; Fire 051 activation brief 
+embedded
+First Fires PDF
+The-Fire-Travels-Los-Primeros-
+Fuegos.pdf
+Library
+Found; not required for core rebuild 
+audit
+Email conceptual brief
+Proyecto the f t
+Gmail
+Recovered/read
+Brand brief
+Wix support style email
+Gmail
+Recovered/read
+Domain/mail/billing
+Wix + Google notices
+Gmail
+Recovered/read
+Accounts
+thefiretravels.com + 
+weareone@thefiretravels.com
+Wix/Google
+Existence evidenced; mailbox currently 
+suspended per latest notices
+Claude reference artifact
+Public artifact URL shared with Wix 
+support
+Gmail
+Reference link recovered; not relied 
+upon as source of truth
+15. Source Map
+ID
+Source
+Location
+Primary use
+S1
+The Fire Travels - Proyecto Final 
+Estrategico Elite v5.0, July 2026
+Library / 57-page PDF
+Canonical strategic synthesis; integrates 
+earlier master documents; explicitly 
+separates principle/MVP/future.
+S2
+The Fire Travels - Consolidated 
+Implementation Brief v2.0, 31 Jul 2026
+Library / DOCX
+Final Phase 1 delivery instructions for 
+DigiNest; explicitly supersedes conflicting 
+prior partial instructions.
+S3
+fire-travels-element.js
+Library / source code
+Custom web component: ignition, fuse, 
+chain UI, form behavior, palette and fonts.
+
+--- PAGE 13 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+ID
+Source
+Location
+Primary use
+S4
+velo-pagina-fuego-v2.js
+Library / source code
+Wix Velo dynamic page logic for 
+/fuego/{numero}, approved traces, 
+submissions and moderation.
+S5
+DigiNest Technical Handover - The Fire 
+Travels, 28 Jul 2026
+Google Drive / Google Doc + DOCX copies
+Developer handover describing Wix/Velo 
+status, CMS, URLs, moderation, ownership 
+and pending bilingual work.
+S6
+Proyecto the f t - Protocolo Cultural de 
+Continuidad, 26/27 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Direct conceptual definition: persistent 
+Fire identity, four-step ritual, Branches, 
+Living Archive, ethical traceability and 
+curatorial AI.
+S7
+Wix support style brief, 16 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Exact current visual palette, typography, 
+atmosphere and statement that ritual 
+interaction lives in custom element.
+S8
+Wix community notifications, 17 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Direct evidence of three community 
+groups.
+S9
+Wix collaborator acceptance, 17 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Direct evidence a collaborator joined; 
+role/permissions not shown.
+S10
+Wix site chat notification, 21 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Direct evidence of external site 
+interaction; message content remains in 
+Wix Inbox.
+S11
+Wix pre-chat submission - Carla Franco, 2 
+Aug 2026
+Gmail / somosfelicesai@gmail.com
+Direct evidence of a named pre-chat 
+interaction; message contents unavailable 
+in email.
+S12
+Wix July analytics email, 10 Aug 2026
+Gmail / somosfelicesai@gmail.com
+103 sessions, 61 unique visitors, 94 direct 
+sessions; Tuesday highest-traffic day.
+S13
+Mallorca printer correspondence, 29-31 
+Jul 2026
+Gmail / somosfelicesai + ganachile
+Initial and corrected sticker specifications; 
+printer refusals; no recovered final 
+production confirmation.
+S14
+Domain, email, Workspace and Wix billing 
+notices, Jul-Oct 2026
+Gmail / somosfelicesai@gmail.com
+Domain purchase/ongoing registration; 
+professional mailbox; Workspace 
+suspension; Wix Core/email billing 
+failures.
+S15
+TFT Archivo Maestro / Archivo Maestro 
+V2/V3, 23 Jul 2026
+Google Drive + Library
+Earlier lighter-centric strategy, MEF 
+roadmap, commercial and operational 
+planning; useful for version trace.
+S16
+fuego_urls_qrcodes(1).csv and QR audit 
+records
+Library
+CSV evidence for Fire URLs/QR filenames; 
+operational batch 051-110; Fire 056 
+decoding issue in final implementation 
+brief.
+S17
+Extraccion_integral_Fire_Travels.md + 
+WhatsApp export
+Library
+Structured extraction of 20-28 Jul 
+developer chat, including URLs, QR ZIP 
+audit, scope and unresolved acceptance.
+S18
+Wix/Claude prototype screenshots 
+(109103-109106.jpg)
+Gmail attachments
+Visual evidence of mobile ritual prototype. 
+One screen displays demo value “247 
+hands”; it is not evidence of real 
+guardians.
+S19
+Diseño web de The Fire Travels.png
+Library image
+Early landing concept with lighter, four-
+step ritual, Mallorca chapter and 
+weareone contact; visual version differs 
+from later implementation-grounded style 
+brief.
+S20
+Cristian Nunez - Selected Projects & Vision 
+for Yashas, Sep 2026
+Google Drive / PDF
+Later concise description for Yashas: 
+phygital continuity protocol, Living 
+Archive, AI curates and does not invent.
+S21
+Recoverable prior ChatGPT project 
+conversations, Jul-Sep 2026
+ChatGPT prior-conversation recovery
+Cross-chat evidence for MEF Fire 051, Fire 
+088, Iceland, sticker fallback, music layer 
+and later operational decisions. Coverage 
+
+--- PAGE 14 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+ID
+Source
+Location
+Primary use
+is recoverable-context, not a guaranteed 
+full account export.
+S22
+backend-fuego.jsw
+Google Drive / file metadata
+Backend source asset exists; connector 
+text extraction returned unusable null-
+filled content, so code-level contents were 
+not verified in this recovery.
+16. Contradictions, Version Changes and Resolutions
+Issue
+Evidence conflict/evolution
+Resolution for Yasha
+Fire vs lighter identity
+Early masters and prototype describe the lighter as 
+the Fire; later canonical docs say Fire is persistent 
+identity and object is carrier.
+Use Fire-first canonical model. Final 31 Jul brief 
+explicitly requires rewriting lighter-as-identity copy.
+QR numbering
+Early requests: 001-061; then 050-110/111; handover 
+claims 050-110; final 31 Jul says 001-050 reserved 
+and 051-110 operational.
+Treat 051-110 as final operational batch for historical 
+assets; preserve 001-050 reserved unless Cristian 
+explicitly changes policy.
+MEF identity
+MEF configuration required one shared Fire; exact 
+number initially pending; later work uses Fire 051; 
+later public-facing direction sometimes removes 
+“051”.
+Keep internal Fire 051 mapping only if audit confirms 
+it; public display can use MEF Family Fire while Fire 
+ID remains stable.
+Sticker quantity
+Initial 200-220 / 20x50; corrected to 3 fixed designs 
+x200 / 22x48; fallback handmade single design 
+exists.
+Treat 600/22x48 as latest printer spec, but do not 
+reuse without relaunch proof testing.
+Visual identity
+Older Cinzel/Jost and dark-gold palette vs exact Wix 
+brief/implemented custom element using Space 
+Grotesk/Plex and #14110D etc.
+Use Wix brief + code system as rebuild baseline; 
+archive older look as historical variant.
+Languages
+Early plans ranged ES/EN, Wix Multilingual, later 
+ES/IT/EN; 31 Jul final brief requires controlled ES/EN 
+and no machine translation.
+For recovered Phase 1, ES/EN is canonical. Relaunch 
+can add languages later after product decision.
+Consent defaults
+Current source code has `mostrarNombre` checked 
+by default; final brief requires every consent false by 
+default.
+Final brief wins; fix code.
+WhatsApp group
+Custom element includes group checkbox; final brief 
+removes WhatsApp fields from Phase 1.
+Remove from MVP unless new privacy/data-flow 
+spec is approved.
+City required vs later optional discussion
+31 Jul implementation brief makes general city 
+required; later conversational design explored 
+optional city.
+Historical Phase 1 = required general area. Relaunch 
+product owner must decide; privacy allows general 
+area only.
+“Hands” count
+Velo v2 code counts all approved Aportes globally, 
+not filtered per Fire. Prototype shows 247 demo 
+hands.
+Do not use current counter as Guardian truth. 
+Rebuild per-Fire custody/transfer metrics.
+Photo implementation
+DigiNest handover says Wix Media Gallery/native; 
+Velo code imports backend `subirFoto`.
+Audit deployed code and backend before migration; 
+preserve as unresolved implementation discrepancy.
+Endpoint health
+28 Jul handover says all 050-110 routes active; later 
+project testing reported 069/088 404 and QR056 
+failure.
+Treat health as point-in-time and re-audit every 
+route/QR.
+MEF execution
+UI/footer says “Launched at MEF 02.08.2026”; 
+planning docs call it debut.
+UI copy is not execution proof. Physical distribution 
+remains unverified until photos/logs/traces/event 
+evidence is recovered.
+
+--- PAGE 15 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+17. What Yasha Needs to Build
+This section is a new implementation recommendation. It is not presented as historical project scope.
+Priority
+Function
+Purpose
+Dependencies
+Diff.
+Risk
+Acceptance criterion
+MUST
+Stable QR resolver
+Decouple printed codes 
+from Wix/framework 
+routes.
+Owned domain + 
+QRToken DB + TLS
+M
+High if wrong
+Printed test QR 
+continues to reach 
+correct Fire after 
+destination route is 
+changed.
+MUST
+Canonical Fire page
+Show identity, mission, 
+origin/latest area, 
+approved chain and 
+clear actions.
+Fire API/DB + frontend
+M
+Med
+Loads mobile-first <2.5s 
+on normal 4G; no login; 
+correct Fire identity.
+MUST
+Trace submission
+Message + general area; 
+optional 
+alias/photo/song; active 
+consent; pending state.
+Storage + moderation + 
+consent records
+M
+Med
+Pending trace never 
+public until approved; 
+errors recover cleanly.
+MUST
+Admin moderation
+Approve/reject whole 
+trace; audit 
+who/when/why.
+Admin auth + DB
+M
+High
+Only approved records 
+render publicly; actions 
+logged.
+MUST
+Fire/QR admin
+Create/reserve Fire IDs, 
+issue token, export 
+manifest, deactivate 
+token without reusing it.
+Admin + QR service
+M
+High
+No duplicate token; 
+manifest 
+reproducible/exportable
+.
+MUST
+Data backup/export
+Export Fires, QR 
+mappings, traces, 
+consent and media 
+references.
+DB/storage
+S-M
+High
+Restore drill recreates a 
+test Fire and mapping.
+MUST
+Legacy redirects
+Preserve /fuego/051-110 
+behavior or redirect to 
+new resolver/app.
+DNS/router + mapping
+S
+High
+Old QR URL set returns 
+200/valid redirect and 
+correct Fire.
+MUST
+Privacy/media hygiene
+General location only; 
+safe upload validation; 
+EXIF/GPS handling; 
+consent versioning.
+Backend/storage
+M
+High
+Test image never 
+exposes GPS metadata 
+publicly; consent default 
+false.
+MUST
+Real transfer event
+Separate 
+handoff/acceptance 
+from trace submission.
+Transfer/custody entities
+M-L
+High semantic
+Two-device test creates 
+ordered custody chain 
+without inventing a 
+person from trace count.
+SHOULD
+ES/EN interface
+Controlled translation 
+dictionary; no machine 
+translation of user 
+content.
+Frontend i18n
+S-M
+Low
+All interface/error states 
+switch; user content 
+unchanged.
+SHOULD
+Analytics
+Events: view, mission, 
+trace, handoff, follow, 
+reprint/reactivation.
+Privacy-safe analytics
+M
+Med
+Dashboard calculates 
+autonomous 
+continuation per 
+Fire/cohort.
+SHOULD
+Carrier lifecycle
+Register 
+replacement/retirement
+/reprint/Transfer of 
+Flame.
+Carrier entity + admin
+M
+Med
+Replacement preserves 
+Fire ID/history.
+SHOULD
+Incident/reporting
+Content report + 
+incident queue.
+Admin/moderation
+M
+Med
+Report creates traceable 
+incident with resolution.
+SHOULD
+Search/recovery
+Find Fire by human 
+code/number if QR 
+damaged.
+Index/search
+S
+Low
+Typing code returns 
+exact Fire without 
+exposing private data.
+LATER
+Branches/genealogy
+Parent-child Fires and 
+maturity gates.
+Stable Fire + transfer 
+model
+L
+Med
+Child has unique ID/QR 
+and visible lineage 
+without mutating 
+parent.
+LATER
+AI curation
+Evidence-bound 
+summaries/translations/
+relationship discovery.
+Provenance + 
+moderation + prompt 
+controls
+L
+High integrity
+Every generated 
+statement can be traced 
+to source records; 
+
+--- PAGE 16 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+Priority
+Function
+Purpose
+Dependencies
+Diff.
+Risk
+Acceptance criterion
+system abstains on 
+gaps.
+LATER
+Community/maps/
+scaling
+General-area map, 
+community layer, follow 
+notifications, 
+institutional editions.
+Consent, scaling infra, 
+governance
+L
+Med-High
+No precise public 
+tracking; opt-in contact 
+separated from archive.
+18. Recommended Implementation Phases
+Phase
+Scope
+Exit condition
+Phase 0 - Recovery / Audit
+Restore account access and billing; 
+duplicate/backup Wix; export CMS; retrieve exact 
+deployed Velo/custom/backend source; retrieve 
+QR ZIP/CSV; test domain/DNS/TLS; crawl all 
+legacy Fire URLs; identify current Fire 051 
+mapping; inventory media and consent; decide 
+reuse vs migration.
+No production changes before backup. Evidence 
+pack + go/no-go architecture decision.
+Phase 1 - QR + Fire Pages + Archive
+Deploy stable QR resolver, canonical Fire data 
+model, legacy redirect compatibility, Fire pages, 
+read-only Archive/history, admin Fire/QR 
+manifest, backups.
+Must pass 100% QR/token/route QA before 
+printing.
+Phase 2 - Guardian / Trace Workflow
+Trace form, media, consent, human moderation, 
+per-Fire counts, explicit handoff/acceptance and 
+custody events, ES/EN interface, privacy-safe 
+analytics.
+Must prove two-device second-guardian chain 
+end-to-end.
+Phase 3 - Branches + AI Curation
+Parent-child genealogy, maturity gates, carrier 
+replacement/Transfer of Flame, evidence-bound 
+AI summaries/translation support.
+Only after provenance and data integrity are 
+stable.
+Phase 4 - Community / Analytics / Scaling
+Cohort dashboards, general-area maps, follow 
+notifications, institutional editions, community 
+products, scalability/cost optimization.
+Only with consent/governance and operational 
+capacity.
+19. Questions Yasha Must Answer
+ Can the current Wix site be restored exactly, including CMS, dynamic routes, media and roles, before any migration?
+☐
+ What is the exact deployed source version for the custom element, Velo page code and backend web modules? Can it 
+☐
+be exported as a versioned package?
+ Does the current CMS contain Fires 051-110, and what is the actual record ID / state / name / mission for Fire 051?
+☐
+ Which historical /fuego/{number} URLs currently resolve, redirect, 404 or require a plan?
+☐
+ Can the owned domain host a stable `/q/{token}` resolver independent of the frontend stack?
+☐
+ Which stack do you recommend for the relaunch (stay on Wix vs external app), and why in terms of maintainability, 
+☐
+portability, cost and mobile performance?
+ If migrating: how will data be exported from Wix and imported without losing Fire numbers, dates, media, moderation 
+☐
+state or links?
+ What database will be used? How will immutable IDs, QR tokens, parent-child genealogy and custody/transfer events 
+☐
+be represented?
+ What object storage/CDN will hold user media? How are MIME validation, file limits, EXIF/GPS stripping and 
+☐
+signed/private pending media handled?
+
+--- PAGE 17 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+ What authentication is required for moderators/admins, and can public participation remain accountless?
+☐
+ How are consent versions and moderation decisions audited?
+☐
+ How will legacy QR URLs remain valid if Wix is retired?
+☐
+ How will each print batch be generated from an authoritative manifest and tested automatically?
+☐
+ What monitoring will detect broken resolver routes, 404s or certificate/domain failures?
+☐
+ What is the backup schedule, off-platform export policy and restore procedure?
+☐
+ What are expected monthly costs at pilot scale (100 Fires / 5,000 visits) and at larger scale?
+☐
+ How long for Phase 0 audit and for a production-ready Phase 1?
+☐
+ Which existing code/assets can safely be reused versus rewritten?
+☐
+ Can you provide a migration/reuse matrix: KEEP / FIX / REWRITE / ARCHIVE for every recovered component?
+☐
+20. Immediate Next Action - Before Printing Any New Sticker
+Hard stop
+Do not send a new QR sticker batch to print until the permanent routing layer and the exact Fire mapping are 
+production-tested. Printing first would convert a software decision into an irreversible physical dependency.
+8.
+Restore/verify thefiretravels.com, DNS, TLS and Wix access. Resolve billing so evidence can be exported even if the 
+final system moves away from Wix.
+9.
+Create a full backup/duplicate. Export current CMS, media references, code and QR assets. Do not overwrite the 
+existing site during recovery.
+10. Decide architecture: preserve Wix or migrate. In either case deploy a project-owned immutable QR resolver 
+(`/q/{token}`) that is independent of the current Fire page path.
+11. Audit Fires 051-110 and Fire 051 specifically. Reconcile IDs, names, state, mission, existing traces and any old QR 
+mapping. Recreate Fire 056 only after verifying no historical physical code would be invalidated.
+12. Generate a new authoritative QR manifest from the database. The manifest, not a design file, is the source of truth 
+for printing.
+13. Run automated URL/HTTP and QR-decode checks for every code. Then scan physical proofs on Android and iPhone 
+over separate networks and low-light/glare conditions.
+14. Verify contribution -> pending -> moderation -> public chain -> handoff -> second-device acceptance on at least one 
+test Fire.
+15. Print a small proof batch on the intended 22 x 48 mm matte vinyl (if that remains the carrier format), perform 
+adhesion/abrasion tests, and only then authorize the production batch.
+Appendix A - Current Wix Code Forensic Notes
+Finding
+Evidence
+Developer consequence
+Global “hands” count bug/risk
+Velo v2 calculates `manos` by counting all approved 
+`Aportes` without filtering to current Fire.
+Do not trust existing Guardian count. Fix to per-Fire 
+traces/custody and separate “guardians” from 
+“traces”.
+Old consent behavior
+Custom element shows “show my name” checked by 
+default.
+Conflicts with 31 Jul brief; defaults must be false.
+WhatsApp group UI
+Custom element includes `quiereGrupo`.
+Final Phase 1 brief explicitly removes it; archive or 
+gate behind future spec.
+Public contact field
+Velo passes `contacto`; custom element can render 
+IG/FB handles.
+Review privacy; do not expose private email/phone.
+
+--- PAGE 18 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+Finding
+Evidence
+Developer consequence
+Songs migration
+Velo v2 stores multiple songs as newline text and 
+reads old single `cancion`.
+Preserve backward compatibility on migration; 
+normalize to related records or JSON only if migrated 
+safely.
+Founder UI mismatch
+Custom element includes founder name/playlist UI; 
+final Phase 1 uses Fire name+mission and a single 
+optional song link.
+Determine deployed version and remove obsolete 
+founder playlist logic from production MVP.
+Demo values
+Custom element demo uses Fire 017 / MEF / 
+02.08.2026 / 247 hands.
+Never seed production analytics from demo data.
+Hard-coded launch statement
+Custom element footer says launched at MEF 
+02.08.2026.
+Treat as copy, not historical proof; revise if execution 
+remains unverified.
+Appendix B - Recommended QR Manifest Schema
+Field
+Example / rule
+batch_id
+RELAUNCH-2026-01
+design_id
+A / B / C or specific art version
+fire_id
+Immutable internal UUID
+fire_number
+Human display code, e.g. 051
+qr_token
+Random immutable opaque token; never recycled
+encoded_url
+https://thefiretravels.com/q/{token}
+destination
+Current canonical Fire application route
+qr_filename
+tft_051_<shorttoken>.svg/png
+checksum
+SHA-256 of QR asset and/or manifest row
+status
+draft / proofed / approved_for_print / printed / retired
+proof_device_matrix
+Android/iPhone/date/tester result
+printed_at
+Null until confirmed production
+printer_batch_ref
+External print batch/PO reference
+Appendix C - Source Register
+ID
+Source
+Location
+Notes
+S1
+The Fire Travels - Proyecto Final 
+Estrategico Elite v5.0, July 2026
+Library / 57-page PDF
+Canonical strategic synthesis; integrates 
+earlier master documents; explicitly 
+separates principle/MVP/future.
+S2
+The Fire Travels - Consolidated 
+Implementation Brief v2.0, 31 Jul 2026
+Library / DOCX
+Final Phase 1 delivery instructions for 
+DigiNest; explicitly supersedes conflicting 
+prior partial instructions.
+S3
+fire-travels-element.js
+Library / source code
+Custom web component: ignition, fuse, 
+chain UI, form behavior, palette and fonts.
+S4
+velo-pagina-fuego-v2.js
+Library / source code
+Wix Velo dynamic page logic for 
+/fuego/{numero}, approved traces, 
+
+--- PAGE 19 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+ID
+Source
+Location
+Notes
+submissions and moderation.
+S5
+DigiNest Technical Handover - The Fire 
+Travels, 28 Jul 2026
+Google Drive / Google Doc + DOCX copies
+Developer handover describing Wix/Velo 
+status, CMS, URLs, moderation, ownership 
+and pending bilingual work.
+S6
+Proyecto the f t - Protocolo Cultural de 
+Continuidad, 26/27 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Direct conceptual definition: persistent 
+Fire identity, four-step ritual, Branches, 
+Living Archive, ethical traceability and 
+curatorial AI.
+S7
+Wix support style brief, 16 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Exact current visual palette, typography, 
+atmosphere and statement that ritual 
+interaction lives in custom element.
+S8
+Wix community notifications, 17 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Direct evidence of three community 
+groups.
+S9
+Wix collaborator acceptance, 17 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Direct evidence a collaborator joined; 
+role/permissions not shown.
+S10
+Wix site chat notification, 21 Jul 2026
+Gmail / somosfelicesai@gmail.com
+Direct evidence of external site 
+interaction; message content remains in 
+Wix Inbox.
+S11
+Wix pre-chat submission - Carla Franco, 2 
+Aug 2026
+Gmail / somosfelicesai@gmail.com
+Direct evidence of a named pre-chat 
+interaction; message contents unavailable 
+in email.
+S12
+Wix July analytics email, 10 Aug 2026
+Gmail / somosfelicesai@gmail.com
+103 sessions, 61 unique visitors, 94 direct 
+sessions; Tuesday highest-traffic day.
+S13
+Mallorca printer correspondence, 29-31 
+Jul 2026
+Gmail / somosfelicesai + ganachile
+Initial and corrected sticker specifications; 
+printer refusals; no recovered final 
+production confirmation.
+S14
+Domain, email, Workspace and Wix billing 
+notices, Jul-Oct 2026
+Gmail / somosfelicesai@gmail.com
+Domain purchase/ongoing registration; 
+professional mailbox; Workspace 
+suspension; Wix Core/email billing 
+failures.
+S15
+TFT Archivo Maestro / Archivo Maestro 
+V2/V3, 23 Jul 2026
+Google Drive + Library
+Earlier lighter-centric strategy, MEF 
+roadmap, commercial and operational 
+planning; useful for version trace.
+S16
+fuego_urls_qrcodes(1).csv and QR audit 
+records
+Library
+CSV evidence for Fire URLs/QR filenames; 
+operational batch 051-110; Fire 056 
+decoding issue in final implementation 
+brief.
+S17
+Extraccion_integral_Fire_Travels.md + 
+WhatsApp export
+Library
+Structured extraction of 20-28 Jul 
+developer chat, including URLs, QR ZIP 
+audit, scope and unresolved acceptance.
+S18
+Wix/Claude prototype screenshots 
+(109103-109106.jpg)
+Gmail attachments
+Visual evidence of mobile ritual prototype. 
+One screen displays demo value “247 
+hands”; it is not evidence of real 
+guardians.
+S19
+Diseño web de The Fire Travels.png
+Library image
+Early landing concept with lighter, four-
+step ritual, Mallorca chapter and 
+weareone contact; visual version differs 
+from later implementation-grounded style 
+brief.
+S20
+Cristian Nunez - Selected Projects & Vision 
+for Yashas, Sep 2026
+Google Drive / PDF
+Later concise description for Yashas: 
+phygital continuity protocol, Living 
+Archive, AI curates and does not invent.
+S21
+Recoverable prior ChatGPT project 
+conversations, Jul-Sep 2026
+ChatGPT prior-conversation recovery
+Cross-chat evidence for MEF Fire 051, Fire 
+088, Iceland, sticker fallback, music layer 
+and later operational decisions. Coverage 
+is recoverable-context, not a guaranteed 
+full account export.
+
+--- PAGE 20 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+ID
+Source
+Location
+Notes
+S22
+backend-fuego.jsw
+Google Drive / file metadata
+Backend source asset exists; connector 
+text extraction returned unusable null-
+filled content, so code-level contents were 
+not verified in this recovery.

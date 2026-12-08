@@ -1,0 +1,18 @@
+--- PAGE 1 ---
+# Investor and Avatar Integration Report 
+ 
+Investor unit tests verify: 
+ 
+- server-side Cristian identity binding 
+- Core proxy and public evidence filtering 
+- session and identity authorization 
+- Category C media suppression 
+- protected media contract 
+- browser playback suppression 
+ 
+Live authenticated browser E2E was not executed because a prior login 
+probe was throttled and the latest instruction requires no project 
+restart. 
+ 
+Media provider integration remains provider-compatible and simulated 
+only. 

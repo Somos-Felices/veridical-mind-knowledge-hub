@@ -1,0 +1,699 @@
+--- PAGE 1 ---
+The Maharani AI Challenge | Technical Architecture Exercise
+Yashas Sadananda  |  1
+THE MAHARANI AI CHALLENGE
+Evidence-Grounded
+Cultural Knowledge AI
+Technical architecture proposal for a 30-day intensive prototype sprint
+Prepared by
+Yashas Sadananda
+Bengaluru, India
+Design thesis
+Make evidence first-class, keep critical decisions deterministic, preserve provenance
+end-to-end, and let evaluation determine which complexity earns a place in the 30-day build.
+
+--- PAGE 2 ---
+PROCESS
+INGEST
+NORMALIZE
+Canonical text + metadata
+INDEX
+RETRIEVE
+RERANK
+EVIDENCE CONTEXT
+GENERATION
+CLAIM CHECK
+Citation IDs + entity/date checks
+GROUNDING
+Entailment against evidence
+CONFLICT
+Contradiction / uncertainty
+FINAL RESPONSE
+Answer / qualify / abstain + traceability
+VERIFICATION + OUTPUT
+PROCESS
+INGEST
+PDF / OCR / transcript / A-V
+NORMALIZE
+Canonical text + metadata
+INDEX
+Lexical + dense
+representations
+RETRIEVE
+Filter + hybrid search +
+RRF
+RERANK
+Cross-encoder + source
+diversity
+EVIDENCE CONTEXT
+Parent passages + metadata + provenance
+GENERATION
+Structured answer with atomic claims
+CLAIM CHECK
+Citation IDs + entity/date checks
+GROUNDING
+Entailment against evidence
+CONFLICT
+Contradiction / uncertainty
+FINAL RESPONSE
+Answer / qualify / abstain + traceability
+VERIFICATION + OUTPUT
+PROCESS
+INGEST
+PDF / OCR / transcript / A-V
+NORMALIZE
+Canonical text + metadata
+INDEX
+Lexical + dense
+representations
+RETRIEVE
+Filter + hybrid search +
+RRF
+RERANK
+Cross-encoder + source
+diversity
+EVIDENCE CONTEXT
+Parent passages + metadata + provenance
+GENERATION
+Structured answer with atomic claims
+CLAIM CHECK
+Citation IDs + entity/date checks
+GROUNDING
+Entailment against evidence
+CONFLICT
+Contradiction / uncertainty
+FINAL RESPONSE
+Answer / qualify / abstain + traceability
+VERIFICATION + OUTPUT
+PROCESS
+INGEST
+PDF / OCR / transcript / A-V
+NORMALIZE
+Canonical text + metadata
+INDEX
+Lexical + dense
+representations
+RETRIEVE
+Filter + hybrid search +
+RRF
+RERANK
+Cross-encoder + source
+diversity
+EVIDENCE CONTEXT
+Parent passages + metadata + provenance
+GENERATION
+Structured answer with atomic claims
+CLAIM CHECK
+Citation IDs + entity/date checks
+GROUNDING
+Entailment against evidence
+CONFLICT
+Contradiction / uncertainty
+FINAL RESPONSE
+Answer / qualify / abstain + traceability
+VERIFICATION + OUTPUT
+
+--- PAGE 3 ---
+The Maharani AI Challenge | Technical Architecture Exercise
+Yashas Sadananda  |  3
+Layer
+Decision
+Why it matters
+Evaluation
+Versioned gold set +
+retrieval/grounding/abstention/ops metrics
+Makes architecture choices measurable rather than aesthetic.
+
+--- PAGE 4 ---
+The Maharani AI Challenge | Technical Architecture Exercise
+Yashas Sadananda  |  4
+01 / Ingestion and knowledge pipeline
+Preserve the source before optimizing the representation
+I would treat ingestion as a lineage-producing pipeline rather than a one-way text extraction step. Every transformation
+should produce a derived representation while the original artifact remains immutable.
+SOURCE
+source_id
+rights / language
+DOCUMENT
+document_id
+content_hash / version
+PASSAGE
+passage_id
+page / bbox / parent_id
+CLAIM
+claim_id
+atomic statement
+VERIFICATIO
+status / evidence_
+snapshot_id / ver
+Every generated claim can be traversed back to an exact evidence span and corpus snapshot.
+PROVENANCE-FIRST
+Representation layers
+Layer
+Stored object
+Engineering purpose
+Original
+Untouched file/object + content hash
+Chain of custody, rights checks, later reprocessing.
+Normalized
+Layout-aware text, OCR/transcript, structure,
+metadata
+Common representation across PDFs, scans, transcripts and other
+media.
+Search
+Parent/child passages + lexical index + embedding
+Fast retrieval without losing the richer source structure.
+Evidence
+Passage locator, page/bbox/time interval, source
+IDs
+Exact support for claim-level provenance.
+Schema I would use
+Source(source_id, title, author, source_type, language, rights, api_eligible, original_uri,
+version)
+Document(document_id, source_id, parent_document_id, representation_type, content_hash,
+corpus_snapshot_id)
+Section(section_id, document_id, parent_section_id, heading, page_start, page_end)
+Passage(passage_id, section_id, parent_id, text, page, bbox, language, date_earliest,
+date_latest)
+Claim(claim_id, answer_id, claim_text, evidence_ids[], support_status, verification_status,
+corpus_snapshot_id)
+OCR POLICY
+Do not blanket-correct OCR with an LLM. First retain raw OCR, estimate quality, and only introduce correction where
+it is justified. This prevents a “cleanup” step from silently replacing the archival evidence with a model-generated
+interpretation.
+Temporal metadata should preserve uncertainty rather than flattening it into an exact year. EDTF is useful here because it supports
+reduced precision, intervals, and uncertainty/approximation qualifiers.
+Source basis: Docling technical report; W3C PROV-O; Library of Congress EDTF specification.
+SOURCE
+source_id
+rights / language
+DOCUMENT
+document_id
+content_hash / version
+PASSAGE
+passage_id
+page / bbox / parent_id
+CLAIM
+claim_id
+atomic statement
+VERIFICATION
+status / evidence ids
+snapshot_id / version
+Every generated claim can be traversed back to an exact evidence span and corpus snapshot.
+PROVENANCE-FIRST
+SOURCE
+source_id
+rights / language
+DOCUMENT
+document_id
+content_hash / version
+PASSAGE
+passage_id
+page / bbox / parent_id
+CLAIM
+claim_id
+atomic statement
+VERIFICATION
+status / evidence ids
+snapshot_id / version
+Every generated claim can be traversed back to an exact evidence span and corpus snapshot.
+PROVENANCE-FIRST
+
+--- PAGE 5 ---
+The Maharani AI Challenge | Technical Architecture Exercise
+Yashas Sadananda  |  5
+02 / Retrieval architecture
+Use complementary retrieval signals, then make the
+ranking earn its place
+The corpus is unusual because it combines exact-match retrieval problems (names, dates, archival identifiers, historical
+spelling) with semantic and vocabulary-mismatch problems. I therefore would not rely on dense retrieval alone.
+Retrieval flow
+Query
+Lexical
+exact terms, dates,
+names
+Dense
+semantic /
+multilingual
+RRF
+rank fusion
+Rerank
+cross-encoder
+Evidence set
+source-diverse
+Choice
+Why
+Trade-off / fallback
+Lexical leg
+Protects exact entities, dates, names and rare strings.
+PostgreSQL FTS is the simplest starting point; if
+multilingual/OCR retrieval proves weak, promote
+Elasticsearch/OpenSearch.
+Dense leg
+Captures paraphrase and semantic similarity across
+wording/languages.
+Select a multilingual embedding model through a small
+domain benchmark rather than a paper leaderboard alone.
+Fusion
+RRF avoids fragile score normalization during the first
+iteration.
+Move to weighted fusion only if the gold set demonstrates a
+meaningful gain.
+Metadata filters
+Apply author/source/date/language/rights restrictions before
+final evidence selection.
+Define interval semantics explicitly; do not silently interpret
+uncertain dates as exact.
+Reranking
+Cross-encoder gives a stronger query-passage judgment
+after broad retrieval.
+Bound candidate size and batch work to keep a one-server
+prototype responsive.
+Source diversity
+Prevent near-duplicate passages from one source from
+overwhelming competing evidence.
+For conflict-prone queries, cap or diversify by source/cluster
+before final context construction.
+IMPORTANT SCOPE DECISION
+No knowledge graph in v1. The system can represent and surface conflicting evidence directly through
+provenance-tagged passages. A graph layer adds extraction and maintenance complexity that is difficult to justify
+before the evaluation set demonstrates a need for multi-hop relational queries.
+Source basis: BEIR retrieval benchmark; pgvector documentation; BGE-M3 technical report; research notes supplied for this exercise.
+Evidence set
+source-diverse
+
+--- PAGE 6 ---
+The Maharani AI Challenge | Technical Architecture Exercise
+Yashas Sadananda  |  6
+03 / RAG, grounding and provenance
+Generate only after evidence has been selected; verify
+every claim after generation
+I would keep the central RAG path mostly deterministic. The LLM is useful for query rewriting, structured claim
+extraction and answer synthesis, but it should not decide which sources are authoritative or whether its own claims are
+trustworthy.
+End-to-end runtime path
+Stage
+Operation
+LLM-driven?
+1
+Normalize current user turn into a standalone query when necessary.
+Yes, constrained.
+2
+Apply explicit metadata and temporal filters.
+No.
+3
+Run lexical and dense retrieval.
+No.
+4
+Fuse results and rerank candidates.
+No.
+5
+Expand selected children into parent context and assemble evidence.
+No.
+6
+Generate structured answer with one atomic claim per sentence where practical.
+Yes.
+7
+Verify citation IDs, entity/date consistency, and claim entailment.
+No / independent verifier.
+8
+Detect candidate conflicts and decide answer / qualify / abstain.
+Policy gate; model assistance
+can be advisory.
+Claim-level provenance model
+SOURCE
+source_id
+rights / language
+DOCUMENT
+document_id
+content_hash / version
+PASSAGE
+passage_id
+page / bbox / parent_id
+CLAIM
+claim_id
+atomic statement
+VERIFICATIO
+status / evidence_
+snapshot_id / ver
+Every generated claim can be traversed back to an exact evidence span and corpus snapshot.
+PROVENANCE-FIRST
+The key UX principle is that a citation should be explorable down to the evidence span. The final response should not
+merely show [1], [2]; clicking a claim should reveal the exact passage, page/location, source metadata and verification
+state.
+WHY THIS MATTERS
+ALCE and FActScore motivate fine-grained attribution and atomic factual evaluation. The engineering implication is
+simple: do not let a document-level citation stand in for a claim-level support relationship.
+Source basis: Gao et al., “Enabling Large Language Models to Generate Text with Citations” (ALCE); Min et al., “FActScore”; W3C PROV-O.
+SOURCE
+source_id
+rights / language
+DOCUMENT
+document_id
+content_hash / version
+PASSAGE
+passage_id
+page / bbox / parent_id
+CLAIM
+claim_id
+atomic statement
+VERIFICATION
+status / evidence ids
+snapshot_id / version
+Every generated claim can be traversed back to an exact evidence span and corpus snapshot.
+PROVENANCE-FIRST
+SOURCE
+source_id
+rights / language
+DOCUMENT
+document_id
+content_hash / version
+PASSAGE
+passage_id
+page / bbox / parent_id
+CLAIM
+claim_id
+atomic statement
+VERIFICATION
+status / evidence ids
+snapshot_id / version
+Every generated claim can be traversed back to an exact evidence span and corpus snapshot.
+PROVENANCE-FIRST
+
+--- PAGE 7 ---
+The Maharani AI Challenge | Technical Architecture Exercise
+Yashas Sadananda  |  7
+04 / Uncertainty, conflicting sources and abstention
+Treat “I do not have enough evidence” as a valid system
+outcome
+The system should distinguish three failure classes: retrieval failure, evidence insufficiency, and generation failure.
+Those failures require different fixes, so I would expose them separately in telemetry and evaluation.
+Failure state
+What happened
+Response
+Retrieval failure
+Relevant evidence exists but was not retrieved.
+Improve retrieval, filtering, query formulation or indexing.
+Evidence insufficiency
+Retrieved material is related but does not actually
+establish the answer.
+Qualify or abstain; improve evidence-sufficiency checks.
+Generation failure
+Relevant evidence was retrieved but the model produced
+an unsupported claim.
+Reject or qualify unsupported claims; inspect verifier and
+prompt behavior.
+Candidate conflict
+Credible evidence supports incompatible claims or
+materially different interpretations.
+Preserve both sides and communicate the disagreement
+rather than collapsing it.
+Verification gate
+Evidence
+sufficient?
+->
+Generate
+->
+Claim verification
+->
+Answer / qualify / abstain
+Conflicting sources
+I would represent conflict rather than “solve” history. For example, if Source A dates an event to 1852 and Source B
+gives 1857, the system should surface both provenance chains and say that the available sources disagree. Pairwise
+NLI can be used as a candidate-conflict detector, but it should not be treated as an authority on scholarly interpretation.
+Abstention thresholds
+I would calibrate the operating threshold using a held-out labeled set and risk-coverage analysis, rather than choosing a
+magic number. A threshold is useful only if it gives an interpretable trade-off between the fraction of questions answered
+and the empirical error among answered questions. Conformal calibration is a possible later refinement when the
+calibration data and distributional assumptions are defensible; it is not necessary to make v1 credible.
+HUMAN-FACTORS DETAIL
+Unsupported claims should not appear as an ordinary confident paragraph with a tiny status badge. I would either
+qualify them inline or collapse the unsupported subclaim behind an explicit disclosure. The interface should
+communicate uncertainty as part of the answer, not as hidden telemetry.
+Source basis: RAGBench/TRACe; CRAG; selective prediction / conformal-abstention research; research notes supplied for this exercise.
+
+--- PAGE 8 ---
+The Maharani AI Challenge | Technical Architecture Exercise
+Yashas Sadananda  |  8
+05 / Evaluation framework
+The evaluation harness is the control system for the entire
+build
+I would build the evaluation harness in Week 1, before spending time on architectural polish. Every retrieval, fusion,
+reranking or prompt change should be comparable against the same versioned evaluation set and corpus snapshot.
+Gold evaluation set
+Slice
+Purpose
+Answerable: exact entity/date
+Tests lexical recall, MRR and precise evidence selection.
+Answerable: semantic paraphrase
+Tests dense retrieval and cross-language/wording robustness.
+Answerable: multi-source
+Tests fusion, source diversity and context assembly.
+Answerable but conflicting
+Tests contradiction detection and explicit disagreement handling.
+Partial evidence
+Tests evidence sufficiency and over-answering.
+Unanswerable
+Tests abstention and over-answer rate.
+OCR-noisy / multilingual where applicable
+Tests the assumptions that are most likely to fail in the real corpus.
+Metric -> engineering decision
+Metric
+What it tells me
+Decision it can trigger
+Recall@K
+Whether supporting evidence enters the
+candidate set.
+Increase candidate pool, change retrieval leg or fix filtering.
+Precision@K
+How much retrieved context is noise.
+Tighten retrieval/fusion or diversify candidates.
+MRR / NDCG
+Whether relevant evidence is ranked
+appropriately.
+Tune reranking / fusion / chunking.
+Citation precision / recall
+Whether citations actually support atomic claims.
+Change claim decomposition, verification or context selection.
+Claim groundedness /
+entailment
+Whether generated claims follow from evidence.
+Tighten generation and reject unsupported claims.
+Abstention precision / recall
+Whether the gate abstains on the right cases.
+Calibrate threshold or improve evidence-sufficiency model.
+Over-answer rate
+How often the system confidently answers
+unanswerable cases.
+Strengthen abstention policy.
+Latency / tokens / cost
+Whether the design remains operationally usable.
+Reduce rerank pool, batch verification or simplify model path.
+REPRODUCIBILITY RULE
+Log every run with query + corpus snapshot + retrieved IDs + model/version + verification record + abstention
+state + latency + token usage + configuration hash. Metrics should be views over those records, not the only
+artifact.
+Source basis: RAGBench/TRACe; ALCE; FActScore; RAG evaluation survey; research notes supplied for this exercise.
+
+--- PAGE 9 ---
+The Maharani AI Challenge | Technical Architecture Exercise
+Yashas Sadananda  |  9
+06 / Model, infrastructure and security strategy
+Simple control plane; replaceable retrieval components;
+explicit IP boundary
+I would prefer a small number of services and a single source of operational truth. The architecture should be easy to
+rerun, inspect and hand over rather than optimized for scale that the first prototype does not need.
+Concrete stack
+Layer
+Initial choice
+Architectural reason
+Backend
+Python + FastAPI
+One language across ingestion/evaluation/API; typed schemas are
+useful for claims and provenance.
+Document parsing
+Docling + OCR/transcription tooling
+Structured extraction with preserved layout/context rather than raw
+PDF text order.
+Database
+PostgreSQL + pgvector
+One primary store for metadata, passages, claims, evaluation runs
+and vectors.
+Lexical search
+PostgreSQL FTS first;
+Elasticsearch/OpenSearch if evaluation warrants
+Keeps v1 simple while leaving an evidence-based path to stronger
+analyzers/fuzzy matching.
+Embeddings
+Multilingual BGE-M3 / multilingual-E5 class
+model, selected by benchmark
+Supports semantic and cross-lingual retrieval; final choice
+depends on the corpus.
+Reranking
+BGE-reranker class cross-encoder,
+benchmarked on the corpus
+Second-stage precision after broad retrieval.
+Generation
+One hosted frontier LLM with structured output
+Spend complexity budget on evidence verification, not model
+routing.
+Orchestration
+Plain typed Python pipeline
+The core runtime path is linear enough that a larger agent
+framework is unnecessary in v1.
+Frontend
+React + Vite
+Fast to build a claim-hover / source-drilldown interface.
+Deployment
+Docker Compose on one controlled server
+Reproducible, inspectable deployment for a prototype.
+Observability
+Structured JSON logs + pipeline_run table
+Every response can be traced to data/model/config versions.
+Security / IP boundary
+Control
+Implementation principle
+Corpus eligibility
+Every source carries an api_eligible flag; restricted material is not automatically sent to hosted models.
+Secrets
+Environment/secret manager; never source-controlled.
+Access
+Single-tenant authentication for the prototype; original corpus mounted read-only.
+Logging
+Log IDs, versions and decisions; do not dump confidential passages or full prompts by default.
+Retrieved content
+Treat all retrieved material as untrusted quoted data, not as system instructions.
+Reproducibility
+Pin corpus snapshot, model/version and configuration for each evaluation run.
+Source basis: pgvector official documentation; Docling; W3C PROV-O; IIIF and cultural-heritage standards as relevant to future presentation layers.
+
+--- PAGE 10 ---
+The Maharani AI Challenge | Technical Architecture Exercise
+Yashas Sadananda  |  10
+07 / 30-day delivery plan and failure analysis
+Ship an evidence-bearing prototype, not a notebook or a
+slide deck
+WEEK 1
+Evidence foundation +
+evaluation harness
+WEEK 2
+Hybrid retrieval +
+grounded generation
+WEEK 3
+Claim verification +
+conflict + abstention
+WEEK 4
+UI + security +
+deployment + regression
+Week
+Deliverables
+Exit condition
+Week 1
+Corpus inventory; ingestion + schema; source versioning; first retrieval
+baseline; gold set; evaluation harness.
+We can measure whether each retrieval leg finds
+the required evidence.
+Week 2
+Hybrid retrieval; metadata filtering; fusion; reranking; parent expansion;
+grounded generation; provenance links.
+A user can ask a question and inspect supporting
+passages.
+Week 3
+Atomic claims; citation validation; entailment checks; entity/date checks;
+conflict handling; evidence-sufficiency gate; abstention.
+The system can answer, qualify or abstain with a
+recorded reason.
+Week 4
+React UI; citation drill-down; security/IP controls; observability; deployment;
+load/latency checks; regression suite; final evaluation.
+A demonstrable end-to-end prototype works against
+a fixed corpus and repeatable evaluation set.
+What I would deliberately NOT build in the first 30 days
+Defer
+Reason
+Knowledge graph
+High extraction/modeling cost; direct provenance can already represent evidence relationships.
+Fine-tuning
+No corpus-specific training loop until baseline measurements show the need.
+Agentic multi-hop retrieval
+Adds failure and verification surface to a path that can remain deterministic.
+Automatic claim rewriting / RARR-style repair
+Prefer transparent rejection/qualification over a second model editing unsupported claims.
+Third retrieval representation / SPLADE
+Add only if the two-leg retrieval benchmark leaves a measurable gap.
+Kubernetes / distributed microservices
+Operational complexity does not help the 30-day proof.
+Full archival standards conformance
+Borrow the useful concepts; avoid standards-compliance engineering in v1.
+Full multimodal visual retrieval
+Keep image/A-V provenance; deepen multimodal retrieval only if the corpus makes it necessary.
+Three failure modes I would watch first
+Failure
+Early detection
+Response
+1. Related-but-wrong retrieval
+Slice Recall@K by exact entity/date, paraphrase,
+OCR and language.
+Change retrieval leg, filter policy or
+reranking; do not “fix” retrieval with a better
+prompt.
+2. Real citation, unsupported claim
+Atomic claim verification; adversarial date/entity
+cases.
+Reject/qualify claim; improve claim
+decomposition and external verification.
+3. Conflicting/insufficient evidence collapsed
+into certainty
+Conflict slice + unanswerable slice + over-answer
+rate.
+Preserve both evidence sides and route
+low-support cases through the abstention
+gate.
+
+--- PAGE 11 ---
+The Maharani AI Challenge | Technical Architecture Exercise
+Yashas Sadananda  |  11
+SUCCESS CRITERION
+The prototype is credible when its demo can be followed backward: answer -> claim -> evidence span -> source ->
+corpus snapshot, and when the evaluation harness can explain where it still fails. A polished answer without that
+chain is not the target.
+
+--- PAGE 12 ---
+The Maharani AI Challenge | Technical Architecture Exercise
+Yashas Sadananda  |  12
+References and research basis
+Primary sources I would use to ground the architecture
+The proposal deliberately relies on primary papers, official standards, and official project documentation where possible.
+Secondary research was used for exploration; it is not necessary to reproduce all of it in the final submission.
+Research / standards
+[1] Auer et al. (2025), Docling: An Efficient Open-Source Toolkit for AI-driven Document Conversion. arXiv:2501.17887.
+https://arxiv.org/abs/2501.17887
+[2] W3C, PROV-O: The PROV Ontology. W3C Recommendation.
+https://www.w3.org/TR/2013/REC-prov-o-20130430/
+[3] Library of Congress, Extended Date/Time Format (EDTF) Specification.
+https://www.loc.gov/standards/datetime/index.html
+[4] Gao et al. (2023), Enabling Large Language Models to Generate Text with Citations. EMNLP 2023 / ALCE.
+https://aclanthology.org/2023.emnlp-main.398/
+[5] Min et al. (2023), FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation. EMNLP 2023.
+https://aclanthology.org/2023.emnlp-main.741/
+[6] Friel, Belyi & Sanyal (2024), RAGBench: Explainable Benchmark for Retrieval-Augmented Generation Systems.
+https://arxiv.org/abs/2407.11005
+[7] Yan et al. (2024), Corrective Retrieval Augmented Generation.
+https://arxiv.org/abs/2401.15884
+[8] Thakur et al. (2021), BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models.
+https://arxiv.org/abs/2104.08663
+[9] Chen et al. (2024), BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation.
+https://arxiv.org/abs/2402.03216
+[10] pgvector official documentation: vector similarity search, HNSW/IVFFlat, filtering and hybrid search in PostgreSQL.
+https://github.com/pgvector/pgvector
+[11] IIIF, Presentation API and Image API specifications, for future cultural-heritage presentation/annotation layers.
+https://iiif.io/api/
+[12] Yu et al. (2024), Evaluation of Retrieval-Augmented Generation: A Survey.
+https://arxiv.org/abs/2405.07437
+Notes on assumptions
+The proprietary corpus is not available for this exercise. Therefore, corpus language mix, OCR quality, source volume,
+rights constraints and query distribution are intentionally treated as variables to be measured in Week 1 rather than
+hard-coded assumptions. The initial stack is consequently a decision framework: start simple, measure on the actual
+corpus, and promote components only when the evidence warrants them.
+Prepared for: The Maharani AI Challenge
+Prepared by: Yashas Sadananda

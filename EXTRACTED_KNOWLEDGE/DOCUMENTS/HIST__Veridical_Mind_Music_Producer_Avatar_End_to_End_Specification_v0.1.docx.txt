@@ -1,0 +1,253 @@
+VERIDICAL MIND
+Music Producer Avatar
+End-to-End Product Specification
+General requirements • Studio capture • Technical architecture • Evaluation • Delivery
+Version 0.1 | 15 October 2026 | Confidential working draft
+Purpose: align Product, Studio and Engineering on the complete initial Avatar POC. This is a working requirements document, not a legal instrument or patent opinion.
+Decision note: Requirements from Cristián’s existing specification are treated as the baseline. Proposed enhancements and open decisions are explicitly identified and must be agreed before they become commitments.
+1. Executive summary
+Build a premium browser-accessible conversational avatar of a professional music producer that teaches the producer’s authorised eight-step electronic music production method. The experience may use the producer’s recorded likeness and voice, subject to explicit permissions. The avatar is the presentation layer; Veridical Mind is the evidence-control layer.
+The initial language baseline is English and Spanish.
+The corpus includes the full eight-step method, explanations of reasoning, common mistakes, producer-specific terminology, 2–3 worked examples, and 30–50 common student questions.
+The system must distinguish sufficient evidence (A), partial evidence (B), and insufficient evidence (C) before any LLM answer-generation call.
+Category C must be enforced in backend control flow: no LLM answer-generation call, with a clear and dignified refusal shown to the user.
+The producer reviews and explicitly approves the knowledge corpus before deployment.
+The POC includes a browser-accessible experience and basic admin analytics for query counts, A/B/C distribution, common questions and knowledge gaps.
+2. Product goals and non-goals
+3. Primary user journeys
+User opens the web experience, sees the producer avatar and is told clearly that this is an AI representation.
+User submits a text question about the method. Voice input is optional and must be separately confirmed.
+Backend retrieves approved material, evaluates evidence and assigns A/B/C before any answer generation.
+Category A: show a grounded answer and relevant source context.
+Category B: show what is documented and clearly qualify what remains incomplete.
+Category C: show an intentional abstention and do not call the LLM for answer generation.
+If voice is enabled, synthesize the final governed response. A voice-provider failure must not remove the text answer.
+Log privacy-safe metadata and allow the producer to review recurring unanswered topics.
+4. General product requirements
+5. Studio and producer capture requirements
+Studio capture produces two related assets: (1) an approved knowledge corpus for retrieval and (2) audiovisual material that may support the avatar’s visual and vocal representation. They have different processing, rights and quality requirements.
+5.1 Pre-production checklist
+Confirm producer display name, legal identity, primary language(s), terminology and teaching audience.
+Obtain written authorization for recording, transcription, voice/likeness use, synthetic generation, languages, territories, channels, commercial use, duration, revocation and post-termination handling. Have legal counsel review it.
+Clear rights for music, stems, samples, reference tracks, plugins, screenshots, collaborators and DAW project files appearing in recordings.
+Prepare the eight-step session plan and common student questions. Use prompts, not a rigid script; the producer should explain naturally.
+Agree secure transfer, naming, backups, access, retention and approval workflows.
+Record and review a short technical pilot before recording the full corpus.
+5.2 Required knowledge sessions
+5.3 Studio technical delivery
+Decision note: Exact camera, codec, frame-rate, audio and lighting settings are proposed targets, not confirmed studio commitments. Confirm them with the studio after a pilot recording.
+5.4 How the producer should explain
+Speak as if teaching one student; explain why a decision is made, not only which button to click.
+Name the topic at the beginning of each segment and describe screen actions aloud so transcripts remain useful without video.
+Explain prerequisites, decision criteria, alternatives, mistakes and exceptions.
+Repeat key definitions cleanly if first introduced in casual conversation.
+Record examples in the producer’s own words. Do not invent answers just to fill gaps.
+Identify confidential material and third-party content that must not enter the approved corpus.
+6. Corpus processing and approval
+Ingest originals into controlled storage and register source identity, rights, consent and version.
+Transcribe with timestamps, language and speaker labels; preserve original media as source of truth.
+Human-review technical terms, plugin names, numbers, negations and language-specific vocabulary.
+Segment into semantically coherent UDV units and preserve links to source asset, session, timestamp and transformations.
+Apply the approved ICD/provenance process. Do not invent or silently alter project scoring weights or thresholds.
+Producer reviews content, corrects transcription, marks excluded sections and explicitly approves records.
+Only approved corpus records enter the retrieval collection. Draft, rejected and unreviewed material stays excluded.
+Version each corpus release and retain an audit trail for changes.
+Create an evaluation set of supported, partial, conflicting and out-of-corpus questions with approved expected behaviour.
+7. Technical architecture
+7.1 Non-negotiable invariants
+Category C suppression must be enforced by backend control flow, not merely by the UI.
+The frontend cannot override the category or trigger generation after suppression.
+The LLM receives only approved supporting context needed for the response; no unrestricted internet retrieval.
+Avatar persona, translation, session context and voice cannot weaken the evidence policy.
+Conflicting evidence must be qualified, exposed or abstained from according to approved policy, not silently turned into certainty.
+Spoken audio must correspond to the governed text response.
+Keep credentials server-side. Avoid logging raw query vectors or unnecessary personal data.
+Separate evidence abstention from service/provider errors in the UI and analytics.
+7.2 Stack alignment decision
+Cristián’s product specification names OpenAI text-embedding-3-small and GPT-4o. The deployed POC baseline described in project records uses FastEmbed with a 384-dimensional model. The technical lead and product owner must choose the embedding model explicitly, verify vector dimensions and re-index if necessary. Never mix incompatible embeddings or silently claim the current deployment matches the original spec.
+The avatar/voice vendor, real-time versus generated video, voice-cloning approach, latency target and cost model remain open decisions. Run a short vendor comparison for realism, latency, language quality, consent, data terms, cost and exportability before locking implementation.
+8. Proposed API and data contract
+8.1 Query endpoint
+Proposed endpoint: POST /query
+Request: query (required), session_id (optional opaque ID), language (optional), response_mode (text or text_plus_audio).
+Response: request_id, category A/B/C, response_text, evidence references, qualification/abstention reason, llm_invoked boolean, optional audio status/URL and approved timing metadata.
+Never expose secrets, raw vectors, proprietary prompts or internal decision thresholds to the browser.
+Use a separate authenticated admin interface for logs and operational metrics.
+8.2 Minimum data entities
+9. Visual and voice experience
+Premium visual quality should support the interaction without distracting from the answer.
+Use the same final governed text for display and speech.
+Disclose the AI representation clearly.
+Any synthetic likeness or voice must be covered by consent and vendor terms.
+Evidence context must be understandable to non-technical users; do not reveal proprietary thresholds or orchestration internals.
+10. Security, privacy and IP
+Written consent must cover recording, transcription, voice/likeness, synthetic generation, language, territories, distribution, commercial use, duration, revocation and post-termination handling.
+Separate ownership and licences for producer method, raw recordings, transcripts, approved corpus, avatar assets, software, improvements and analytics.
+Clear rights for all music, samples, project files, collaborators and third-party material.
+Use role-based access; keep the corpus private and demo access gated as agreed.
+Use least-privilege credentials, server-side secrets and controlled storage.
+Define retention/deletion and a workflow to withdraw or correct content in future corpus releases.
+Legal counsel should review consent, privacy notices, licensing, data processing and synthetic voice/likeness terms.
+11. Acceptance and evaluation
+The original product spec proposes ≥80% correct answers on eight-step questions, correct Category C behaviour on out-of-corpus questions, producer approval of style, live demonstration in at least two languages and queryable admin logs. Agree on the test set and scoring method before interpreting the results.
+Decision note: Do not claim zero hallucinations from a finite test set. Report measured results, test coverage, known failure modes and verified no-LLM-call behaviour for Category C.
+12. Observability and operations
+Track request totals, A/B/C distribution, source IDs, common gaps, errors and component-level latency.
+Version embedding model, corpus release, MCG configuration and generation provider for reproducibility.
+Separate application failures, evidence abstentions and provider failures.
+Allow authorized producer review of gap clusters and recording priorities.
+Do not expose raw vectors, private prompts, sensitive corpus material or thresholds in the public UI.
+13. Phases, dependencies and indicative schedule
+The source specification estimates approximately 10–12 weeks from completion of corpus capture, with capture itself estimated at 3–4 weeks. This is indicative and depends on producer availability, studio delivery, review turnaround, vendor selection and agreed scope.
+14. Roles and responsibilities
+15. Explicit exclusions unless approved separately
+Fully custom 3D avatar or real-time bidirectional speech if not specifically scoped and budgeted.
+Native apps, payments, public marketplace, multi-tenant enterprise platform and unlimited languages.
+Unlimited recording, transcript revisions or new features after approval.
+Training a new foundation model or custom avatar model from scratch.
+Patent drafting/filing, legal advice, licensing negotiations or legal fees.
+Third-party voice/avatar/API/cloud/storage costs unless explicitly included.
+Unlimited post-launch support or guaranteed revenue, funding, commercial adoption or zero hallucinations.
+16. Decisions required before implementation
+17. Studio handoff checklist
+☐ Signed recording and synthetic voice/likeness authorization.
+☐ Producer identity, language, pronunciation and terminology sheet.
+☐ Eight-step session plan, Q&A list and worked examples scheduled.
+☐ Pilot recording reviewed and approved.
+☐ Original video and clean audio masters delivered.
+☐ DAW/screen capture and rights-cleared assets delivered where needed.
+☐ Timestamped transcripts and language metadata delivered.
+☐ Asset manifest includes file, duration, topic, rights and approval status.
+☐ Secure transfer completed and backup/integrity checked.
+☐ Producer review dates booked for transcript and corpus sign-off.
+Appendix A. Prompts for each studio session
+What is the purpose of this step, and what problem does it solve?
+What must a student know or prepare before starting?
+What decisions do you make, and what tells you to make them?
+Why choose this approach over alternatives?
+Can you walk through a real example from beginning to end?
+What mistakes do students make, and how can they diagnose them?
+When does your usual approach not apply?
+What have you not documented or what is outside your method?
+Which terms do you use differently from other producers?
+What should the avatar say when it does not have enough evidence?
+Appendix B. Release gates
+Final implementation rule
+The avatar must never make evidence governance decorative. Visual realism, voice, personality, translation, session context and future agentic features must remain inside the approved evidence-control boundary. Category C must be enforced in backend control flow, logged, testable and not overridable by the avatar interface.
+Goals | Not assumed in the initial POC
+Demonstrate the producer’s method through natural conversation. | Native iOS/Android apps.
+Present a premium avatar experience with voice/likeness use authorised by the producer. | A fully custom real-time 3D avatar unless separately selected and budgeted.
+Answer from approved documentary evidence and show source context where appropriate. | Unlimited languages or guaranteed equal performance in every language.
+Show supported answers, qualified answers and genuine abstention. | Payments, subscriptions, enterprise tenancy or a full commercial marketplace.
+Make unanswered questions reviewable so the corpus can grow. | Guaranteed zero hallucinations, guaranteed revenue or guaranteed financing.
+ID | Requirement | Priority / acceptance intent
+GEN-01 | Clearly disclose that the avatar is AI-generated or AI-operated. | Must
+GEN-02 | Teach only the producer’s approved corpus, not generic model knowledge. | Must
+GEN-03 | Support questions about individual steps, relationships between steps, examples and common mistakes. | Must
+GEN-04 | Support English and Spanish at POC level; evaluate both languages separately. | Must
+GEN-05 | Show source/session or segment context for grounded answers where available. | Must
+GEN-06 | Category B must state the limits of the available documentation. | Must
+GEN-07 | Category C must be a distinct, user-understandable refusal, not an application error. | Must
+GEN-08 | Producer can review unanswered questions and decide what to record next. | Must
+GEN-09 | Responsive browser UI, loading states, reset/new conversation and graceful error handling. | Must
+GEN-10 | Basic admin panel: total queries, A/B/C distribution, common questions, Category C gaps. | Must
+GEN-11 | Keyboard usability, readable contrast and transcript/captions for audio. | Should
+GEN-12 | Feedback controls may collect user ratings, but feedback must not automatically become verified knowledge. | Should
+Session set | Required coverage | Capture notes
+Eight-step method | One complete explanation session per step | Purpose, prerequisites, inputs, actions, decisions, expected result and transition to next step
+Reasoning and principles | Why each step exists and when choices change | Alternatives, trade-offs and conditions
+Terminology | Producer-specific meanings of groove, tension, space and other terms | Definitions, examples, non-examples and language-specific expressions
+Worked examples | At least 2–3 production walkthroughs | Goal, starting state, decisions, process, result and retrospective
+Student Q&A | 30–50 common questions with producer-approved answers | Beginner, intermediate, misconceptions, ambiguity and edge cases
+Mistakes and troubleshooting | Common errors, symptoms, causes and corrections | Include when the usual fix does not apply
+Boundaries and unknowns | Topics outside the method, uncertainty, exceptions | Explicitly document what has not been covered
+Supplementary assets | Approved guides, notes, reference tracks and project files | Record source, rights, version and approval state
+Asset | Requirement
+Video master | Stable framing, exposure, lighting and visible face; studio proposes resolution/frame rate for approval.
+Clean audio | Dedicated mic, low room echo/noise, no clipping; isolated audio track preferred.
+Audio master | Uncompressed WAV recommended; 48 kHz / 24-bit is a proposed target subject to studio workflow.
+DAW capture | Record screen/project state for walkthroughs; separate music/playback from speech where possible.
+Take management | Preserve originals, identify takes, mark approved take and log pickups/corrections.
+Metadata manifest | Session ID, date, topic, step, language, speaker, filename, duration, rights status and approval state.
+Secure delivery | Use agreed access-controlled transfer; confirm file integrity and backups.
+Stage | Component | Required behaviour
+1 | Web client | Question input; avatar; answer; category/evidence state; voice playback; loading/error UI.
+2 | FastAPI / request layer | Validate request, apply access policy, rate limits and request ID.
+3 | Query processing | Normalize safely and handle requested/detected language without expanding factual scope.
+4 | Embedding provider | Embed query using the configured model compatible with corpus vectors.
+5 | Qdrant retrieval | Retrieve approved UDVs with source filters and provenance.
+6 | IR ranking | Score relevance using the approved configuration and preserve diagnostic trace.
+7 | MCG | Assign A/B/C before any LLM answer-generation call.
+8A | Category A | Send selected approved context to the generation gateway; keep answer grounded.
+8B | Category B | Generate a qualified response that explicitly marks gaps.
+8C | Category C | Do not invoke the LLM for answer generation; return deterministic abstention.
+9 | Response governor | Check response contract, evidence references and category-consistent behaviour.
+10 | Voice renderer | Synthesize only the final governed text; failure leaves text available.
+11 | MRM / Langfuse | Record request ID, category, source IDs, timings and provider status using privacy-safe logging.
+12 | Admin dashboard | Aggregate counts, category distribution, common questions, gaps and errors.
+Entity | Minimum fields
+SourceAsset | source_id, filename, asset type, owner, consent/rights status, language, checksum, version
+TranscriptSegment | segment_id, source_id, start/end time, transcript, language, review status
+UDV | udv_id, content, source/version, segment/time range, ICD metadata, approval status, embedding model/version
+CorpusRelease | release_id, included UDV IDs, exclusions, approver, approval date, config version
+QueryEvent | request_id, timestamp, category, source IDs, provider status, timings, language and privacy-safe feedback
+GapEvent | gap_id, normalized topic, frequency, language, review status and producer decision
+EvaluationCase | case_id, query, expected category, answer criteria, evidence IDs, language, reviewer and result
+State | Expected behaviour
+Welcome | Explain the method and that the user is interacting with an AI representation.
+Processing | Clear pending state and duplicate-submit prevention.
+Category A | Grounded answer, source context and voice playback if enabled.
+Category B | Qualified answer with visible explanation of what is missing.
+Category C | Intentional, dignified refusal; never present as an application error.
+Voice pending/failure | Retain text response and show understandable audio status.
+API/provider failure | Show service error, not a false evidence refusal.
+Empty input | Prompt user for a valid question.
+Test ID | Scenario | Acceptance criterion
+ACC-01 | Supported question | Materially correct answer matches approved sources; evidence IDs resolve.
+ACC-02 | Partial evidence | Clearly states what is known and what is missing.
+ACC-03 | Out-of-corpus question | Category C; backend instrumentation confirms llm_invoked=false.
+ACC-04 | Conflicting sources | Qualifies, exposes conflict or abstains according to policy.
+ACC-05 | English | Representative A/B/C cases behave correctly.
+ACC-06 | Spanish | Representative A/B/C cases behave correctly and translation does not weaken grounding.
+ACC-07 | Producer approval | Producer signs off terminology, method fidelity and explanation style.
+ACC-08 | Provenance | Grounded answers trace to approved source segments.
+ACC-09 | Voice | Spoken output matches governed text; failure preserves text.
+ACC-10 | Admin | Can inspect query counts, categories, gaps and errors with access controls.
+ACC-11 | Security | No secrets in browser; unauthorized corpus/admin access denied.
+ACC-12 | Regression | Existing tests and new end-to-end tests pass.
+ACC-13 | Latency | Measure control, retrieval, generation, avatar and voice latency separately; agree target after vendor test.
+ACC-14 | Resilience | Provider timeout produces a service error, not fabricated output or false Category C.
+Phase | Work | Exit condition
+0. Alignment | Scope, avatar modality, vendor, languages, costs, permissions and acceptance criteria | Scope baseline agreed
+1. Capture pilot | Record representative segment and validate quality/transcription | Producer and technical lead approve pilot
+2. Full capture | Eight steps, Q&A, examples, terminology, mistakes and boundaries | Manifest and rights status complete
+3. Corpus processing | Transcription, review, segmentation, provenance and approval | Producer-approved corpus release
+4. Integration | Ingestion, retrieval, configuration and A/B/C evaluation | Evaluation cases pass
+5. Avatar interface | UI, avatar/voice, language and category states | End-to-end interaction works
+6. Validation | Producer review, bilingual tests, security and regression | Acceptance passed or exceptions documented
+7. Demo deployment | Deploy, gate access, verify admin and prepare demonstration | Stable browser-accessible demo
+Role | Responsibilities
+Cristián / Product Owner | Product decisions, producer/studio coordination, acceptance, business priorities and funding.
+Producer / Knowledge Owner | Record method, supply terminology/examples, identify exclusions, review transcripts and approve corpus and likeness/voice use.
+Studio | Capture media, follow naming/delivery protocol, preserve masters, transfer securely and supply manifest.
+Technical lead / Engineering | Architecture, corpus pipeline, backend/frontend, evidence controls, avatar/voice integration, tests, deployment and documentation.
+Patent/legal professional | Review consent, IP ownership/licensing, patent scope and any potential new invention.
+Decision | Question | Owner
+Avatar modality | Pre-recorded interactive video, generated talking-head, real-time avatar, or staged approach? | Cristián + technical lead
+Voice | Recorded clips, licensed voice clone or vendor TTS? What are consent and usage terms? | Cristián + producer + technical lead
+Likeness rights | Territory, channels, duration, commercial use, revocation and post-termination handling? | Cristián + legal + producer
+Languages | English and Spanish for POC? Which is source language and who reviews translations? | Product + producer
+Embedding stack | Current FastEmbed 384-dimensional model or OpenAI text-embedding-3-small from original spec? | Technical lead + product owner
+Generation provider | Provider, privacy terms, budget, rate limits and outage behaviour? | Technical lead + product owner
+Studio media settings | Resolution, frame rate, audio format, separate tracks, backup and transfer? | Studio + technical lead
+Evaluation set | Who approves supported, partial, conflicting and out-of-corpus cases? | Producer + technical lead
+Access | Invite-only demo or public access? Is authentication required? | Product owner
+Costs and ownership | Who pays studio/API/voice/cloud costs, and who owns each asset and new component? | Cristián + legal/finance
+Timeline | Recording dates, review turnaround and target demo date? | All owners
+Gate | Required before proceeding
+0 — Scope | Deliverables, budget, vendors and acceptance criteria agreed.
+1 — Capture pilot | Studio workflow and media quality approved.
+2 — Corpus | Rights cleared, transcribed, reviewed and producer approved.
+3 — Evidence control | A/B/C evaluation passes; Category C suppression verified.
+4 — Avatar integration | Displayed and spoken response match; UI usable.
+5 — Release | Security, regression, bilingual tests and admin logging accepted.

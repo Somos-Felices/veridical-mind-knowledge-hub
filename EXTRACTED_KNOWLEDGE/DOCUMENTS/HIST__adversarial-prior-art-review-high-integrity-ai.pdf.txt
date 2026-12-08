@@ -1,0 +1,931 @@
+--- PAGE 1 ---
+ADVERSARIAL PRIOR-ART REVIEW — HIGH-INTEGRITY CONVERSATIONAL AI
+Research report • September 2026
+1
+ADVERSARIAL PRIOR-ART REVIEW
+Can This Research Direction Survive
+a Novelty Attack?
+Claim-level selective generation under incomplete, conflicting, dependent,
+transformation-uncertain evidence
+Purpose. This is deliberately a disproof-oriented review. It searches for published work, systems,
+benchmarks, and patent disclosures that make the proposed research direction non-novel or reduce it to
+routine integration. It does not propose a final architecture.
+Bottom line. The broad framing is no longer novel. By May 2026, SURE-RAG alone collides
+directly with claim-level evidence verification, support/refute/insufficient states, set-level
+conflict signals, uncertainty, calibrated selective answering, abstention, and auditable
+scoring. The viable residue is much narrower: selective claim admission under latent source
+dependence and document-transformation uncertainty, evaluated in an open-world historical
+setting, with a stated threat model and causal provenance. Even that residue is a
+hypothesis, not a demonstrated gap.
+Prepared for: Yashas S
+Date: 26 September 2026
+Method: Conceptual-equivalence prior-art search across NLP/ML, RAG, fact verification, truth discovery, causal
+attribution, digital humanities, benchmarks, and patents.
+Coverage caveat: Patent search is a limited public-document screen, not a freedom-to-operate, validity, or legal
+opinion.
+
+--- PAGE 2 ---
+ADVERSARIAL PRIOR-ART REVIEW — HIGH-INTEGRITY CONVERSATIONAL AI
+Research report • September 2026
+2
+Executive finding
+The original question—calibrated claim-level GENERATE / QUALIFY / ABSTAIN under incomplete and conflicting
+evidence with provenance—is substantially anticipated by several lines of work. SURE-RAG is the strongest direct
+collision: it decomposes an answer into claims, uses claim–passage support/refute/neutral distributions, aggregates
+coverage, relation strength, disagreement, conflict, and retrieval uncertainty, then emits a three-way evidence
+decision and calibrated selective score.[1] Treating this as a fresh core research question without sharply excluding
+that system would be untenable.
+Self-RAG and CRAG already operationalize retrieval-time relevance/support judgments and corrective evidence
+acquisition.[2][3] FActScore, ALCE, RAGChecker, RAGTruth, ReClaim, and VeriCite collectively make atomic claims,
+support verification, citation completeness, and claim-level controlled attribution familiar
+territory.[4][5][6][7][41][42] Conflict-aware RAG and source-reliability work cover contradiction, misinformation,
+ambiguity, and weighted sources.[8][9][10][11] Truth discovery makes source reliability, copying, and
+dependence-aware aggregation longstanding rather than new.[12]
+The strongest prior-art attack on the historical framing is that digital humanities has long treated source criticism,
+material transformation, provenance, silence, and interpretive plurality as central epistemic issues. Recent
+OCR-provenance work explicitly tracks correction lineage and uses provenance to identify unstable outputs and
+prioritize human review.[29][30] Therefore “history needs provenance and uncertainty” is an application motivation,
+not a novel technical contribution.
+Synthesis, not a source claim: A defensible project must reject at least three tempting but
+weak claims: (1) “claim-level verification and abstention are new,” (2) “conflict-aware
+evidence aggregation is new,” and (3) “causal citation provenance is new. ” They are not.
+The surviving target, if any, must show that existing methods systematically fail under a
+carefully isolated condition that is neither a relabeling of conflict nor a routine application of
+source metadata.
+Scope and exclusion rule
+A paper is treated as a collision when it solves the same functional problem under different vocabulary. Terminology
+changes—“evidence sufficiency,” “claim verification,” “reliability,” “grounding,” “faithfulness,” “answerability,” or
+“selective prediction”—do not count as technical separation. A remaining distinction is considered substantial only if
+it changes the formal input, failure model, guarantee, evaluation target, or empirical conclusion.
+
+--- PAGE 3 ---
+ADVERSARIAL PRIOR-ART REVIEW — HIGH-INTEGRITY CONVERSATIONAL AI
+Research report • September 2026
+3
+Part 1 — Direct collisions
+The following are the closest public collisions. “Fundamental” means that the work materially covers the proposed
+causal chain; “partial” means it covers a component but leaves a nontrivial missing assumption.
+Work
+Exact mechanism
+Already solves
+What remains unsolved
+Overlap / experiment
+SURE-RAG, 2026
+Claim–passage verifier emits
+support/refute/neutral distributions;
+aggregates coverage, relation
+strength, disagreement, conflict,
+retrieval uncertainty; three-way
+support/refute/insufficient decision
+and calibrated selective score.[1]
+Claim decomposition;
+evidence sufficiency;
+conflicting evidence;
+uncertainty; abstain unless
+supported; auditability.
+Source authenticity/reliability,
+copying/lineage, OCR/translation,
+causal source use, true open-world
+coverage.
+Fundamental. Already tests
+set-level insufficiency and
+unresolved conflict—experiments
+easily mistaken as novel.
+MADAM-RAG /
+RAMDocs, 2025
+Dataset mixes ambiguity,
+misinformation, noise, and conflicting
+evidence; agents debate and
+aggregate disambiguated answers.[8]
+Joint conflict, ambiguity,
+misinformation, multi-source
+aggregation.
+Dependence; calibrated selective
+policy; causal attribution;
+historical transformations.
+Fundamental on conflict. A
+“multi-source conflict system” is
+not novel.
+FaithfulRAG,
+2025
+Extract parameter-aware and
+retrieved facts, align, detect fact
+conflicts, reconcile in a self-thinking
+stage.[9]
+Fine-grained conflict
+detection;
+evidence/parametric conflict;
+faithful synthesis.
+Independent source modeling;
+evidence sufficiency; historical
+lineages.
+Partial-fundamental. Direct
+collision on fact-level conflict
+before answer realization.
+CARE-RAG, 2025
+Rethinks internal and retrieved
+evidence, filters misleading content,
+uses conflict-driven
+summarization.[10]
+Evidence refinement and
+conflict-aware synthesis
+before generation.
+Claim-level selective abstention;
+source dependence; causal
+provenance.
+Partial. Collides with “evaluate
+all evidence before answering.”
+RA-RAG, 2024
+Estimate source reliability from
+agreement, retrieve reliable/relevant
+sources, weighted answer
+aggregation.[11]
+Source reliability distinct from
+relevance; evidence
+aggregation.
+Copying/coordinated agreement;
+multidimensional and
+claim-conditional reliability;
+calibration.
+Fundamental for scalar
+reliability. Do not claim
+relevance-vs-reliability
+separation.
+Truth discovery /
+copy-aware
+models
+Jointly infer source reliability and
+latent truth; extensions model
+copying/correlations/no-truth
+cases.[12]
+Dependence-aware
+aggregation, unreliable
+sources, conflicting reports.
+Free-form claims, uncertain
+lineage, historical interpretation,
+LLM generation.
+Fundamental conceptual
+collision. “Count independent
+evidence, not documents” is
+established.
+Complex Claim
+Verification,
+2024
+Decompose a web claim; retrieve
+documents; select evidence;
+summarize evidence; issue veracity
+judgment.[13]
+Claim-first verification,
+open-web retrieval, evidence
+selection, multi-step
+verification.
+Generate/qualify policy, source
+dependence, causal provenance.
+Fundamental on claim-first
+fact verification.
+GRACE, 2026
+Train answer/refusal behavior using
+evidence sufficiency and gated
+rewards for answer path, citation, and
+accuracy.[18]
+Grounded response vs
+abstention,
+evidence-conditioned
+generation, citations.
+Natural open-world insufficiency;
+dependence; source
+transformation.
+Fundamental on gating.
+“Evidence gate before
+answering” is already explored.
+Abstain-R1, 2026
+RL jointly trains correct answer,
+abstention, and semantically aligned
+clarification.[19]
+Structured
+refusal/qualification and
+post-refusal explanation.
+Evidence lineage and historical
+correctness of diagnosis.
+Partial. Generic structured
+QUALIFY is not new.
+Conformal LM /
+enhanced CP
+Calibrate output sets/rejection under
+exchangeability; conditional variants
+target group validity.[15][16]
+Risk-coverage, selective
+prediction, calibrated refusal,
+group-conditioned thresholds.
+Nonstationary archives; causal
+evidence state; truth beyond
+specified loss.
+Fundamental theory collision.
+Do not sell calibration as new.
+Citation
+Faithfulness,
+2025
+Require both citation entailment and
+causal document influence through
+interventions.[20]
+Causal evidence influence;
+post-rationalized citation
+detection.
+Online gating, granular claims,
+source dependence.
+Fundamental. “citation support
+is not causal use” has been
+experimentally demonstrated.
+MIRAGE /
+RAGONITE /
+Shapley
+attribution
+Internal answer attribution; evidence
+removal; counterfactual contribution;
+coalition influence.[21][22][23][24]
+Claim/document influence,
+evidence intervention,
+redundancy diagnostics.
+Historical source standing;
+scalable admission policy.
+Fundamental on
+counterfactual provenance.
+ReClaim /
+VeriCite
+Alternate evidence/claim generation
+or draft–verify–refine to generate
+fine-grained grounded
+citations.[41][42]
+Claim-level controlled
+generation and verification
+before final response.
+Source quality, independence,
+formal selective policy.
+Fundamental control
+collision.
+RobustRAG /
+PoisonedRAG /
+RAGDefender
+Targeted retrieval poisoning; certified
+bounded corruption; cluster-based
+detection.[25][26][27]
+Adversarial evidence,
+poisoning robustness,
+groups/clusters.
+Latent provenance clusters,
+transformations, archival
+adversaries.
+Fundamental on basic RAG
+poisoning.
+ArchivalQA +
+OCR lineage,
+2021–26
+Historical archive QA; span-level OCR
+correction provenance with
+confidence and revision
+history.[28][30]
+Historical retrieval and
+transformation provenance.
+Integrated selective generation
+and claim-level source criticism.
+Partial domain collision.
+“Historical OCR provenance
+matters” is already explicit.
+Evidence tracing
+/ PaperTrail,
+2025–26
+Typed evidence-to-claim/action
+relations; execution provenance;
+argument-grounded scholarly QA
+interface.[31][32]
+Claim-evidence graphs, supp
+ort/contradiction/influence
+relations, scholarly
+provenance.
+Calibrated admissions under
+dependence and transformation
+uncertainty.
+Strong collision on
+traceability.
+
+--- PAGE 4 ---
+ADVERSARIAL PRIOR-ART REVIEW — HIGH-INTEGRITY CONVERSATIONAL AI
+Research report • September 2026
+4
+Part 2 — Combination collisions
+A single integrated paper is not required to invalidate a weak novelty claim. If the stated contribution is a predictable
+assembly of established parts, a reviewer can reasonably classify it as systems engineering unless there is a new
+task, nontrivial coupling, formal result, or evaluation that exposes an emergent failure.
+Combination
+What it effectively implements
+Classification
+Hostile reviewer conclusion
+SURE-RAG + RA-RAG + Citation
+Faithfulness
+Claim decomposition; support/refute/insufficient;
+conflict/uncertainty aggregation; source
+reliability; causal citation audit.[1][11][20]
+Meaningful systems integration,
+not automatically research.
+“You combined a selective verifier,
+reliability weights, and an attribution
+metric; where is the new principle?”
+Complex Claim Verification +
+Truth Discovery + Conformal
+LM
+Claim-first retrieval/verification; source
+reliability/dependence; calibrated
+prediction/rejection.[13][12][15]
+Routine-to-meaningful
+integration depending on
+unstructured dependence
+model.
+“This is fact verification plus a standard
+latent-source model plus calibration.”
+GRACE + ReClaim + VeriCite
+Evidence gate; claim-by-claim realization;
+draft/verify/refine; answer or abstain.[18][41][42]
+Routine engineering integration.
+“All control points are known; report an
+ablation, not a new research framework.”
+MADAM-RAG + FaithfulRAG +
+RA-RAG
+Ambiguity/misinformation/conflict; fact-level
+reconciliation; reliability-aware
+aggregation.[8][9][11]
+Meaningful systems contribution
+at most.
+“Multi-agent conflict resolution plus
+reliability weighting is an expected
+baseline.”
+RAGONITE + CUE-R +
+SURE-RAG
+Counterfactual/remove-replace-duplicate
+evidence utility; selective evidence
+sufficiency.[22][24][1]
+Potential research only if
+causality changes the admission
+decision and improves risk under
+a new setting.
+“Counterfactual provenance is diagnostic
+unless you prove it produces a new
+capability.”
+RobustRAG + truth-discovery
+dependence + RAGDefender
+Bounded corruption; dependent source groups;
+clustered defense.[26][12][27]
+Potential research if formal
+threat model is new.
+“Cluster then robustly aggregate is
+obvious unless cluster uncertainty and
+adaptive attackers are formalized.”
+ArchivalQA + OCR provenance
++ SURE-RAG
+Historical corpus; transformation lineage;
+selective claim-evidence sufficiency.[28][30][1]
+Application/system paper by
+default.
+“You ported a known sufficiency verifier
+to a historical corpus.”
+Evidence tracing + PaperTrail
++ ReClaim
+Typed provenance graph; argument-grounded
+claim/evidence interface; claim-level generated
+attribution.[31][32][42]
+Routine provenance integration
+unless causal semantics are
+validated.
+“This is data lineage plus citations.”
+Adversarial conclusion: any proposal framed as “combine claim decomposition, source
+scoring, conflict handling, abstention, citations, and provenance” is highly vulnerable to the
+routine-integration objection. The burden is to identify a coupling that fails when modules
+are composed independently—for example, dependence causing calibrated evidence
+sufficiency to become confidently wrong.
+
+--- PAGE 5 ---
+ADVERSARIAL PRIOR-ART REVIEW — HIGH-INTEGRITY CONVERSATIONAL AI
+Research report • September 2026
+5
+Part 3 — Hypothesis-by-hypothesis collision test
+Hypothesis
+Closest prior art
+Remaining difference
+Substantial?
+Risk; defensible
+addition
+H1 Claim-first
+control
+FActScore, RAGChecker, Complex Claim
+Verification, ReClaim, VeriCite,
+SURE-RAG.[1][4][6][13][41][42]
+Non-bypassable claim ledger linked to
+realization constraints.
+Usually not;
+ordering/control is
+well explored.
+HIGH. Need a formal
+leakage property or
+evidence that conventional
+claim pipelines fail on a new
+phenomenon.
+H2 Vector evidence
+quality
+Self-RAG relevance/support; RA-RAG
+reliability; source criticism and data-quality
+models.[2][11][29]
+Non-compensatory, calibrated
+dimensions including transformation and
+dependence.
+Potentially, but
+vector itself is not.
+HIGH. Need validated
+dimensions, decision
+semantics, and a
+counterexample to
+scalarization.
+H3
+Dependence-aware
+aggregation
+Truth discovery, copy-aware models,
+Shapley attribution,
+RobustRAG.[12][23][26]
+Latent lineage from
+unstructured/translated/OCR text with
+selective policy.
+Yes, if lineage
+uncertainty is
+central.
+MEDIUM. Need
+lineage-ground-truth
+benchmark or formal model
+that handles inference error.
+H4 Counterevidence
+retrieval
+Fact verification, Complex Claim
+Verification, MADAM-RAG,
+CARE-RAG.[8][10][13]
+Active symmetric search over alternate
+hypotheses and stopping under
+open-world uncertainty.
+Maybe; “retrieve
+refuting evidence”
+is established.
+HIGH. Need a new
+objective/benchmark
+showing standard retrieval
+misses decision-critical
+dissent.
+H5 Typed
+uncertainty
+Semantic entropy, AbstentionBench,
+SURE-RAG, archival uncertainty
+studies.[1][14][17][29]
+Joint causal taxonomy, calibrated
+estimators, and action policy.
+Potentially
+substantial, but
+labeling alone is
+weak.
+MEDIUM. Need
+intervention-defined types
+with measurable
+discriminant outcomes.
+H6 Counterfactual
+provenance
+Citation faithfulness, MIRAGE, RAGONITE,
+Shapley, CUE-R.[20][21][22][23][24]
+Claim-level online gating under
+redundant dependent evidence.
+Yes but crowded.
+MEDIUM-HIGH. Need
+scalable intervention method
+plus evidence that it
+changes unsafe decisions.
+H7 Structured
+qualification
+Abstain-R1, GRACE, constrained
+generation, conflict-aware RAG.[18][19]
+Qualification text verified against the
+exact evidence deficit.
+Moderately
+different, but likely
+incremental.
+HIGH. Need a
+diagnostic-fidelity metric and
+human-expert validation.
+H8 Risk by claim
+family
+Conditional conformal prediction,
+FActScore, selective prediction.[4][15][16]
+Historical claim ontology; overlapping
+families; asymmetric epistemic loss.
+Application-level
+unless new theory.
+HIGH. Need nonexchangeab
+le/group-shift calibration
+theorem or a demonstrated
+failure of standard CP.
+H9 Cluster-bounded
+robustness
+RobustRAG, RAGDefender, truth-discovery
+latent source groups.[12][26][27]
+Adversary controls provenance clusters
+rather than passages; clusters inferred
+with error.
+Yes; this is one of
+the clearest
+technical deltas.
+MEDIUM. Need explicit
+threat model, adaptive
+attack, and robustness result
+or benchmark.
+H10 Expert
+disagreement signal
+Learning-from-disagreement,
+ambiguity-aware NLI,
+MADAM-RAG.[8][39][40]
+Experts modeled by evidence
+access/method/school rather than votes.
+Possibly substantial
+in historical
+scholarship.
+MEDIUM. Need curated
+positions with source bases,
+not annotator disagreement
+alone.
+Interpretation: H1, H2, H4, H7, and H8 should not be sold as standalone ideas. H3, H5, H6,
+H9, and H10 may contain a contribution, but all require a precise operational distinction. H9
+has the strongest “technical object” because it forces a changed threat model and can
+support formal or adversarial evaluation.
+
+--- PAGE 6 ---
+ADVERSARIAL PRIOR-ART REVIEW — HIGH-INTEGRITY CONVERSATIONAL AI
+Research report • September 2026
+6
+Part 4 — Integration novelty test
+The requested chain is: evidence → claim representation → source assessment → conflict/dependence → uncertainty
+→ answerability → GENERATE/QUALIFY/ABSTAIN → claim-controlled generation → provenance verification. No single
+verified public work found in this screen covers all nine components with robust source-lineage and transformation
+semantics. That absence does not itself establish novelty; it may reflect an obvious but costly assembly.
+System
+Components substantially present
+What it actually does
+Missing chain links
+SURE-RAG
+Evidence; claims; conflict; uncertainty;
+answerability; selective answer/abstain;
+audit score.[1]
+Verifies claim–passage relations and aggregates
+set-level signals into supported/refuted/insufficient.
+Source assessment; dependence;
+controlled realization; causal
+provenance; transformation
+uncertainty.
+GRACE
+Evidence; answerability; answer/refuse;
+citations; controlled policy.[18]
+RL aligns evidence sufficiency with response/refusal
+behavior.
+Explicit claims; conflict/dependence;
+causal provenance; historical
+transformations.
+MADAM-RAG
+Evidence; conflict; misinformation/noise;
+answer synthesis.[8]
+Multi-agent debate handles ambiguity/conflicting
+documents.
+Calibrated uncertainty; abstention;
+dependence; causal provenance.
+RA-RAG
+Evidence; source assessment;
+aggregation; answer generation.[11]
+Estimates reliability from cross-source agreement
+and weights answers.
+Claims; typed uncertainty; abstention;
+causal provenance; copied-source
+robustness.
+ReClaim + VeriCite
+Evidence; claim representation;
+controlled generation; citation
+verification.[41][42]
+Generate/retrieve/verify/refine at fine granularity.
+Source quality; conflict/dependence;
+answerability; causal provenance.
+Citation faithfulness +
+RAGONITE + CUE-R
+Evidence; claims/answers; provenance
+verification; intervention.[20][22][24]
+Determine whether supplied/cited evidence actually
+influences output.
+Source quality; answerability;
+preventive generation policy.
+Evidence tracing /
+PaperTrail
+Evidence; typed claim links; provenance
+graph; scholarly interface.[31][32]
+Record support, contradiction, influence, derivation
+and execution relations.
+Calibrated selective answering and
+reliable lineage inference.
+RobustRAG +
+RAGDefender
+Evidence; adversarial clustering; robust
+aggregation.[26][27]
+Defend RAG under stated corruption assumptions.
+Claim-level source assessment,
+qualification, causal provenance.
+Finding: systems already cover five to seven adjacent components, especially when
+evaluated as a stack rather than a single paper. The only coherent gap is the interaction
+among components that fail under non-independent sources and uncertain document
+transformations. If that interaction is not formalized or empirically isolated, the work will
+read as a checklist integration.
+
+--- PAGE 7 ---
+ADVERSARIAL PRIOR-ART REVIEW — HIGH-INTEGRITY CONVERSATIONAL AI
+Research report • September 2026
+7
+Part 5 — Historical-domain collision test
+The historical-domain claim is vulnerable. Historical method has long treated provenance, source criticism,
+transmission, silence, and competing interpretation as first-class concerns. Digital humanities does not use the same
+RAG vocabulary, but functional equivalence matters for novelty assessment.
+Proposed historical idea
+Existing equivalent
+What remains technically missing
+Novelty implication
+Source criticism
+Historical methodology evaluates origin, author,
+audience, genre, transmission, and bias;
+digital-source scholarship extends this to
+digitized records.[29]
+Machine-actionable mapping from these factors
+to calibrated claim decisions.
+Domain principle is
+established.
+Transformation/OCR
+uncertainty
+OCR lineage recording captures edit type,
+source, confidence, and revision status;
+transformations alter extracted entities and
+interpretation.[30]
+Propagation into claim-level RAG admission and
+controlled qualification.
+“OCR affects reliability” is not
+novel.
+Provenance-aware evidence
+Provenance graphs, reproducible DH pipelines,
+PaperTrail, and LLM evidence tracing encode
+support and derivation.[31][32]
+Causal, selective response policy under
+uncertain provenance.
+Traceability alone is
+established.
+Competing interpretations
+Historiography and disagreement-aware ML
+retain multiple defensible views.[39][40]
+Evidence-conditioned representation of
+scholarly positions and evaluation without
+singular gold truth.
+Potential task contribution, not
+concept novelty.
+Archival silence
+Archival theory recognizes preservation and
+collection bias; incomplete knowledge
+benchmarks test missing facts.[29][34]
+Operational, non-naive answerability under
+structural absence.
+Promising only if made
+measurable.
+Historical QA
+ArchivalQA shows historical retrieval QA is
+established.[28]
+Source-critical selective generation over
+lineage-aware evidence.
+Historical QA alone is a domain
+application.
+Translation uncertainty
+Translation studies and textual scholarship
+recognize non-equivalence and editorial
+mediation.
+Benchmarkable transformation annotations and
+their impact on claim admission.
+Motivation is established;
+computational task may be
+new.
+Conclusion: “historically sensitive” is not automatically a technical novelty multiplier. It
+becomes research-relevant only if it changes the formal task, labels, intervention model, or
+evaluation criterion. A historical corpus plus known RAG components is an application paper.
+
+--- PAGE 8 ---
+ADVERSARIAL PRIOR-ART REVIEW — HIGH-INTEGRITY CONVERSATIONAL AI
+Research report • September 2026
+8
+Part 6 — Benchmark collision test
+Benchmark / resource
+Already tests
+Critical dimensions absent or weak
+KILT
+Knowledge-intensive tasks plus provenance retrieval over
+a fixed Wikipedia snapshot.[33]
+Open-world absence, source reliability, dependence, conflict,
+transformations, adversarial documents, calibrated abstention.
+FActScore / ALCE / RAGChecker /
+RAGTruth
+Atomic factuality, citation entailment/completeness,
+retrieval-vs-generation diagnostics, context-relative
+hallucination.[4][5][6][7]
+Source authority/lineage; causal evidence use; natural corpus
+incompleteness; historical transformations.
+SURE-RAG
+Claim-level support/refute/insufficient; set-level coverage,
+conflict, disagreement, uncertainty and selective score.[1]
+Source reliability/dependence; OCR/translation lineage; causal
+attribution; adversarial provenance clusters.
+RAMDocs / MADAM-RAG
+Ambiguity, misinformation, noise, conflicting evidence;
+multi-agent resolution.[8]
+True independent-lineage labels, calibrated abstention, causal
+provenance, historical corpus bias.
+AbstentionBench
+Unknown answers, false premise, underspecification,
+subjectivity, outdated information.[17]
+Claim-level evidence/citation/provenance and source dependence.
+BRINK
+Reasoning under incomplete knowledge for KG-RAG.[34]
+Unstructured sources, authenticity/reliability, copying, historical
+source criticism, causal generation use.
+PoisonedRAG / RobustRAG
+Targeted corpus poisoning and bounded-corruption
+robustness.[25][26]
+Distributed source-lineage attacks, transformation poisoning,
+mixed conflict/absence/authority conditions.
+OCR provenance in DH
+Transformation lineage and downstream instability from
+correction choices.[30]
+Conversational QA, claim support, selective policy, conflict and
+dependence.
+What a benchmark would genuinely add
+•
+Claim-level evidence graphs with independent provenance-lineage labels, not merely document IDs.
+•
+Controlled conditions that distinguish independent corroboration, copying, common-source derivation, and
+coordinated adversarial replication.
+•
+Explicit transformation chains—scan → OCR → correction → translation → chunk → retrieval—with claim-sensitive
+error labels.
+•
+Open-world conditions where a correct external answer exists but is absent from the authorized corpus, separated
+from genuinely unknown/contested claims.
+•
+Conflict types: event contradiction, scope mismatch, temporal mismatch, quotation/attribution mismatch, and
+legitimate interpretation.
+•
+Action labels for GENERATE, QUALIFY with a correct reason, and ABSTAIN; evaluate both action safety and
+diagnostic fidelity.
+•
+Counterfactual provenance ground truth: which source lineages should materially change which claims under
+remove/replace/duplicate interventions.
+•
+Adaptive cluster-poisoning attacks against lineage inference, not only passage injection.
+A benchmark consisting only of “historical RAG with citations and abstention” would collide
+heavily with existing resources. The lineage, transformation, counterfactual, and
+action-diagnostic labels are the plausible differentiators.
+
+--- PAGE 9 ---
+ADVERSARIAL PRIOR-ART REVIEW — HIGH-INTEGRITY CONVERSATIONAL AI
+Research report • September 2026
+9
+Part 7 — Patent and prior-art warning
+This section is a public prior-art screen only. It does not infer, characterize, or assess any confidential invention; it is
+not legal advice, a patentability opinion, or a freedom-to-operate search. Patent claims are jurisdiction-specific, and
+novelty requires claim-by-claim analysis against potentially nonpublic and non-English prior art.
+Public patent item
+Publicly disclosed overlap
+What it does not establish
+US20260094025A1, filed 2024
+Generate using relevant evidence; extract facts from evidence and
+claims from answer; score claim-to-fact entailment; provide document
+citations.[35]
+Does not by itself cover dependent evidence,
+typed uncertainty, history, or causal
+attribution—but it is direct prior art for
+claim/fact verification workflows.
+US20250348759A1, filed 2024
+Generate response, parse structured output, compare against
+RAG/external knowledge, determine correctness and content
+provenance.[36]
+Does not establish academic performance or
+exclusive scope; it is strong product/patent
+overlap on verification and provenance.
+WO2026021841A1 / EP4685666A1
+Optimize RAG document subsets using quality values including
+similarity, entropy, output uncertainty; reliability-optimized output.[37]
+Does not necessarily claim three-way selective
+admission, but weakens broad
+“reliability-optimized RAG” claims.
+WO2025262506A1 /
+US20250384063A1
+Intercept retrieved semantic sources and transform prompt-misleading
+text before RAG processing.[38]
+Does not cover all poisoning models, but
+overlaps with RAG evidence
+sanitization/security.
+Novelty categories must not be conflated
+•
+Academic novelty: a new, non-obvious scientific question, method, analysis, theorem, dataset, or empirical result
+relative to literature.
+•
+Engineering novelty: a reliable integration, implementation, tooling layer, observability surface, or operational
+workflow; useful even when academically incremental.
+•
+Product novelty: differentiated user value, data access, workflows, trust, latency, compliance, distribution, or
+usability; can exist without a new algorithm.
+•
+Patent novelty: legal novelty and inventive step of specific claim language over prior art. It is neither implied by
+academic novelty nor disproved by an academic paper alone.
+Warning: do not make public claims such as “first claim-level provenance-aware abstention
+system” or “novel evidence verification RAG” without counsel-led, claim-specific searching.
+The public patent records above already disclose broad overlapping workflows.
+
+--- PAGE 10 ---
+ADVERSARIAL PRIOR-ART REVIEW — HIGH-INTEGRITY CONVERSATIONAL AI
+Research report • September 2026
+10
+Part 8 — Survival test
+8.1 Ideas to drop as novelty claims
+•
+“Use claims rather than full answers for verification.”
+•
+“Retrieve evidence, evaluate relevance/support, and abstain if insufficient.”
+•
+“Represent reliability separately from relevance.”
+•
+“Use citations and verify entailment.”
+•
+“Use conflict-aware RAG or multi-agent debate.”
+•
+“Use confidence calibration/conformal prediction for abstention.”
+•
+“Use counterfactual removal for citation/evidence faithfulness.”
+•
+“Track provenance/OCR corrections in historical data.”
+•
+“Defend against ordinary RAG poisoning.”
+8.2 Interesting but technically under-specified
+•
+Typed uncertainty: interesting only if types are defined through measurable interventions and lead to
+demonstrably different calibrated actions.
+•
+Structured qualification: interesting only if qualification correctness is evaluated against an evidence-state
+ground truth, not user preference.
+•
+Risk by claim family: interesting only if it handles nonexchangeable historical distributions or unequal epistemic
+harms beyond routine conditional calibration.
+•
+Expert disagreement: interesting only if positions are attached to evidence bases, methods, and scopes, rather
+than treated as annotator votes.
+8.3 Underexplored candidate residue
+The narrowest candidate gap is: selective evidence sufficiency under uncertain source lineage and
+document transformation. Existing claim-level selective RAG methods evaluate a set of passages; truth-discovery
+models address dependence but usually assume structured repeated claims; OCR-provenance work tracks
+transformations but does not control generated claim admission; robust RAG commonly bounds corrupted passages
+rather than uncertain correlated provenance clusters.[1][12][26][30] This is not proven open—additional search in
+provenance databases, data management, and source-credibility literature would still be required—but it is the
+smallest coherent residue after the major collisions.
+8.4 What a hostile reviewer will say
+“This is a pipeline composed of claim decomposition, NLI verification, source
+scoring, conflict aggregation, conformal abstention, and citations. Each module
+is known. Your historical framing is a domain transfer. Your source-dependence
+claim recapitulates truth discovery and copy detection. Your causal provenance
+metric recapitulates citation-faithfulness interventions. Unless you isolate a
+setting where these methods fail because of a specific interaction—and show a
+method that resolves it—you have an engineering system, not a scientific
+contribution.”
+8.5 Required discriminating experiment
+The key experiment must be designed so that all ordinary baselines appear strong on passage-level support, citation
+entailment, answer confidence, and document-count corroboration—but fail due to shared lineage or transformation
+uncertainty. Construct controlled evidence families: independent corroboration; copied reports; common-source
+derivatives; OCR-induced entity errors; translation-induced scope shifts; and injected correlated attacker clusters.
+Hold semantics and superficial retrieval relevance as constant as possible. Evaluate claim-level unsafe-generation
+rate, unnecessary abstention, qualification-reason accuracy, calibration/risk–coverage, and counterfactual sensitivity
+to lineage clusters, not individual passages.
+
+--- PAGE 11 ---
+ADVERSARIAL PRIOR-ART REVIEW — HIGH-INTEGRITY CONVERSATIONAL AI
+Research report • September 2026
+11
+A genuine contribution would require that a method either: (a) improves selective risk under
+these conditions relative to SURE-RAG + RA-RAG + standard copy/dependence baselines; (b)
+formally bounds error under a stated uncertain-lineage/adversary model; or (c) establishes
+an empirically validated benchmark in which existing systems demonstrably collapse.
+Anything less is likely orchestration.
+8.6 Smallest defensible contribution
+A minimal defensible research claim is not an end-to-end “high-integrity conversational AI system.” It is a task and
+evaluation problem: calibrated claim admission when apparent corroboration may arise from a latent shared
+source or transformation chain. The contribution must specify which evidence relations are observable, which
+lineages are uncertain, what action is correct, and how dependence/transformation changes the evaluation relative
+to document-level sufficiency verification.
+This remains a research direction, not a final architecture. It survives only if the benchmark or formal setting makes a
+concrete failure of existing selective-RAG, source-reliability, and causal-attribution methods visible—and if the
+proposed method cannot be reproduced by simply plugging their standard components together.
+Source note. Blue bracketed identifiers are clickable primary-paper, conference, project, or public patent links. Findings are based on public
+material surfaced in this review; “no single paper found” should not be read as exhaustive proof of absence.

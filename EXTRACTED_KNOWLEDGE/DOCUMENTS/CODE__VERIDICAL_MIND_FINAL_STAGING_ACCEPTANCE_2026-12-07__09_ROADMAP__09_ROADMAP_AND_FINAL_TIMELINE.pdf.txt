@@ -1,0 +1,19 @@
+--- PAGE 1 ---
+# Roadmap and Final Timeline 
+ 
+Immediate: 
+ 
+- Obtain external-provider approval and credentials. 
+- Approve and cache a local multilingual model. 
+- Complete human correction review. 
+- Complete one controlled local browser round-trip. 
+ 
+Production: 
+ 
+- Security remediation 
+- Backup/recovery 
+- Deployment hardening 
+- Independent privacy/legal/clinical review 
+- Provider load and cancellation testing 
+ 
+No calendar commitment is included without confirmed owner availability. 

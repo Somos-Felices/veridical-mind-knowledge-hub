@@ -1,0 +1,28 @@
+--- PAGE 1 ---
+# Category A/B/C Demonstration Report 
+ 
+## Category A 
+ 
+A canonical-record-derived supported passage has been verified through 
+in-process Core retrieval and deterministic extraction. 
+ 
+## Category B 
+ 
+An incomplete or broad query returns Category B and invokes the allowed 
+local adapter with qualification support. 
+ 
+## Category C 
+ 
+Unsupported and impermissible queries return Category C. The Gateway 
+returns before generation. 
+ 
+Category C counters: 
+ 
+- generation adapter: false 
+- external provider: false 
+- TTS: false 
+- avatar renderer: false 
+- media job: false 
+- browser playback: false 
+ 
+No external provider call was made. 

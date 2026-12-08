@@ -1,0 +1,107 @@
+--- PAGE 1 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+DEVELOPER BRIEF
+THE FIRE TRAVELS - 3-PAGE 
+REACTIVATION BRIEF
+What Yasha needs to know first
+Prepared for: Yasha
+Purpose: decide whether/how to recover and finish the platform
+Evidence cut: 15 October 2026
+This is the short briefing. The Master Dossier and Technical Annex contain the evidence trail and implementation detail.
+
+--- PAGE 2 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+What The Fire Travels Is
+The Fire Travels is a Cultural Continuity Protocol, not a QR campaign. A persistent digital identity called a Fire travels 
+through temporary physical carriers (initially lighters, later potentially other objects). A guardian scans the carrier, 
+discovers the Fire’s mission/history, leaves a real trace (message, general location, photo or song), and passes it to 
+someone else. The physical carrier can be lost or replaced; the Fire’s identity, chain, genealogy and Living Archive must 
+survive. [S1][S2][S6]
+Core product rule
+FIRE != LIGHTER. The Fire is the persistent identity. The lighter is a carrier. “No one owns the Fire.”
+What Already Exists
+
+Wix domain/site and professional email were created in July 2026; domain remains registered, while Wix/Workspace 
+billing problems later put services at risk.
+
+Custom web component source exists: ignition, ember/fuse ritual, chain display, trace form and official palette/fonts.
+
+Wix Velo page source exists for /fuego/{number}, approved trace rendering and pending submission.
+
+DigiNest handover documented a published Wix/Velo base and CMS records.
+
+Final Phase-1 brief (31 Jul) fixes historical scope: Fires 001-050 reserved; operational QR batch 051-110; Fire 056 QR 
+failed decode and required replacement.
+
+QR CSV, developer chat extraction, master docs, visual assets and MEF production correspondence survive.
+
+Real website traffic: 103 sessions / 61 unique visitors in July; at least two external Wix chat interactions are 
+documented.
+
+No recovered evidence yet proves the Mallorca physical distribution was actually completed.
+The Product Flow
+Carrier -> QR resolver -> ignition -> Fire identity/mission -> approved history -> leave trace -> pending moderation -> 
+publication -> handoff -> next guardian acceptance -> continued archive.
+Must preserve
+Do not preserve as a mistake
+Stable Fire identity and human code
+Treating the lighter as the Fire
+No-login contribution
+Global “hands” counter as guardian truth
+Human moderation
+Consent checked by default
+General city/area only
+Public precise tracking
+Original-language user content
+Machine-translating guardian messages
+Backup/export/migration
+QR permanently coupled to Wix route
+Fire-first visual ritual
+Long marketing landing inside every Fire page
+Immediate Technical Decision
+Before printing
+
+--- PAGE 3 ---
+THE FIRE TRAVELS  /  EVIDENCE-BASED DEVELOPMENT HANDOVER
+Confidential working document - prepared for Yasha - 15 Oct 2026
+Build an immutable QR resolver on the owned domain (for example /q/{token}) and map each token to a Fire. 
+Preserve old /fuego/ URLs with redirects. Do not print new codes that depend directly on the current Wix route.
+Recommended MVP
+Priority
+Build
+MUST
+Domain/DNS restoration + backups + CMS/code export
+MUST
+Immutable QR token resolver + print manifest
+MUST
+Canonical Fire page + approved chain
+MUST
+Trace upload + consent + pending moderation
+MUST
+Explicit handoff/acceptance event so guardians are real chain events
+MUST
+Legacy /fuego/051-110 compatibility
+SHOULD
+ES/EN controlled UI + continuity analytics + carrier replacement
+LATER
+Branches/genealogy + evidence-bound AI + community/maps/scaling
+First Assignment for Yasha
+1.
+Audit access: Wix site, billing, domain/DNS, CMS, media, roles and deployed code.
+2.
+Export/backup everything before changes.
+3.
+Return a KEEP / FIX / REWRITE / ARCHIVE matrix for the recovered Wix components.
+4.
+Confirm real status of Fires 051-110 and identify Fire 051’s exact database record/mapping.
+5.
+Choose stay-on-Wix vs migration and propose the permanent QR resolver.
+6.
+Build/test one end-to-end Fire on Android + iPhone: scan -> identity -> trace -> pending -> approval -> handoff -> 
+next-device acceptance.
+7.
+Only after that generate/validate physical proof stickers and authorize mass print.
+Primary sources: S1 strategic v5; S2 final implementation brief; S3/S4 source code; S5 DigiNest handover; S6/S7 Gmail concept/brand evidence; 
+S12 traffic; S13 printing; S14 infrastructure; S16/S17 QR/developer records.

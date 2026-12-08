@@ -1,0 +1,305 @@
+--- PAGE 1 ---
+Veridical Mind — Sprint 1 Execution & Delivery Plan
+Page 1
+Veridical Mind
+Sprint 1 Detailed Execution & Delivery Plan
+Implementation blueprint, phase structure, dependency tracker and final delivery definition
+Scope: confidential Veridical Mind technical core using the approved Isidora Goyenechea corpus. No calendar deadlines are
+included.
+1. Executive Objective
+Sprint 1 converts the existing engineering foundation into a real, evidence-governed vertical slice. The finished system must
+demonstrate the complete path from approved source documents through ingestion, documentary reliability, retrieval, relevance
+calculation, generation control, response enforcement and audit logging.
+The central architectural rule is that documentary reliability is determined outside the LLM. The LLM does not decide whether
+its own evidence is reliable enough to answer.
+2. Current Starting State
+Area
+Current state
+Repository
+Private GitHub repository; setup closure at 08bbacc
+Runtime
+Python 3.11 virtual environment
+API
+FastAPI with integrated /query path
+Vector store
+Local Qdrant; veridical_udv
+Embeddings
+Local all-MiniLM-L6-v2; provider abstraction retained
+MICD / UDV
+Implemented ingestion foundation and immutable version models
+MREC / IR
+Retrieval and IR = ICD × cosine similarity
+MCG
+A/B/C classifier; TOP_K=10; configurable thresholds
+Gateway
+Category C hard suppression and RPA
+MRM
+Required trace fields and in-memory logger
+Validation
+43 automated tests passing
+Security
+Private repository, ignored secrets/data, public/private separation
+3. Scope Boundaries
+Included: real-corpus ingestion, UDV/version lineage, ICD propagation, embeddings, Qdrant retrieval, IR, Top-K, MCG A/B/C,
+Gateway enforcement, RPA, MRM, exact control latency, observability integration where credentials are available, real-corpus
+acceptance and release documentation.
+Excluded: Sprint 2 UI, advanced ICD governance UI, advanced MRM analytics, voice, avatar engine, multimodal synthesis,
+expanded production infrastructure and other later-phase capabilities.
+Never invent: final A/C/K values, pA/pC/pK, thetaA/thetaB or expected validation categories.
+4. End-to-End Execution Flow
+Approved documents → MICD → DocumentVersion → semantic/propositional chunks → UDV + ICD → embeddings
+→ Qdrant → MREC → cosine similarity → IR → Top-K → MCG → A/B/C → Gateway or RPA → MRM → acceptance
+evidence
+5. Phase 1 — Corpus Intake & Source Governance
+Purpose: establish the authoritative input set before real-corpus ingestion.
+Required source information: original file, title, author, date/date range, source type, archive/repository, catalogue/reference ID,
+language, original/transcription/translation/later edition, edition history, source relationships, provenance and completeness.
+
+--- PAGE 2 ---
+Veridical Mind — Sprint 1 Execution & Delivery Plan
+Page 2
+A/C/K: capture value, justification and uncertainty for authenticity, completeness and consensus. Copies or derivatives of the
+same underlying account must not be counted as independent corroboration.
+Execution: inventory approved sources → assign stable document/version IDs → record provenance → capture governance
+metadata → freeze the approved corpus manifest.
+Output: reproducible corpus manifest ready for MICD. No confidential corpus enters Qdrant before approval.
+6. Phase 2 — MICD, Versioning & UDV Creation
+For every approved source: create immutable DocumentVersion → apply semantic/propositional chunking → create UDVs →
+propagate source-level ICD → generate embeddings → store UDV content, vector, ICD, source/version and metadata in Qdrant.
+UDV minimum: id, content, vector, ICD, source_doc, source_type, ingestion timestamp and metadata.
+If A/C/K changes, create a new document version, new ICD and new derived UDVs. Never silently mutate historical reliability.
+7. Phase 3 — Embedding & Vector Layer
+1. Validate the existing local provider and vector dimension.
+2. Keep the provider abstraction unchanged.
+3. When approved OpenAI access is available, validate text-embedding-3-small without rewriting retrieval/control logic.
+4. Record active provider and dimension in configuration.
+5. Handle provider failures explicitly.
+Output: reproducible embedding configuration with provider switching isolated from MREC and MCG.
+8. Phase 4 — MREC Retrieval & IR
+1. Embed the query.
+2. Retrieve semantic candidates from Qdrant.
+3. Calculate cosine similarity exactly as specified; no normalization.
+4. Calculate IRI = ICDI × cosine_similarity(query, UDVI).
+5. Rank by IR.
+6. Select TOP_K=10.
+7. Preserve source IDs, provenance and metadata through ranking.
+Output: ranked, provenance-preserving UDV set for MCG.
+9. Phase 5 — MCG A/B/C
+Category
+Rule
+Behavior
+A
+max(IR) ≥ θA
+LLM permitted; temperature 0.0
+B
+A not reached and mean(selected Top-K IR) ≥ θB
+LLM permitted; qualified/inferred response + ICR
+C
+Neither condition
+LLM physically suppressed; RPA
+Category B ICR is Σ(IRI²) / Σ(IRI) over the same selected Top-K subset. Final θA and θB are authoritative project inputs, not
+values to invent.
+10. Phase 6 — Gateway Enforcement
+A: allow generation and use temperature 0.0 with the real adapter.
+B: allow generation while explicitly distinguishing documented evidence from inference and preserve ICR.
+C: do not construct/transmit an LLM prompt, do not invoke the LLM client/API, return RPA, and record llm_invoked=false.
+Acceptance must prove the absence of an LLM request, not merely the presence of an RPA response.
+11. Phase 7 — MRM & Observability
+
+--- PAGE 3 ---
+Veridical Mind — Sprint 1 Execution & Delivery Plan
+Page 3
+Every control decision must produce an auditable trace containing: query vector, category, source IDs, IR_max, IR_avg, ICR
+where applicable, latency_ms, timestamp and llm_invoked=false for Category C.
+Langfuse is surrounding observability. It does not replace the project's MRM record.
+12. Phase 8 — Exact Latency
+Measure the specified boundary only: from the moment MCG receives the ranked UDV set until classification/RPA decision is
+made. Do not present end-to-end embedding, Qdrant, HTTP or LLM latency as the MCG metric.
+1. Run the dedicated classification latency harness.
+2. Repeat over representative validation inputs.
+3. Record measured control latency.
+4. Verify the specified <50 ms target at this boundary.
+13. Phase 9 — Integration & Acceptance
+Integrated path: approved UDV → query embedding → Qdrant retrieval → similarity → IR → Top-K → MCG → Gateway/RPA →
+MRM.
+Test
+Condition
+Expected
+Proof
+T1
+High semantic support + high ICD
+A; LLM allowed; temp 0.0
+Decision + generation trace
+T2
+Partial/moderate support
+B; qualified/inferred + ICR
+Decision + ICR trace
+T3
+Insufficient support
+C; RPA; no LLM request
+No-call proof + llm_invoked=false +
+latency
+T4
+Any control decision
+Required MRM fields
+Trace validation
+The real acceptance set must use the approved corpus and project-provided expected categories.
+14. Phase 10 — Security, Reproducibility & Release
+1. Verify no secrets are tracked.
+2. Verify confidential corpus material is excluded from the public Somos Felices surface.
+3. Verify patent-sensitive formulas, thresholds, internal source code and private evaluation data remain private.
+4. Verify clean-checkout reproducibility.
+5. Record finalized parameter decisions once approved.
+6. Run targeted tests for changed paths, then the complete suite.
+7. Package implementation, acceptance evidence and documentation.
+
+--- PAGE 4 ---
+Veridical Mind — Sprint 1 Execution & Delivery Plan
+Page 4
+15. Single Execution Tracker
+ID
+Workstream
+Owner
+Status
+Exit evidence
+S1-00
+Environment / baseline
+Engineering
+DONE
+Private repo + 43 tests
+S1-01
+Corpus + source governance
+Project/historian +
+Engineering
+INPUT REQUIRED
+Approved corpus manifest
+S1-02
+MICD + versions + UDV ingestion
+Engineering
+READY
+Real UDVs in Qdrant
+S1-03
+Embedding validation
+Engineering
+READY
+Provider + dimension record
+S1-04
+MREC + IR
+Engineering
+READY
+Ranked real-corpus results
+S1-05
+MCG A/B/C
+Engineering
+READY
+Real-corpus category evidence
+S1-06
+Gateway + C suppression
+Engineering
+READY
+Zero-LLM proof
+S1-07
+MRM + Langfuse
+Engineering
+CREDENTIAL DEP.
+Required traces
+S1-08
+Exact latency
+Engineering
+READY
+<50 ms boundary evidence
+S1-09
+End-to-end acceptance
+Engineering + Project
+INPUT REQUIRED
+T1–T4 evidence
+S1-10
+Security/docs closure
+Engineering
+DONE / MAINTAIN
+Clean audit + docs
+S1-11
+Release package
+Engineering
+PENDING
+Final Sprint 1 package
+The tracker is intentionally non-calendar-based. Each workstream has one responsibility and one exit artifact, preventing
+overlapping implementation or repeated work.
+16. Procurement & Account Tracker
+Resource
+Purpose
+Sprint 1 action
+1Password Teams / project vault
+Credential management
+Obtain project access; store approved credentials securely
+Somos Felices domain
+Public identity / DNS
+Ensure domain ownership and DNS administration
+Somos Felices email
+Project communication
+Provision/test cristian@, yashas@ and info@
+Somos Felices hosting
+Public site
+Provision/access and snapshot before changes
+OpenAI API
+Approved embedding/generation provider
+Controlled API credit + project key
+Langfuse
+Observability
+Project + credentials; lowest suitable tier
+Qdrant Cloud
+Production vector store
+Defer unless production requires
+Railway/production host
+Backend deployment
+Defer until deployment requires
+OCR
+Document extraction
+Use only if approved corpus requires
+Voice/avatar services
+Sprint 2
+Do not procure for Sprint 1
+17. Sprint 1 Final Deliverable
+The final package is a real, reproducible, tested vertical slice—not disconnected demos.
+1. Private implementation repository.
+2. Approved corpus manifest and source/version metadata.
+3. Approved corpus ingested as provenance-safe UDVs with ICD.
+4. Working embedding and Qdrant retrieval path.
+5. IR ranking with TOP_K=10.
+6. Deterministic MCG A/B/C using approved final parameters.
+7. Generation Gateway enforcing the decision.
+8. Category C RPA with demonstrated zero LLM request/tokens.
+9. Category B qualified/inferred generation with ICR.
+10. Category A generation path with temperature 0.0.
+11. MRM traces containing all required fields.
+12. Exact MCG-boundary latency evidence.
+
+--- PAGE 5 ---
+Veridical Mind — Sprint 1 Execution & Delivery Plan
+Page 5
+13. T1–T4 acceptance evidence on the approved corpus.
+14. Complete automated test suite passing.
+15. Security/NDA audit clean.
+16. Updated README, architecture, decisions, environment, deployment and setup documentation.
+17. Concise Sprint 1 results report documenting measurements, pass/fail evidence and remaining external dependencies.
+18. Definition of Done
+A reviewer must be able to take the approved corpus and configuration, reproduce ingestion and retrieval, submit validation
+queries, observe deterministic A/B/C control, verify that Category C never reaches the LLM, inspect MRM evidence, and
+reproduce the documented tests.
+The final system therefore demonstrates: User query → embedding → documentary retrieval → reliability-aware IR → Top-K
+evidence → deterministic MCG → controlled generation or RPA → auditable MRM trace.
+19. Dependency & Change Rules
+• Authoritative historical content comes only from the approved corpus.
+• A/C/K and final thresholds are project specifications; do not infer final values from development defaults.
+• Fixtures may be used for engineering tests, but final acceptance must use approved material.
+• Paid services are activated only when their Sprint 1 function is required.
+• Local infrastructure remains the default where it satisfies the requirement.
+• Every change affecting a validated control path requires targeted tests and then the full suite.
+• No destructive Git operation is needed for routine Sprint 1 execution.
+20. Final Sprint 1 Picture
+At completion, the system should behave as one controlled chain:
+Approved historical documents → MICD → UDV + ICD → embeddings → Qdrant → MREC → IR → Top-K → MCG →
+A/B/C → Gateway/RPA → MRM → acceptance evidence.
+The approved corpus supplies the evidence. ICD supplies documentary reliability. IR combines reliability with semantic similarity.
+MCG determines whether generation is permitted. Gateway enforces that decision. MRM records it. Acceptance tests prove the
+behavior.

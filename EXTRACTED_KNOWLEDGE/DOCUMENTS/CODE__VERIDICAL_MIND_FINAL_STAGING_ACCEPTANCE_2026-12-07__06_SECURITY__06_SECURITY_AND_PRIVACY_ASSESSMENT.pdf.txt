@@ -1,0 +1,20 @@
+--- PAGE 1 ---
+# Security and Privacy Assessment 
+ 
+## Verified controls 
+ 
+- Missing and invalid bearer credentials are denied. 
+- Public and other-corpus records are excluded from investor retrieval. 
+- Staging records retain `ADMIN_PRIVADO`. 
+- Category C does not authorize media. 
+- Investor filters private source chunks and diagnostic values. 
+- No audit ZIP or raw source text is included in the delivery package. 
+ 
+## Remaining work 
+ 
+- Formal secret rotation and secret scanning 
+- Independent dependency vulnerability review 
+- Backup and recovery exercise 
+- Retention/deletion implementation 
+- Independent legal/privacy review 
+- Independent clinical/research review 

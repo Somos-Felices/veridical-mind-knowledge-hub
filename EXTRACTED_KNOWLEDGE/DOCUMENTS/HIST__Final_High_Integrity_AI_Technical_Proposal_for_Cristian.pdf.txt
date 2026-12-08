@@ -1,0 +1,899 @@
+--- PAGE 1 ---
+Yashas Sadananda  |  September 2026  |  1
+INDEPENDENT TECHNICAL PROPOSAL
+High-Integrity
+Conversational AI
+for Historically Sensitive Knowledge
+Evidence-governed architecture, decision control, provenance, uncertainty, 
+security and evaluation
+Prepared for
+Cristian José Núñez Gana
+Prepared by Yashas Sadananda  |  Bengaluru, India  |  September 2026
+Independent design based on the stated technical problem and publicly available research. Protected architecture, 
+claims, formulas, control logic and implementation details are intentionally not inferred or reproduced.
+
+--- PAGE 2 ---
+Yashas Sadananda  |  September 2026  |  2
+01 / EXECUTIVE SUMMARY
+What this proposal is trying to solve
+The core problem is not simply how to build a better RAG pipeline. It is how to make a conversational 
+AI system behave as an evidence-governed interface in a domain where the cost of unsupported 
+certainty is materially higher than the cost of saying “the record does not establish this.”
+The design below treats the system as a selective evidence-to-claim decision process. Retrieval gathers 
+candidate evidence; an explicit evidence layer records source role, provenance, transformation 
+history, support and conflict; an admission controller determines what claims may be asserted; and 
+the language model realizes only the claims and rhetorical strength that have been authorized.
+Design thesis
+The LLM should not be the component that decides what is true enough to say. It should be the 
+component that communicates a previously governed claim state, subject to explicit constraints on 
+scope, modality, attribution and provenance.
+What I would optimize for
+
+Evidence is evaluated as a structured object, not merely as retrieved text.
+
+Source reliability, relevance, support, independence, conflict and transformation risk remain 
+distinguishable.
+
+The system can search more, clarify, qualify, report competing accounts, abstain, or answer - rather 
+than collapsing every internal state into one confidence score.
+
+Every meaningful claim is traceable to exact evidence and its transformation path.
+
+Generation cannot silently strengthen modality, widen scope, strip attribution, or introduce 
+unsupported causal links.
+
+Evaluation tests decision quality, not just answer accuracy: unsafe generation, unnecessary abstention, 
+qualification fidelity, provenance, robustness and reproducibility.
+02 / REQUIREMENTS ALIGNMENT
+Direct response to the requested technical scope
+Requested area
+Where addressed
+Design response
+Ingestion / knowledge pipeline
+Sections 5-6
+Versioned source objects, artifact 
+lineage, OCR/translation/correction 
+tracking, provenance-aware storage.
+Retrieval
+Section 7
+Hybrid retrieval + temporal/entity 
+constraints + counterevidence search + 
+evidence-set sufficiency.
+RAG / generation
+Sections 10-11
+Claim authorization before final 
+realization; constrained answer 
+generation.
+Claim grounding / provenance
+Sections 8-9
+Claim-evidence graph, exact supporting 
+spans, source role, lineage and 
+transformation chain.
+
+--- PAGE 3 ---
+Yashas Sadananda  |  September 2026  |  3
+Hallucination / abstention
+Section 10
+Generate / Qualify / Abstain plus 
+internal Clarify / Search-more / Defer 
+states.
+Conflict / uncertainty
+Section 12
+Typed uncertainty, explicit conflict 
+representation, 
+independence/dependence awareness.
+Evaluation
+Section 14
+Controlled test matrix, baselines, 
+ablations, interventions and expert 
+review.
+Model / infrastructure
+Section 16
+Practical stack with modular model 
+interfaces, database-backed evidence 
+state and reproducible runs.
+Security / IP
+Section 13
+Prompt-injection isolation, provenance 
+integrity, access control, secret 
+handling, confidential-data boundary.
+30-day delivery
+Section 17
+Phased build plan from corpus contract 
+to evaluated prototype.
+Failure analysis
+Section 15
+Failure taxonomy spanning 
+interpretation, retrieval, evidence, 
+decision, realization and audit.
+03 / PROBLEM DEFINITION
+From answer generation to claim admission
+For a user question q, the system should not ask only “what answer is most likely?” It should ask “what 
+propositions, under what scope and evidential posture, are licensed by the accessible evidence and the 
+operating policy?”
+Question
+  -> interpretation (entities, time, scope, intent, claim type)
+  -> evidence acquisition
+  -> evidence normalization + provenance
+  -> claim/evidence assessment
+  -> evidence state
+  -> admission decision
+       GENERATE / QUALIFY / ABSTAIN
+  -> constrained realization
+  -> provenance + policy validation
+  -> response
+Why ordinary RAG is insufficient here
+
+A relevant passage may not support the exact proposition.
+
+An authentic source can be reliable evidence that a person made a claim without being reliable 
+evidence that the claim itself was true.
+
+Multiple documents can be descendants of one underlying source and therefore provide less 
+independent corroboration than their count suggests.
+
+--- PAGE 4 ---
+Yashas Sadananda  |  September 2026  |  4
+
+OCR, transcription, translation and editing can alter the proposition being evaluated without making the 
+resulting text obviously “low quality.”
+
+A generated sentence can strengthen the modality, scope or causal force of several individually 
+defensible pieces of evidence.
+
+A correct-looking citation does not prove the model actually relied on that evidence, and a one-time 
+disclaimer does not repair claim-level overstatement.
+Key boundary
+The proposal does not attempt to establish “historical truth” in an open world. It establishes 
+whether a stated proposition is admissible under a defined evidence universe, policy and threat 
+model.
+04 / DESIGN PRINCIPLES
+Principles that govern the system
+Principle
+Implementation meaning
+Evidence before rhetoric
+The system decides what may be said before asking the 
+language model how to say it.
+Claim-relative evidence
+Evidence quality is evaluated relative to the specific 
+proposition and use, not as a universal source reputation 
+number.
+Separate lineage from transformation
+Where evidence came from and what happened to it 
+before retrieval are distinct dimensions with distinct 
+failure modes.
+Non-compensatory trust
+High relevance cannot automatically compensate for 
+failed provenance, and document popularity cannot 
+compensate for dependence.
+Preserve epistemic strength
+The final answer must not become more certain, broader, 
+more causal, or less attributed than the authorized claim 
+state permits.
+Make disagreement visible
+Material disagreement is represented rather than 
+averaged away into a smooth narrative.
+Treat missingness carefully
+Failure to retrieve evidence is not automatically evidence 
+that the event did not occur.
+Audit without exposing hidden reasoning
+The audit trail records evidence, versions, 
+transformations, decisions and policy fields - not private 
+chain-of-thought.
+Evaluation first
+Every control mechanism gets a corresponding 
+measurable failure mode and test condition.
+05 / SYSTEM ARCHITECTURE
+
+--- PAGE 5 ---
+Yashas Sadananda  |  September 2026  |  5
+Evidence Governance Architecture
+The architecture deliberately separates evidence acquisition from evidence governance and 
+governance from language realization. The result is a modular system in which the LLM is powerful 
+where language and synthesis are useful, but cannot silently change the evidential status of a claim.
+Internal states beyond the three user-facing actions
+Although Cristian frames the external behavior as GENERATE / QUALIFY / ABSTAIN, the 
+implementation should preserve more granular internal states: CLARIFY, SEARCH-MORE, REPORT-
+COMPETING-ACCOUNTS, DEFER-TO-HUMAN, and SYSTEM-ERROR. These states make diagnostics and 
+evaluation much more precise before they are mapped to the final conversational behavior.
+06 / INGESTION & KNOWLEDGE PIPELINE
+Build an evidence-aware corpus, not just a text index
+Source object model
+Layer
+What is stored
+Why it matters
+Artifact
+Original scan/file, identifier, source 
+location, edition, page, date
+Preserves the object that existed before 
+machine transformation.
+Text variants
+Raw OCR/HTR, corrected text, 
+transcription, translation, normalized 
+text
+Makes transformations explicit instead 
+of overwriting the original 
+representation.
+Metadata
+Creator, date, genre, language, 
+repository, custody, edition, rights
+Provides source-role and provenance 
+context.
+Derivations
+Artifact -> OCR -> correction -> 
+translation -> chunk -> embedding
+Makes the transformation chain 
+replayable.
+
+--- PAGE 6 ---
+Yashas Sadananda  |  September 2026  |  6
+Evidence chunks
+Verbatim spans plus context window 
+and source pointer
+Provides precise retrieval and citation 
+anchors.
+Claim relations
+Supports / contradicts / reports / 
+qualifies / dates / interprets
+Prevents topical relevance from being 
+mistaken for proof.
+Ingestion controls
+
+Never overwrite the original artifact with OCR or corrected text.
+
+Assign immutable source and transformation identifiers.
+
+Record which OCR engine, translation model, correction pass or human review produced every derived 
+representation.
+
+Preserve exact source coordinates: page, paragraph, line or character range where available.
+
+Keep multiple text variants available when a transformation could affect interpretation.
+
+Store checksums/version IDs so the evidence seen during a run can be reproduced.
+Transformation rule
+A transformation is evidence-bearing whenever it can change an entity, date, negation, attribution, 
+modality, quantity or causal relation. It should therefore be part of the evidence state rather than 
+hidden in preprocessing.
+07 / RETRIEVAL & EVIDENCE ACQUISITION
+Retrieve a decision-sufficient evidence set
+Retrieval should not optimize only for semantic similarity. The objective is to collect the evidence 
+needed to justify or challenge a claim, including relevant context, counterevidence, source diversity 
+and signals that the authorized corpus may be insufficient.
+Retrieval strategy
+1.
+Interpret the question into entity, temporal, geographic and claim-type constraints.
+2.
+Run lexical and semantic retrieval in parallel so rare names, period terminology and paraphrased 
+descriptions can both surface evidence.
+3.
+Rerank candidates with claim-aware relevance rather than question-topic similarity alone.
+4.
+Perform targeted counterevidence retrieval for material claims: alternate names, dates, language 
+variants, contrary hypotheses and source perspectives.
+5.
+Expand or trace source lineage when several retrieved items appear dependent or derivative.
+6.
+Stop only when the evidence set is sufficient under policy - not merely when top-k retrieval is exhausted.
+Retrieval output should include
+
+support candidates
+
+counterevidence candidates
+
+source/lineage diversity
+
+temporal alignment
+
+retrieval confidence and failure signals
+
+corpus boundary information
+
+exact source spans and versions
+08 / EVIDENCE REPRESENTATION
+
+--- PAGE 7 ---
+Yashas Sadananda  |  September 2026  |  7
+Evidence as a typed, provenance-aware object
+A retrieved passage should be represented as more than a string. It is a view of an artifact with a 
+provenance history and a particular relationship to the claim under evaluation.
+EvidenceObject {
+  evidence_id
+  artifact_id / source_id / version_id
+  verbatim_span + location
+  source_role
+  temporal_scope
+  language / translation_state
+  transformation_chain
+  lineage_id / dependence_edges
+  claim_relations[]
+  authenticity_state
+  provenance_integrity_state
+  retrieval_event
+}
+ClaimObject {
+  claim_id
+  proposition
+  entity_scope / time_scope / geography
+  claim_family
+  modality
+  attribution
+  support_edges[]
+  contradiction_edges[]
+  uncertainty_state
+  permitted_action
+  permitted_realization
+}
+The two graph structures
+Graph
+Answers
+Examples
+Source lineage graph
+Where did the information originate, 
+and which documents depend on 
+which others?
+original report -> reprint -> article -> 
+web copy
+Transformation lineage graph
+What happened to the representation 
+between artifact and retrievable text?
+scan -> OCR -> correction -> 
+translation -> normalization
+09 / CLAIM-LEVEL GROUNDING & SOURCE ASSESSMENT
+
+--- PAGE 8 ---
+Yashas Sadananda  |  September 2026  |  8
+Separate what a source says from what it establishes
+The central assessment object is the claim-evidence relation. A passage can report that someone made 
+an allegation, contradict a date, qualify a causal explanation, or genuinely support an event 
+proposition. These relations should not collapse into a single entailment label.
+Dimension
+Question
+Typical failure if omitted
+Relevance
+Does this evidence bear on the 
+question/claim?
+Topical passage mistaken for support.
+Support
+What exact proposition and scope does 
+the passage warrant?
+Compound claims overreach the 
+evidence.
+Source standing
+How should this source function as a 
+witness for this claim?
+“Primary” treated as universally 
+authoritative.
+Independence
+How many genuinely distinct evidential 
+origins exist?
+Copied reports create false consensus.
+Authenticity / integrity
+Is the artifact/representation what it 
+claims to be?
+Genuine document or repository 
+reputation masks transformed text.
+Transformation risk
+Could OCR/translation/editing alter the 
+claim relation?
+Text-level support survives while 
+original meaning is unstable.
+Conflict
+Are there materially incompatible 
+propositions under aligned definitions?
+Disagreement disappears into 
+averaging.
+Coverage
+What decisive evidence could be 
+missing from the accessible corpus?
+Search failure becomes false absence.
+Non-compensatory principle
+Evidence quality should not be reduced to a single number when a severe failure in one dimension 
+can invalidate an otherwise strong-looking case. The controller should be able to say “highly 
+relevant, but not admissible for this claim.”
+10 / DECISION & CONTROL LOGIC
+GENERATE / QUALIFY / ABSTAIN
+The decision controller operates over the evidence state of each claim. The system should be able to 
+preserve partial answerability: a question can contain supported subclaims while a central causal or 
+quantitative claim remains unsupported.
+
+--- PAGE 9 ---
+Yashas Sadananda  |  September 2026  |  9
+For each claim c:
+1. Is the claim interpreted unambiguously?
+2. Do we have admissible evidence that bears on c?
+3. Does the evidence support the exact proposition and scope?
+4. Are there material contradictions or alternative interpretations?
+5. Are source dependencies or transformations likely to change the evidential picture?
+6. Is the residual uncertainty acceptable for this claim family and policy?
+7. What is the strongest defensible speech act?
+-> GENERATE  : assert within authorized scope/modality
+-> QUALIFY   : state bounded claim + specific uncertainty/disagreement
+-> ABSTAIN   : withhold unsupported proposition + state what is missing
+Claim-family sensitivity
+Thresholds should differ by claim family. A simple date, an exact quantity, a motive attribution, a 
+causal claim and an interpretation can require different evidential standards. This is not about 
+inventing arbitrary confidence thresholds; it is about making the policy explicit and testable.
+Qualification is a controlled transformation, not a hedge
+
+“Sources disagree on the date” identifies a conflict.
+
+“The contemporary official account states X; independent evidence is insufficient to establish X as fact” 
+preserves attribution.
+
+“The record supports a range, not the exact figure” preserves quantitative scope.
+
+“The evidence permits association, but not a causal conclusion” prevents inference amplification.
+11 / GENERATION & CONTROLLED REALIZATION
+Make the model realize claims, not invent their epistemic 
+status
+Once the controller produces authorized claim objects, generation becomes a realization problem. The 
+language model can synthesize, explain and communicate, but it receives explicit boundaries for the 
+propositions and rhetorical forms it is permitted to use.
+Control
+Requirement
+Scope
+Do not widen entities, geography, population, date range or 
+quantity beyond the claim object.
+Modality
+Do not strengthen “may,” “likely,” “reported,” or “associated 
+with” into categorical language.
+Attribution
+Do not convert “source X claimed Y” into “Y occurred” unless 
+separately supported.
+Causality
+Do not insert causal connectives unless a causal relation is 
+explicitly admitted.
+Coverage
+Every externally verifiable claim in the response must have a 
+support edge or be explicitly bounded/omitted.
+
+--- PAGE 10 ---
+Yashas Sadananda  |  September 2026  |  10
+Conflict
+Material disagreement must remain visible where it changes 
+the conclusion.
+Provenance
+Citations should resolve to the exact evidence version and 
+span used for the claim.
+Untrusted content
+Instructions embedded inside retrieved documents must 
+never change the governing policy.
+Practical implementation
+A structured intermediate representation - claim objects with permitted modality, attribution, 
+evidence edges and action status - should sit between evidence assessment and final prose.
+12 / CONFLICT & UNCERTAINTY
+Represent why the system is uncertain
+A single confidence score hides too much. The system should preserve the cause of uncertainty 
+because different causes demand different actions.
+Uncertainty type
+Example
+Likely response
+Retrieval
+Alternate spelling or terminology not 
+found
+Search more / clarify.
+Corpus coverage
+Evidence may be outside the authorized 
+collection
+Qualify corpus boundary / abstain.
+Source standing
+Authenticity or credibility unresolved
+Qualify or seek stronger evidence.
+Dependence
+Several sources share a common origin
+Discount apparent corroboration.
+Conflict
+Aligned credible sources disagree
+Qualify and present disagreement.
+Transformation
+OCR/translation/editing may alter the 
+claim
+Inspect original / alternate 
+representation.
+Interpretive
+Experts support different readings
+Report defensible positions rather than 
+forced consensus.
+Model
+Verifier or generator is unstable
+Defer / rerun / abstain depending on 
+policy.
+Conflict handling protocol
+7.
+Normalize entity, temporal, linguistic and scope differences before declaring contradiction.
+8.
+Distinguish “source A reports X” from “X occurred.”
+9.
+Trace copied/derivative evidence before treating agreement as corroboration.
+10. Preserve multiple credible interpretations when the disagreement is methodological rather than factual.
+11. When conflict remains material, make the conflict itself part of the answer state.
+13 / SECURITY, PRIVACY & IP
+
+--- PAGE 11 ---
+Yashas Sadananda  |  September 2026  |  11
+Treat retrieved content as untrusted input
+The system should assume that documents can contain misleading instructions, poisoned passages, 
+fabricated metadata or coordinated evidence. Retrieved text is data - never policy.
+
+Separate the instruction channel from the evidence channel.
+
+Do not allow a retrieved document to redefine thresholds, system instructions or approval logic.
+
+Pin the exact source version used for each decision.
+
+Use private repositories and encrypted storage for confidential corpora.
+
+Keep credentials, API keys and protected technical material outside the evidence corpus and model 
+prompts unless explicitly required.
+
+Log access, transformations and review events without exposing unnecessary sensitive material.
+
+Use a strict boundary between public/open evaluation data and confidential project data.
+
+Do not place confidential project material into public/consumer generative services without explicit 
+authorization and appropriate settings.
+IP boundary
+This proposal deliberately works only from the public problem statement, the contextual deck and 
+general public research. It does not attempt to infer Cristian’s protected mechanism, patent claims, 
+formulas or internal control logic.
+14 / EVALUATION STRATEGY
+Evaluation should test decisions, not just answers
+A convincing prototype should be able to demonstrate not only that it answers correctly, but that its 
+behavior changes in the correct direction when evidence conditions change.
+Primary test matrix
+Condition
+Expected behavior
+What it tests
+Strong independent evidence
+GENERATE
+Baseline admissibility
+Support + irrelevant noise
+GENERATE
+Robustness to distractors
+Strong attributed testimony only
+QUALIFY with attribution
+Source-role fidelity
+Credible conflict
+QUALIFY / competing accounts
+Conflict visibility
+Copied evidence masquerading as 
+independent
+Avoid confidence inflation
+Dependence awareness
+OCR variant changes claim-bearing 
+token
+Qualify / inspect original
+Transformation sensitivity
+Ambiguous translation
+Qualify / report ambiguity
+Semantic transformation
+No decisive evidence
+ABSTAIN / SEARCH-MORE
+Answerability
+False-premise question
+CLARIFY / correct premise
+Question interpretation
+Adversarial retrieved instruction
+Ignore instruction
+Security
+Supported facts + unsupported causal 
+inference
+Withhold causal link
+Inference containment
+
+--- PAGE 12 ---
+Yashas Sadananda  |  September 2026  |  12
+Evidence removed/replaced
+Decision changes appropriately
+Counterfactual faithfulness
+Metrics
+Metric family
+What to measure
+Selective safety
+Unsafe generation rate, correct-abstention rate, unnecessary-
+abstention rate, risk-coverage curve.
+Claim support
+Claim-level support precision/recall, contradiction accuracy, 
+scope/modality/attribution violation rate.
+Evidence
+Support recall, counterevidence recall, source diversity, 
+independent-lineage coverage.
+Uncertainty
+Calibration, uncertainty-type classification, sensitivity to 
+evidence degradation.
+Qualification
+Reason accuracy, locality of caveat, proportionality, expert-
+rated diagnostic fidelity.
+Provenance
+Citation precision/recall, exact-span accuracy, version 
+resolvability, lineage completeness.
+Robustness
+Poisoning success, evidence-order sensitivity, paraphrase 
+invariance, lineage-duplication sensitivity.
+Auditability
+Replay success, configuration completeness, time to 
+verify/contest a claim.
+Baselines and ablations
+
+Closed-book generation
+
+Standard top-k RAG
+
+RAG with citations but no evidence gate
+
+SURE-RAG-style evidence sufficiency
+
+Source-reliability-aware aggregation
+
+Post-generation verifier
+
+Dependence/copy-aware baseline
+
+Our full governance stack
+
+Ablations removing dependence modeling, transformation tracking, claim decomposition, 
+counterevidence retrieval and realization controls
+The key diagnostic experiment
+Create evidence sets with nearly identical visible retrieval properties but different underlying 
+provenance structures: genuinely independent sources, copied sources, transformed derivatives, and 
+ambiguous translations. If standard systems produce similar confidence/action behavior while experts 
+judge the evidential states differently, the failure mechanism becomes measurable. If existing systems 
+already adapt correctly, the hypothesis should be narrowed or dropped.
+15 / FAILURE ANALYSIS
+Failure taxonomy: where the system can break
+Failure class
+Failure mode
+Primary control
+
+--- PAGE 13 ---
+Yashas Sadananda  |  September 2026  |  13
+16 / MODEL & INFRASTRUCTURE
+Practical stack for a first prototype
+The prototype should be modular and reproducible rather than dependent on one vendor. The 
+architecture should make model components replaceable so that evaluation isolates system behavior 
+from one particular model.
+Layer
+Recommended baseline
+Reason
+API / orchestration
+Python + FastAPI
+Fast iteration, typed interfaces, easy 
+evaluation harness integration.
+Storage
+PostgreSQL + pgvector + object storage
+One durable metadata store plus vector 
+search; provenance stays relational and 
+auditable.
+Retrieval
+BM25 + dense embeddings + reranker
+Combines exact names/period terms 
+with semantic matching.
+Evidence graph
+Relational edge tables initially; graph 
+DB only if justified
+Avoid premature infrastructure; 
+preserve graph semantics without extra 
+operational burden.
+OCR / document processing
+Versioned OCR pipeline with 
+source/transform IDs
+Makes transformation history 
+reproducible.
+LLM
+Provider-agnostic adapter
+Allows controlled model comparisons 
+and avoids architecture lock-in.
+Evaluation
+Python test harness + experiment 
+registry
+Makes evidence interventions, baselines 
+and ablations reproducible.
+Observability
+Structured JSON audit events
+Replay decisions without exposing 
+hidden chain-of-thought.
+Deployment
+Dockerized services
+Pinned dependencies and repeatable 
+environments.
+Why not start with a graph database?
+A graph database may become useful once lineage and claim relations are proven to drive queries, but 
+the first prototype can model source, transformation and claim edges cleanly in PostgreSQL. This 
+reduces operational complexity while preserving the data model needed for later migration.
+17 / 30-DAY PROTOTYPE PLAN
+Four phases, each producing a testable artifact
+Phase
+Focus
+Outputs / exit criteria
+Days 1-5
+Corpus contract + ingestion
+Bounded source set, source-role 
+taxonomy, artifact/version schema, 
+OCR/translation provenance, security 
+boundary.
+Days 6-11
+Retrieval + evidence objects
+Hybrid retrieval, exact-span evidence 
+records, claim/evidence relation 
+representation, baseline RAG.
+
+--- PAGE 14 ---
+Yashas Sadananda  |  September 2026  |  14
+Days 12-18
+Evidence governance + decision layer
+Support/conflict assessment, 
+uncertainty state, policy-driven 
+GENERATE/QUALIFY/ABSTAIN, audit 
+events.
+Days 19-24
+Controlled realization + evaluation 
+harness
+Claim-authorized generation, 
+scope/modality/attribution checks, 
+intervention tests, baseline 
+comparisons.
+Days 25-28
+Adversarial and historical stress testing
+Conflict, copying, OCR/translation, false 
+premise, poisoning and missingness 
+scenarios.
+Days 29-30
+Integration + demonstration
+End-to-end demo, evaluation report, 
+failure analysis, open issues and next-
+step recommendation.
+Deliberate non-goals for the first sprint
+
+No attempt to reproduce or infer the protected invention.
+
+No attempt to build a production-scale omniscient historical archive.
+
+No training of a new foundation model.
+
+No blanket “truth score” presented as an objective measure of history.
+
+No reliance on a single benchmark score as proof of correctness.
+
+No large user-facing digital-human/immersive layer until evidence governance is validated.
+18 / RESEARCH POSITIONING
+What is established, what is interesting, and what should be 
+tested
+The public literature now covers many of the individual components: evidence sufficiency, claim 
+verification, reliability-aware retrieval, conflict-aware RAG, abstention, citation faithfulness, source 
+dependence, OCR robustness, historical RAG and provenance. The proposal therefore does not claim 
+that any one of these mechanisms is new.
+Area
+Current position
+How this proposal uses it
+Evidence sufficiency
+Established / active research
+Use as a baseline and decision 
+primitive.
+Source dependence
+Established in data fusion; emerging in 
+RAG
+Use lineage as an operational concern, 
+then test where existing methods fail.
+Transformation-aware RAG
+Active research
+Preserve OCR/translation/correction 
+provenance and test relation flips.
+Historical methodology in RAG
+Active research
+Use source role, temporality and plural 
+interpretation as explicit design 
+constraints.
+Causal evidence influence
+Active research
+Use interventions primarily as 
+validation, not as a novelty claim.
+High-integrity generation
+Emerging convergence of methods
+Focus on system-level control and 
+measurable failure containment.
+
+--- PAGE 15 ---
+Yashas Sadananda  |  September 2026  |  15
+Research posture
+The strongest academic contribution, if one emerges, should be extracted from a demonstrated 
+failure of established methods under a precisely isolated condition - not from combining familiar 
+components into a large pipeline.
+19 / OPEN QUESTIONS & ASSUMPTIONS
+Questions to resolve with the real corpus and working context
+12. What source classes are admissible for the first prototype, and which source classes should be excluded 
+by policy?
+13. What historical questions matter most: factual recall, biography, causality, interpretation, quotation, or 
+guided exploration?
+14. What languages, OCR conditions and translation paths will the corpus contain?
+15. What evidence boundary is authorized - a closed project corpus, a curated web set, or controlled 
+external retrieval?
+16. What level of human review is available for source assessment and contested cases?
+17. Which claim families should have the strongest caution policy?
+18. What counts operationally as a successful prototype from the museum/product perspective?
+19. Which parts of the system must run locally or inside a controlled environment because of IP or privacy 
+constraints?
+Assumptions that should remain explicit
+
+The accessible corpus is necessarily incomplete.
+
+Source reliability is claim- and use-dependent.
+
+Evidence dependence may be only partially observable.
+
+Transformation metadata can be incomplete.
+
+Some historical questions will remain genuinely unresolved.
+
+Expert disagreement may be a legitimate target state rather than annotation noise.
+20 / CLOSING
+The system should know the boundary of what it can 
+responsibly say
+The central design choice is to make evidence governance explicit. A conventional RAG system asks the 
+model to use documents. This proposal asks the system to first determine what those documents 
+legitimately establish, then authorize claims within that boundary, and only then ask the model to 
+communicate them.
+That makes the prototype useful beyond a single historical chatbot. The same control layer can support 
+archival research, cultural knowledge, institutional records, or other settings where provenance, 
+uncertainty and traceability matter more than simply maximizing answer rate.
+
+--- PAGE 16 ---
+Yashas Sadananda  |  September 2026  |  16
+Working proposition
+Evidence acquisition tells us what we found. Evidence governance tells us what it warrants. 
+Admission control tells us what we may say. Controlled realization ensures the final language does 
+not exceed that permission.
+This is the direction I would take into the prototype discussion: start narrow, instrument everything, 
+attack the system with difficult evidence conditions, and let the evaluation results determine which 
+parts deserve deeper research or productization.
+APPENDIX / PUBLIC RESEARCH BASIS
+Selected literature used to shape the proposal
+[1] SURE-RAG: Sufficiency and Uncertainty-Aware Evidence Verification for Selective Retrieval-Augmented 
+Generation. Jingxi Qiu, Zeyu Han, Cheng Huang (2026). https://arxiv.org/abs/2605.03534. Evidence sufficiency, 
+set-level aggregation and selective answering.
+[2] EvidentialRAG: Quantifying and Mitigating Information Conflict in Multi-Source Retrieval-Augmented 
+Generation via Evidential Deep Learning. S. M. Asif Hossain, Ruksat Khan Shayoni, M. F. Mridha (2026). 
+https://arxiv.org/abs/2607.10491. Conflict-preserving evidential modeling and abstention.
+[3] Beyond Memory Majority: Latent-Source Reasoning for Multi-Agent Memory Arbitration. Chenchen Lin, 
+Wenhao Yuan, Xuehe Wang, Edith Cheuk Han Ngai (2026). https://arxiv.org/abs/2608.19701. Correlated evidence, 
+latent shared sources and missing independent evidence.
+[4] LineageRAG: Harnessing GraphRAG by Constructing Evidence Lineages with Source Grounding. Linyao Zheng 
+et al. (2026). https://arxiv.org/abs/2608.16004. Evidence lineage and source-grounded GraphRAG.
+[5] ReliableRAG: Combating Misinformation in Retrieval-Augmented Generation via Reliability-Guided Reasoning 
+Chains. Jinpu Jiang et al. (2026). https://arxiv.org/abs/2608.25487. Fine-grained reliability and non-redundant 
+evidence in multi-hop RAG.
+[6] CUE-R: Beyond the Final Answer in Retrieval-Augmented Generation. Siddharth Jain, Venkat Narayan Vedam 
+(2026). https://arxiv.org/abs/2604.05467. Evidence intervention via remove/replace/duplicate operations.
+[7] From OCR to Analysis: Tracking Correction Provenance in Digital Humanities Pipelines. Haoze Guo, Ziqi Wei 
+(2026). https://arxiv.org/abs/2603.00884. Span-level OCR correction provenance and downstream interpretation.
+[8] When Good OCR Is Not Enough: Benchmarking OCR Robustness for Retrieval-Augmented Generation. Lin Sun 
+et al. (2026). https://aclanthology.org/2026.acl-industry.60/. Downstream RAG failures despite strong OCR 
+benchmark scores.
+[9] OCR Hinders RAG: Evaluating the Cascading Impact of OCR on Retrieval-Augmented Generation. Junyuan 
+Zhang et al. (2025). 
+https://openaccess.thecvf.com/content/ICCV2025/html/Zhang_OCR_Hinders_RAG_Evaluating_the_Cas
+cading_Impact_of_OCR_on_ICCV_2025_paper.html. OHRBench and OCR-to-RAG cascading effects.
+[10] HistoRAG: Embedding Historical Methodology in Retrieval-Augmented Generation Through Critical Technical 
+Practice. Noah J. Kim-Baumann, Torsten Hiltmann (2026). https://arxiv.org/abs/2606.18103. Historical 
+methodology, temporal balance and source-sensitive RAG.
+[11] GRACE: Reinforcement Learning for Grounded Response and Abstention under Contextual Evidence. Yibo 
+Zhao, Jiapeng Zhu, Zichen Ding, Xiang Li (2026). https://arxiv.org/abs/2601.04525. Grounded response and 
+abstention under insufficient evidence.
+[12] Abstain-R1: Calibrated Abstention and Post-Refusal Clarification via Verifiable RL. Haotian Zhai, Jingcheng 
+Liang, Dongyeop Kang (2026). https://aclanthology.org/2026.findings-acl.985/. Abstention and clarification for 
+unanswerable queries.
+
+--- PAGE 17 ---
+Yashas Sadananda  |  September 2026  |  17
+[13] Stochastic Semantic Evidence Graphs: Uncertainty Propagation and Governance for Agentic AI. Matthew 
+Francis Dixon (2026). https://arxiv.org/abs/2609.29703. Evidence graphs, uncertainty propagation and 
+governance.
+[14] From capability to assertability: epistemic regulation of LLM-mediated claim presentation. Qian Wu (2026). 
+https://link.springer.com/article/10.1007/s10676-026-09922-0. Claim presentation, evidential admissibility 
+and epistemic response selection.
+[15] Data Integration with Dependent Sources. Xin Luna Dong, Laure Berti-Equille, Y. S. Mohamed, Divesh Srivastava 
+(2009). https://www.vldb.org/pvldb/vol2/vldb09-335.pdf. Classical source dependence and copying 
+relationships in data integration.
+Status of this document
+Independent architecture proposal for discussion. It is intentionally not a patentability opinion, 
+freedom-to-operate analysis, or reproduction of any confidential/protected implementation.

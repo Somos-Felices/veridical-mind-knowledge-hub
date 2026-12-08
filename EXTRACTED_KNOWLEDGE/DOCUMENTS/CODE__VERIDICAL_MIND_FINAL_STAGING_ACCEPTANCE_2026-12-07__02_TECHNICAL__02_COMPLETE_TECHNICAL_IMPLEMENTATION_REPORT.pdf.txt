@@ -1,0 +1,23 @@
+--- PAGE 1 ---
+# Complete Technical Implementation Report 
+ 
+## Core 
+ 
+Core resolves a server-authoritative identity and corpus, retrieves 
+locally embedded evidence from isolated Qdrant storage, evaluates 
+evidence, applies MCG A/B/C, and records MRM/audit telemetry. 
+ 
+Category C returns before the generation adapter. New telemetry 
+distinguishes generation adapter invocation from external provider 
+invocation. 
+ 
+## Investor 
+ 
+Investor authenticates sessions, exposes only verified identities, 
+forwards identity server-side, filters private evidence content, and 
+suppresses media for Category C. 
+ 
+## Staging 
+ 
+The staging collection is separate from public and smoke collections. No 
+source text or audit ZIP archive content is included in this package. 

@@ -1,0 +1,15 @@
+--- PAGE 1 ---
+# Founder Decisions and Approvals 
+ 
+Pending decisions: 
+ 
+- Approve live OpenAI/provider usage. 
+- Approve TTS and avatar providers. 
+- Approve semantic multilingual model acquisition/use. 
+- Review 6 inferred correction links. 
+- Review 8 NULL correction targets. 
+- Resolve or retain 6 Miami variants unresolved. 
+- Approve privacy/access policy. 
+- Approve production and public exposure. 
+ 
+No human approval is inferred or fabricated. 

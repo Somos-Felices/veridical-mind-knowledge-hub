@@ -1,0 +1,813 @@
+--- PAGE 1 ---
+VERIDICAL MIND  |  PROJECT STATUS & HANDOFF
+INTERNAL WORKING REPORT  •  04 DEC 2026  •  PAGE 1
+PROJECT PROGRESS & DELIVERY HANDOFF
+Veridical Mind
+Current implementation status, remaining POC work, recording-to-corpus 
+workflow, avatar integration, acceptance criteria and agent handoff.
+REPORT SNAPSHOT
+Status date: Friday, 4 December 2026  |  Working completion deadline: Sunday, 6 December 2026  |  Primary 
+delivery sequence: Cristian first, Karen second.
+Executive summary
+Veridical Mind has a substantial software foundation: the Core architecture, identity-isolated retrieval controls, 
+evidence and safety logic, session handling, Qdrant runtime, and an Investor application aligned to the four Core 
+identities. The latest user-run checks confirm Docker and Qdrant are running and healthy, and all 27 Investor tests 
+pass.
+The complete POC is not yet demonstrated. The Core API is not currently responding on port 8000. The approved 
+participant corpus has not been confirmed as ingested. Real voice and visual provider sessions, the protected media 
+streaming route, and a real browser-based answer-to-avatar playback journey remain unverified or incomplete.
+OVERALL POC COMPLETION - PLANNING ESTIMATE: ~45%
+This is a judgement-based planning estimate, not an exact telemetry-derived percentage. The code foundation 
+is materially further along than the live end-to-end demonstration. Do not interpret passing unit tests or 
+synthetic-provider tests as proof of a working real avatar.
+At-a-glance status
+Area
+Current state
+Evidence / qualification
+Core architecture
+Implemented; unit tested
+Identity resolution, retrieval filters, MCG A/B/C, provenance, sessions and 
+synthetic orchestration; 259 tests passed in the latest recorded Core run.
+Investor application
+Implemented; unit tested
+Four-identity contract and authenticated Core proxy; 27 tests pass in the 
+latest user-run test.
+Docker / Qdrant
+Live and healthy in latest 
+user check
+Docker Engine 29.7.2; Qdrant container running; /healthz and /readyz pass; 
+two collections visible.
+Core API runtime
+Not running / unavailable
+Endpoints on 127.0.0.1:8000 did not respond in the latest user check.
+Approved Cristian 
+corpus
+Not yet verified as ingested
+Owner reports recordings are available; source manifest, approvals, corpus 
+ingestion and retrieval proof still need completion.
+Real voice / video
+Not live verified
+Provider adapters/configuration and synthetic tests are not equivalent to real 
+provider sessions or playable media.
+Full browser E2E
+Not demonstrated
+Real Core evidence response through provider-generated media and 
+protected browser playback remains outstanding.
+
+--- PAGE 2 ---
+VERIDICAL MIND  |  PROJECT STATUS & HANDOFF
+INTERNAL WORKING REPORT  •  04 DEC 2026  •  PAGE 2
+1. Scope and how to interpret progress
+1.1 What counts as the POC?
+The primary POC is a working, evidence-controlled interaction with a participant avatar. A user authenticates, 
+selects an enabled identity, asks a question, receives an answer grounded in that identity’s approved corpus, and 
+receives an authorised voice/visual response through a protected media path. The Core remains the sole authority 
+for identity, corpus selection, retrieval, evidence decision and answer generation.
+The owner-defined sequence is Cristian first, then Karen. The architecture supports four identity keys, but support 
+in code does not mean every participant is approved or operational.
+1.2 Four evidence levels
+Evidence level
+Meaning
+What it does NOT prove
+Implemented
+Code or configuration exists.
+That the code runs correctly with real services or 
+data.
+Unit-tested
+A focused test passes, often with mocks or 
+synthetic fixtures.
+That external providers, Qdrant, real corpora or a 
+browser journey work.
+Integrated
+Components communicate across a defined 
+interface.
+That the real provider/media workflow is live or 
+production ready.
+Live-verified
+The real configured services and data have 
+completed the target workflow.
+Nothing beyond the exact tested conditions; 
+repeatability and resilience still require testing.
+REPORTING RULE
+Every agent report should label each claim as implemented, unit-tested, integrated, or live-verified. “Mock 
+passed” must never be reported as “real avatar working.”
+1.3 Completion estimate by area
+Workstream
+Planning 
+estimate
+Interpretation
+Core architecture and safety 
+foundation
+~85%
+Major code paths exist and are unit-tested; live API and real data 
+path still need verification.
+Investor application
+~75%
+Four-identity UI/API and safety controls are implemented; real 
+protected-media and browser E2E remain.
+Infrastructure/runtime
+~60%
+Docker/Qdrant are healthy; Core API is currently unavailable; 
+production deployment and recovery remain.
+Source preparation and corpus 
+ingestion
+~15%
+Intake and preparation concepts exist; approved manifest, ingestion 
+and retrieval evidence are not confirmed.
+Real voice and visual integration
+~10%
+Synthetic interfaces/tests exist; real provider authorisation, 
+credentials, adapters/sessions and media are unverified.
+Complete live E2E demonstration
+~10%
+The genuine end-to-end participant journey has not yet been 
+demonstrated.
+These percentages are directional estimates per workstream. They do not mathematically roll up to the ~45% overall estimate because 
+the overall estimate weights end-to-end acceptance milestones more heavily than code volume.
+
+--- PAGE 3 ---
+VERIDICAL MIND  |  PROJECT STATUS & HANDOFF
+INTERNAL WORKING REPORT  •  04 DEC 2026  •  PAGE 3
+2. What is completed
+2.1 Veridical Mind Core
+Repository: veridical-mind-core  |  Branch: main  |  HEAD: 460d26223cf1bdb58a2bdce054f4611137f63892  |  
+Working tree: clean and synced with origin/main at the last recorded repository audit.
+
+Server-side identity binding and distinct corpus resolution are implemented in the Core orchestration path.
+
+Retrieval filtering uses the selected identity’s corpus, approval status and identity-specific permission metadata.
+
+MCG Category A/B/C decision paths and Category C LLM suppression are implemented and unit-tested.
+
+Source locator, evidence and audit serialization are implemented; public response filtering is designed to avoid 
+exposing raw private chunks and internal trace data.
+
+Ephemeral avatar sessions, expiration, cancellation and turn-state transitions are implemented and unit-tested.
+
+Synthetic TTS, renderer and media fakes exist for deterministic testing.
+Latest recorded Core test run: 259 passed, 1 warning, approximately 23.71 seconds (4 December 2026). This is a test 
+result, not proof that the Core API is presently running.
+2.2 Investor application
+Repository: veridical-mind-investor-demos  |  Branch: feat/four-avatar-frontend. VM-APP-001 aligns the 
+frontend/server identity contract with Core and routes normal text queries through the authenticated Core investor-
+query endpoint.
+
+The four identity keys are cristian, karen_neumann, demian_muller and marcela_thais.
+
+The server validates the selected identity and keeps corpus/provider identifiers out of client control.
+
+Identity readiness is returned by the server; normal evidence queries fail closed unless an identity has been 
+explicitly allowlisted after verification.
+
+Session protections, evidence filtering, Category C handling and playback suppression are retained.
+
+The synthetic avatar route is separate from the normal evidence-query route.
+
+Browser-side avatar client includes same-origin media gating, interruption support and stale-turn handling 
+tests.
+Latest user-run Investor test result: 27 passed, 0 failed. diff check passed. Earlier agent verification also reported 
+JavaScript syntax checks passed and Investor /api/health returned HTTP 200. Browser interaction automation was 
+not completed because the local Playwright Chromium executable was missing.
+2.3 Qdrant and Docker
+Latest user-run diagnostics supersede the older audit’s unavailable-Docker observation. Docker Engine 29.7.2 is now 
+responding. The veridical-qdrant container was Up, Qdrant healthz and readyz checks passed, and the collections 
+endpoint returned veridical_udv and vm_qdrant_smoke_099a160755ea.
+DO NOT REBUILD OR DELETE THE EXISTING DATA
+Preserve both existing Qdrant collections, the qdrant_storage directory, rollback container and any existing 
+volumes. Use the running service; make changes only after the agents inspect the current data and 
+configuration.
+3. Current repository and runtime status
+Component
+Latest known state
+Next action
+Core repo
+main at 460d262; clean and synced
+Start existing service; validate env/config; check 
+Qdrant and API readiness.
+
+--- PAGE 4 ---
+VERIDICAL MIND  |  PROJECT STATUS & HANDOFF
+INTERNAL WORKING REPORT  •  04 DEC 2026  •  PAGE 4
+Component
+Latest known state
+Next action
+Investor repo
+feat/four-avatar-frontend; uncommitted work 
+remains
+Review and selectively stage intended files; preserve 
+all pre-existing edits/untracked files; run tests; 
+commit/push/PR if safe.
+Website repo
+main at 915d723; clean in last audit
+No immediate POC work unless a concrete integration 
+requirement arises.
+Docker
+Engine 29.7.2 responding
+Keep existing containers and data; inspect logs/config 
+if required.
+Qdrant
+veridical-qdrant Up; healthz/readyz pass
+Verify Core can connect; inspect collection 
+configuration and safe identity mapping.
+Core API
+127.0.0.1:8000 /live, /ready, /health unavailable
+Diagnose startup command, env and logs; start 
+service; validate routes.
+Investor API
+Earlier local /api/health was HTTP 200
+Recheck after current branch changes and after Core 
+is started.
+3.1 Investor working-tree files that must be protected
+The latest diagnostic showed the following modified and untracked files. Some include the VM-APP-001 
+implementation and some were pre-existing user work. Do not discard or overwrite them. In particular, do not use 
+git reset, git clean, blind git add ., or any destructive cleanup.
+State
+Files
+Modified
+.env.example; README.md; docs/ARCHITECTURE.md; docs/AVATAR_MEDIA_CONTRACT.md; 
+docs/CORE_INTEGRATION.md; docs/CRISTIAN_SOURCE_MATERIALS.md; public/app.js; public/index.html; 
+scripts/smoke-e2e.mjs; server.mjs; test/server.test.mjs
+Untracked
+public/avatar-client.mjs; public/avatar.css; test/avatar-client.test.mjs
+3.2 Important environment distinction
+Qdrant being healthy does not mean Core is healthy. The latest diagnostic specifically showed Qdrant reachable and 
+Core API unavailable. The next operational milestone is Core startup using the existing .venv and real environment 
+configuration, without inventing or printing secrets.
+4. Remaining engineering work - Core and ingestion
+4.1 Core runtime and real retrieval
+1.
+Inspect the existing Core launch instructions, virtual environment, env-file loading and service logs.
+2.
+Start the existing FastAPI service on the intended local interface/port without creating placeholder production 
+credentials.
+3.
+Confirm /live and /ready (and the documented health route, if present) respond with the expected status.
+4.
+Confirm Core connects to the already-running Qdrant instance at the configured endpoint.
+5.
+Inspect collection dimensions/distance settings and Core embedding configuration for compatibility; do not 
+recreate collections to force a match.
+6.
+Confirm all four server-side identity bindings are unique and fail closed when a mapping is missing or invalid.
+7.
+Execute a real read-only retrieval against approved material after ingestion, then verify evidence identifiers 
+and identity isolation.
+8.
+Exercise MCG A/B/C with a real Core request path; prove Category C suppresses LLM invocation and 
+downstream voice/video/media.
+
+--- PAGE 5 ---
+VERIDICAL MIND  |  PROJECT STATUS & HANDOFF
+INTERNAL WORKING REPORT  •  04 DEC 2026  •  PAGE 5
+4.2 Ingestion tooling the agents must provide
+The owner will supply and manually approve the source packages. Agents should build the repeatable engineering 
+workflow around those manual inputs. Minimum deliverables:
+
+Identity-specific intake directories, with originals preserved and no cross-participant mixing.
+
+A manifest schema recording identity, file/source ID, type, provenance, permitted use, rights/permission scope, 
+approval status and source locator.
+
+File validation, metadata inventory, duplicate detection and stable checksums for permitted source files. 
+Excluded P01-P10 correspondence must never be opened, read, hashed or processed.
+
+Dry-run validation that reports missing fields, unsupported formats, duplicates, permissions and prospective 
+target corpus without writing to Qdrant.
+
+An explicit approval gate before ingestion; only approved sources and approved claims can enter the active 
+corpus.
+
+Chunking, embedding, identity-specific corpus assignment, idempotent writes and metadata filters controlled by 
+Core.
+
+Post-ingestion verification report proving expected counts/IDs and retrieval behaviour without exposing private 
+source contents.
+
+Rollback/revocation procedure for a wrongly approved or superseded source, without deleting unrelated 
+corpora or existing data.
+MANUAL VS AGENT RESPONSIBILITY
+Owner: provide originals, identify intended uses, review transcripts/claims, approve sources and permissions. 
+Agents: build intake, manifest validation, processing, ingestion, verification and clear operator instructions. 
+The agents must not fabricate approvals or ingest fabricated content.
+5. Recordings and source-material workflow
+OWNER-PROVIDED CONTEXT
+The owner states that the required recordings are available and that remaining source 
+selection/approval/ingestion steps will be handled manually. A prior local workspace audit did not find the 
+submitted original package in the inspected directory; that audit result does not mean the owner does not 
+possess the recordings. The source package must be made accessible to the development workspace before the 
+agents can process it.
+5.1 Keep three material classes separate
+Material class
+Purpose
+Treatment
+Knowledge documents and 
+approved transcripts
+Evidence retrieval and answer 
+generation
+Review factual claims, provenance and rights; approve 
+before corpus ingestion.
+Voice reference recordings
+Voice identity / speech synthesis
+Assess technical quality and permitted voice use; do not 
+automatically ingest as factual knowledge.
+Visual / video reference 
+recordings
+Visual identity and avatar rendering
+Review likeness rights and allowed provider use; prepare 
+provider-specific assets only after approval.
+
+--- PAGE 6 ---
+VERIDICAL MIND  |  PROJECT STATUS & HANDOFF
+INTERNAL WORKING REPORT  •  04 DEC 2026  •  PAGE 6
+5.2 Suggested intake structure
+source-materials/
+  cristian/
+    original-recordings/
+    voice-reference/
+    video-reference/
+    documents/
+    transcripts/
+    manifests/
+  karen/
+    original-recordings/
+    voice-reference/
+    video-reference/
+    documents/
+    transcripts/
+    manifests/
+  demian/ ...
+  marcela/ ...
+5.3 Exact manual recording-to-corpus steps
+9.
+Place original recordings and documents in the participant-specific intake area. Keep originals read-only where 
+possible; do not replace source files with converted or edited copies.
+10. Run the agent-built inventory tool. Capture file type, duration, language where known, sample rate/channels, 
+video resolution/frame rate, size and checksum for permitted material. Mark duplicates, derivatives and 
+experimental files.
+11. Classify each file by intended role: knowledge source, voice reference, visual reference, or non-use. One file may 
+have more than one role only when each use is separately approved.
+12. Prepare transcripts only for recordings selected as knowledge sources. Review them against the original 
+audio/video; fix names, numbers, technical terms and transcription mistakes.
+13. Create or complete the source manifest. Record identity ownership, origin, factual scope, source locator, rights, 
+consent, use permissions, review owner and approval status.
+14. Review sensitive claims and disclosure scope. Clinical/medical claims require approved evidence and the 
+designated scientific reviewer. Do not claim FMT efficacy or make unsubstantiated claims.
+15. Run the ingestion dry-run. Resolve all validation errors. Check duplicate detection, permissions, identity 
+mapping and destination corpus before any write.
+16. Approve only eligible materials. The application must remain fail-closed until the approved corpus and identity 
+mapping are verified.
+17. Run the actual ingestion command. The tool should report counts, source IDs, chunk IDs, embedding status and 
+destination identity without dumping private text.
+18. Run post-ingestion verification: count checks, sample approved queries, citation/provenance checks, 
+unsupported-question refusal, and negative cross-identity tests.
+19. Enable the identity only after source approval, permission verification, Core mapping and retrieval tests are 
+complete.
+5.4 Known source-specific cautions
+
+A prior audit registered a working manuscript/chapter map but did not treat it as approved final factual 
+authority.
+
+A previous metadata-only inventory found some local prototype/experimental media files, including a short 
+generated MP4, derived WAV files and an experimental voice reference. Those are not to be assumed to be the 
+owner-submitted original package.
+
+--- PAGE 7 ---
+VERIDICAL MIND  |  PROJECT STATUS & HANDOFF
+INTERNAL WORKING REPORT  •  04 DEC 2026  •  PAGE 7
+
+The owner had authorised development to begin with Cristian recordings, but the audit did not find written 
+permission for provider upload or cloning. Obtain explicit permission before sending recordings or likeness 
+material to any external provider.
+
+P01-P10 private email correspondence is strictly excluded: do not inspect, transcribe, process, hash, ingest or 
+otherwise handle it.
+6. Real voice, visual avatar and media pipeline
+6.1 Current position
+Synthetic TTS/renderer interfaces and fake providers exist for deterministic testing. The Investor browser client has 
+playback gating and interruption behaviour. The previous engineering audit identified real ElevenLabs TTS, a real 
+avatar renderer (for example, an approved LiveAvatar/HeyGen/D-ID-class provider), protected /api/media/ 
+streaming, microphone/ASR and live WebRTC as not yet integrated or live-verified. Provider choice and data 
+transmission must follow written permissions and owner approval.
+6.2 Target text-to-avatar pipeline
+Stage
+Required behaviour
+Acceptance evidence
+1. User request
+Authenticated user selects Cristian and submits a question.
+Browser network request contains only allowed 
+identity/query fields; no corpus/provider ID.
+2. Core retrieval
+Core resolves Cristian identity and retrieves approved corpus 
+material.
+Live Core/Qdrant request; correct corpus; approved 
+evidence and source references.
+3. MCG and 
+answer
+Core determines permitted answer; Category C suppresses 
+downstream work.
+Generation event and safety decision observable in 
+test; Category C does not call LLM or media provider.
+4. Voice
+Server adapter sends only authorised answer text to approved 
+voice provider.
+Provider session/request succeeds; audio output is 
+returned; no client-side secrets.
+5. Visual avatar
+Approved renderer uses permitted identity assets and generated 
+speech/text.
+Real provider output is generated for the correct 
+participant and request.
+6. Protected media
+Investor returns a same-origin, session-authorised media path.
+Unauthorised sessions/identities cannot retrieve 
+media; expiry and error cases pass.
+7. Browser 
+playback
+Player presents real output and supports 
+stop/interruption/identity switching.
+Real audio/video plays in browser; acknowledgement 
+metrics are recorded.
+8. Audit/MRM
+Playback and interruption outcomes are propagated to the 
+approved monitoring path.
+Events/metrics reach Core MRM or approved audit 
+mechanism without storing unauthorised transcripts.
+6.3 Engineering tasks still required
+
+Implement the real server-side TTS adapter and configure approved provider credentials using secrets 
+management, not frontend variables.
+
+Implement the real visual/avatar renderer adapter and participant-specific provider identity mapping.
+
+Implement protected same-origin /api/media/ streaming or an equivalent session-bound media handler; the 
+browser player alone is insufficient.
+
+Add media status lifecycle (pending, ready, failed/expired), request correlation and safe provider error 
+handling.
+
+Connect browser playback acknowledgements (first intelligible audio, first video frame, drops, interruption) to 
+the approved Core MRM/audit path.
+
+Prove identity switching cancels stale requests and stops active media.
+
+Prove Category C prevents both generation and all downstream TTS/renderer/media operations.
+
+Keep real adapters disabled until external provider permissions, credentials, identity verification and cost 
+approval are present.
+
+--- PAGE 8 ---
+VERIDICAL MIND  |  PROJECT STATUS & HANDOFF
+INTERNAL WORKING REPORT  •  04 DEC 2026  •  PAGE 8
+POC PRIORITY
+First deliver the real text-input 
+ Core evidence answer 
+ approved voice/video output 
+ protected browser 
+→
+→
+→
+playback path. Microphone capture, VAD, ASR and WebRTC are additional real-time interaction work; 
+complete them only after the foundational text-to-avatar path is stable and time permits.
+7. End-to-end acceptance and security
+7.1 Cristian-first acceptance journey
+20. Investor web application loads and server health is good.
+21. User authenticates and receives a secure session.
+22. Cristian is selectable only after readiness/approval gates are satisfied.
+23. User submits a question through the Investor UI.
+24. Investor sends an authenticated request to Core; browser cannot choose corpus, prompt, provider ID or private 
+source IDs.
+25. Core resolves Cristian’s server-side identity-to-corpus binding and retrieves only approved, permitted records.
+26. Core returns an evidence-backed answer with sanitised source references, or an appropriate insufficient-
+evidence response.
+27. For a permitted response, the authorised voice and visual adapters produce real media.
+28. Investor provides media through a protected, session-bound same-origin route.
+29. Browser plays the generated response and records playback/interrupt metrics.
+30. Identity switch, session expiry, provider failure and Category C stop all stale/downstream activity.
+31. End-to-end run is captured with timestamps, test inputs, service versions and pass/fail evidence; no private 
+source contents or secrets are included in logs.
+7.2 Mandatory negative/security tests
+
+Cross-identity retrieval: Cristian must never retrieve Karen, Demian or Marcela material, and vice versa.
+
+Unapproved source: no unapproved or revoked source may support an answer.
+
+Unknown/unverified identity: query fails closed.
+
+Category C: no LLM call, no TTS call, no renderer call and no media playback.
+
+Media authorisation: another user/session cannot fetch protected media; expired media references fail safely.
+
+Client tampering: arbitrary corpus IDs, provider IDs, extra identity fields and raw source content are rejected or 
+ignored safely.
+
+Provider outage/timeout: safe error returned; no stale or unauthorised media is played.
+
+No secret leakage in browser payloads, logs, source maps or repository history.
+
+Session expiry/logout and identity switching terminate or invalidate active turns and playback.
+7.3 Browser E2E caveat
+The prior agent report states that browser interaction automation could not run because the local Playwright 
+Chromium executable was missing. The agent should install/use the approved browser runtime or another working 
+browser automation setup and run the real flow. A local health endpoint or unit test is not a substitute.
+8. Delivery order to the working deadline
+The working internal cutoff communicated by the owner is Sunday, 6 December 2026. This short window means 
+agents should work in parallel on independent modules, but integration and genuine acceptance evidence must 
+remain the final gate. Do not claim completion merely to fit the date.
+
+--- PAGE 9 ---
+VERIDICAL MIND  |  PROJECT STATUS & HANDOFF
+INTERNAL WORKING REPORT  •  04 DEC 2026  •  PAGE 9
+Order
+Work item
+Owner
+Done when
+1
+Start Core API and verify Qdrant 
+connectivity
+Core agent
+Core live/ready; real Qdrant connection confirmed; no 
+collection changes.
+2
+Finish ingestion tooling and operator 
+instructions
+Core/data agent
+Manifest, dry-run, ingestion, verification and 
+revocation workflow tested.
+3
+Provide Cristian package and complete 
+manual approvals
+Owner + reviewer
+Original recordings/docs available in workspace; 
+approved sources/uses documented.
+4
+Ingest and verify Cristian corpus
+Owner runs approved step; 
+agent supports
+Approved records in correct corpus; 
+retrieval/provenance and negative isolation tests 
+pass.
+5
+Complete Investor-to-Core real text path
+Investor agent
+Real question returns evidence-backed answer 
+through Core.
+6
+Complete real TTS and avatar adapters
+Media agent
+Approved provider session succeeds; real voice/video 
+asset generated.
+7
+Complete protected media route and 
+browser playback
+Investor/media agent
+Session-protected real media plays in browser; 
+interruption and Category C pass.
+8
+Complete end-to-end QA and handoff
+QA/lead agent
+Acceptance matrix updated with evidence; 
+unresolved blockers honestly listed.
+9
+Karen second-avatar 
+preparation/integration
+Core + media + owner
+Karen source/permissions approved; second corpus 
+and real interaction verified to required milestone.
+8.1 Parallel delegation model
+Use separate agents where repository and ownership boundaries are clear: (A) Core/runtime/ingestion; (B) 
+Investor/media integration; (C) QA/security/acceptance. One integrator must resolve interface contracts and run 
+cross-repository E2E. Agents must not edit the same files concurrently without coordination.
+8.2 What to prioritise if time becomes constrained
+
+Protect the complete Cristian text-to-real-avatar flow as the top acceptance target.
+
+Complete the source ingestion and manual operator path; do not replace missing approved facts with 
+synthetic/fabricated content.
+
+Keep Karen second but prepare the two-avatar milestone; report explicitly if her live material/permissions or 
+provider setup blocks activation.
+
+Defer nonessential polish, broad production scale work and optional microphone/WebRTC features until the 
+real POC path works.
+
+Do not silently downgrade “real avatar” to synthetic playback to claim a pass.
+9. POC completion versus production readiness
+A successful POC does not automatically mean the platform is production ready. Production readiness adds 
+operational, privacy, reliability, security and cost controls beyond the initial demonstration.
+Production hardening 
+area
+Outstanding work to verify/complete
+Deployment configuration
+Real protected env files, correct compose configuration, environment separation, secure ingress/egress, 
+deployment procedure and rollback.
+Secrets and access
+Secret manager or secure host configuration, rotation, least privilege, operator access controls and secret 
+scanning.
+Privacy and rights
+Participant consent and rights for each use; external provider data handling; retention/deletion policy; 
+privacy/legal review; clear disclosure that avatars are AI-generated where required.
+
+--- PAGE 10 ---
+VERIDICAL MIND  |  PROJECT STATUS & HANDOFF
+INTERNAL WORKING REPORT  •  04 DEC 2026  •  PAGE 10
+Production hardening 
+area
+Outstanding work to verify/complete
+Reliability
+Timeouts, retries, backpressure, queueing, provider outages, idempotency, resource limits and graceful 
+degradation.
+Monitoring and audit
+Structured logs without private content, request IDs, latency/error metrics, provider usage and 
+safety/MRM events.
+Backups and recovery
+Backup destination, isolated restore rehearsal, verification of restored Qdrant/application data. Earlier 
+restore rehearsal did not pass; do not claim backup readiness until a real restore passes.
+Performance and scale
+Load tests, concurrent sessions, media bandwidth, cold-start/latency targets, capacity and cost envelope.
+Governance
+Corpus approval, revocation, source lineage, model/provider change control, scientific review for 
+sensitive claims and incident response.
+PRODUCTION STATUS
+The current report does not certify production readiness, production SLA, backup recoverability, multi-user 
+scale, or external-provider approval. Those claims require separate evidence.
+10. Manual responsibilities and agent responsibilities
+Owner / human actions
+Agent / engineering actions
+Supply the original participant recording and document packages 
+to the agreed workspace.
+Build intake inventory, manifest validation, metadata report and 
+processing commands.
+Identify the intended use of each file and approve sources/claims.
+Keep knowledge, voice and visual paths separate; enforce per-use 
+permission gates.
+Review transcripts and factual claims; obtain reviewer sign-off 
+where required.
+Build transcription/preparation workflow, evidence chunking, 
+embeddings and ingestion.
+Approve permissions for voice, likeness, and any external 
+provider transmission.
+Implement provider adapters and keep them disabled until 
+credentials/permissions are approved.
+Run or authorise the final ingestion step and confirm intended 
+activation.
+Provide dry-run, ingestion, verification and revocation commands 
+with safe reports.
+Review generated avatar output and confirm it is acceptable.
+Integrate real media delivery, browser playback, interruption, 
+monitoring and E2E tests.
+11. Agent handoff brief - current facts to preserve
+A future agent receiving this report should treat the following as the current working baseline unless newer 
+terminal output or agent reports supersede it.
+11.1 Facts from the latest user-run diagnostics
+
+Investor branch: feat/four-avatar-frontend.
+
+Investor tests: 27 passed, 0 failed; duration about 1.04 seconds.
+
+Investor working tree contains modified and untracked files listed in Section 3.1; preserve them.
+
+Core branch: main at 460d262; clean and synced with origin/main at latest prior audit.
+
+Docker Engine: 29.7.2.
+
+Container veridical-qdrant: running.
+
+Qdrant healthz: “healthz check passed”; readyz: “all shards are ready”.
+
+--- PAGE 11 ---
+VERIDICAL MIND  |  PROJECT STATUS & HANDOFF
+INTERNAL WORKING REPORT  •  04 DEC 2026  •  PAGE 11
+
+Qdrant collections visible: veridical_udv and vm_qdrant_smoke_099a160755ea.
+
+Core endpoints 127.0.0.1:8000/live, /ready and /health were unavailable in the latest diagnostic.
+11.2 Known technical and governance constraints
+
+Core is the only authority for identity/corpus selection, retrieval, evidence decision and answer generation.
+
+Keep participant corpora, permissions, identity mappings, voice IDs, visual IDs and media access isolated.
+
+No third-party provider may independently answer around Core.
+
+P01-P10 private email correspondence must not be read, inspected, transcribed, hashed, processed or ingested.
+
+Do not change confidential MCG thresholds, source reliability values or generation thresholds without owner 
+approval.
+
+No provider upload, voice cloning or likeness processing without explicit permission for that processing.
+
+No public SaaS, production SLA, paid provider API or hosted infrastructure commitment without written 
+approval and cost estimate.
+
+Do not create placeholder production secrets; do not delete Qdrant collections, volumes, containers or user files.
+
+Do not claim a backup is valid until an isolated restore succeeds.
+
+No clinical/medical/FMT claims without approved evidence and designated scientific review.
+11.3 What the integrator should request from each agent
+Agent
+Required report
+Core/runtime/ingestion
+Startup command and route results; Qdrant connectivity; manifest schema; dry-run and ingest 
+commands; Cristian corpus verification evidence; tests; files/commit.
+Investor/media
+Real Core request evidence; protected media route; real provider status; browser playback proof; 
+Category C suppression; tests; files/commit.
+QA/security
+Actual E2E run with test case IDs; cross-identity negative tests; secret/privacy review; known failures; 
+test logs; browser/runtime details.
+Integrator
+Reconciled API contract, cross-repo commits/PRs, real acceptance status, blockers, manual actions owner 
+must perform.
+12. Final go/no-go checklist
+Acceptance item
+Required result
+Current status at report time
+Docker and Qdrant
+Running and healthy; correct existing collections preserved.
+PASS in latest user-run diagnostic.
+Core API startup
+Core /live and /ready respond.
+NOT PASS - unavailable in latest user-
+run diagnostic.
+Core-to-Qdrant connection
+Live connection using intended config.
+NOT VERIFIED.
+Source package available in 
+workspace
+Original Cristian package present and inventoried.
+OWNER SAYS MATERIALS ARE 
+AVAILABLE; ACTIVE WORKSPACE 
+INVENTORY STILL REQUIRED.
+Cristian manifest and 
+permissions
+Complete, reviewed and approved per intended use.
+OUTSTANDING.
+Cristian corpus ingestion
+Approved records ingested and correctly mapped.
+NOT VERIFIED.
+Real evidence-backed text 
+answer
+Investor query reaches Core and returns grounded 
+answer/provenance.
+NOT VERIFIED.
+Real voice output
+Approved provider generates actual audio.
+NOT VERIFIED.
+Real visual avatar output
+Approved renderer generates actual video/avatar response.
+NOT VERIFIED.
+Protected media delivery
+Session-authorised same-origin playback route works.
+OUTSTANDING / NOT LIVE VERIFIED.
+
+--- PAGE 12 ---
+VERIDICAL MIND  |  PROJECT STATUS & HANDOFF
+INTERNAL WORKING REPORT  •  04 DEC 2026  •  PAGE 12
+Acceptance item
+Required result
+Current status at report time
+Browser E2E
+Real text-to-avatar interaction completes.
+NOT DEMONSTRATED.
+Category C suppression
+No LLM, TTS, renderer or media playback.
+UNIT-TESTED FOUNDATION; LIVE E2E 
+REQUIRED.
+Karen second-avatar milestone
+Approved source and operational pathway.
+ONBOARDING / APPROVAL / 
+INTEGRATION OUTSTANDING.
+Production recovery
+Successful isolated backup restore.
+NOT VERIFIED.
+13. Key terminology
+Term
+Meaning in this project
+Core
+Authoritative backend for identity, retrieval, evidence decisions and answer generation.
+Investor
+Private user-facing application and server-side proxy to Core.
+Corpus
+Identity-specific collection of approved knowledge material and metadata used for retrieval.
+Manifest
+Structured record of source identity, provenance, permissions, use scope and approval.
+MCG A/B/C
+Safety/evidence decision categories; Category C must suppress generation and all downstream output.
+TTS
+Text-to-speech: turns authorised answer text into audio.
+Avatar renderer
+Provider or service that creates the visual/talking-avatar response.
+Protected media route
+Session- and identity-authorised same-origin endpoint used to deliver generated media to the browser.
+MRM
+Monitoring/reporting mechanism for runtime events and playback/quality acknowledgements, subject to 
+the approved design.
+FINAL STATUS STATEMENT
+The software foundation is substantial, Docker/Qdrant are currently healthy, and the Investor test suite passes. 
+The critical remaining work is to bring Core online, make approved Cristian material available to the ingestion 
+workflow, ingest and verify the correct corpus, complete the real voice/visual provider and protected-media 
+path, and prove the full browser journey. Karen follows as the second-avatar milestone. Production readiness 
+must be assessed separately.
+Prepared as a continuity and engineering handoff document from the project status and terminal evidence shared through 4 December 
+2026. Newer agent outputs and terminal results supersede this snapshot and should be appended to the project record.

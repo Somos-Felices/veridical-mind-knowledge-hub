@@ -1,0 +1,464 @@
+--- PAGE 1 ---
+WORKING — CHAPTER MAP 
+Libro: Si no quieres ser feliz no leas este libro Entregables A (arquitectura), B (índice) y E 
+(tono y reglas editoriales) Preparado por: Claude (Cowork), 23-09-2026 Estado: 
+PROPUESTA NUEVA. Cowork propone y Cristian decide. Nada se escribe hasta que lo 
+apruebes. 
+ 
+ 
+A. Arquitectura propuesta 
+Principio rector 
+Memoria primero, herramienta después. Cada capítulo parte de una escena real de la vida 
+de Cristian y termina en una práctica concreta para el lector. El libro deja de ser un manual 
+genérico con una intro personal y pasa a ser la historia de cómo una frase se convirtió en una 
+forma de vivir y en una organización. 
+Por qué este cambio 
+-​
+Hoy ≈90–98% del texto es autoayuda genérica (ver VERSION COMPARISON §2). El 
+brief prohíbe explícitamente ese resultado. 
+-​
+Lo diferencial y publicable es lo que solo Cristian puede contar: el cartel, el padre, la 
+distancia con los hijos, la decisión, Martín, la música y Somos Felices. 
+-​
+La estructura coincide con la que el Archivo Maestro atribuye a "libro final 
+completo.docx" (Inicio, Caída, Quiebre/Elección, Arte al servicio, Herramientas). Si 
+Cristian aprueba esa versión como base, esta arquitectura se ajusta a ella y no al 
+revés. 
+Estructura en cinco partes 
+Parte 
+Función 
+Fuentes principales 
+Umbral 
+Título, dedicatoria, prólogo: 
+por qué "si no quieres ser 
+feliz, no leas este libro" 
+kitty, voceto, fragmento intro 
+I. El cartel 
+La fiesta, el letrero, Terraza 
+Isidora, el calamar 
+kitty, voceto, final completo* 
+
+--- PAGE 2 ---
+Parte 
+Función 
+Fuentes principales 
+II. La caída 
+Miami, divorcio, el café que 
+no fue, la noche como 
+anestesia 
+kitty, voceto, INTRO/final (a 
+confirmar), final completo* 
+III. La elección 
+Cierre de Terraza, el padre, 
+Pastora, el campo, "es una 
+decisión", Martín 
+kitty, voceto 
+IV. Del cartel a la asociación 
+Somos Felices: SpA, 
+asociación, Paseo, Feria, Mi 
+Música Mis Recuerdos 
+06 Archivo Maestro (A/B), 08 
+V. Herramientas 
+10–12 capítulos breves: una 
+lección y una práctica, 
+siempre anclada en la 
+historia 
+temas de 01/03 depurados + 
+anécdotas del autor 
+Cierre 
+"¿Cómo somos? Felices." 
+todas 
+ 
+*final completo = "libro final completo.docx", que no está en la carpeta (pregunta D1). 
+ 
+ 
+B. Índice propuesto 
+# 
+Título de 
+trabajo 
+Contenido 
+Material 
+existente 
+Faltante 
+— 
+Dedicatoria 
+Iñaki y Tomás; 
+explicación 
+sobre Martín; 
+Francisco 
+"Gallina" Bustos 
+Completo 
+(kitty/voceto) 
+Confirmar la 
+redacción de 
+C8/C9 
+— 
+Prólogo: Si no 
+quieres ser 
+feliz… 
+Por qué el título; 
+qué es y qué no 
+es este libro 
+Nada específico 
+Nuevo; necesita 
+voz de Cristian 
+I 
+El cartel 
+ 
+ 
+ 
+
+--- PAGE 3 ---
+# 
+Título de 
+trabajo 
+Contenido 
+Material 
+existente 
+Faltante 
+1 
+Dos palabras en 
+una fiesta 
+La fiesta 
+electrónica, el 
+performance, el 
+cartel a casa 
+Completo 
+Año y lugar 
+aproximados 
+2 
+Un calamar en 
+Isidora 
+Goyenechea 
+Terraza Isidora, 
+el cartel en el 
+calamar, las 
+fotos 
+Completo 
+Rol exacto (C14) 
+II 
+La caída 
+ 
+ 
+ 
+3 
+Pantalones 
+caqui 
+Miami, 
+iluminación, el 
+divorcio 
+Completo 
+Término 
+"esposa" (C10) 
+4 
+Unos papeles 
+sobre la cama 
+El café de arte y 
+literatura, el 
+padre arrienda 
+el local, la 
+depresión 
+Completo 
+C2, C12 
+5 
+La noche como 
+anestesia 
+Afterhours, 
+huida (solo si 
+Cristian lo 
+aprueba) 
+INTRO/final (1 
+línea) + final 
+completo* 
+Decisión D5 
+III 
+La elección 
+ 
+ 
+ 
+6 
+Dos capitanes 
+Terraza, el 
+conflicto con el 
+padre, cerrar 
+para no perder 
+el vínculo 
+Completo 
+(voceto) 
+Años (C4) 
+7 
+Amar a mi padre 
+tal como es 
+Aceptación, 
+austeridad, "es 
+más, no estoy 
+de acuerdo" 
+Completo (kitty) 
+— 
+
+--- PAGE 4 ---
+# 
+Título de 
+trabajo 
+Contenido 
+Material 
+existente 
+Faltante 
+8 
+Dos partes del 
+mundo 
+Pastora, el 
+embarazo, el 
+viaje cancelado 
+Completo 
+Consentimiento 
+sobre el nombre 
+(D6) 
+9 
+Es una decisión 
+El campo de la 
+madre, el cartel, 
+"no hablo de 
+problemas sino 
+de soluciones" 
+Completo 
+C3 
+10 
+¿Cómo somos? 
+Martín y el 
+juego; nace la 
+filosofía 
+Completo 
+C7 
+IV 
+Del cartel a la 
+asociación 
+ 
+ 
+ 
+11 
+De una frase a 
+una 
+organización 
+Del dominio 
+(2013) a la SpA 
+(2017) y la 
+asociación 
+(2019) 
+06 Archivo (A) 
+Relato personal 
+de esos años 
+12 
+Arte en la calle 
+Paseo Somos 
+Felices, Feria 
+Feliz, murales 
+08 (propuestas) 
++ 06 
+Qué se ejecutó y 
+qué quedó en 
+propuesta 
+13 
+La música que 
+devuelve 
+memoria 
+Mi Música, Mis 
+Recuerdos / 
+FMT, adultos 
+mayores, 
+Alzheimer 
+06 "Mi 
+música…", 
+INTRO 
+Historias reales 
+(con 
+consentimiento) 
+V 
+Herramientas 
+Estructura fija: 
+escena → lo que 
+entendí → 
+práctica (1–3) → 
+pregunta 
+ 
+ 
+14 
+Decidir ser feliz 
+Consolida 
+"Cambia tu 
+01 cap. 4, 8, 22 
+Depurar 
+
+--- PAGE 5 ---
+# 
+Título de 
+trabajo 
+Contenido 
+Material 
+existente 
+Faltante 
+vida", "Entrena 
+tu cerebro", 
+"Optimismo" 
+15 
+Gratitud 
+Consolida 
+gratitud 
+(aparece en ≥4 
+versiones) 
+01 cap. 1 
+Anécdota propia 
+16 
+Perdón y 
+aceptación 
+Padre; "no odio 
+a nadie" 
+voceto, kitty 
+— 
+17 
+Resiliencia 
+Israel, Ibiza, 
+Miami (solo si 
+Cristian quiere 
+incluirlos) 
+06 Archivo (C) 
+Decisión D4 
+18 
+Ayudar a otros y 
+propósito 
+Somos Felices 
+como práctica 
+01 cap. 2, 28 
+Anécdota 
+19 
+Paternidad a 
+distancia 
+Ausencia, culpa, 
+amor, "un buen 
+tipo" 
+Dedicatoria 
+Capítulo nuevo, 
+muy sensible 
+20 
+Trabajo con 
+pasión 
+Pantalones 
+caqui y trabajar 
+en lo que 
+apasiona 
+kitty + 01 cap. 5 
+Depurar 
+21 
+Música, baile y 
+memoria 
+Cultura 
+electrónica y 
+música como 
+regulación 
+emocional 
+01 cap. 23 + 06 
+Anécdota 
+22 
+Reír 
+Humor, 
+performers, el 
+juego con Martín 
+01 cap. 10 
+Anécdota 
+23 
+Placer, excesos 
+y límites 
+Consolida 
+"Placer", 
+01 cap. 12, 25, 
+26 
+Decisión D5 
+
+--- PAGE 6 ---
+# 
+Título de 
+trabajo 
+Contenido 
+Material 
+existente 
+Faltante 
+"Drogas", 
+"Drogas y 
+pareja" 
+24 
+Cuerpo, 
+descanso y 
+alimentación 
+Consolida 
+ejercicio, 
+alimentación, 
+sueño 
+01 cap. 11, 21 
+Depurar, ciencia 
+verificada 
+25 
+Tecnología e IA 
+Roberto 
+Mardones, 
+ChatGPT, leer 
+de otra manera 
+INTRO/final 
+Confirmar; 
+opcional 
+— 
+Cierre: ¿Cómo 
+somos? 
+Epílogo 
+todas 
+Nuevo 
+ 
+Se eliminan o fusionan (sin borrar fuentes): Liderazgo ético, Gratificación diferida, Redes 
+sociales, Autodisciplina, "La Felicidad y Yo", Tiempo libre, Juego y diversión (va a Reír), 
+Naturaleza (va a Cuerpo), Lealtad y confianza (va a Perdón), Pareja (va a Placer o a 
+Relaciones, según D7), Dinero (decisión D8), Fe (decisión D9), Personas que han encontrado 
+la felicidad (Mandela, Mujica, Coelho: fuera, salvo que Cristian quiera conservar una figura por 
+razón personal). 
+ 
+Extensión objetivo sugerida: 45.000–60.000 palabras (INFERENCIA EDITORIAL: rango 
+habitual para un libro de no ficción personal en español; hay que ajustarlo con la editorial). 
+ 
+ 
+E. Propuesta de tono y reglas editoriales 
+Voz 
+1.​ Primera persona, directa y oral, con cadencia chilena contenida. Frases cortas cuando 
+hay emoción. 
+2.​ Se conservan literalmente las expresiones propias: "darle vuelta la mano", "un buen 
+tipo", "no hablo de problemas sino de soluciones", "dos capitanes", "no odio a nadie", 
+"ya se me olvidó", "pantalones beige o caqui", "¿cómo somos? — ¡felices!". 
+3.​ Se corrigen la ortografía, la puntuación y la sintaxis (norma RAE) sin volver neutro el 
+registro. 
+
+--- PAGE 7 ---
+4.​ Nada de "Numerosos estudios han demostrado…", "En conclusión…" ni "En 
+resumen…" al final de cada capítulo. 
+5.​ Honestidad sobre las propias contradicciones: el libro no presenta a Cristian como gurú, 
+sino como alguien que decidió. 
+Estructura de capítulo (Parte V) 
+Escena real (≤1 página) → lo que entendí → 1 a 3 prácticas concretas → una pregunta al 
+lector. Largo objetivo: 2.000–3.500 palabras. 
+Evidencia y ciencia 
+6.​ Ninguna cifra, estudio ni cita va sin fuente primaria verificada. Si no se puede verificar, 
+se elimina. 
+7.​ Las citas de famosos solo van si están verificadas y aportan algo. No se inventan 
+testimonios: los de "Laura, 32 años" y "Juan, 27 años" del cap. 26 se eliminan. 
+8.​ Se eliminan las listas de "libros y videos recomendados" generadas por IA (hay 42 
+enlaces de relleno). Si Cristian quiere un anexo de recursos, se arma solo con títulos 
+verificados. 
+Terceros y temas sensibles 
+9.​ Los nombres de terceros (Pastora, la madre de Iñaki y Tomás, Francisco Bustos, 
+Roberto Mardones) requieren decisión del autor: nombre real, nombre de pila o 
+anonimato. Recomendación: informar o pedir consentimiento a las personas vivas. 
+10.​Drogas, depresión, el conflicto con el padre y la ausencia de los hijos: Cristian decide el 
+nivel de exposición capítulo por capítulo. 
+11.​Salud y Alzheimer: sin promesas terapéuticas. "Mejora la calidad de vida" solo si hay 
+evidencia o testimonio documentado. 
+Trazabilidad 
+12.​Cada capítulo lleva al pie una nota interna (se elimina antes de publicar) con fuentes, 
+material recuperado y etiquetas. 
+13.​Uso de IA: decidir si el libro lo declara (ver D10). La historia con ChatGPT ya forma 
+parte del relato. 

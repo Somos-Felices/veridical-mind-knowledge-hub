@@ -1,0 +1,14 @@
+# Acceptance Test Results
+## Executed suites
+- Core: 280 passed
+- Investor: 33 passed
+- Correction/ablation/audience targeted: 13 passed
+- Corpus isolation: 7 passed
+- Revocation/supersession targeted: 3 passed
+- Compileall: passed
+## Not verified
+- Real external-provider generation
+- Real external TTS/avatar/media
+- Live authenticated browser round-trip
+- Genuine semantic cross-language retrieval with a multilingual model
+- Direct human correction approvals

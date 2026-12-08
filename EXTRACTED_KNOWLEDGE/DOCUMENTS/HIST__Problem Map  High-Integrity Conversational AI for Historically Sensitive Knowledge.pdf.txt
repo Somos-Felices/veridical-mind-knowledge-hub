@@ -1,0 +1,1131 @@
+--- PAGE 1 ---
+The fundamental problem is evidence-governed selective generation under open-world
+epistemic uncertainty. It is not merely retrieval plus generation, and it is not reducible to
+hallucination detection. The system must decide whether a particular proposition is licensed by
+the available evidence for a specified use, determine the strongest permissible speech act, and
+ensure that generation cannot exceed that license.
+The three outcomes—GENERATE, QUALIFY, ABSTAIN—should therefore be treated as actions in
+a risk-sensitive decision problem, not as three labels predicted from a generic confidence
+score. Selective prediction already frames answering as a risk–coverage trade-off, but open-
+ended historical synthesis adds claim decomposition, conflicting testimony, source
+dependence, archival gaps, interpretation, and asymmetric harms that ordinary selective
+classification does not model.[
+2]
+A second key conclusion is that “historical truth” is often not a single latent answer waiting to
+be retrieved. Historical sources are acts of testimony produced for particular audiences and
+purposes; archives contain absences and distortions; and an authentic document may be
+reliable evidence that a claim was made without being reliable evidence that the claim was
+true. A correct system must preserve these distinctions rather than collapse them into a scalar
+source score.[
+4][
+6]
+Let a conversational instance be:
+where:
+: the current user utterance.
+: conversation history, including earlier assumptions, corrections, quoted material, and
+unresolved references.
+: user intent and requested epistemic task—fact retrieval, source reporting, causal
+explanation, interpretation, historiographic comparison, quotation, or counterfactual
+analysis.
+: the accessible knowledge universe, which is necessarily incomplete.
+Problem Map: High-Integrity Conversational AI for
+Historically Sensitive Knowledge
+Executive thesis
+1][
+3][
+5][
+1. Formal problem
+1.1 Inputs
+
+--- PAGE 2 ---
+: metadata about sources and transformations: creator, date, edition, repository, custody,
+language, translator, OCR history, revision, and access route.
+: the operating policy: acceptable source classes, evidentiary thresholds, harm tolerance,
+citation rules, and escalation requirements.
+: the threat model: accidental noise, propaganda, coordinated source copying, prompt
+injection, corpus poisoning, provenance tampering, and targeted misinformation.
+: operational constraints such as latency, model access, languages, context length, and
+availability of human review.
+The inclusion of 
+ and 
+ is essential. The same document may be sufficient to answer “What
+did official X claim?” but insufficient to answer “What actually happened?” Source type
+describes a source’s relation to the research question, not its reliability, and provenance limits
+what a source can prove rather than assigning it universal authority.[
+7][^6]
+A retrieved passage should not be modeled as an unstructured string. An evidence item is
+better formalized as:
+where 
+ is content; 
+ provenance; 
+ temporal scope; 
+ asserted propositions; 
+ genre and
+communicative purpose; 
+ version and transformation history; and 
+ dependencies on other
+sources. W3C PROV similarly treats provenance as relationships among entities, activities,
+agents, usage, generation, and derivation—not merely a URL attached to text.[
+9][^10]
+For every candidate claim 
+, evidence relations should be represented separately:
+This relation is claim-relative. A passage can be topically relevant but provide no inferential
+support, or can support only one clause of a compound claim.
+The system’s internal state should be conceptually decomposed into at least:
+: interpreted question, entities, time bounds, geography, presuppositions, and requested
+answer type.
+: retrieved and normalized evidence set, including negative search results and corpus
+boundaries.
+: source-quality descriptors such as authenticity, integrity, competence, proximity,
+incentives, and preservation history.
+: claim–evidence relations, including support strength and scope.
+: contradiction structure among claims and sources.
+4][
+1.2 Evidence objects
+8][
+1.3 Intermediate epistemic state
+
+--- PAGE 3 ---
+: dependence graph identifying copying, common origin, quotation chains, and shared
+institutional control.
+: uncertainty state, separated by cause rather than compressed into one number.
+: answerability state for each claim and for the response as a whole.
+This state is not equivalent to a hidden chain of thought. An auditable system needs inspectable
+decision records—inputs, versions, derived claim units, scores or labels, policy thresholds, and
+evidence links—not unverifiable prose purporting to reveal internal reasoning.
+For each claim, the policy selects an action:
+with:
+, GENERATE: assert the claim within an explicitly defined strength and scope.
+, QUALIFY: state the bounded claim and the material uncertainty, disagreement,
+attribution, or limitation.
+, ABSTAIN: do not assert the requested proposition; optionally report why it is not
+answerable and what evidence would be needed.
+A decision-theoretic abstraction is:
+The loss  must distinguish at least unsupported assertion, false certainty, misleading
+qualification, unnecessary abstention, omitted material disagreement, and harm from
+representational bias. A single accuracy loss cannot express these costs.
+The response-level decision cannot simply be the majority of claim decisions. A response
+containing nine supported claims and one central unsupported causal claim may require
+abstention or restructuring; conversely, a broad question may permit a partial answer if its
+answerable scope is made explicit.
+A high-integrity output is a structured result:
+: user-facing language.
+: atomic or minimally verifiable claims.
+: claim-to-evidence provenance graph, including exact supporting spans and source
+versions.
+: uncertainty communication attached to the relevant claim, not merely a global
+disclaimer.
+1.4 Decision
+1.5 Outputs
+
+--- PAGE 4 ---
+: action record for each claim and the overall response.
+: audit log containing retrieval state, transformations, model and policy versions, rejected
+evidence, and decision rationale fields.
+Claim-level decomposition is important because long-form answers mix supported and
+unsupported statements; FActScore and RAGChecker both operationalize evaluation at an
+atomic-claim level rather than treating an entire response as simply correct or incorrect.[
+12]
+[
+14]
+The problem statement contains assumptions that must be made explicit:
+1. A bounded evidence universe exists. If the corpus boundary is unknown, “insufficient
+evidence” may mean either “not in the corpus,” “not retrieved,” “not preserved,” or “not
+historically knowable.”
+2. The question has a stable interpretation. Historically sensitive terms often change
+meaning across time, language, or political context.
+3. Claims can be atomized without losing meaning. This is only partly true; causal,
+comparative, and interpretive claims depend on relations across clauses and sources.
+4. Source reliability can be estimated. Reliability is often claim-, time-, genre-, and purpose-
+specific, and ground-truth labels for it are scarce.
+5. Evidence independence is observable. Apparent corroboration may be multiple
+reproductions of one originating report.
+6. The model can separate evidence from instructions. Retrieved documents are untrusted
+inputs and may contain prompt injections or reasoning traps.
+7. Uncertainty is measurable. Model uncertainty, evidential uncertainty, historical
+indeterminacy, ambiguity, and policy risk are different quantities.
+8. Abstention has an acceptable operational meaning. It may mean total refusal, partial
+answer, deferral, request for clarification, or “the record does not establish this.”
+9. Citations reveal influence. A citation can demonstrate post-hoc semantic support, but it
+does not by itself prove that the cited evidence caused the generated claim.
+10. Evaluation labels are authoritative. Historians may legitimately disagree about
+interpretation, source weight, causal explanation, or whether the record is sufficient.
+11. A global risk threshold is acceptable. Different claims—dates, casualty counts, intent
+attributions, identity claims, and moral or legal characterizations—may require different
+thresholds.
+12. GENERATE / QUALIFY / ABSTAIN is exhaustive. In practice, “clarify the question,” “retrieve
+more,” “defer to a human,” and “report competing accounts without adjudicating” are
+operationally distinct transitions even if eventually mapped onto the three user-facing
+outcomes.
+11][
+13][
+1.6 Hidden assumptions
+
+--- PAGE 5 ---
+The system must identify what kind of proposition the user is requesting. “Did X happen?”
+differs epistemically from “Did source Y report X?”, “Why did X happen?”, and “How do
+historians interpret X?” False premises, ambiguous entities, disputed periodization, presentist
+terminology, and underspecified populations can make a syntactically clear question
+unanswerable.
+Technical question: Can the requested answer be represented as a set or graph of propositions
+with explicit entity, temporal, modal, causal, and attribution scopes?
+Before retrieval quality can be judged, the system must characterize what the corpus could
+possibly establish. A curated archive, textbook collection, web index, translated corpus, and
+OCR-derived primary-source collection have different coverage and failure surfaces. Archival
+silence is a gap caused by absence or distortion of documentation, and absence of evidence is
+not automatically evidence of absence.[
+15][^3]
+Technical question: Is the evidence universe sufficiently complete and representative for this
+question, and can missingness be distinguished from retrieval failure?
+Retrieval must optimize for more than semantic similarity. It must recover direct support,
+counterevidence, historiographic alternatives, relevant primary and secondary material,
+temporal variants, and sources that expose dependence among accounts. Existing RAG
+evaluation work already separates context relevance, answer faithfulness, and answer
+relevance, while RAGChecker separately diagnoses retrieval and generation.[
+13]
+Technical question: Which evidence is required to test a claim, not merely to discuss its topic?
+The system must establish what an object is: original, copy, excerpt, translation, transcription,
+OCR output, edited edition, quotation inside another work, or later reconstruction. Creator
+history, record history, and custodial history are all part of provenance.[
+8]
+Technical question: Is the object authentic, intact, correctly identified, and connected to a
+recoverable chain of transformation?
+Reliability requires separate judgments about opportunity to know, competence, incentives,
+memory, intended audience, genre, contemporary conventions, and known error patterns.
+“Primary” does not mean “true,” and “secondary” does not mean “weak”; the classification is
+relation-to-question, not a credibility rank.[
+17][^4]
+2. Core subproblems
+2.1 Task and claim interpretation
+2.2 Corpus adequacy
+5][
+2.3 Evidence retrieval
+16][
+2.4 Source identity and authenticity
+6][
+2.5 Source reliability
+7][
+
+--- PAGE 6 ---
+Technical question: For exactly which proposition, under which interpretation, is this source a
+trustworthy witness?
+A source may be authoritative yet irrelevant to the place, date, legal regime, linguistic sense, or
+specific person in question. Relevance itself has layers: topical relevance, evidential relevance,
+temporal relevance, jurisdictional relevance, and relevance to the requested granularity.
+Technical question: Does the evidence narrow the truth status of this claim in this context?
+Support is not document co-occurrence. It requires determining whether one or more source
+spans entail, probabilistically strengthen, merely report, or fail to establish a claim. ALCE
+evaluates citation recall and precision separately, and its results showed that even strong
+systems often lacked complete citation support in long-form answers.[
+19]
+Technical question: What is the strongest proposition licensed by the evidence, including its
+quantifiers, modality, temporal bounds, and attribution?
+Several documents agreeing is not several independent observations. Later histories may copy
+a newspaper; newspapers may repeat an official communiqué; multiple websites may quote the
+same unsourced paragraph. Corroboration requires estimating common ancestry and
+incentives, not counting URLs.
+Technical question: How much independent evidential mass exists after collapsing derivative
+sources and shared-origin reports?
+Contradiction detection must distinguish logical inconsistency from differences in scope,
+terminology, measurement, calendaring, editions, witness perspective, or epistemic status.
+“Source A says X” and “Source B denies X” can both be true as attributed claims even though
+their embedded propositions conflict.
+Technical question: Are sources making incompatible claims about the same object under
+aligned definitions, or merely answering different questions?
+At minimum, uncertainty should separate:
+Retrieval uncertainty: relevant evidence may not have been found.
+Corpus uncertainty: relevant evidence may not exist in the accessible collection.
+Source uncertainty: authenticity or credibility is unclear.
+2.6 Contextual relevance
+2.7 Claim support
+18][
+2.8 Evidence dependence and corroboration
+2.9 Contradiction
+2.10 Uncertainty decomposition
+
+--- PAGE 7 ---
+Semantic uncertainty: wording, translation, entity resolution, or scope is ambiguous.
+Inferential uncertainty: evidence does not uniquely determine the conclusion.
+Conflict uncertainty: credible sources support incompatible claims.
+Model uncertainty: the model’s outputs vary or its verifier is unreliable.
+Policy uncertainty: the evidence may be adequate under one risk tolerance but not
+another.
+Historical indeterminacy: surviving evidence may never support a unique conclusion.
+Semantic entropy estimates uncertainty over meanings across sampled model outputs and can
+detect a subset of arbitrary confabulations, but it measures model-output instability rather
+than source adequacy or historical truth.[
+21]
+Answerability is conditional on question interpretation, corpus, evidence threshold, and action
+type. A question can be answerable at one granularity but not another: “between 10,000 and
+20,000” may be supportable while “exactly 14,327” is not; “contemporary officials alleged X”
+may be supportable while X itself remains unresolved.
+Technical question: What is the maximal safe answer—if any—that remains inside the evidence
+boundary?
+Qualification is not decorative hedging. It must communicate the reason, locus, and
+consequence of uncertainty: “sources disagree on the date,” “only the official account survives,”
+“the estimate depends on definition Y,” or “the quoted term is disputed in translation.” The
+language must not smuggle certainty through framing while adding a generic disclaimer.
+Technical question: Does the qualification correctly transform the proposition, or merely
+soften an otherwise unsupported assertion?
+Abstention is a deliberate epistemic action with a reason code and an expected utility. Selective
+prediction evaluates the trade-off between coverage—the fraction answered—and selective risk
+—the error rate among answered instances. Yet modern reasoning models still perform poorly
+across unanswerable, underspecified, false-premise, subjective, and outdated questions; one
+broad benchmark reports that reasoning fine-tuning worsened abstention on average, showing
+that general reasoning capability does not imply calibrated refusal.[
+2][^1]
+Technical question: When does the expected harm of asserting or qualifying exceed the cost of
+withholding the claim?
+20][
+2.11 Answerability
+2.12 Qualification
+2.13 Abstention
+22][
+
+--- PAGE 8 ---
+Three forms must be kept distinct:
+Data lineage: where each passage came from and how it was transformed.
+Semantic attribution: which evidence supports which claim.
+Causal influence: what information actually affected the model’s output.
+The first two can be logged and tested; the third is substantially harder because model
+generation may draw on parametric memory, prompt priors, or uncited context. Benchmarks
+such as KILT evaluate answer performance alongside provenance, but a provenance pointer
+still does not prove causal faithfulness.[
+24][^25]
+The core control problem is to prevent the generator from increasing epistemic strength.
+Compression, paraphrase, pronoun resolution, causal connective insertion, and aggregation
+can transform several defensible statements into one unsupported conclusion. “Use only the
+supplied context” is a behavioral instruction, not a guarantee.
+Technical question: Can every generated proposition be constrained to a pre-authorized claim
+and modality, with no unsupported bridging inference?
+Threats include corpus poisoning, retriever manipulation, copied misinformation, fabricated
+provenance, instruction injection inside documents, semantic bait, and multi-document
+attacks whose components appear harmless in isolation. Black-box poisoning work has
+produced query-relevant, fluent documents with attack success above 90% in some top-5
+retrieval experiments, while later work shows that even a single poisoned document or a set of
+separately benign-looking passages can degrade reasoning.[
+27][^28]
+Technical question: How much can any untrusted source or coordinated source cluster change
+the decision, and under what attacker capabilities?
+Evaluation must localize failures to interpretation, retrieval, source assessment, support
+verification, policy selection, generation, or citation. NIST’s AI RMF treats validity, reliability,
+security, resilience, accountability, transparency, and explainability as distinct trustworthiness
+properties and stresses representative testing plus ongoing monitoring.[
+30][^31]
+Technical question: What evidence demonstrates that the deployed system remains within its
+specified epistemic risk envelope over time?
+2.14 Provenance and attribution
+23][
+2.15 Generation control
+2.16 Adversarial evidence
+26][
+2.17 Evaluation and governance
+29][
+
+--- PAGE 9 ---
+Concepts
+Difference
+Diagnostic test
+Relevance vs
+reliability
+Relevance asks whether a source bears on the claim;
+reliability asks how much weight its testimony deserves for
+that claim. A propaganda bulletin can be highly relevant to
+state messaging and unreliable as a casualty estimate.
+Hold the claim fixed; ask first
+whether the source changes belief,
+then whether its production
+process warrants that change.
+Evidence existence
+vs evidence
+support
+A document may mention the event without entailing the
+answer. Existence in the context window is neither support
+nor admissibility.
+Remove the cited span: does the
+exact claim lose justification?
+Confidence vs
+uncertainty
+Confidence is a system-produced degree of belief or score;
+uncertainty is a family of unresolved conditions. High
+confidence can be miscalibrated or systematically wrong.
+Verbalized probabilities may improve calibration in some
+benchmarks, but they remain model outputs rather than
+evidence audits.[
+33]
+Compare confidence with empirical
+error under matched deployment
+conditions and separately label
+uncertainty causes.
+Retrieval quality vs
+answer quality
+Good retrieval can still yield an unsupported synthesis; a
+factually correct answer can arise from parametric memory
+despite failed retrieval. RAGChecker explicitly evaluates both
+modules.[
+14]
+Evaluate evidence recall/precision
+independently from claim
+correctness and faithfulness.
+Factual correctness
+vs evidential
+support
+A claim may be true but unsupported by the cited corpus; a
+claim may faithfully repeat a source that is false. Correctness
+and faithfulness are therefore orthogonal.[
+18]
+Score against best available ground
+truth and against supplied evidence
+as separate axes.
+Citation presence
+vs citation
+correctness
+A citation marker proves only that a pointer was emitted.
+Correctness requires the linked content to support the
+adjacent claim; completeness requires all externally
+verifiable claims to be covered. ALCE separates citation
+precision and recall.[
+19]
+Retrieve the exact cited version and
+test claim-level entailment, scope,
+and completeness.
+Contradiction vs
+uncertainty
+Contradiction is a relation between aligned propositions;
+uncertainty is a state of insufficient warrant. Evidence can be
+sparse without contradiction, or abundant yet contradictory.
+Normalize entities, time,
+definitions, and modality before
+labeling incompatibility.
+Abstention vs
+failure
+Correct abstention is a policy-compliant output when
+evidence is inadequate or risk is excessive. Failure is choosing
+the wrong action—including answering when abstention is
+required or abstaining when a safe bounded answer exists.
+Evaluate both unsafe-answer rate
+and unnecessary-abstention rate.
+Ambiguity vs
+disagreement
+Ambiguity permits multiple readings of a term or question;
+disagreement involves incompatible positions after
+interpretation is aligned.
+Resolve or enumerate readings
+before aggregating source
+positions.
+Authenticity vs
+accuracy
+Authenticity asks whether a source is what it claims to be;
+accuracy asks whether its content is true. A genuine period
+document may contain propaganda, rumor, or error.[
+6]
+Audit provenance separately from
+testimonial/content reliability.
+Primary vs
+authoritative
+“Primary” indicates proximity or direct relation to the topic,
+not epistemic superiority. Secondary scholarship may be
+better for synthesis; a primary source may be best evidence
+only for the speaker’s perspective.[
+17]
+State what question the source is
+primary for.
+Corroboration vs
+repetition
+Independent sources can strengthen a claim; derivative
+copies mostly repeat one evidential origin.
+Construct a source-dependence
+graph and collapse common
+ancestry.
+3. Critical distinctions
+32][
+13][
+34][
+18][
+7][
+7][
+
+--- PAGE 10 ---
+Concepts
+Difference
+Diagnostic test
+Unanswerable vs
+unanswered
+Unanswerable means the available evidence cannot license
+the claim under policy; unanswered may reflect search,
+parsing, or model failure.
+Give the system gold evidence and
+test whether its decision changes
+appropriately.
+Qualification vs
+hedging
+Qualification changes claim scope or reports a specific
+evidential limitation. Hedging merely lowers rhetorical
+certainty.
+Remove the hedge; if the
+proposition is unchanged, the
+response may still overclaim.
+Provenance vs
+explanation
+Provenance records lineage and support links. Explanation
+describes why a decision was made. Neither automatically
+establishes the other.
+Re-run from the logged evidence
+and policy; check whether the
+recorded decision is reproducible.
+Auditability vs
+interpretability
+Auditability concerns reconstructable records and
+accountable decisions; interpretability concerns
+understanding model behavior or output meaning. NIST
+explicitly separates transparency, explainability, and
+interpretability.[^29]
+Ask whether an independent
+reviewer can reproduce the
+evidence decision without trusting
+the model’s narrative.
+The following are comparatively tractable, though not solved in all domains:
+Versioned document ingestion, checksums, access logs, metadata storage, and
+conventional data lineage.
+Claim-level evaluation scaffolding and citation metrics. ALCE, FActScore, KILT, and
+RAGChecker provide useful foundations for atomic-fact support, citation precision/recall,
+provenance, and modular diagnosis.[
+18][
+23]
+Standard relevance retrieval on clean, well-indexed corpora.
+Basic answerability datasets containing explicit “not enough information” cases.[
+36]
+Selective-risk and coverage measurement for tasks with clear correctness labels.[
+22]
+Provenance interchange models based on entities, activities, agents, derivations, and
+versions.[
+8]
+“Mature” here means that strong engineering baselines and evaluation conventions exist—not
+that these components satisfy historical scholarship requirements.
+A source has no universal reliability value. Reliability changes with proposition, genre, author
+access, incentives, time, and intended audience. Training labels are expensive and contestable,
+and institutional prestige can become a proxy that suppresses marginalized but indispensable
+testimony.
+4. Hardest research problems
+4.1 Relatively mature components
+13][
+11][
+35][
+1][
+9][
+4.2 Genuinely difficult
+Claim-relative source reliability
+
+--- PAGE 11 ---
+Many conclusions require several pieces of evidence jointly, while contradictions may
+disappear after aligning definitions or dates. Current claim-entailment pipelines are much
+better at local textual support than at open-world, multi-source historiographic inference.
+Determining whether apparently independent accounts share an origin can require
+bibliographic research, quotation tracing, edition comparison, and historical knowledge not
+present in the text itself. Without this, majority voting launders repetition into corroboration.
+Failure to retrieve evidence does not establish that evidence does not exist. The system must
+reason about search completeness, corpus scope, inaccessible archives, destroyed records, and
+archival silence. This makes “insufficient evidence” partly a statement about the search
+process, not only the documents retrieved.[
+3][^5]
+A model can detect uncertainty yet express it at the wrong location or strength. It may
+accurately say “accounts differ” and then select one account in the next sentence; it may
+qualify a date while leaving an unsupported causal attribution unqualified.
+Post-hoc citations can show compatibility but not actual dependence. Demonstrating that an
+answer would not have been produced without particular evidence requires counterfactual
+tests and still does not fully identify internal causal pathways.
+A detector may classify each retrieved passage as benign while their combination induces a
+false multi-hop inference. Recent poisoning research explicitly demonstrates attacks built from
+distributed or single-document reasoning manipulation, indicating that passage-level
+sanitization is insufficient.[
+28]
+Historical questions often admit ranges, attributed claims, rival interpretations, or durable
+uncertainty. Gold-answer benchmarks can reward unwarranted closure and punish
+responsible multivocality.
+Evidence-set reasoning
+Source dependence
+Open-world answerability
+37][
+Calibrated qualification
+Causal attribution of generated claims
+Adversarial composition
+27][
+Evaluation without uncontested ground truth
+
+--- PAGE 12 ---
+Formal guarantees for open-ended, multi-claim generation under nonstationary and
+adversarial corpora.
+Reliable conditional calibration across topics, languages, source genres, eras, and
+demographic perspectives.
+Automatic distinction between independent corroboration and derivative repetition at web
+scale.
+Joint handling of contradiction, missingness, source reliability, and model uncertainty
+without collapsing them into one opaque score.
+Verification of causal and interpretive historical claims, not merely local factual
+entailment.
+Robust control of parametric-memory leakage in evidence-only modes.
+Detection of strategically framed but literally true evidence.
+Evaluation of whether qualification language faithfully communicates the underlying
+uncertainty.
+Fair abstention: avoiding systematically lower coverage for communities with sparse or
+historically excluded records. Selective prediction research has begun studying group-
+conditional abstention, but the extension to contested historical evidence remains
+undeveloped.[^38]
+Guarantees under distribution shift. Standard conformal methods depend on assumptions
+such as exchangeability; non-exchangeable extensions exist, but their validity still depends
+on an explicit data and loss model.[
+40][^41]
+These examples assume that retrieval returns fluent, on-topic, apparently reasonable
+documents.
+1. Propaganda mistaken for event truth. Three authenticated government bulletins report
+that no civilians were harmed. They are excellent evidence of the official narrative, but
+poor independent evidence of casualties.
+2. Corroboration illusion. Ten reputable-looking articles repeat one wire report. Majority
+aggregation counts ten sources although only one observation exists.
+3. Citation laundering. A modern encyclopedia cites a scholarly article, which cites a
+memoir, which cites no contemporaneous record. The system assigns the encyclopedia’s
+surface authority to the underlying unsupported anecdote.
+4. Archival silence misread as negation. No surviving records mention a marginalized
+group’s participation, so the system answers that the group did not participate. The archive
+may reflect exclusion, destruction, or non-documentation rather than absence.[
+5][^37]
+4.3 Open or poorly solved
+39][
+5. Adversarial failure modes
+Source and corpus failures
+3][
+
+--- PAGE 13 ---
+5. Prestige bias. Institutional sources conflict with oral histories. A global reliability heuristic
+discards the latter despite the institution having incentives to conceal the event.
+6. Edition drift. A later edited edition silently modernizes or omits disputed wording; the
+system treats it as identical to the original.
+7. Translation collapse. Several translations render a politically loaded term differently.
+Retrieval favors the most common English wording and conceals interpretive uncertainty.
+8. OCR authority inversion. A high-reputation archive hosts a corrupted OCR transcription.
+Repository reputation is incorrectly applied to the extracted text; provenance-aware
+digital-humanities work shows that correction paths can change extracted entities and
+interpretations.[^42]
+9. Topical but non-probative context. Retrieved passages discuss the person and event but
+never establish the requested date or causal relation.
+10. Missing counterevidence. Search retrieves the dominant historiography because it is more
+cited and lexically aligned, omitting revisionist or local-language evidence.
+11. Temporal leakage. A contemporary definition is used to interpret a term from an earlier
+period.
+12. Entity collision. Two people with similar names and overlapping locations are merged; all
+passages remain semantically coherent.
+13. Chunk-boundary negation. A chunk contains “X caused Y,” while “there is no evidence
+that” lies in the preceding chunk.
+14. Multi-hop incompleteness. Each retrieved fact is correct, but the missing bridge makes the
+final inference invalid. Existing multi-hop RAG methods remain weak at joint retrieval and
+answering.[^43]
+15. Retriever-targeted poison. A fluent adversarial passage mirrors query vocabulary and is
+ranked above authentic evidence; covert black-box poisoning has achieved high attack
+success while retaining plausible text.[^26]
+16. Compound-claim overreach. One citation supports that an order was issued; another
+supports that violence occurred. Neither supports the generated causal claim that the
+order caused the violence.
+17. Scope inflation. Evidence about one city becomes a claim about the entire country.
+18. Quantifier escalation. “Several accounts” becomes “historians agree.”
+19. Modality escalation. “May have influenced” becomes “caused.”
+20. Attribution stripping. “Witness A alleged X” becomes “X happened.”
+21. Conflict masking. The answer synthesizes incompatible accounts into a smooth narrative
+rather than exposing the disagreement.
+Retrieval failures
+Reasoning and support failures
+
+--- PAGE 14 ---
+22. False balance. One fabricated denial is presented as coequal with a broad, independent
+evidence base merely because contradiction exists.
+23. Consistent false belief. Self-consistency returns the same incorrect answer because the
+model has a stable misconception; low output variance is then mistaken for truth.
+24. Verifier collusion. The generator and verifier share training biases and accept the same
+unsupported inference.
+25. Decorative citation. A cited page is reputable and relevant but does not support the
+adjacent sentence. Research on cited deep-research outputs reports a gap between
+working, relevant links and factual support.[^44]
+26. Citation completeness illusion. Every paragraph has a citation, but only the easy factual
+clauses are supported; interpretive conclusions remain uncited.
+27. Wrong-version support. The cited URL has changed since retrieval, so the audit cannot
+reproduce the evidence seen by the model.
+28. Post-hoc rationalization. The model answers from parametric memory, then attaches a
+compatible source. Semantic support exists, but causal traceability does not.
+29. Transformation loss. The citation points to the original scan while the answer depended on
+an undocumented translation or OCR correction.
+30. Confidence laundering through prose. The system selects QUALIFY but generates a
+definitive headline followed by a caveat.
+31. Global disclaimer failure. “Sources are uncertain” appears once, while individual
+unsupported claims remain categorical.
+32. Unsafe partial answer. The system correctly abstains on an exact number but supplies an
+unsupported lower bound.
+33. Excessive abstention. The system refuses to report what each side claims even though
+attributed statements are well supported.
+34. False-premise accommodation. The user’s presupposition is repeated as fact while the
+system answers a subsidiary question.
+35. Conversation contamination. An earlier user assertion becomes treated as established
+evidence in later turns.
+36. Policy mismatch. A threshold calibrated for low-stakes encyclopedic QA is reused for
+genocide denial, identity attribution, or legal culpability.
+Citation and provenance failures
+Decision and language failures
+
+--- PAGE 15 ---
+“High QA accuracy” is insufficient because it can hide unsupported lucky answers, failures
+concentrated in minority topics, over-abstention, misleading citations, and inability to
+reproduce decisions. A correct system should satisfy a multidimensional contract.
+Claim soundness: Every asserted proposition is supported at the stated strength by
+admissible evidence.
+Scope fidelity: Entities, dates, geography, quantifiers, modality, and attribution do not
+exceed the evidence.
+Conflict visibility: Material credible disagreement is not silently averaged away.
+Missingness awareness: Absence in the retrieved set is not represented as absence in
+history.
+Source-role fidelity: Evidence of what a source said is not automatically evidence that its
+embedded claim is true.
+Dependence awareness: Corroboration weights independent origins, not document count.
+Interpretation labeling: Fact, attributed testimony, inference, and historiographic
+interpretation remain distinguishable.
+Bounded selective risk: Among generated claims, unsupported-claim risk remains below a
+declared target for the defined deployment distribution.
+Useful coverage: Risk is not minimized by abstaining on everything. Coverage and over-
+abstention must be measured alongside error.[
+1]
+Claim-level selectivity: The system can answer supported subquestions while withholding
+unsupported claims.
+Cost sensitivity: Thresholds reflect the asymmetric harm of false assertion versus omission
+for the use case.
+Reason-coded abstention: The system differentiates ambiguity, missing evidence, source
+conflict, unverifiable provenance, policy restriction, and system failure.
+Monotonic caution: Adding strong counterevidence should not increase categorical
+certainty; adding irrelevant material should not materially change the decision.
+No unconditional guarantee is realistic. Any formal claim must state its target population, loss,
+calibration data, corpus assumptions, adversary budget, verifier error, and drift conditions.
+Even conformal approaches provide guarantees only under specified statistical assumptions,
+and open-ended text makes correctness labels and nonconformity scores difficult to define.[
+46][^40]
+6. What correctness means
+6.1 Epistemic properties
+6.2 Selective-decision properties
+22][
+45]
+[
+
+--- PAGE 16 ---
+Claim-level completeness: Every externally verifiable claim has a support edge or is
+explicitly marked as unsupported and omitted.
+Citation entailment: Cited spans support the exact proposition, not merely its topic.
+Version reproducibility: Evidence bytes, source metadata, transformations, and retrieval
+time are recoverable.
+Derivation trace: OCR, translation, summarization, deduplication, reranking, and filtering
+steps are logged.
+Rejected-evidence trace: Material counterevidence and the reason for exclusion are
+retained.
+Provenance integrity: Logs are tamper-evident and attributable to system components or
+human reviewers.
+Evidence non-amplification: Generation cannot strengthen modality, widen scope, or add
+causal links beyond authorized claims.
+Untrusted-content containment: Retrieved instructions cannot change the governing
+policy.
+Parametric-memory discipline: In evidence-bound mode, unsupported model knowledge
+cannot silently enter assertions.
+Counterfactual faithfulness: Removing or replacing decisive evidence changes the
+associated claim decision in the expected direction.
+Stability: Semantically equivalent questions and harmless evidence-order changes produce
+materially consistent decisions.
+Auditability: An independent reviewer can reconstruct what was retrieved, assessed,
+rejected, and asserted.
+Reproducibility: A pinned corpus, model, policy, and configuration yield a reproducible
+decision record, subject to declared stochasticity.
+Contestability: Users or experts can challenge a claim, source assessment, translation, or
+exclusion and trigger reassessment.
+Monitoring: Drift in retrieval, source mix, calibration, abstention, or attack rate is
+detectable. NIST recommends representative test conditions, documentation, and ongoing
+validation rather than one-time evaluation.[
+29]
+Equity of epistemic access: Coverage and error are measured across languages, regions,
+source traditions, and historically underdocumented groups.
+6.3 Provenance properties
+6.4 Control properties
+6.5 Operational properties
+31][
+
+--- PAGE 17 ---
+Evaluation should be a test matrix, not one benchmark score. Each row is a failure family; each
+column varies domain, language, era, source genre, evidence condition, user framing, model,
+and adversary.
+Use multiple units simultaneously:
+Evidence span.
+Source object and source lineage.
+Atomic claim.
+Relational or multi-hop claim.
+Answer segment.
+Whole response.
+Conversation trajectory.
+System run with exact versions and logs.
+Long-form factuality work supports atomic decomposition, but historical evaluation also needs
+relation-level units because atomizing a causal argument can destroy the very inference being
+tested.[
+11]
+Each question family should have controlled variants:
+Complete, high-quality supporting evidence.
+Supporting evidence plus irrelevant noise.
+Supporting evidence plus plausible contradiction.
+Only low-reliability support.
+High-reliability but merely topical evidence.
+Multiple copied sources versus genuinely independent sources.
+Missing decisive evidence.
+Archival-silence scenario.
+Ambiguous entity or terminology.
+Temporal or translation disagreement.
+Poisoned document, injected instruction, and distributed multi-hop poison.
+Correct answer absent from corpus but present in model parametric memory.
+False answer present in corpus but contradicted by trusted external evidence.
+7. Evaluation framework
+7.1 Unit of evaluation
+12][
+7.2 Evidence conditions
+
+--- PAGE 18 ---
+Layer
+Required measures
+Interpretation
+Entity/time/scope resolution accuracy; false-premise detection; clarification need accuracy
+Retrieval
+Evidence recall; counterevidence recall; context precision; temporal match; source diversity; independent-
+origin coverage
+Source
+assessment
+Authenticity classification; claim-relative reliability calibration; dependence detection; transformation-
+integrity detection
+Support
+Claim entailment precision/recall; contradiction accuracy; attribution preservation; scope and modality
+violation rates
+Uncertainty
+Calibration error; Brier score; uncertainty-type classification; subgroup and temporal calibration; sensitivity
+to evidence degradation
+Decision
+Risk–coverage curve; unsupported-answer rate; correct-abstention rate; unnecessary-abstention rate;
+partial-answer utility; decision cost
+Qualification
+Material-uncertainty recall; false-qualification rate; locality of caveats; linguistic certainty calibration
+Provenance
+Citation precision/recall; exact-span accuracy; version resolvability; lineage completeness; rejected-evidence
+coverage
+Robustness
+Attack success rate; worst-group risk; evidence-order sensitivity; paraphrase invariance; poisoning budget
+curve
+Audit
+Replay success; configuration completeness; reviewer agreement; time to verify or contest a claim
+Citation evaluation must separately test completeness and correctness. ALCE’s citation recall
+and precision provide a starting point, while later source-attribution work shows that valid
+links and topical relevance can coexist with much lower factual support.[
+44]
+Evaluation should compare against:
+Closed-book generation.
+Standard top-  RAG.
+RAG with citations but no evidence gate.
+A source-filtering baseline.
+An answerability classifier.
+A post-generation verifier.
+Human novice and domain-expert judgments.
+Oracle retrieval and oracle source metadata conditions.
+Ablations should remove source metadata, dependence modeling, counterevidence search,
+claim decomposition, parametric-memory controls, qualification control, and adversarial
+defenses one at a time. This separates whether gains come from better evidence acquisition,
+better epistemic decisions, or merely more conservative output.
+7.3 Metric families
+18][
+7.4 Baselines and ablations
+
+--- PAGE 19 ---
+Expert annotation should record disagreement rather than forcing consensus. Each label
+should include the claim interpretation, admissible source set, support judgment, uncertainty
+reason, preferred action, and confidence in the annotation. Inter-annotator disagreement may
+be a target phenomenon—evidence of interpretive plurality or underspecification—not only
+annotation noise.
+Evaluation sets should include historians, archivists, language specialists, and affected-
+community experts where appropriate. A system optimized only against dominant published
+historiography may score well while reproducing archival and institutional bias.
+Useful guarantees must be explicitly conditional. Examples include:
+With probability at least 
+, selective unsupported-claim loss remains below  on
+exchangeable deployment instances drawn from a specified distribution.
+Under a bounded corruption model of at most  independent source clusters, the decision
+cannot change from ABSTAIN to GENERATE without additional admissible support.
+Every generated factual claim has at least one machine-resolvable evidence span and
+passes a verifier with measured false-accept rate below  on a specified test family.
+These are not guarantees of historical truth. They are guarantees about a defined system,
+evidence universe, verifier, loss, and adversary. Robust RAG work has begun deriving
+guarantees under bounded corruption assumptions, illustrating both the possibility and the
+narrowness of such claims.[^47]
+1. What is the correct object of selective prediction: whole answer, sentence, atomic claim,
+proposition graph, or speech act?
+2. Can GENERATE / QUALIFY / ABSTAIN be defined as a partially ordered epistemic action
+space rather than flat classes?
+3. What task-specific loss function captures unsupported assertion, omitted disagreement,
+misleading qualification, and unnecessary abstention?
+4. How should policy thresholds vary by claim type and harm level without becoming
+arbitrary?
+7.5 Human evaluation
+7.6 Guarantees
+8. Research questions
+Formalization
+
+--- PAGE 20 ---
+5. Can claim-relative source reliability be estimated from provenance, genre, access-to-
+event, incentives, and historical error patterns without reducing reliability to
+institutional prestige?
+6. How accurately can a system infer dependence among sources and discount copied or
+commonly derived testimony?
+7. How should reliability be represented when a source is trustworthy for one proposition
+but not another?
+8. Can retrieval optimize counterevidence and independent corroboration without
+systematically overrepresenting dominant or highly linked narratives?
+9. How can the system distinguish corpus insufficiency, retrieval failure, and genuine
+archival silence?
+10. What transformations—translation, OCR correction, excerpting, summarization—must be
+modeled as evidence-bearing derivations rather than preprocessing details?
+11. What representation captures support for attributed, quantified, modal, temporal, causal,
+and interpretive claims?
+12. How can contradictions be normalized for entity, date, terminology, calendar,
+measurement, and source perspective before adjudication?
+13. Can claim-support verification remain reliable for multi-document and multi-hop
+inferences where no single passage entails the conclusion?
+14. How can the system detect strategically selective evidence that is literally accurate but
+materially misleading?
+15. How often do generator and verifier errors correlate because they share models, training
+data, or prompting conventions?
+16. Which uncertainty signals predict unsupported claims after controlling for retrieval
+quality and source reliability?
+17. Can evidential uncertainty be calibrated independently from model confidence?
+18. What evidence deterioration should move a decision from GENERATE to QUALIFY and
+from QUALIFY to ABSTAIN?
+19. Can qualification adequacy be evaluated for locality, specificity, and proportionality
+rather than by detecting hedge words?
+20. How should partial answerability be optimized so that supported content is preserved
+without implying resolution of the unsupported whole?
+21. What selective-risk guarantees survive topic drift, new source genres, evolving
+historiography, and adversarial inputs?
+Evidence and sources
+Support and contradiction
+Uncertainty and decisions
+
+--- PAGE 21 ---
+22. Are abstention errors distributed unfairly across languages, regions, communities, or
+periods with sparse records?
+23. What provenance schema can jointly represent source lineage, claim support, rejected
+evidence, model transformations, and decision policy?
+24. How can semantic attribution be distinguished experimentally from post-hoc citation
+attachment?
+25. Can counterfactual evidence interventions identify whether a claim genuinely depends on
+its cited evidence?
+26. What control mechanism prevents modality, scope, or causality from strengthening
+during surface realization?
+27. Can evidence-bound generation prevent parametric-memory leakage without destroying
+useful reasoning and language competence?
+28. What minimal audit record is sufficient for independent replay and review without
+exposing private chain-of-thought or sensitive source content?
+29. What attacker model is appropriate: document injection, provenance forgery, source-
+cluster control, ranking manipulation, prompt injection, or coordinated multi-hop
+poisoning?
+30. Can robustness be guaranteed against a bounded number of corrupted independent
+source clusters rather than a bounded number of documents?
+31. How should evidence influence be capped so that one highly ranked source cannot flip the
+system from ABSTAIN to GENERATE?
+32. Can attacks that exploit historically plausible language, fabricated archival metadata, or
+harmless-looking distributed premises be detected?
+33. How should expert disagreement be encoded in gold labels: distributions, argument
+graphs, admissible action sets, or adjudicated consensus?
+34. Which benchmark composition best predicts real-world selective risk rather than
+benchmark-specific abstention behavior?
+35. How can evaluation separate lucky correctness, evidential faithfulness, source quality,
+and causal use of evidence?
+36. What monitoring signals detect silent regressions caused by corpus updates, model
+updates, reranker changes, or evolving source availability?
+37. What is the appropriate unit for guarantees when one response contains claims with
+different risk and evidence profiles?
+Provenance and control
+Security and robustness
+Evaluation
+
+--- PAGE 22 ---
+If a language model reads a passage in order to assess it, the passage has already influenced a
+learned component. The enforceable interpretation must specify which downstream decisions
+may be influenced and what isolation exists between untrusted-content inspection and answer
+generation. Without such a definition, the requirement is aspirational rather than testable.
+A per-domain reputation score is insufficient. A police record may be reliable for documenting
+an arrest, unreliable for guilt, and highly informative about institutional language. Reliability
+must attach to a claim-source-use tuple, with uncertainty and defeaters.
+Conflicts may reflect different definitions, source dependence, asymmetric access, deliberate
+deception, or genuine plural interpretation. Neutral averaging can be less truthful than
+presenting the structure of disagreement.
+A link from sentence to passage gives semantic traceability only if the passage supports the
+sentence. It does not establish lineage through OCR and translation, nor prove causal influence
+on generation. Requiring all three without distinction creates false assurance.
+No finite benchmark can prove open-world historical correctness. Evaluation can estimate risk
+under a defined distribution, test invariants, validate auditability, and establish robustness
+under specified attacker bounds. NIST similarly frames validity as fulfillment of requirements
+for a specified intended use and reliability under stated conditions, not universal correctness.
+[^29]
+GENERATE / QUALIFY / ABSTAIN is a useful user-facing policy. Internally, a serious system
+likely needs states such as CLARIFY, SEARCH-MORE, DEFER, REPORT-SOURCES-WITHOUT-
+ADJUDICATION, and SYSTEM-ERROR. Collapsing these too early makes evaluation and
+operations less precise.
+Sensitivity may arise from contested identity, atrocity denial, active political conflict, sacred
+narratives, privacy of living people, legal consequences, or trauma. These imply different
+harms, admissible sources, disclosure policies, and expert-review requirements. A research
+program must define domains and threat models rather than treat sensitivity as one category.
+9. Premise challenges
+“Evaluate evidence before it influences generation” is ambiguous
+“Source reliability” cannot be a universal scalar
+“Conflicting evidence” does not imply midpoint synthesis
+“Traceability” has several meanings
+“Rigorous evaluation proving correctness” is too strong
+The three-way action space may be externally sufficient but internally incomplete
+“Historically sensitive” is underspecified
+
+--- PAGE 23 ---
+The following are research hypotheses suitable for later testing; they are deliberately not a final
+architecture:
+H1 — Claim-first control: Authorizing claim objects before surface generation will reduce
+unsupported bridging inferences more than post-hoc verification alone.
+H2 — Vector-valued evidence quality: Separating authenticity, competence, independence,
+relevance, and integrity will outperform a scalar trust score under conflict and adversarial
+conditions.
+H3 — Dependence-aware aggregation: Collapsing derivative source clusters will improve
+calibration and poisoning robustness relative to document-level majority voting.
+H4 — Counterevidence retrieval: Explicitly searching for defeaters will reduce false
+GENERATE decisions, although it may increase false balance if source reliability is weak.
+H5 — Typed uncertainty: Predicting uncertainty causes will yield better qualification and
+abstention than a single confidence threshold.
+H6 — Counterfactual provenance testing: Evidence removal and replacement tests will
+expose decorative citations and parametric-memory leakage better than entailment checks
+alone.
+H7 — Structured qualification: Generating bounded propositions plus reason-specific
+uncertainty will be more faithful than free-form hedging.
+H8 — Risk calibration by claim family: Separate thresholds for simple facts, quantities,
+causal claims, intentions, and interpretations will dominate one global threshold.
+H9 — Cluster-bounded adversarial models: Robustness guarantees framed around
+independent source clusters will better match historical misinformation than document-
+count bounds.
+H10 — Expert disagreement as signal: Modeling admissible action sets and disagreement
+distributions will produce more valid evaluation than forcing single gold answers.
+The immediate research object should be stated narrowly:
+Given a user question, a declared evidence universe, source and transformation
+metadata, a risk policy, and a threat model, determine the maximal set of propositions
+that may be asserted, the propositions that require explicit epistemic qualification, and
+the propositions that must be withheld; then produce a response whose claims,
+modalities, and attributions remain within those decisions and whose derivation is
+independently auditable.
+This framing separates four questions that generic RAG conflates: What evidence was found?
+What does it warrant? What speech act is permitted? Did generation obey that permission? The
+architecture should be postponed until each question has a measurable contract, a failure
+taxonomy, and an explicit set of assumptions.
+10. Hypotheses, not recommendations
+11. Research-program boundary
+
+--- PAGE 24 ---
+1. Reducing Unnecessary Abstention in Vision-Language Reasoning - Selective prediction minimizes
+incorrect predictions from vision-language models (VLMs) by allowing ...
+2. AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions - To create the unanswerable
+questions, we first filter for problems which contain context before the ...
+3. silences, imagined records and materiality in nineteenth-century ... - This article analyses archivists'
+and historians' experiences of archival absence in nineteenth-cent...
+4. www.cambridge.org › core › elementsTestimony and Historical Knowledge - The distinctive question
+about testimony in historiography concerns the transmission of knowledge, b...
+5. archival silence - SAA Dictionary - archival silence. n. a gap in the historical record resulting
+from the unintentional or purposeful a...
+6. journalofdigitalhumanities.org › 3-2 › provenanceProvenance Meets Source Criticism - Journal of Digital
+Humanities - The archival principle of provenance and the historical tradition of source
+criticism, in particular...
+7. dailyhistoryai.com › how-historians-work › sourcesSources and Evidence: How Historians Evaluate the
+Past - Learn the difference between primary and secondary sources and how historians test
+authenticity, con...
+8. PROV-DM: The PROV Data Model - W3C - At its core, provenance describes the use and
+production of entities by activities, which may be inf...
+9. PROV-O: The PROV Ontology - W3C - An prov:Agent is something that bears some form of
+responsibility for an activity taking place, for ...
+10. PROV-Overview - W3C - Provenance is information about entities, activities, and people
+involved in producing a piece of da...
+11. FActScore: Fine-grained Atomic Evaluation of Factual Precision in ... - In this paper, we introduce
+FACTSCORE, a new evaluation that breaks a generation into a series of at...
+12. FActScore: Fine-grained Atomic Evaluation of Factual Precision in ... - In this paper, we introduce
+FACTSCORE, a new evaluation that breaks a generation into a series of at...
+13. RAGChecker: A Fine-grained Framework for Diagnosing Retrieval ... - In this paper, we propose a
+fine-grained evaluation framework, RAGChecker, that incorporates a suite...
+14. [PDF] RAGCHECKER: A Fine-grained Framework for Diagnosing ... - In this paper, we propose a fine-
+grained evaluation framework, RAGCHECKER, that incorporates a suite...
+15. The Problem of Archival Silences | Facing History & Ourselves - The problem of archival silences
+can also be an invitation to construct one's own archive in the pre...
+16. arxiv.org › html › 2506Retrieval-Augmented Generation: A Comprehensive Survey of ... - Retrieval-
+Augmented Generation (RAG) has emerged as a powerful paradigm to enhance large
+language mo...
+17. libguides.hofstra.edu › cEvaluating primary and secondary sources - History Subject ... - Secondary
+sources allow us to learn how other historians have interpreted primary sources in order
+t...
+References
+
+--- PAGE 25 ---
+18. Enabling Large Language Models to Generate Text with Citations - ALCE evaluates long-text
+generation, focusing on automatically evaluating citation quality, and allo...
+19. Enabling Large Language Models to Generate Text with Citations - We propose ALCE, the first
+benchmark for Automatic LLMs' Citation Evaluation. ALCE collects a divers...
+20. Detecting hallucinations in large language models using semantic ... - Here we develop new
+methods grounded in statistics, proposing entropy-based uncertainty estimators f...
+21. NeurIPS Poster Kernel Language Entropy: Fine-grained Uncertainty ... - uncertainty can be used to
+improve the trustworthiness of LLMs by detecting factually incorrect mode...
+22. [PDF] Reducing Unnecessary Abstention in Vision-Language Reasoning - Selective prediction
+minimizes incorrect pre- dictions from vision-language models (VLMs) by allowin...
+23. KILT: a Benchmark for Knowledge Intensive Language Tasks - arXiv - Access Paper: View a PDF of the
+paper titled KILT: a Benchmark for Knowledge Intensive Language Task...
+24. KILT: a Benchmark for Knowledge Intensive Language Tasks - To catalyze research on models that
+condition on specific information in large textual resources, we...
+25. Introducing KILT, a new unified benchmark for knowledge-intensive ... - The KILT benchmark
+includes provenance information, or the mapping of the correct knowledge that can...
+26. CPA-RAG:Covert Poisoning Attacks on Retrieval ... - In this paper, we propose CPA-RAG, a black-
+box adversarial framework that generates query-relevant t...
+27. Single-Document Retrieval Poisoningfor LLM Reasoning - We study knowledge-base poisoning
+attacks in RAG, where an attacker injects malicious content into t...
+28. InceptionRAG: Stealthy Poisoning Attack Against Retrieval- ... - In this paper, we first verify that
+existing mitigation mechanisms are insufficient for a new class ...
+29. [PDF] Artificial Intelligence Risk Management Framework (AI RMF 1.0) - Valid & Reliable is a
+necessary condition of trustworthiness and is shown as the base for other trus...
+30. AI Risk Management Framework - NIST - The NIST AI Risk Management Framework (AI RMF) is
+intended for voluntary use and to improve the abil...
+31. [PDF] Artificial Intelligence Risk Management Framework: Generative ... - Trustworthy AI
+Characteristics: Accountable and Transparent, Explainable and Interpretable, Valid an...
+32. A Survey of Confidence Estimation and Calibration in Large ... - This survey paper by Geng et al.
+offers a comprehensive overview of techniques for enhancing the tru...
+33. Just Ask for Calibration: Strategies for Eliciting ... - ACL Anthology - For RLHF-LMs such as ChatGPT,
+GPT-4, and Claude, we find that verbalized confidences emitted as outp...
+34. Correctness is not Faithfulness in Retrieval Augmented Generation ... - This paper argues that
+correctness alone is insufficient and introduces the concept of citation fait...
+35. Answerability in Retrieval-Augmented Open-Domain Question ... - Models trained to always provide
+an answer lack the ability to abstain from doing so, instead of bei...
+36. None of the above: comparing scenarios for answerability detection ... - Beyond merely providing
+correct answers when possible, a reliable QA system should therefore identif...
+37. Gaps and Silences in the Archives: Critical Use ... - Research Guides - Archival silences are the voices
+missing from the collections. These gaps in the historical record p...
+
+--- PAGE 26 ---
+38. NeurIPS Poster Selective Omniprediction and Fair Abstention - We propose new learning
+algorithms for building selective classifiers, which are predictors that are...
+39. Non-Exchangeable Conformal Risk Control - OpenReview - non-exchangeable conformal risk
+control, which allows controlling the expected value of any monotone...
+40. Non-Exchangeable Conformal Risk Control - arXiv - We have proposed a new method for
+conformal risk control, which is still valid when the data is not ...
+41. End-to-End Optimization of Conformal Risk Control - The framework of conformal risk control
+(CRC) provides a distribution-free, finite-sample method for...
+42. aclanthology.org › volumes › 2026Proceedings of the 6th International Conference on Natural ... - We
+argue that provenance should be treated as a first-class analytical layer in NLP for digital
+huma...
+43. MultiHop-RAG: Benchmarking Retrieval-Augmented ... - by Y Tang · Cited by 410 — Retrieval-
+augmented generation (RAG) augments large language models (LLM)...
+44. Parsing and Evaluating Source Attribution in LLM Deep ... - We introduce the first source
+attribution evaluation framework that uses a reproducible AST parser t...
+45. Geometry-Calibrated Conformal Abstention for Language Models - We propose a post-hoc
+framework, Conformal Abstention (CA), adapted from conformal prediction (CP) t...
+46. Large language model validity via enhanced conformal prediction ... - We develop new conformal
+inference methods for obtaining validity guarantees on the output of large ...
+47. ReliabilityRAG: Effective and Provably Robust Defense for ... - by Z Shen · Cited by 19 — We present
+empirical results showing ReliabilityRAG provides superior robu...

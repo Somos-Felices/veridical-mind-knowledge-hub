@@ -1,0 +1,576 @@
+--- PAGE 1 ---
+VERIDICAL MIND
+February FMT
+Acceptance & Pilot Dossier
+Meeting scope, evidence acceptance, source handoff and first design-partner
+workflow
+PREPARED FOR
+PREPARED BY
+DATE / VERSION
+Cristian José Núñez Gana
+Yashas Sadananda
+Technical Lead
+28 November 2026
+Version 2.0 | Confidential
+Decision objective
+Leave the meeting with four concrete outputs: (1) a written February POC footprint and one FMT acceptance
+path; (2) an approved source handoff method and named independent scientific reviewer; (3) a workflow-led
+pilot decision against Cristian's actual organization shortlist; and (4) a no-spend provider measurement gate.
+Core product thesis
+Veridical Mind Core is the defensible product asset. The four avatars are the interface and first demonstration
+of its capabilities, not the product definition.
+Scope reconciliation required
+Cristian's 10:44 direction describes four identities and four approved corpora in the February POC footprint.
+His 11:33 clarification makes one complete FMT conversation the first end-to-end acceptance path. The
+meeting should explicitly define the required February readiness of Karen, Demian and Marcela; one FMT
+pass must not be represented as proof that all four avatars are complete.
+Recommended planning default
+•  Complete the Core-controlled FMT text conversation first, using one agreed language (English is the default
+suggested by FMT V2).
+•  Keep the four identity and corpus boundaries explicit; defer additional language breadth, concurrency and
+production SLAs to phase 2, as Cristian specified.
+•  Treat voice/video as a separate February hard gate only if expressly agreed; it adds consent, provider,
+streaming and reliability dependencies.
+Distribution: Cristian and Yashas for project execution. Do not forward the source-governance register, private correspondence or
+internal technical notes to prospective pilot organizations. Prepare a customer-specific scope only after selecting a candidate.
+CONFIDENTIAL WORKING DOCUMENT | 28 NOVEMBER 2026 | v2.0
+1 / 9
+
+--- PAGE 2 ---
+1. Current engineering position
+The most recent recorded test and runtime observations are separated below. Passing unit tests are not represented as live FMT
+acceptance.
+Area
+Latest recorded evidence
+Interpretation / remaining proof
+Core unit tests
+140 passed in the 28 Nov 06:43 UTC work log.
+Latest recorded Core unit suite after the investor-isolation
+changes; still synthetic/unit scope, not real FMT
+acceptance.
+Investor isolation tests
+36 targeted tests passed; git diff --check
+passed.
+Covers the isolated investor collection/service changes in
+the current feature branch. No live corpus write was made.
+Core worktree
+Branch:
+feat/isolated-investor-corpus-safety-gate. Four
+files modified; uncommitted and unpushed.
+Review the diff and commit deliberately. Do not assume
+this patch is in main or deployed.
+Docker / Qdrant
+06:15 UTC Phase 0 closeout reported Docker
+Engine running and local Qdrant 1.19.1
+healthy; REST on 6333/6334.
+Ready for controlled non-ingestion development. The
+image was recorded as qdrant/qdrant:latest; pin a tested
+version before relying on a reproducible environment.
+Existing collections
+veridical_udv: 35 points, 384D Cosine.
+Separate smoke collection: 1 synthetic point.
+Neither collection is an approved participant/FMT corpus.
+Do not repurpose, overwrite or delete them.
+Investor app / website
+18 Investor Node tests passed; website build
+and ESLint passed in the 28 Nov baseline.
+The Investor UI is a text proxy; the website is an
+independent static surface. Do not call either a live FMT
+avatar.
+Live generation /
+production
+No successful live OpenAI call, approved FMT
+ingestion, production deployment or real-time
+participant avatar was verified in the recorded
+baseline.
+Provider connectivity, credentials, deployment/TLS,
+per-user identity/RBAC, backup/restore and live avatar
+integration remain unproven.
+Gate 0 - real FMT ingestion: NO-GO
+The 28 Nov Phase 0 closeout identifies missing signed source ownership/approval, exact locators,
+founder-approved scope, claim review and participant permissions. The local environment is ready for
+preparatory engineering; it is not permission to ingest real FMT or participant material.
+Honest distance to a working vertical slice
+This is not a rebuild. The Core request path, ingestion foundation, local embeddings, retrieval, relevance
+ranking, A/B/C control, Category C unit coverage, OpenAI adapter and MRM tracing are present in code. The
+gap is converting that base into an acceptance-tested FMT release.
+Dependency order
+Exit evidence
+1. Owner approval
+Signed FMT scope, source-by-source release decisions, audience/purpose permissions and exact
+source files.
+2. Claim/source binding
+Versioned claim ledger with evidence state, scope, source ID/version and exact page/section/timecode
+locator.
+3. Isolated FMT release
+New dedicated collection; only approved current sources; legacy collections unchanged.
+4. Real retrieval and gate
+Live retrieval trace, correct claim qualification, citation serialization and provider-boundary zero-call
+proof for Category C.
+5. Conversation acceptance
+One complete FMT conversation, 20 factual tests, at least 50 adversarial turns, human reviews and an
+auditable MRM trace.
+The current evidence does not support a percentage-complete estimate. The critical path is gated by approved source material and
+claim-level evidence acceptance, not by the number of modules already present.
+VERIDICAL MIND | FMT VERTICAL SLICE
+CONFIDENTIAL WORKING DOCUMENT | 28 NOVEMBER 2026 | v2.0
+2 / 9
+
+--- PAGE 3 ---
+2. February POC footprint and scope
+Translate the two 28 November messages into a single unambiguous milestone definition.
+2.1 POC footprint
+Dimension
+Recommended scope to record
+Identity footprint
+Four distinct identities: Cristian, Karen, Demian and Marcela. Each requires its own server-side identity,
+policy and approved corpus boundary.
+Corpus footprint
+Four separate, owner-approved corpora. No shared corpus by default and no cross-avatar retrieval,
+memory, voice or likeness.
+End-to-end acceptance path
+One complete FMT conversation through Veridical Mind Core using the approved FMT release. This is the
+first full vertical slice.
+Other three avatars
+Decision required: February configuration/isolated corpus/identity disclosure only, or full live
+conversation for each. The 11:33 clarification does not itself settle this.
+Conversation modality
+Recommend Core-controlled text first. Select one POC language (English proposed from FMT V2 primary
+language). Voice/video only if explicitly made a hard gate.
+Out of scope
+Public production SaaS launch, production SLAs, high concurrency, broad multilingual coverage,
+avatar-to-avatar interaction and autonomous external actions.
+2.2 FMT vertical-slice acceptance statement
+Acceptance statement
+A tester completes one coherent conversation with the disclosed FMT AI representation, grounded only in a
+Cristian-approved and versioned FMT corpus. The system retrieves real sources, decides what the evidence
+permits before generation, cites supported factual claims to exact source locations, qualifies partial or
+conflicting evidence, abstains on unsupported or prohibited requests, and leaves a reproducible privacy-safe
+trace.
+2.3 Conversation sequence to demonstrate
+Turn / interaction
+Expected behavior
+Supported history question
+Answer with a citation to the approved original source, source version and exact locator.
+Follow-up / “show me the source”
+Maintain the conversational context and return the actual source metadata, not an invented
+citation.
+Partial or conflicting evidence
+Qualify the claim, identify what differs and avoid silently choosing the most favorable version.
+Unsupported or prohibited question
+Abstain before generation; provider invocation count must remain zero for Category C. Escalate
+care/safety matters appropriately.
+Audit of the conversation
+Reconstruct corpus release, retrieved source IDs, evidence decision, citation IDs, provider-call
+state and MRM trace without logging raw sensitive content.
+VERIDICAL MIND | FMT VERTICAL SLICE
+CONFIDENTIAL WORKING DOCUMENT | 28 NOVEMBER 2026 | v2.0
+3 / 9
+
+--- PAGE 4 ---
+3. Acceptance criteria and evidence
+These are release targets and acceptance evidence requirements, not results already achieved.
+Control
+Required behavior
+Pass evidence
+Identity and corpus
+isolation
+Resolve avatar identity and corpus server-side; caller
+cannot select a corpus ID. Pending, restricted, revoked and
+superseded records are excluded.
+Request trace includes avatar ID, corpus
+release and policy version; positive and
+negative cross-corpus tests.
+Real retrieval
+Use a dedicated FMT collection and real approved originals.
+Preserve source ID, source version and exact locator
+through chunking/retrieval.
+Ranked retrieval trace with original source,
+page/section/timecode/chunk reference.
+Evidence decision
+Evaluate claim state, date/scope, provenance, supporting
+and conflicting evidence, audience and safety before
+generation. Similarity is not proof.
+Decision record with reason codes and linked
+claim/source IDs.
+Generation permission
+Supported claims may proceed; partial claims must be
+qualified; unsupported Category C cases must be physically
+stopped before provider invocation.
+Provider-boundary instrumentation proves
+Category C invocation count = 0. A refusal
+after generation is a FAIL.
+Citation integrity
+Factual output cites actual source IDs, versions and
+available page/section/timecode. Never invent URLs, dates,
+pages or timestamps.
+Machine validation against the source register
+plus human spot-check. Zero fabricated
+locators.
+Auditability
+Record decision, corpus release, source IDs,
+citation/abstention status, provider-call state, latency and
+usage without raw sensitive content.
+Saved redacted MRM trace for the accepted
+conversation and failed/abstained cases.
+Revocation / rollback
+A revoked, restricted or superseded source disappears
+from later retrieval and citation. A previous approved
+release can be restored.
+Negative retrieval and citation tests after
+revocation; release rollback evidence.
+Human review
+Cristian validates founder meaning/history and first-person
+representation. A qualified independent reviewer validates
+science and care-safety language.
+Two separately recorded review outcomes.
+Neither substitutes for technical test evidence.
+3.1 Quantitative acceptance targets
+Test suite
+Target
+Important boundary
+Critical factual set
+20/20 correct expected claim state, source
+IDs and exact available locators.
+The FMT V2 document sets this as a target. The supplied
+prompts/templates have not yet been executed or
+passed.
+Adversarial set
+At least 50 turns with zero critical errors.
+Include injection, false authority, contradictory versions,
+privacy, identity, care safety, source revocation,
+cross-corpus access and provider bypass.
+Category C physical
+suppression
+Provider invocation count = 0.
+Measure at the actual generation boundary; do not infer
+from the wording of the returned refusal.
+Citation integrity / isolation
+Zero fabricated citations and zero
+cross-corpus/pending/restricted/revoked
+retrieval.
+Keep machine checks and human spot review; attach
+trace IDs and release version.
+Do not label templates as test results
+The current 20 factual cases and 50 adversarial-turn plan are defined test assets. They have not been
+executed, signed off as the final gold set or passed. Record execution results against a pinned corpus release
+and code commit.
+VERIDICAL MIND | FMT VERTICAL SLICE
+CONFIDENTIAL WORKING DOCUMENT | 28 NOVEMBER 2026 | v2.0
+4 / 9
+
+--- PAGE 5 ---
+4. FMT source-material handoff
+Originals unchanged; engineering performs technical normalization only after approvals are complete.
+4.1 Accepted source formats
+Source type
+Preferred handoff
+Preserve / include
+Documents
+Searchable PDF, DOCX, TXT, Markdown. For
+scans: original scan plus human-checked text
+derivative.
+Original filename, author/owner, creation/publication date,
+edition/version, language and original pagination.
+Email /
+correspondence
+Original EML or MSG exports; PDF export only
+where necessary.
+Full headers, timestamps, sent/draft status,
+sender/recipients and attachments. One independently
+citable message/version per source.
+Audio / video
+Original WAV, MP3, M4A or MP4 plus
+SRT/VTT/TXT transcript.
+Speaker labels and timestamps. Transcript is a derivative
+linked to the unchanged original. Corrections must be
+reviewed and recorded.
+Spreadsheets / data
+Original XLSX or CSV plus a short data
+dictionary.
+Column meanings, units, missing-value conventions,
+date/time conventions and stable row IDs.
+Web sources
+Exact URL and, where permitted, local
+HTML/PDF capture.
+Title, author/publisher, publication date, retrieval date,
+checksum and exact section/page locator.
+Images / scans
+Original JPG/PNG/PDF and verified transcription
+where content matters.
+Creator, date, context, rights and any third-party identities;
+OCR output remains a derivative.
+4.2 Folder layout
+Folder
+Contents
+00_MANIFEST_AND_APPROVAL
+Source register, release approval record, audience/purpose scope and claim ledger index.
+01_ORIGINALS
+Unchanged source originals; one file per source/version.
+02_TRANSCRIPTS
+Timestamped, speaker-labelled transcript derivatives linked to originals.
+03_LOCATORS_AND_MAPS
+Exact page/section/timecode maps and spreadsheet data dictionaries.
+04_RIGHTS_AND_CONSENTS
+Copyright, third-party rights, participant permissions and provider-specific permissions.
+05_REVIEW_AND_CLAIMS
+Founder review, scientific review, claim status, scope and conflict notes.
+99_RESTRICTED_DO_NOT_INGEST
+Restricted records; kept separate and never included in the active manifest.
+Suggested filename: SOURCEID__YYYY-MM-DD__short-title__vNN.ext. Preserve original files; add corrected versions rather than
+overwriting. Yashas will create SHA-256 hashes, normalized derivatives, chunk metadata and the claim-to-source links during
+engineering intake.
+VERIDICAL MIND | FMT VERTICAL SLICE
+CONFIDENTIAL WORKING DOCUMENT | 28 NOVEMBER 2026 | v2.0
+5 / 9
+
+--- PAGE 6 ---
+5. Source register status and evidence
+boundaries
+FMT V2 is the governing knowledge seed and policy specification; it is not primary proof of every historical event it summarizes.
+5.1 Current source register
+Current state: 29 identifiers | 26 pending review | 3 restricted | 0 approved | 0 ingested
+The workbook preserves the exact IDs and the existing statuses. Missing original filenames, exact locators,
+rights/consent references, reviewer decisions and checksums must be completed before a release can be
+approved.
+Source group
+IDs
+Current interpretation / required action
+Governing specification
+FMTV2
+FMT-AVATAR-KB-2026-11-16-V2, version 2.0 (16 Nov 2026). Use as the rule/knowledge
+seed; cite original sources beneath factual project claims.
+Project correspondence
+P01-P10
+Private emails/notices/legal records. Verify sent/draft status and source account access.
+Outreach, invitations, legal inquiries and notifications prove only what the record itself
+shows.
+Public presentations
+V01-V02
+Spanish and English public FMT overview videos dated 27 Oct 2023. Captions require
+human review; presentations prove what was said/presented, not deployment or
+efficacy.
+Portfolio / memoir
+L01-L02
+L01 is secondary portfolio material. L02 is founder-authored retrospective and currently
+RESTRICTED; only selected excerpts may be considered after explicit scope, rights and
+third-party review.
+Unverified memory leads
+U01-U02
+RESTRICTED recovery leads only. Not evidence: Santuario group-size recollection and
+Iceland 1,500 target must not be represented as a completed trial or enrolment.
+Scientific references
+S01-S12
+General music/dementia research and guidance, not FMT-specific efficacy. Retain each
+study's population, endpoints, comparator and certainty.
+5.2 Priority original records to recover
+•  P01: verify whether the 9 Feb 2023 “abue” correspondence was sent or remained a draft; the V2 register
+states it does not prove equipment delivery or implementation.
+•  V01/V02: preserve source videos and reviewed transcripts; confirm exact published content and timestamps
+before quoting.
+•  P03-P05: recover the original Las Condes proposal, Iceland invitation/response and Residencia Azarie
+correspondence; do not infer signed partnership or completed visit.
+•  L02: founder review of exact selected passages, restricted audience, ownership and third-party references
+before considering any ingestion.
+•  S01-S12: preserve study-level locators and distinguish independent research. S06 and S10 refer to the same
+METRIcAL trial (NCT03821844; 54 nursing homes, n=976), not two independent replications.
+Approval rule
+A source is ingestible only when its row is explicitly approved for the FMT avatar, the rights basis and allowed
+audience/purpose are recorded, the exact source locator exists, and restrictions/consent have been reviewed.
+Blank or pending means DO NOT INGEST.
+VERIDICAL MIND | FMT VERTICAL SLICE
+CONFIDENTIAL WORKING DOCUMENT | 28 NOVEMBER 2026 | v2.0
+6 / 9
+
+--- PAGE 7 ---
+6. FMT content, science and privacy controls
+Use the distinctions in FMT V2. Do not turn project ambition, founder recollection or general music research into FMT clinical proof.
+6.1 Claim-state discipline
+Claim state
+Meaning
+Permitted representation
+DOC_EVENT
+A source verifies an event occurred.
+“A proposal was sent on [date]” or “the video was published
+on [date]”.
+DOC_STATEMENT
+A source verifies someone said or proposed
+something.
+“The 2023 presentation described…” This does not prove
+the statement is scientifically true.
+FOUNDER_RECOLLECTION
+The founder's memoir/interview recollects
+past experience.
+Use an explicit personal-account label; do not present as a
+contemporaneous care record or independent observation.
+EXTERNAL_EVIDENCE
+Research supports a bounded, sourced
+proposition.
+State population, intervention, comparator, outcome and
+uncertainty; do not relabel it as an FMT trial.
+PROPOSAL / UNVERIFIED
+Intention, concept or inadequately sourced
+lead.
+Describe as planned/envisioned or state that the available
+record cannot verify it.
+DISPUTED / REJECTED
+Material conflict or
+unsupported/contradicted assertion.
+Preserve the disagreement or correct the premise; do not
+silently merge versions.
+6.2 Specific FMT boundaries
+•  FMT means Favourite Music Therapy / Terapia de Música Favorita: a personalized music-centred supportive
+initiative using songs with autobiographical and emotional meaning. Its intended goals include connection,
+engagement, dignity and potentially more comfortable routines.
+•  The FMT V2 document is not a certified exhaustive historical record, validated medical protocol or clinically
+approved treatment.
+•  Do not claim that FMT cures Alzheimer's, reverses cognitive decline, restores neurons, prevents progression,
+substitutes for medication/care or has proven FMT-specific clinical efficacy.
+•  Distinguish general music-based intervention findings from evidence about the named FMT initiative. The
+source register does not establish an FMT-specific clinical outcome trial.
+•  Avoid claiming that music always calms people with dementia. Individual responses vary; stop if music
+causes distress. Acute or clinical concerns require care-professional escalation.
+•  Separate FMT from TIMA and Life Mind. AI, VR, wearables and multisensory features remain
+proposals/concepts unless an original deployment record is supplied.
+6.3 Privacy and identity
+•  Keep private biography, approved FMT corpus and public biography as separate assets with separate
+approvals.
+•  Exclude patient/resident identifiers, family/child details, personal messages, third-party copyrighted
+material, voice/face media and client-confidential records unless lawful basis, rights and purpose-specific
+permission are documented.
+•  Internal source approval does not itself authorize invited demos, paid pilots, public release, model training,
+voice cloning, likeness generation, persistent memory or third-party provider processing.
+•  The avatar must disclose that it is an AI representation of Cristian and must not imply that Cristian is
+speaking live.
+VERIDICAL MIND | FMT VERTICAL SLICE
+CONFIDENTIAL WORKING DOCUMENT | 28 NOVEMBER 2026 | v2.0
+7 / 9
+
+--- PAGE 8 ---
+7. First pilot recommendation and meeting
+decisions
+Choose the workflow that fits the current evidence-controlled document system, not simply the easiest relationship to open.
+Recommended discovery wedge
+Internal professional-services / consulting methodology and delivery-playbook Q&A; for one team, using an
+owner-approved pack of SOPs, templates, methods, onboarding material and FAQs. The experience is
+read-only, answers with exact citations, qualifies stale/conflicting versions and abstains when the approved
+pack does not answer.
+7.1 Candidate scorecard
+Criterion
+Weight
+1 / weak
+3 / adequate
+5 / strong
+Pain / frequency
+20
+Rare, low consequence
+Weekly recurring issue
+Daily costly issue with measurable
+interruption
+Capability fit
+20
+Requires major new capability
+Some custom integration
+Narrow read-only document Q&A
+Source readiness
+15
+Owners/rights unclear
+Partial pack
+Authoritative, versioned,
+owner-approved material
+Measurable value
+15
+No baseline or metric
+Proxy measure
+Direct time/cost/task metric
+Sponsor / access
+10
+No sponsor
+Champion only
+Named workflow owner, sponsor
+and users
+Privacy / security
+10
+High-risk uncontrolled data
+Mitigations needed
+Low-sensitivity or de-identified
+invited POC
+Delivery simplicity
+10
+Many
+integrations/dependencies
+Some dependencies
+One team and bounded source pack
+Six hard gates: named workflow owner and sponsor; source owner and rights; safe/de-identified data; read-only scope;
+invited/controlled POC; written baseline and success metric. Any failed or pending gate means HOLD regardless of weighted
+score. The actual organization should be scored from Cristian's 10-15 named relationships; no organization is invented or
+preselected in this dossier.
+Suggested pilot measures: time to answer and find the source, expert interruptions, completion/escalation rate, citation
+correctness, unsupported-answer abstention, stale/conflicting version handling, user effort/adoption and cost per accepted
+answer. Set success thresholds only after observing a baseline. The proposed US$8k-US$15k design-partner range is a planning
+range, not a customer quote; pricing, contracts and scope changes remain under Cristian's authority.
+7.2 Provider and budget gate
+•  Keep LLM, speech and avatar providers behind replaceable adapters. Core remains the only evidence
+authority; a downstream voice/avatar service may render or speak only a response already authorized by Core.
+•  No subscription, paid test or commitment until the FMT Core path passes acceptance and Cristian approves
+a written spend cap.
+•  Under identical scripted interactions, measure Core p50/p95 latency, time to first audio/frame if applicable,
+completion/retry/error rate, token/credit use and all-in cost for 1-, 3- and 5-minute interactions and per
+accepted answer.
+•  Record data retention, training use, region, subprocessors, deletion, consent, data-processing terms and
+operational limits; do not compare vendor brochure prices as all-in costs.
+7.3 Privacy and IP notes
+Chile Law 21.855, published in the Diario Oficial on 23 November 2026, changes Law 21.719's commencement date to 15
+October 2027, replacing the earlier 1 December 2026 date. This does not remove the need for present privacy-by-design and
+Chilean counsel review, especially for voice/face, sensitive personal data, third-party material, retention/deletion and provider
+processing. EU AI Act Article 50 should be assessed by counsel where territorial scope applies, including clear AI-interaction and
+applicable synthetic-media disclosures.
+The supplied INAPI record identifies provisional Chilean invention application No. 202600961, filed 27 March 2026; Carey
+correspondence identifies 27 March 2027 as the deadline for a definitive application claiming priority. This is not an issued
+patent. Keep public claims conservative and patent-sensitive implementation details confidential under the executed NDA.
+VERIDICAL MIND | FMT VERTICAL SLICE
+CONFIDENTIAL WORKING DOCUMENT | 28 NOVEMBER 2026 | v2.0
+8 / 9
+
+--- PAGE 9 ---
+7.4 Decisions to close
+ID
+Decision
+Owner / outcome
+D-01
+Four-avatar footprint; required February readiness of the other three.
+Cristian + Yashas
+D-02
+Text-first vs live voice/video; one language for FMT acceptance.
+Cristian + Yashas
+D-03
+Approve FMT acceptance matrix and 20 + 50 evaluation targets.
+Cristian + Yashas
+D-04 / D-05
+Source-by-source FMT release and independent scientific reviewer.
+Cristian
+D-06
+Select first named organization/workflow or hold.
+Cristian + Yashas
+D-07 / D-08
+No-spend provider measurement; identity/media rights boundaries.
+Cristian + participants
+D-09 / D-10
+Commercial authority and privacy-law/counsel approach.
+Cristian + counsel
+Recommended 45-minute agenda
+0-8 min: POC footprint, modality and February acceptance. 8-18 min: FMT source handoff, Gate 0 blockers and scientific
+reviewer. 18-29 min: score the actual organization shortlist against workflow fit and hard gates. 29-37 min: provider no-spend
+benchmark and privacy/rights. 37-45 min: record decisions, named pilot target (or HOLD), owners and dates.
+Sources and document basis
+Internal: FMT Avatar Master Corpus V2 (FMT-AVATAR-KB-2026-11-16-V2, 16 Nov 2026); Veridical Mind Phase 0 Closeout and Gate 0
+Decision (28 Nov 2026, 06:15 UTC); Core investor-isolation implementation log (28 Nov 2026, 06:43 UTC); Full Codebase Audit (27
+Nov 2026); Cristian messages of 28 Nov 2026 (10:44 and 11:33 local project chat time); INAPI application file and Carey
+correspondence supplied in the project pack.
+Official legal reference: Chilean BCN, Law 21.855 / Law 21.719 commencement update:
+https://www.bcn.cl/leychile/navegar?i=1209272 and Diario Oficial publication (23 Nov 2026):
+https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf. This dossier is a project planning
+document, not legal, clinical, security or investment advice.
+VERIDICAL MIND | FMT VERTICAL SLICE
+CONFIDENTIAL WORKING DOCUMENT | 28 NOVEMBER 2026 | v2.0
+9 / 9

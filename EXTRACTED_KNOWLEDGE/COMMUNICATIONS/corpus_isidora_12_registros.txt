@@ -1,0 +1,238 @@
+CORPUS VERIFICABLE — ISIDORA GOYENECHEA GALLO DE COUSIÑO
+Versión 1 · 2026-10-05
+
+REGLAS DE LECTURA DE ESTE ARCHIVO
+- Ningún FULL_TEXT contiene una transcripción del original: no hay transcripciones publicadas en línea de estos documentos.
+- "NO ACCESIBLE" = no se ha obtenido el texto del documento.
+- "EXTRACTO INDIRECTO" = paráfrasis de un historiador que vio el documento. No es la voz del documento y no debe citarse entre comillas como si lo fuera.
+- "CITA VERBATIM VÍA" = palabras textuales del original, tal como las reproduce la fuente indicada.
+- Referencias ANCH: Archivo Nacional de Chile, según Nazer, Llorca-Jaña y Navarrete, Atenea 516 (2017), pp. 49–67.
+- Puntajes provisionales. C (completitud) mide lo que hoy está en mano, no el documento físico. Sube a 0,8–1,0 con copia íntegra del archivo.
+- VERIFIED SECONDARY aplicado a un documento de archivo = su existencia y contenido general están verificados por una fuente secundaria revisada por pares, sin haber visto el original.
+
+
+DOCUMENT_ID: 01
+TITLE: Expediente judicial de tutela de Emeterio e Isidora Goyenechea Gallo (título formal del expediente: NO VERIFICADO)
+TYPE: Expediente judicial
+AUTHOR: Juzgado de Copiapó (juez no identificado); partes: María de la Luz Gallo Zavala, Lorenza Zavala, Matías Cousiño Jorquera
+DATE: 1841
+LANGUAGE: Español
+ARCHIVE: Archivo Nacional de Chile, Fondo Judicial de Copiapó
+CATALOGUE_REF: ANCH, Judicial Copiapó, 1841, caja 84 (número de expediente dentro de la caja: DESCONOCIDO)
+AUTHENTICITY_SCORE: 0.9
+COMPLETENESS_SCORE: 0.1
+CONSENSUS_SCORE: 0.8
+RELIABILITY_VERDICT: VERIFIED SECONDARY
+FULL_TEXT: NO ACCESIBLE. EXTRACTO INDIRECTO (Nazer et al. 2017, p. 54): tras la muerte de Ramón Goyenechea (1840), su viuda María de la Luz Gallo se casó con Matías Cousiño (1841), renunció a parte de sus derechos y lo propuso como tutor de sus hijos y de sus bienes. Su madre, Lorenza Zavala, cotutora de los niños, renunció a esa función. Una sentencia favorable convirtió a Cousiño en administrador legal de la fortuna de su esposa y de los hijos.
+HISTORICAL_SIGNIFICANCE: Es el acto jurídico que explica cómo la fortuna Goyenechea pasó a manos de los Cousiño. Muestra que Isidora, a los cuatro o cinco años, quedó bajo la tutela de quien sería su suegro. Es la base documental del tema 1 (origen familiar).
+KNOWN_GAPS: Texto íntegro; nombre del juez; inventario de bienes de 1840 (Nazer et al. no lo encontraron); edad exacta de Isidora.
+CROSS_REFERENCES: 02 (rendición de cuentas de esta tutela), 03
+
+
+DOCUMENT_ID: 02
+TITLE: Rendición de cuentas de la tutela de los bienes de Emeterio e Isidora Goyenechea (título formal: NO VERIFICADO)
+TYPE: Registro notarial
+AUTHOR: Matías Cousiño Jorquera, tutor y administrador; notario de Santiago (no identificado)
+DATE: 1855-03-24
+LANGUAGE: Español
+ARCHIVE: Archivo Nacional de Chile, Fondo Notarial de Santiago
+CATALOGUE_REF: ANCH, Notarial Santiago, vol. 262, 24-03-1855 (fojas: DESCONOCIDAS)
+AUTHENTICITY_SCORE: 0.9
+COMPLETENESS_SCORE: 0.1
+CONSENSUS_SCORE: 0.8
+RELIABILITY_VERDICT: VERIFIED SECONDARY
+FULL_TEXT: NO ACCESIBLE. EXTRACTO INDIRECTO (Nazer et al. 2017, pp. 54–55 y 57): cuando Emeterio llegó a la mayoría de edad, Cousiño entregó una cuenta detallada de los bienes heredados por los dos hermanos. Los bienes de Ramón Goyenechea se valoraban en más de $3,2 millones. Cousiño reconoció una deuda en efectivo de más de $1,5 millones con los hermanos. Isidora aportó $1,7 millones a su matrimonio con Luis Cousiño.
+HISTORICAL_SIGNIFICANCE: Es la medición más antigua y precisa del patrimonio propio de Isidora. Prueba que llegó al matrimonio con capital propio y no solo como esposa de un heredero. Es la base cuantitativa de los temas 1 y 2.
+KNOWN_GAPS: Texto íntegro e inventario detallado; si el monto de $1,7 millones figura en este acto o en uno vinculado; fecha exacta del matrimonio (solo se conoce el año 1855).
+CROSS_REFERENCES: 01, 03
+
+
+DOCUMENT_ID: 03
+TITLE: Partición de los bienes de Matías Cousiño Jorquera (título formal: NO VERIFICADO)
+TYPE: Registro notarial (partición extrajudicial)
+AUTHOR: Luis Cousiño Squella y María de la Luz Gallo Zavala, herederos; notario de Santiago (no identificado)
+DATE: 1863-08-12
+LANGUAGE: Español
+ARCHIVE: Archivo Nacional de Chile, Fondo Notarial de Santiago
+CATALOGUE_REF: ANCH, Notarios Santiago, vol. 378, 12-08-1863
+AUTHENTICITY_SCORE: 0.9
+COMPLETENESS_SCORE: 0.15
+CONSENSUS_SCORE: 0.8
+RELIABILITY_VERDICT: VERIFIED SECONDARY
+FULL_TEXT: NO ACCESIBLE. EXTRACTO INDIRECTO (Nazer et al. 2017, p. 59): Luis y María de la Luz acordaron una partición amistosa. Luis recibió la totalidad de "Cousiño & Son" y el complejo de Lota (fundiciones, flota de vapores, fábrica de ladrillos refractarios, muelles); los molinos de Tomé y Tabolango; casas en las calles Victoria, San Francisco, Duarte y en la Alameda (Santiago); dos casas en Valparaíso; cuatro sitios en Yungay; un sitio en Concepción; la hacienda Potrero Grande y un tercio de Potrero Seco (Copiapó); y las minas Bolaguito, Bolaro nuevo, Esperanza, Demasías de San Francisco, Veta Negra y Aguada del Volcán. María de la Luz recibió solo la casa familiar, parte de la mina San Francisco y poco más.
+HISTORICAL_SIGNIFICANCE: Define el patrimonio que el matrimonio de Luis e Isidora controló desde 1863 y que ella heredó en 1873. Muestra que el centro económico ya era el carbón de Lota y no la plata. Isidora no es parte directa: su papel es inferido.
+KNOWN_GAPS: Texto íntegro; valoración de cada bien; si Isidora firmó o intervino.
+CROSS_REFERENCES: 02, 04
+
+
+DOCUMENT_ID: 04
+TITLE: Constitución de la Compañía Explotadora de Lota y Coronel (título formal de la inscripción: NO VERIFICADO)
+TYPE: Registro administrativo (inscripción en el Registro de Comercio)
+AUTHOR: Luis Cousiño Squella, fundador y aportante; conservador del Registro de Comercio de Santiago
+DATE: 1869
+LANGUAGE: Español
+ARCHIVE: Archivo Nacional de Chile, Registro de Comercio de Santiago
+CATALOGUE_REF: ANCH, Registro de Comercio de Santiago, 1869, vol. 18, fs. 24–26
+AUTHENTICITY_SCORE: 0.9
+COMPLETENESS_SCORE: 0.15
+CONSENSUS_SCORE: 0.9
+RELIABILITY_VERDICT: VERIFIED SECONDARY
+FULL_TEXT: NO ACCESIBLE. EXTRACTO INDIRECTO (Nazer et al. 2017, p. 60): sociedad anónima con capital de $5 millones, formada con el aporte de los activos carboníferos de Luis Cousiño, que conservó el control. Más de 60 accionistas. Directorio: Luis Cousiño, Rafael Larraín Moxó, José Mariano Astaburuaga, Vicente Reyes, José Arrieta, Domingo Fernández Concha y Miguel Cruchaga.
+HISTORICAL_SIGNIFICANCE: Es la estructura jurídica de la empresa que Isidora dirigió desde 1873. Precisa la fórmula "tomó el control": heredó una posición controladora en una sociedad anónima con directorio, no una empresa unipersonal.
+KNOWN_GAPS: Estatutos completos; participación accionaria exacta de Luis; composición del directorio después de 1873 y papel formal de Isidora en él.
+CROSS_REFERENCES: 03, 05, 06
+
+
+DOCUMENT_ID: 05
+TITLE: Compañía Explotadora de Lota y Coronel. Memoria 1° semestre 1870
+TYPE: Registro administrativo (memoria impresa de sociedad anónima)
+AUTHOR: Directorio de la Compañía Explotadora de Lota y Coronel
+DATE: 1870
+LANGUAGE: Español
+ARCHIVE: Repositorio por confirmar (probable: Biblioteca Nacional de Chile, sección periódicos e impresos)
+CATALOGUE_REF: DESCONOCIDO (citado como impreso, Santiago 1870, en Nazer et al. 2017)
+AUTHENTICITY_SCORE: 0.9
+COMPLETENESS_SCORE: 0.1
+CONSENSUS_SCORE: 0.8
+RELIABILITY_VERDICT: VERIFIED SECONDARY
+FULL_TEXT: NO ACCESIBLE. EXTRACTO INDIRECTO (Nazer et al. 2017, p. 60): tras un año de operación, la compañía informó utilidades por $266.000.
+HISTORICAL_SIGNIFICANCE: Es la línea base financiera de la empresa tres años antes de que Isidora asumiera. Sin ella no se puede medir si su gestión aumentó o no el negocio carbonífero.
+KNOWN_GAPS: Localización del ejemplar; memorias de 1873–1897, que son las que documentarían su gestión directamente.
+CROSS_REFERENCES: 04
+
+
+DOCUMENT_ID: 06
+TITLE: Poder otorgado por Isidora Goyenechea viuda de Cousiño (título formal y contenido: NO VERIFICADOS)
+TYPE: Instrumento legal (escritura notarial de poder)
+AUTHOR: Isidora Goyenechea Gallo, otorgante; Daniel Álvarez, notario de Santiago
+DATE: 1874-06-05
+LANGUAGE: Español
+ARCHIVE: Archivo Nacional de Chile, Fondo Notarial de Santiago
+CATALOGUE_REF: ANCH, Notarios Santiago, vol. 514, Daniel Álvarez, 05-06-1874
+AUTHENTICITY_SCORE: 0.9
+COMPLETENESS_SCORE: 0.05
+CONSENSUS_SCORE: 0.6
+RELIABILITY_VERDICT: VERIFIED SECONDARY
+FULL_TEXT: NO ACCESIBLE. EXTRACTO INDIRECTO (Nazer et al. 2017, p. 62, nota 22): citado como respaldo de que Isidora "tomaba las decisiones correctas en el momento correcto" asistida por los directores ejecutivos de las principales compañías del grupo. No se informa a quién otorgó el poder ni con qué facultades.
+HISTORICAL_SIGNIFICANCE: Es el primer acto conocido firmado por Isidora como cabeza del patrimonio tras enviudar. Es la pieza clave del tema 3: diría quién administraba de hecho y con qué límites. Sin su texto, cualquier afirmación sobre "cómo ejerció el control" es inferencia.
+KNOWN_GAPS: Apoderados, facultades, plazo y si fue general o especial. El consenso es bajo porque solo se conoce la referencia, no su contenido.
+CROSS_REFERENCES: 04, 07
+
+
+DOCUMENT_ID: 07
+TITLE: Escrituras de venta de la fábrica de seda y de casas de Isidora Goyenechea (título formal: NO VERIFICADO)
+TYPE: Instrumento legal (escrituras de compraventa)
+AUTHOR: Isidora Goyenechea Gallo, vendedora; notario de Santiago (no identificado); compradores no identificados
+DATE: 1874-06-05 y 1874-10-29
+LANGUAGE: Español
+ARCHIVE: Archivo Nacional de Chile, Fondo Notarial de Santiago
+CATALOGUE_REF: ANCH, Notarios Santiago, vol. 515, 05-06-1874 y 29-10-1874
+AUTHENTICITY_SCORE: 0.9
+COMPLETENESS_SCORE: 0.1
+CONSENSUS_SCORE: 0.8
+RELIABILITY_VERDICT: VERIFIED SECONDARY
+FULL_TEXT: NO ACCESIBLE. EXTRACTO INDIRECTO (Nazer et al. 2017, p. 61 nota 19 y p. 62 nota 23): Isidora vendió la fábrica de seda que Luis había instalado en la calle Catedral y varias casas.
+HISTORICAL_SIGNIFICANCE: Son las primeras decisiones económicas propias documentadas tras la muerte de Luis, y son desinversiones. Matizan el relato de pura expansión: en 1874 ella también racionalizó el patrimonio.
+KNOWN_GAPS: Compradores, precios, cuáles casas; motivos (no constan).
+CROSS_REFERENCES: 03, 06
+
+
+DOCUMENT_ID: 08
+TITLE: Lista de las principales fortunas de Chile, El Mercurio (título exacto del artículo: NO VERIFICADO)
+TYPE: Artículo de prensa
+AUTHOR: El Mercurio (redactor no identificado)
+DATE: 1882-04-26
+LANGUAGE: Español
+ARCHIVE: Biblioteca Nacional de Chile, hemeroteca (ubicación exacta por confirmar)
+CATALOGUE_REF: DESCONOCIDO
+AUTHENTICITY_SCORE: 0.85
+COMPLETENESS_SCORE: 0.1
+CONSENSUS_SCORE: 0.7
+RELIABILITY_VERDICT: VERIFIED SECONDARY
+FULL_TEXT: NO ACCESIBLE. EXTRACTO INDIRECTO (Nazer et al. 2017, pp. 51 y 61): la fortuna de la familia Cousiño-Goyenechea se estimaba en $14 millones, la segunda del país, después de los Edwards.
+HISTORICAL_SIGNIFICANCE: Es la medición pública y contemporánea del patrimonio bajo la gestión de Isidora, nueve años después de enviudar. Es también la única pieza de prensa en vida identificada con fecha (tema 11).
+KNOWN_GAPS: Texto del artículo; método de estimación (una lista periodística de 1882 no es una tasación); si menciona a Isidora por nombre.
+CROSS_REFERENCES: 11 (Curtis también la sitúa entre las personas más ricas del mundo)
+
+
+DOCUMENT_ID: 09
+TITLE: Testamento de Emeterio Goyenechea Gallo
+TYPE: Instrumento legal (testamento, inscrito en el Conservador de Bienes Raíces)
+AUTHOR: Emeterio Goyenechea Gallo, hermano de Isidora
+DATE: 1884 (inscripción: 1884-11-02 según Nazer et al.)
+LANGUAGE: Español
+ARCHIVE: Archivo Nacional de Chile, Conservador de Bienes Raíces de Valparaíso
+CATALOGUE_REF: ANCH, CBR Valparaíso, 1884, vol. 36, Testamento (ARNAD-C-VAP-V36); posesión efectiva en el mismo volumen, 02-12-1884
+AUTHENTICITY_SCORE: 0.9
+COMPLETENESS_SCORE: 0.1
+CONSENSUS_SCORE: 0.8
+RELIABILITY_VERDICT: VERIFIED SECONDARY
+FULL_TEXT: NO ACCESIBLE. EXTRACTO INDIRECTO (Nazer et al. 2017, p. 61, nota 20): Emeterio dejó a su hermana Isidora solo dos casas y algo de dinero.
+HISTORICAL_SIGNIFICANCE: Contradice el resultado final de la herencia (documento 10): por testamento Isidora recibía poco, pero tras un juicio terminó como heredera universal. Esa tensión es la evidencia más concreta de que ella litigó activamente por el patrimonio.
+KNOWN_GAPS: Herederos y legatarios nombrados; por qué el testamento no prevaleció (causa del juicio: DESCONOCIDA); fecha de muerte de Emeterio (Nazer et al.: c. 1884).
+CROSS_REFERENCES: 10 (lo contradice en el resultado)
+
+
+DOCUMENT_ID: 10
+TITLE: Posesión efectiva e inscripción especial de herencia de Emeterio Goyenechea a favor de Isidora Goyenechea
+TYPE: Registro legal (posesión efectiva e inscripción de herencia)
+AUTHOR: Conservador de Bienes Raíces de Santiago; heredera: Isidora Goyenechea Gallo
+DATE: 1885
+LANGUAGE: Español
+ARCHIVE: Archivo Nacional de Chile, Conservador de Bienes Raíces de Santiago
+CATALOGUE_REF: ANCH, CBR Santiago, 1885, vol. 69, Posesión efectiva e Inscripción especial de herencia (ARNAD-C-SAN-V69)
+AUTHENTICITY_SCORE: 0.9
+COMPLETENESS_SCORE: 0.1
+CONSENSUS_SCORE: 0.8
+RELIABILITY_VERDICT: VERIFIED SECONDARY
+FULL_TEXT: NO ACCESIBLE. EXTRACTO INDIRECTO (Nazer et al. 2017, p. 61, nota 20): tras un largo proceso legal, Isidora fue declarada "única y universal" heredera de Emeterio y recibió la mayor parte de su fortuna, unos $2,8 millones.
+HISTORICAL_SIGNIFICANCE: Prueba que Isidora concentró en sí las dos ramas de la fortuna Goyenechea, además de la Cousiño. Es un resultado judicial favorable obtenido por una mujer viuda en la década de 1880.
+KNOWN_GAPS: El expediente del juicio (no identificado); bienes concretos; quién más reclamó.
+CROSS_REFERENCES: 09 (contradice el testamento), 12
+
+
+DOCUMENT_ID: 11
+TITLE: The Capitals of Spanish America, capítulo "Santiago. The Capital of Chili", pp. 454–515 (pasaje sobre la señora Cousiño, c. pp. 487–491; ilustración "Señora Cousino", p. 491)
+TYPE: Crónica de viaje impresa (relato de testigo contemporáneo)
+AUTHOR: William Eleroy Curtis (1850–1911), secretario y luego miembro de la Comisión Sudamericana de Estados Unidos; visitante en Chile, sin relación personal documentada con ella
+DATE: 1888 (visita a Chile: c. 1884–1885, por confirmar)
+LANGUAGE: Inglés
+ARCHIVE: Dominio público; digitalizado en Project Gutenberg (eBook #50298) y Princeton Theological Commons
+CATALOGUE_REF: Curtis, W. E., The Capitals of Spanish America, New York: Harper & Brothers, 1888. Project Gutenberg #50298
+AUTHENTICITY_SCORE: 0.95
+COMPLETENESS_SCORE: 0.2
+CONSENSUS_SCORE: 0.6
+RELIABILITY_VERDICT: VERIFIED PRIMARY
+FULL_TEXT: TRANSCRIPCIÓN COMPLETA PENDIENTE (el texto está en dominio público, pero no se pudo extraer el pasaje en esta sesión). CITAS VERBATIM VÍA Nazer et al. 2017, pp. 61–62:
+  "there are few men or women in the world richer than she. There is no end to her money" (p. 487)
+  "their property was kept separate, the husband managing his estate and the wife her own, and the people say that she was altogether the better 'administrator' of the two" (pp. 487–488)
+  Fragmentos atribuidos sin página: "also the principal stockholder in the largest bank in Santiago"; el parque de Lota, uno de los "finest private parks in the world".
+  CITA TRADUCIDA VÍA BioBioChile (2024), sin verificar contra el original: "El Creso de América del Sur es una mujer, doña Isidora Cousiño, de Santiago, Chile".
+  Traducción propia de las citas verbatim: "hay pocos hombres o mujeres en el mundo más ricos que ella. Su dinero no tiene fin" / "sus bienes se mantenían separados: el marido administraba su patrimonio y la esposa el suyo, y la gente dice que ella era, con mucho, la mejor 'administradora' de los dos".
+HISTORICAL_SIGNIFICANCE: Es el único testimonio publicado en vida de Isidora por alguien que estuvo en Chile y que hoy es accesible. Es la fuente del dato sobre bienes separados durante el matrimonio y de la reputación de que ella administraba mejor que Luis. Incluye la única imagen identificada con su nombre en una publicación de época.
+KNOWN_GAPS: Transcripción íntegra de pp. 487–491 (prioridad 1). La frase sobre la administración es rumor ("the people say"). El dato de los 4.000 trabajadores de Macul, también atribuido a Curtis, no está verificado contra el original. Consenso bajo: los historiadores la usan, pero es un relato de viajero con tono de crónica social.
+CROSS_REFERENCES: 02 (bienes propios de Isidora: lo corrobora), 08 (riqueza: lo corrobora)
+
+
+DOCUMENT_ID: 12
+TITLE: Testamento de Isidora Goyenechea Gallo
+TYPE: Instrumento legal (testamento, inscrito en el Conservador de Bienes Raíces)
+AUTHOR: Isidora Goyenechea Gallo, testadora
+DATE: 1893-06 (otorgamiento); inscrito en 1898
+LANGUAGE: Español (si se otorgó en París, podría existir versión en francés: NO VERIFICADO)
+ARCHIVE: Archivo Nacional de Chile, Conservador de Bienes Raíces de Copiapó
+CATALOGUE_REF: ANCH-CBR Copiapó, vol. 392, 1898, N° 146
+AUTHENTICITY_SCORE: 0.9
+COMPLETENESS_SCORE: 0.1
+CONSENSUS_SCORE: 0.8
+RELIABILITY_VERDICT: VERIFIED SECONDARY
+FULL_TEXT: NO ACCESIBLE. EXTRACTO INDIRECTO (Nazer et al. 2017, p. 63, nota 24): incluyó a todos sus hijos y nietos, y dejó recursos para construir dos iglesias, dos hospitales y dos escuelas en la zona de Lota.
+HISTORICAL_SIGNIFICANCE: Es el único documento conocido en que Isidora habla en primera persona sobre su patrimonio, su familia y su fe. Es la mejor fuente posible para los temas 7, 10 y 12. Su partición originó el juicio entre sus hijos Luis Arturo y Carlos Roberto, con Germán Riesco como juez partidor y Joaquín Prieto como guardador de los bienes de su hija Adriana, declarada interdicta (Rivera 1900; Nazer et al. 2017, pp. 63–64).
+KNOWN_GAPS: Texto íntegro (prioridad 2); lugar de otorgamiento; albaceas; si los legados para Lota se ejecutaron. Fecha exacta de muerte en conflicto: 1897 o 1898; el día y el mes no tienen fuente. Por qué se inscribió en Copiapó.
+CROSS_REFERENCES: 10 (origen de parte de los bienes legados), 03
+
+
+NOTAS DEL CORPUS
+- Documentos excluidos por falta de vínculo directo con Isidora: sucesión de Matías Cousiño, Molino Tomé (ANCH-CBR Tomé, 1864, vol. 27). Excluido por ser posterior a su muerte, aunque útil para el tema 10: Rivera, G., Antecedentes y documentos del juicio iniciado por D. Arturo Cousiño, Valparaíso, 1900.
+- Temas sin ningún documento en este corpus: 8 (relaciones y adversarios), 9 (apariencia; salvo la ilustración de Curtis y el retrato atribuido a Joseph-Désiré Court, sin ficha verificada) y 12 (vida interior; salvo lo que revele el texto del documento 12).
+- Orden de ingesta recomendado: 11 (cuando esté transcrito), 12 (cuando se obtenga copia), luego 02 y 10. Hasta tener los textos, solo las CITAS VERBATIM del documento 11 pueden usarse como voz de época.
