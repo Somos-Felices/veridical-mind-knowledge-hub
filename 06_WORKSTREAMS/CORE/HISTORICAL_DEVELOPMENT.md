@@ -1,4 +1,6 @@
-# CORE — Historical Development
+# Core Engineering and Evidence-Governed Engine — Historical Development
 
-- `2026-10-29T21:59:50Z` **TL-2026-10-29**: Gate 1 Core Integration & Investor Demo App Merged — veridical-mind-core commit 10b1ff87 and veridical-mind-investor-demos commit c91b7339 completed Gate 1.
-- `2026-12-06T16:34:30Z` **TL-2026-12-06**: Master Blueprint & Strategic Technical Assessment Delivered — Consolidated continuity snapshot and founder response package prepared for Cristian Jose Nunez Gana.
+The Sep 19-26 discussions framed evidence sufficiency before generation. Yashas delivered an independent proposal before receiving the founder's confidential specification. The protected founder memo then supplied the specific patented mechanism for implementation. Gate 1 Core/Investor integration was recorded on 29 Oct for synthetic POC. The 6 Dec blueprint and assessment consolidated the current architecture. Core commit 1d66a757 on 4 Dec completed provider/avatar/job lifecycle contract work.
+
+## Interpretation
+Keep historical proposals, founder-supplied specifications, implementation and runtime acceptance distinct. A later summary does not erase earlier states. The exact source, code and commit must be consulted where the distinction affects a decision.
