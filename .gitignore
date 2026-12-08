@@ -6,3 +6,6 @@ __pycache__/
 *.pem
 P0[1-9]*
 P10*
+
+# Original source material - keep local only
+/01_ORIGINAL_SOURCES/
