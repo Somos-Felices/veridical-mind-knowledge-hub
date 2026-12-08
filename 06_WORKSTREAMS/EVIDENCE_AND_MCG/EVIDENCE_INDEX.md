@@ -1,0 +1,3 @@
+# EVIDENCE_AND_MCG — Evidence Index
+
+- **Source IDs:** SRC-BLUEPRINT-2026-12-06, GIT-CORE-05a2b8e1

@@ -1,0 +1,3 @@
+# FOUR_IDENTITIES — Evidence Index
+
+- **Source IDs:** SRC-BLUEPRINT-2026-12-06, GIT-CORE-460d2622
