@@ -1,22 +1,19 @@
-# MCP Tool Contract and Troubleshooting
+# MCP Troubleshooting
 
-## Expected MCP flow
-A compatible client starts the local Python process, sends initialize, then tools/list. tools/call dispatches to a named tool with JSON arguments. The server returns JSON-RPC results; tool failures return a JSON-RPC error.
+## Client cannot start the server
+Check the Python executable, local checkout path, requirements installation and that the MCP command points to 16_AUTOMATION/mcp_server.py.
 
-## Required arguments
-- search_project_memory: query (non-empty FTS5 string).
-- get_workstream_status: workstream key (e.g. core, real_corpus, voice_and_avatar).
-- get_source_reference: record_id.
-- get_related_records: record_id.
-- propose_memory_update: target_id and status; note optional.
-- Other current reads accept no arguments.
+## No tools discovered
+Restart the client, inspect initialization and tools/list, and verify the client supports local STDIO MCP.
 
-## Error handling
-The server returns a missing-database error if the local SQLite file is absent, validation errors if a required parameter is missing and JSON-RPC error results for handler exceptions. A search can return no matches if the FTS snapshot is stale or its FTS syntax is invalid.
+## Search returns no results
+Use a simple FTS query. Check get_system_health for DB presence, records_fts count and record_index_matches_json. GitHub updates do not rebuild the local SQLite snapshot.
 
-## Common issues
-- Server does not start: check Python path, checkout path, dependencies and current working directory.
-- Empty search: confirm local FTS database freshness and use a simple term/phrase.
-- New GitHub record missing: pull and rebuild local FTS5; GitHub Markdown/JSON does not update the local DB.
-- Write proposal not reflected: proposal goes to 18_INBOX/PENDING_REVIEW only. It does not update structured records.
-- Cloud client cannot connect: local STDIO is not a remote transport. Use GitHub read access or separately deploy a secured supported remote MCP endpoint.
+## New workstream record appears in status but not search
+get_workstream_status and other structured readers use current master_records.json. The document search portion still uses FTS5; pull latest changes and rebuild the local index using the supported CLI workflow.
+
+## A proposal is not reflected in current status
+propose_memory_update writes a pending JSON file only. It does not modify master_records.json. A human must inspect source evidence, approve the change, version the record, rebuild FTS5 and commit.
+
+## Cloud ChatGPT/Claude cannot connect
+Local STDIO MCP only works for clients on the same machine or host. Cloud Projects use connected GitHub retrieval on demand. A remote MCP service would require a separately designed authenticated HTTPS deployment with TLS, authorization, audit, rate limits and data-classification controls.

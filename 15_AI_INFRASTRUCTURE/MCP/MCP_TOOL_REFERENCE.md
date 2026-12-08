@@ -1,26 +1,27 @@
 # MCP Tool Reference
 
-The local STDIO server is 16_AUTOMATION/mcp_server.py. Its current tool contract is defined in the server's TOOLS list. All query tools read the local SQLite snapshot, not a remote GitHub database.
+Server: 16_AUTOMATION/mcp_server.py — local STDIO JSON-RPC MCP.
 
-| Tool | Required input | Result / behaviour | Writes? |
+| Tool | Inputs | Returns | Writes |
 |---|---|---|---|
-| search_project_memory | query: string | Up to 10 structured records and 10 full-text document snippets from records_fts and documents_fts. Includes index freshness note. | No |
-| get_project_context | none | Reads local CONTEXT.md. | No |
-| get_workstream_status | workstream: string | Structured records filtered by workstream key. | No |
-| get_milestone_status | none | Structured milestone records. | No |
-| get_founder_instructions | none | Structured instruction records. | No |
-| get_decisions | none | Structured decision records. | No |
-| get_project_timeline | none | Timeline records ordered by created_at. | No |
-| get_source_reference | record_id: string | Returns source IDs and confidence attached to one structured record; it does not fetch the raw source file. | No |
-| get_related_records | record_id: string | Returns records referenced by related_records. | No |
-| propose_memory_update | target_id, status, optional note | Writes an unapproved proposal JSON to 18_INBOX/PENDING_REVIEW. It does not alter master_records.json. | Proposal only |
-| apply_approved_memory_update | none | Returns a guard message. The current implementation does not apply proposals or commit Git changes; manual human review/versioned update is required. | No |
+| search_project_memory | query | Current JSON record matches plus SQLite FTS record/document hits and index freshness | No |
+| get_project_context | none | Local CONTEXT.md | No |
+| get_latest_updates | none | Local 13_CHANGE_HISTORY/LATEST_UPDATES.md | No |
+| get_workstream_status | workstream | Current JSON records for that workstream | No |
+| get_milestone_status | none | JSON milestone records | No |
+| get_founder_instructions | none | JSON instruction records | No |
+| get_decisions | none | JSON decision records | No |
+| get_project_timeline | none | Chronologically sorted JSON timeline records | No |
+| get_source_reference | record_id | Source IDs and confidence for one record; not the raw source | No |
+| get_related_records | record_id | Related structured records | No |
+| get_system_health | none | JSON count, DB size/mtime, FTS counts and record-index freshness | No |
+| propose_memory_update | target_id, status, optional note | Unapproved JSON proposal under 18_INBOX/PENDING_REVIEW | Proposal only |
+| apply_approved_memory_update | none | Explains manual approval workflow; does not write authoritative records | No |
 
-## Access and consistency limits
-
-- Search is against the local SQLite FTS5 snapshot. It can be stale relative to the latest GitHub Markdown/JSON.
-- get_source_reference returns structured source IDs, not raw private source content.
-- Current tools do not implement arbitrary source-file retrieval.
-- A local stdio MCP process is only available to clients that can launch it on the same machine.
-- The proposal tool is a local write to the review inbox. It is not an approval mechanism.
-- Do not expose P01–P10, ADMIN_PRIVADO content, participant media or patent-sensitive details.
+## Important behavior
+- Structured read tools use the current master_records.json and therefore can expose records newer than the SQLite snapshot.
+- Full-text document retrieval still depends on local FTS5. get_system_health and search_project_memory report index freshness.
+- New GitHub Markdown/JSON commits do not rebuild the local database.
+- The proposal tool does not constitute owner approval.
+- The server does not expose general filesystem access or raw source retrieval.
+- P01–P10 and ADMIN_PRIVADO controls remain mandatory.
