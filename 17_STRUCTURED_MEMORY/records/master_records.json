@@ -737,5 +737,88 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  {
+    "id": "REPO-CORE",
+    "record_type": "repository",
+    "title": "Veridical Mind Core Repository",
+    "description": "Separate FastAPI/Python Core repository. Main branch inspected at 1d66a757; implements source governance/ingestion, Qdrant retrieval/IR, MCG/generation control, MRM and provider-neutral avatar contracts. This is a repository snapshot, not live deployment status.",
+    "created_at": "2026-12-08T21:00:00+05:30",
+    "updated_at": "2026-12-08T21:00:00+05:30",
+    "status": "inspected_at_commit",
+    "confidence": "source_documented",
+    "workstream": "core",
+    "source_ids": [
+      "SRC-00044",
+      "SRC-00038"
+    ],
+    "related_records": [
+      "WS-CORE",
+      "WS-RETRIEVAL",
+      "WS-EVIDENCE-MCG"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "REPO-INVESTOR",
+    "record_type": "repository",
+    "title": "Veridical Mind Investor Application Repository",
+    "description": "Separate Node.js server/browser Investor application repository. Main branch inspected at 7cc5b7d5; provides authentication/session, Core proxy, sanitised responses and protected media contracts. Production app currently has no provider media adapter registered according to inspected docs.",
+    "created_at": "2026-12-08T21:00:00+05:30",
+    "updated_at": "2026-12-08T21:00:00+05:30",
+    "status": "inspected_at_commit",
+    "confidence": "source_documented",
+    "workstream": "investor_application",
+    "source_ids": [
+      "SRC-00044",
+      "SRC-00038"
+    ],
+    "related_records": [
+      "WS-INVESTOR-APP",
+      "WS-VOICE-AVATAR",
+      "WS-FOUR-IDENTITIES"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "REPO-WEBSITE",
+    "record_type": "repository",
+    "title": "Somos Felices Public Website Repository",
+    "description": "Separate React/TypeScript/Vite public site for Asociación Cultural Somos Felices. Main branch inspected at 915d7230; public patent disclosure cleanup at 3080bcc0. Not the Core API or Investor app.",
+    "created_at": "2026-12-08T21:00:00+05:30",
+    "updated_at": "2026-12-08T21:00:00+05:30",
+    "status": "inspected_at_commit",
+    "confidence": "source_documented",
+    "workstream": "commercial",
+    "source_ids": [
+      "SRC-00038"
+    ],
+    "related_records": [
+      "WS-COMMERCIAL",
+      "WS-LEGAL-IP"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "REPO-KNOWLEDGE-HUB",
+    "record_type": "repository",
+    "title": "Veridical Mind Knowledge Hub",
+    "description": "Private institutional-memory repository. Contains source catalogue, preprocessed derivatives, structured records, workstream dossiers, local CLI/MCP and dashboard. Local-only raw originals remain gitignored; FTS5 database is a generated snapshot that requires local rebuild after record/text updates.",
+    "created_at": "2026-12-08T21:00:00+05:30",
+    "updated_at": "2026-12-08T21:00:00+05:30",
+    "status": "inspected_at_commit",
+    "confidence": "source_documented",
+    "workstream": "knowledge_infrastructure",
+    "source_ids": [],
+    "related_records": [
+      "WS-DATA-GOVERNANCE",
+      "WS-RESEARCH",
+      "BLK-MEMORY-INDEX-DRIFT"
+    ],
+    "supersedes": [],
+    "superseded_by": []
   }
 ]
