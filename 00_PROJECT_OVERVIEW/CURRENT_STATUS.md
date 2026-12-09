@@ -190,7 +190,7 @@ The change:
 - records per-case `IR_max`, `IR_avg`, `ICR`, answerability diagnostics, active MCG thresholds/Top-K and embedding model in the private local evaluation report;
 - leaves MCG thresholds, IR formula, normal embedding default and generation-before-classification policy unchanged.
 
-PR-head CI completed with **326 passed in 6.15s**, and the full Git-history Secret Scan passed. Merge-commit workflows were still running when this note was written.
+PR-head CI: 326 passed in 6.15s; PR-head full Git-history Secret Scan passed. Merge-commit CI: **326 passed in 6.48s**; merge-commit full Git-history Secret Scan passed.
 
 This correction is regression-tested with Spanish and English payment questions against workplace-only evidence. It is a targeted false-positive guard, not a claim that the entire 20-case benchmark now passes. The English cross-language retrieval limitation remains open; the current `all-MiniLM-L6-v2` embedding is English-oriented, and any multilingual experiment must re-embed a copy of only the five permitted points in a separate collection so the original staging vectors remain unchanged.
 
