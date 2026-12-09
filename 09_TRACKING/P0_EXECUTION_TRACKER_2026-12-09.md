@@ -94,3 +94,21 @@
 | Five-point Qdrant preflight | Yashas | OPEN | Run updated kit; it must validate all five exact hash/document/point mappings and all pending/private governance fields. |
 | Apply / 20-case LLM evaluation | Yashas | NOT RUN | Installer only proceeds after all five preflight checks pass; backup precedes additive evaluation marker. |
 | Human review / P0 acceptance | Yashas + Cristian | OPEN | Review every answer and source/locator trace; do not mark P0 complete yet. |
+
+### 9 December — five-point owner evaluation and first 20-case run
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Corrected Core revision / local focused tests | Yashas | PASS | Core main `1d676c9`; 27/27 focused unit tests passed in the detached evaluation worktree. |
+| Canonical package and allowlist verification | Yashas | PASS | 5/5 original R1 line hashes; 5/5 BIO/source traces; 5/5 privacy checks; zero correction/Miami overlap; 20 benchmark cases. |
+| Exact five-point read-only Qdrant preflight | Yashas | PASS | Exactly five private pending testimony points matched the hash/document/point identity map. |
+| Pre-write point backup | Yashas | PASS | Backup SHA-256 `8f046eafa988582ce9935e9b1d07c7e2638c819929e1260cf7c03457aab76b5a`. |
+| Purpose-bound evaluation marker | Yashas | APPLIED / READBACK PASS | Five points only. Installer states source approval, rights, verification, lifecycle, permission and general external-processing fields unchanged. |
+| 20-case provider-backed benchmark | Yashas | EXECUTED / ACCEPTANCE FAIL | 20/20 runner cases completed; zero execution errors; category matches 9/20 (45%); observed B=10, C=10, A=0. |
+| Spanish expected-A cases | Yashas | FAIL | All five expected A were observed B. Inspect IR max versus `theta_A`; do not lower thresholds just to match labels. |
+| Expected-B cases | Yashas | PARTIAL | Four Spanish expected-B cases matched B; Q36 was observed C. English expected-B probes were observed C. |
+| Expected-C abstention | Yashas | PARTIAL | Four Spanish expected-C cases and one English expected-C case observed C. Q40 expected-C was observed B and invoked generation; investigate answerability false-positive. |
+| Bilingual retrieval | Yashas | FAIL / DIAGNOSIS NEEDED | English-to-Spanish expected A/B cases observed C. Current `all-MiniLM-L6-v2` query model is English-oriented; any multilingual test requires a separate re-embedded collection, not query-only model switching. |
+| Answerability validation | Yashas | OPEN | Current gate is token-overlap based. Inspect Q40 salary false-positive and Q36 / English false-negatives; add intent/slot regression tests. |
+| P0 A/B/C acceptance | Cristian / Yashas | NOT ACCEPTED | Do not relabel cases or adjust MCG thresholds/formula to force a pass. Capture IR/threshold/answerability diagnostics, fix with tests, then rerun. |
+| Human answer/source/locator review | Yashas + Cristian | OPEN | Private report remains on Windows, git-ignored. Review locally; do not commit raw answers or source text. |
