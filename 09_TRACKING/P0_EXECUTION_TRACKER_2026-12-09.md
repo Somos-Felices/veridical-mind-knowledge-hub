@@ -135,3 +135,17 @@
 | Re-run 20-case evaluation | Yashas | OPEN | Update existing detached worktree to merged Core main; run only benchmark script. Do not reinstall or reapply the marker. |
 | Expected scalar-IR A/B overlap | Yashas / Cristian | OPEN — DESIGN/CONFIG DECISION | A/B score distributions overlap; a single theta_A cannot perfectly separate curated labels. Needs approved architecture/threshold calibration decision, not arbitrary tuning. |
 | English-Spanish cross-language retrieval | Yashas | OPEN — ISOLATED EXPERIMENT | Use multilingual query and document embeddings together in a separate private copy of the five records. No query-only model swap or change to original vectors. |
+
+### 9 December — answerability anchor follow-up and read-only embedding comparison
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Role-answer false-positive guard | Yashas | MERGED | Core main `1f53d69`: role questions require role-bearing evidence; a named workplace alone is insufficient. |
+| Partial compound-question support | Yashas | MERGED | Default lexical coverage threshold adjusted to 0.4 with Spanish Q36 partial-task/duration regression. Does not alter MCG A/B/C thresholds. |
+| Core validation for answerability follow-up | CI | PASS | 329 passed in 7.68s; dependency/compile checks and Secret Scan passed. |
+| Remaining A threshold gap | Yashas / Cristian input | OPEN | Spanish direct A IR_max 0.6079–0.7541 vs theta_A 0.80. Threshold must not be changed without owner calibration. |
+| Cross-language retrieval gap | Yashas | OPEN / MEASURE | English-to-Spanish IR 0.0485–0.2962 with current English model. Do not mix query-only multilingual vectors with existing indexed vectors. |
+| Read-only embedding comparison utility | Yashas | MERGED | Core PR #13 merge `6403d145ad6f96c6050f951904fdf306d6080d3e`; PR-head 332 tests passed in 5.40s; Secret Scan success. Merge-commit checks pending when recorded. |
+| Offline multilingual comparison | Yashas | OPEN — local | Script reads exactly five owner-authorized points and compares baseline vs multilingual text/query embeddings; zero Qdrant writes, zero generation API calls. Run from existing detached evaluation worktree. |
+| Separate multilingual vector experiment / real Gateway run | Yashas | NOT STARTED | Only consider after read-only scores justify it; use a separate private collection and retain all source permissions. |
+| P0 owner acceptance | Cristian | OPEN | No benchmark pass, positive browser journey or formal acceptance yet. |
