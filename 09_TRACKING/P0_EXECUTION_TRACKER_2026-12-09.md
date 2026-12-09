@@ -70,3 +70,14 @@
 | Scope marker and backup | Yashas | NOT RUN HERE | Installer backs up the five selected points, adds only evaluation-specific metadata and verifies readback. |
 | 20-case OpenAI evaluation | Yashas | NOT RUN HERE | Installer records expected/observed A/B/C, private answers, trace IDs and source locators in git-ignored output. |
 | Human answer/locator review | Yashas + Cristian | OPEN | Review local report before formal P0 acceptance. |
+
+### Final hardening and one-command local execution kit
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| PR #9 per-case source isolation / exact collection pin | Yashas | MERGED | Squash commit 19200405c52a6f7bba85cc67a595b245d7cfcbf9. |
+| Core full suite and security scan | CI | PASS | Merge commit: 320 passed; compile/dependency/whitespace pass; Secret Scan success. |
+| Windows installer ZIP | Yashas | PREPARED | Isolated worktree, safe .env reuse, package verifier, five-point read-only preflight, backup/apply, 20-case run. ZIP integrity passed. |
+| Local five-point preflight/apply | Yashas | NOT RUN IN HOSTED SESSION | Requires the user's Windows Docker/Qdrant loopback. Installer stops before Qdrant write unless exactly five points pass. |
+| 20-case OpenAI benchmark | Yashas | NOT RUN IN HOSTED SESSION | Runs only after preflight and backup; captures raw answers and traces in git-ignored local output. |
+| Manual answer/source/locator review | Yashas + Cristian | OPEN | Complete after run report is generated. |
