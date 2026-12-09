@@ -4,7 +4,7 @@
 **Scope:** `cristian-first-person-2026-12-09`  
 **Provider run:** OpenAI `gpt-4.1-mini`, `facet_nli`  
 **Classification:** Confidential — authorised project team only  
-**Disposition:** Provider run verified; answer-level assessment completed by AI assistant; delegated reviewer confirmation remains open for Q36 and final P0 disposition remains OPEN.
+**Disposition:** Provider run verified; answer-level assessment completed by AI assistant; Q36 source review completed against the supplied canonical package; final P0 disposition remains OPEN.
 
 ## 1. Exact provider-run identity and execution
 
@@ -32,18 +32,16 @@ The 14 generated A/B answers were compared against the corresponding excerpts in
 
 | Assessment | Count | Interpretation |
 |---|---:|---|
-| A/B answers assessed as supported | 11/14 | The included claims and qualifications align with the supplied excerpt. |
-| A/B answers assessed as partial | 3/14 | All three concern Q36 in Spanish/English formulations, where the excerpt is fragmentary and does not establish the actor unambiguously. |
+| A/B answers assessed as supported | 13/14 | The included claims and qualifications align with the supplied excerpts and canonical BIO evidence. |
+| A/B answers assessed as partial | 1/14 | The Spanish A variant for Q36 over-qualifies the speaker's agency despite the canonical BIO record supporting the speaker-associated activity. |
 | A/B answers assessed as unsupported | 0/14 | No materially unsupported factual claim was identified in the supplied answers. |
 | Category-C no-generation checks | 6/6 | All six report rows have `generation_adapter_invoked=false`. |
 
-### Q36 — source-level actor attribution remains unresolved
+### Q36 — source review completed against the canonical package
 
-The Spanish and English A variants (`es-a-q36`, `en-a-q36`) are classified A by the expected labels but B by the evaluator. The generated answers are cautious and do not assert certainty that the speaker personally performed the trench work. The supplied partial extract contains the trench phrase and Tel Aviv/heat context, but its subject/agency is not explicit in the excerpt available for this assessment.
+The canonical package's `BIO_CANONICO_104.jsonl` contains `BIO-000038`, mapped to source `SRC-013` / locator `Q36`, with a speaker-associated claim that he excavated a trench in Tel Aviv heat. Its declaration-confidence field records high confidence that the claim was expressed in the visible extract, while its historical-confidence field explicitly says the event is not independently corroborated. The adjacent Q34/Q35 testimony records the speaker's decision to seek work in Tel Aviv and a prior dishwashing job, which supplies the sequence/context missing from the fragmentary Q36 quote.
 
-**Disposition:** preserve the original expected and observed labels. Do not silently relabel this run. Conservative AI assessment: the supplied partial excerpt does not establish the actor, so the activity facet is AMBIGUOUS on the available source. A prospective versioned gold-set revision may classify the affected A cases as B only after the delegated reviewer confirms this adjudication. Do not edit this run in place or treat a post-hoc relabel as a valid locked-holdout pass.
-
-The B variant `es-b-q36` is also appropriately qualified and notes that duration is not stated.
+**Disposition:** the available canonical evidence supports the expected A interpretation as a testimony-level claim. Keep the original expected A and observed B labels unchanged; the two mismatches remain evaluator false negatives for this diagnostic, not grounds to relabel the gold set. `en-a-q36` and `es-b-q36` answers are assessed SUPPORTED; `es-a-q36` remains PARTIAL because it unnecessarily hedges whether the speaker himself did the work despite the canonical BIO claim. Do not treat this as independent historical corroboration or as a locked-holdout pass.
 
 ### Q43 — answer is faithful; classification mismatch is likely in the facet gate
 
@@ -74,12 +72,12 @@ All 20 private review rows contain an evidence document identifier and an eviden
 A completed redacted return matrix was prepared from the supplied CSVs. It contains review labels and non-sensitive notes only; it does not reproduce the private questions, answers, testimony excerpts or raw trace identifiers.
 
 - Repository path: [`09_TRACKING/PROVIDER_ANSWER_REVIEW_REDACTED_RETURN_AI_REVIEWED.csv`](PROVIDER_ANSWER_REVIEW_REDACTED_RETURN_AI_REVIEWED.csv)
-- Local download SHA-256: `a0da0149ed418d6c628c6fbd5efd0e6ff3d263c65618cea53486ccd6f7cb60d1`
+- Local download SHA-256: `e7beda45aa849a7db97cbccafb5df1da420fc9630a7b05a77139630007167869` (updated matrix)
 - Rows completed: 20/20
 - A/B answer reviews: 14/14
 - C no-generation checks: 6/6
 
-The artifact is an AI-assisted assessment, not a representation that a human reviewer has signed or approved it. The delegated reviewer should confirm the Q36 source adjudication and final review disposition.
+The artifact is an AI-assisted assessment, not a representation that a human reviewer has signed or approved it. The operator may use this source adjudication as the basis for the next implementation gate; final P0 acceptance remains open.
 
 ## 6. P0 disposition and remaining gates
 
@@ -87,7 +85,7 @@ The artifact is an AI-assisted assessment, not a representation that a human rev
 **AI-assisted answer review:** COMPLETED for the supplied 14 answers and six C controls.  
 **Numeric benchmark:** NOT PASSED against the proposed 90% accuracy / 0.90 macro-F1 rubric (current 85% / 0.8564).  
 **Category-C no-generation:** PASS (6/6; zero false-safes).  
-**Q36 source-level gold adjudication:** AI assessment = AMBIGUOUS on the supplied partial excerpt; delegated reviewer confirmation and any versioned gold-set change remain OPEN.  
+**Q36 source-level gold adjudication:** AI assessment supports the original expected A label as a testimony-level claim in canonical BIO-000038; historical truth remains uncorroborated. No gold-set change is recommended.  
 **Spanish Category-C refusal localisation:** DEFECT IDENTIFIED.  
 **Live locator dereference:** NOT VERIFIED.  
 **Overall P0:** OPEN / NOT FORMALLY ACCEPTED.
@@ -97,7 +95,7 @@ The project operator stated that Cristian delegated authority for this review ph
 ## 7. Guardrails preserved
 
 - No raw private answers, questions, testimony excerpts, credentials or report JSON are committed.
-- No gold labels or thresholds were changed.
+- No gold labels or thresholds were changed; the two Q36 and one Q43 benchmark mismatches remain in the original run.
 - No Qdrant points, source records, permissions, rights or lifecycle fields were changed.
 - No additional provider calls were made for this review.
 - The original 20-case result remains 17/20 (85%); this content review does not retroactively convert the benchmark into a pass.
