@@ -340,3 +340,14 @@ The merged runner implements Cristian's latest explicit staging instruction for 
 This staging scope is not permission to run provider-backed answers against the 104+46 package. The prior five-source OpenAI facet result (17/20, macro-F1 0.8564, zero Category-C false-safes) remains a separate historical diagnostic. No OpenAI/Ollama calls are part of the newly merged PRECERT runner.
 
 P0 remains **not formally accepted** pending local runtime evidence, human answer/claim/locator review, any separately approved user-facing Investor journey and Cristian's formal disposition.
+
+
+## 9 December 2026, 19:04 IST — local PRECERT Qdrant timeout recovery merged
+
+The first actual V5 Windows execution completed package validation, 104 BIO / 46 testimony mapping checks, local FastEmbed preparation, offline multilingual NLI loading, and bilingual embedding comparison. It then stopped in the local Qdrant apply phase with `ResponseHandlingException: timed out`. The previous runner lacked operation-level progress markers, so the exact timed-out Qdrant request cannot be determined from that log. The error was not an OpenAI/Ollama response and no external generation provider was called.
+
+Core PR #19 has now merged as `9f75caf9efc726aea9a2abd8c5e18864a88391f3`; PR-head CI: 366 passed; Secret Scan passed. It installs a local Qdrant resilience shim before the PRECERT runner imports QdrantClient: 180-second local request timeout, retry of repeat-safe transport failures, deterministic upsert batches of 16, scroll pages capped at 32, and operation-level Qdrant progress logging. Collection-create timeouts are checked for server-side completion.
+
+The failed V5 log does not establish whether a pinned PRECERT staging collection or some points were partially written. The existing deterministic point IDs/fingerprints make a retry reconciliation safe: matching existing points are retained, missing points are inserted, and conflicts/unexpected points are rejected. Re-run the same V5 wrapper; it fetches current Core main and updates its clean dedicated worktree.
+
+The no-external-provider rule remains intact. The runner uses local FastEmbed and local multilingual NLI plus an in-process recording adapter. Cristian's explicit no-external-API-with-this-data instruction remains controlling; a configured OpenAI key does not override it. Local staging execution and the acceptance report remain pending.
