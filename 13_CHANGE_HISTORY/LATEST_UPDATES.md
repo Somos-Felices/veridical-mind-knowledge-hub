@@ -17,3 +17,11 @@ Owner approval for private local evaluation subset; real evidence-backed E2E; pe
 - **9 Dec — payment statement:** Cristian said he would send $150 for the current month; receipt is unverified and payment category/continuing terms are unspecified. Source: `COMMS-2026-12-09-01`.
 - **9 Dec — company/legal administration:** Cristian said he is arranging lawyer funding for both companies, shareholder structure, Yashas's formal inclusion and paperwork. This is planning, not completed incorporation, share issuance, employment or executed agreements. Source: `COMMS-2026-12-09-01`.
 - **9 Dec — related initiative intake:** Gili Eco Connect one-pager captured as a separate, early-stage concept in `18_INBOX/NEW_DOCUMENTS/GILI_ECO_CONNECT/`; it is not Veridical Mind product scope. Source: `SRC-02028`.
+
+## 9 December 2026 — post-merge integration and provider update
+
+- **9 Dec — Core PR #7 merged:** squash merge `fa05fb82c046d8f6f63020c5270f361008d8ee24`; Core CI and Secret Scan successful on merge commit. The change adds a loopback-only Ollama generation adapter, explicit provider selection, proxy bypass and redirect rejection.
+- **9 Dec — Investor PR #4 merged:** `9c7aa5e334351d778e103a272d7257e8d96e1fae`; upstream Core query timeout configurable. Duplicate PR #5 closed. Latest local Investor test report: 34/34 passed.
+- **9 Dec — synthetic OpenAI E2E:** isolated Core/Investor E2E passed for two synthetic identities; generated responses, cross-corpus sentinel, invalid metadata refusal, logout/session revocation, source revocation and temporary collection cleanup passed. No private source text was used.
+- **9 Dec — provider direction update:** Yashas reports Cristian confirmed that any suitable LLM/provider may be used to proceed with the planned P0 evaluation. This supersedes the earlier model-provider restriction for that evaluation; `ADMIN_PRIVADO` and data-source exclusions remain.
+- **9 Dec — P0 status:** engineering integration is complete; formal P0 acceptance remains open pending real-corpus factual evaluation, 20-case benchmark, positive browser journey evidence and founder acceptance. Proposed founder walkthrough: Friday 11 Dec 2026, not yet confirmed.
