@@ -209,3 +209,18 @@ Regression tests use the exact Q36 and Q40 first-person extracts, including a Ga
 No MCG threshold, IR formula, source metadata, privacy classification, original vector or canonical collection was modified.
 
 **Next verification:** rerun the existing 20-case benchmark from the already-authorized five-point set using Core main `1f53d69`. This run is required to confirm that Q36-B changes to qualified B and Q40-C changes to abstention C. It will not by itself fix the five A/B scalar-IR overlap or English cross-language retrieval. P0 remains NOT ACCEPTED pending that rerun and a separate multilingual-vector experiment.
+
+## 9 December — answerability anchor fix and multilingual embedding experiment tool
+
+A follow-on Core main commit `1f53d69bdc3b1606127f4ec99ca3c6442c1a8fcc` tightened answerability handling after review of the first 20-case report:
+- Questions asking for a person's role (manager/gerente, director, owner, etc.) now require role-bearing evidence; a named workplace alone is only a retrieval anchor.
+- The default lexical coverage for partially supported compound questions was adjusted from 0.5 to 0.4, with Spanish partial-task / missing-duration regression tests. The Gateway remains responsible for Category C suppression when the answerability gate fails.
+- Core CI: **329 passed in 7.68s**; dependency and compilation checks passed; Secret Scan passed.
+
+The measured first-run A-category misses remain distinct: the five Spanish expected-A cases have IR_max values from 0.6079 to 0.7541, below the unchanged `theta_A=0.80`. The English-to-Spanish cases have substantially lower IR (0.0485–0.2962). Do not lower MCG thresholds or change the IR formula to force expected labels.
+
+Core PR #13, **Add read-only multilingual embedding comparison for owner evaluation**, was squash-merged as `6403d145ad6f96c6050f951904fdf306d6080d3e`. PR-head checks: **332 passed in 5.40s**, Secret Scan success. At the time of this note, merge-commit Core CI and Secret Scan were still running.
+
+The new `scripts/compare_owner_eval_embeddings.py` reads and revalidates exactly the five authorized points from the loopback staging collection, re-embeds those five point texts and the 20 questions under the existing English model and FastEmbed's multilingual MiniLM model, and compares cosine similarity, IR, answerability and unchanged MCG outcomes. It performs **zero Qdrant writes and zero generation-provider calls**, writes a redacted local report under git-ignored private evaluation output, and does not change canonical vectors.
+
+**Next local diagnostic:** update the existing detached worktree to Core main and run the read-only embedding comparison script. This is not a new installer run, does not repeat the 20-case OpenAI benchmark and does not apply any markers. Use the results to decide whether a separate re-embedded copy and real Gateway rerun are justified. The original canonical staging vectors remain unchanged. P0 remains NOT ACCEPTED pending successful source-backed A/B/C acceptance, manual answer/locator review, positive browser journey and owner acceptance.
