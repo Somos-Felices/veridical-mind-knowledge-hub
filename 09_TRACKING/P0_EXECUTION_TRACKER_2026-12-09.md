@@ -43,3 +43,15 @@
 | Scope preflight / backup / apply | Yashas | NOT RUN ON WINDOWS | Run against the existing loopback staging collection; require exactly five points; backup before additive marker. |
 | 20-case benchmark | Yashas | NOT RUN ON WINDOWS | Five Spanish A, five Spanish B, five Spanish C and five English cross-language probes; preserve all mismatches. |
 | Human answer/source review | Yashas + Cristian | OPEN | Review generated answers and source/locator traces. |
+
+### Owner-authorised evaluation code — merged
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Core evaluation implementation | Yashas | MERGED | PR #8 squash merge 38bfee3871b86a6966cb8d657d67176133a3d404. |
+| Core automated validation | Yashas / CI | PASS | Core CI 318 passed; compilation, dependency consistency and whitespace checks passed; Secret Scan success. |
+| Local evaluation kit | Yashas | PREPARED / VERIFIED | Five source hashes and BIO/source mappings verified against the original embedded R1 archive; 20-case benchmark packaged; no raw testimony included. |
+| Windows Qdrant preflight | Yashas | NOT RUN HERE | Run preflight; it must match exactly five pending/private preserved-testimony points. |
+| Purpose-specific evaluation marker | Yashas | NOT APPLIED HERE | Apply only after five-point preflight passes; backup is created first. |
+| 20-case Core A/B/C benchmark | Yashas | NOT RUN HERE | Run with explicit provider; review all expected-vs-observed outcomes and source/locator traces. |
+| Owner review / P0 acceptance | Cristian | OPEN | Review the redacted output and record accept / punch list. |
