@@ -181,3 +181,28 @@
 | P0 acceptance | OPEN | First live run = 9/20; no post-fix live rerun; manual answer/locator review, positive browser journey, real-source acceptance battery and founder sign-off outstanding. |
 
 **Submission recommendation:** send the package now as an engineering handoff for founder review, clearly labelled not yet accepted. Cristian should adjudicate the A/B/C facet gold labels and decide whether the remaining gates are required before P0 sign-off.
+
+### 9 December — Cristian staging-checkpoint response and facet-aware Core implementation
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Cristian's staging-checkpoint reply | Yashas | RECORDED | `02_FOUNDER_COMMUNICATIONS/2026-12-09_CRISTIAN_P0_STAGING_CHECKPOINT_REPLY.md`; he accepts staging status, not P0 acceptance, and requests six closure items. |
+| Code-level `es-c-q40` pre-generation protection | Yashas | IMPLEMENTED / CI PASS | Core PR #14, merged as `8da27b29664f479b652838ec796be17253d3ccae`; reviewed facet-C returns before generation. Existing role-evidence guard from PR #12 remains. |
+| Facet-aware A/B/C path for owner evaluation | Yashas | MERGED / CI PASS | Core PR #14; all reviewed facets must be supported for A, some for B, none for C. B prompt explicitly lists supported and missing facts. |
+| Core validation for PR #14 | CI | PASS | 352 tests passed in 6.22s on merge commit; Secret Scan succeeded. |
+| PR #13 embedding comparison scope review finding | Yashas | FIX MERGED | PR #14 filters second Qdrant scroll by exact corpus ID and allowlisted source hashes; no wider payload scan. |
+| Optional local NLI dependencies | Yashas | MERGED / CI PASS | Core PR #15, merge `4778fce98cbd93154e5c600eb0f35c3391b7d372`; optional pinned PyTorch/Transformers/SentencePiece group, CPU-only Windows setup docs. |
+| Core validation for PR #15 | CI | PASS | 352 tests passed; Secret Scan succeeded. Base production lock remains unchanged. |
+| Private 20-case facet mapping | Yashas | PREPARED LOCALLY | 20 cases / 43 facets; excluded from Git because it contains private fact projections. Use only in the git-ignored private evaluation directory. |
+| Post-merge local facet-NLI Gateway run | Yashas | OPEN / REQUIRED | Refresh existing isolated Windows worktree to Core main; install optional local dependencies if missing; run with local Ollama and the five existing approved points. Do not use paid provider. |
+| Candidate NLI thresholds | Yashas / Cristian | EXPERIMENTAL / NOT APPROVED | 0.80 entailment + 0.15 margin are initial values only; calibration and founder decision required before holdout. |
+| Generic production free-form facet extraction | Yashas | OPEN / SEPARATE DESIGN | PR #14 is an opt-in reviewed-facet evaluation path, not arbitrary query facet extraction; Investor public API remains server-controlled. |
+| Real-corpus Investor positive browser journey | Yashas | OPEN | Requires local Core/Investor service, correct Node runtime, approved corpus/config and a successful positive evidence query. |
+| Larger evaluation subset | Cristian / Yashas | BLOCKED ON EXACT RECORD APPROVAL | Current approval remains five direct first-person records; no expansion to 20–25 records until exact extra IDs are explicitly approved. |
+| Secure raw trace transfer | Yashas / Cristian | OPEN | Confirm secure channel/recipient, hash exact local JSON reports, transfer privately and record receipt; do not send raw traces by ordinary Gmail. |
+| Manual answer/locator review | Cristian | OPEN | Review per-case answers, evidence IDs, source versions and locators from the private report. |
+| Written acceptance criteria | Cristian | PROPOSED / NOT APPROVED | 90% accuracy, >=90% recall each class, macro-F1 >=0.90, zero expected-C false-safe remain proposed until founder confirms. |
+| Paid provider usage | Cristian | BLOCKED | No paid provider spend until a written estimate is supplied and Cristian explicitly approves. |
+| Formal P0 acceptance / shareholder milestones | Cristian / counsel | OPEN | Resolve milestone definitions in shareholder agreement, then record dated formal disposition. |
+
+**P0 status after engineering merge:** Core facet-aware owner-evaluation capability is merged and CI/Secret Scan are green. Local private evaluation, manual review, browser acceptance, source expansion (if approved), secure trace transfer and formal acceptance remain open. P0 remains NOT ACCEPTED.
