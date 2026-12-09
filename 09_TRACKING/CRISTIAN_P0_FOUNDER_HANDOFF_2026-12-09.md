@@ -46,7 +46,7 @@ Repository: `Somos-Felices/veridical-mind-core`, private repository.
 
 | PR | Merge commit | Change | Merge CI |
 |---|---|---|---|
-| #10 | `1d676c99402d4e01f70adf9b25cc058769cac2a` | Exact canonical hash → testimony document ID → staging point ID mapping. | 321 tests passed; Secret Scan passed. |
+| #10 | `1d676c99402d4e01f70adf9b25cc058769cac5ff` | Exact canonical hash → testimony document ID → staging point ID mapping. | 321 tests passed; Secret Scan passed. |
 | #11 | `701e979572e08c0dca0817834b7a83f1ba2692d2` | Payment-intent false-positive guard; MCG/answerability diagnostics. | 326 tests passed; Secret Scan passed. |
 | #12 | `1f53d69bdc3b1606127f4ec99ca3c6442c1a8fcc` | Role evidence guard and partial Spanish evidence regression. | 329 tests passed; Secret Scan passed. |
 | #13 | `6403d145ad6f96c6050f951904fdf306d6080d3e` | Read-only English vs multilingual embedding comparison tool. | 332 tests passed; Secret Scan passed. |
