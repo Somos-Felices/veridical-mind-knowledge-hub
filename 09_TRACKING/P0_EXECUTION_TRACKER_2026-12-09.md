@@ -235,3 +235,22 @@ Do not reuse the original CSV with the incorrect invocation flags. The reconcili
 | Formal P0 acceptance | Cristian | OPEN | Criteria approval, human review, any required expansion, secure transfer and shareholder-milestone definitions remain outstanding. |
 
 The 17/20 result supersedes the earlier 9/20 baseline for the post-PR14 owner-evaluation path. It does not erase the historical baseline; both remain separate dated runs.
+
+### 9 December — KittyKills PRECERT 104+46 staging importer merged
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Founder-authorised PRECERT scope | Cristian / Yashas | SCOPE RECORDED | Latest founder message permits the 104 BIO + 46 preserved testimony records into staging only; all remain ADMIN_PRIVADO. It prohibits all external API calls with this package and access-level changes; original five ZIPs remain audit-only. |
+| Core staging importer and acceptance runner | Yashas | MERGED | Core PR #17 merged to main as `c281a691d378f4449a2ccac7557d64d621877b97`. |
+| Core CI | CI | PASS | Merge commit: **363 passed**; dependency consistency, Python compilation and whitespace checks passed. |
+| Full Git history Secret Scan | CI | PASS | Merge-commit Secret Scan completed successfully. |
+| Typed corrections and unresolved Miami variants | Yashas | MERGED / TESTED | 15 corrections preserve eight NULL targets and six inferred/unresolved links; the one archive-verified relation is trace-linked but unapplied/unapproved. Six Miami variants are a separate unresolved type with NULL targets. |
+| Package integrity checkpoint | Yashas | VERIFIED EARLIER | Outer ZIP 1,714,247 bytes; SHA-256 `15b08fabaf95776a513fd917753dce57743735177a67af90ff39b941f355fd99`; 24/24 manifest entries and 5/5 nested audit ZIPs checked. |
+| Private Windows launcher | Yashas | PREPARED | Uses existing local 20-case benchmark and 43-facet mapping, fetches merged Core code only, validates the original package digest, and runs offline against loopback Qdrant. |
+| Local 104+46 staging ingestion | Yashas | NOT YET RUN | Run the supplied one-command launcher on the operator's Windows machine. It writes only the dedicated PRECERT staging collection and leaves Core main/Investor collections unchanged. |
+| Acceptance battery readback | Yashas | NOT YET RUN | Requires local evidence for idempotency, ablation, synthetic revocation lifecycle, bilingual embeddings, facet-Gateway C suppression, audience control, point counts and collection invariance. |
+| Query/answer evaluation on the 104+46 data | Yashas / Cristian | NOT AUTHORISED BY STAGING SCOPE | The new permission is staging ingestion only; do not send this package to OpenAI/Ollama or run provider-backed answers. Keep the earlier five-source facet evaluation as a separate historical diagnostic. |
+| Human evidence/answer/locator review | Yashas + Cristian | OPEN | Review actual run output and case-level evidence after local execution. |
+| Positive Investor browser journey and formal P0 acceptance | Yashas / Cristian | OPEN | Staging-only private records are not enabled for Investor/public audiences; separate approved audience permissions and owner disposition remain required. |
+
+Core source-code acceptance is merged and CI-verified; the local Windows/Qdrant run is still a distinct execution gate. Do not mark P0 or the staging acceptance battery complete until the local report exists and has been reviewed.

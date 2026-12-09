@@ -328,3 +328,15 @@ The live Q40 manager case es-c-q40 now observed C with generation_adapter_invoke
 English subgroup: 3/5 (60%, macro-F1 0.6667). Spanish subgroup: 14/15 (93.33%, macro-F1 0.9327). Existing all-MiniLM-L6-v2 retrieval remains weak for several English-to-Spanish queries. Any multilingual-vector experiment must use a separate private collection and both document/query embeddings; do not overwrite canonical vectors.
 
 The redacted handoff contains no raw answers/traces. Raw files remain local and must be transferred only after Cristian confirms recipient and secure channel.
+
+## 9 December 2026 — KittyKills PRECERT staging importer merged
+
+Core PR #17 is merged to `main` as `c281a691d378f4449a2ccac7557d64d621877b97`. Merge-commit Core CI passed **363 tests**; dependency consistency, Python compilation and whitespace checks passed; full Git history Secret Scan passed.
+
+The merged runner implements Cristian's latest explicit staging instruction for 104 canonical BIOs and 46 preserved testimony extracts. It uses the dedicated `vm_cristian_precrt_staging_20261209` collection, preserves all records as ADMIN_PRIVADO/unapproved/pending, excludes the five original ZIPs from fact indexing, keeps correction targets/variant states unchanged, and blocks external network/provider processing from the runner. Core main and Investor collections are asserted unchanged.
+
+**Local execution status: NOT YET RUN.** The runner requires Yashas's Windows loopback Qdrant and locally cached model artifacts. The CI pass validates code, not the user's local Qdrant ingestion or acceptance battery. The new local run must produce the private acceptance report before the 104+46 staging battery can be called executed.
+
+This staging scope is not permission to run provider-backed answers against the 104+46 package. The prior five-source OpenAI facet result (17/20, macro-F1 0.8564, zero Category-C false-safes) remains a separate historical diagnostic. No OpenAI/Ollama calls are part of the newly merged PRECERT runner.
+
+P0 remains **not formally accepted** pending local runtime evidence, human answer/claim/locator review, any separately approved user-facing Investor journey and Cristian's formal disposition.

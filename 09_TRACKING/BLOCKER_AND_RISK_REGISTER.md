@@ -77,3 +77,16 @@ The five-record source status, access control and source governance remain uncha
 | BLK-SHAREHOLDER-MILESTONE-DEFINITION | Formal P0 acceptance | OPEN | Cristian/counsel settle milestone definitions and record founder disposition. |
 
 No source status, public permission, rights, verification, lifecycle, or audience access changed by the post-PR14 run. The OpenAI run used 14 generation invocations; the attached report contains no token/cost ledger, so no spend figure is asserted. Do not conduct further paid calls without a written estimate and explicit approval.
+
+## 9 December 2026 — PRECERT staging implementation reassessment
+
+- **BLK-KITTYKILLS-PRECERT-CODE:** CLOSED — Core PR #17 merged as `c281a691d378f4449a2ccac7557d64d621877b97`; merge CI 363 passed; Secret Scan passed.
+- **BLK-KITTYKILLS-PRECERT-WINDOWS-RUN:** OPEN — execute the offline Windows wrapper against local loopback Qdrant; confirm the 104+46 staging import, deterministic point count, idempotency, ablation, bilingual and audience-control results. CI cannot satisfy this local runtime gate.
+- **BLK-PRECERT-EXTERNAL-PROCESSING:** CONTROLLED / PROHIBITED — no external API, OpenAI, Ollama or hosted model calls with the new PRECERT package. The runner blocks non-loopback Python network access and reads no OpenAI/Ollama settings.
+- **BLK-PRECERT-PERMISSIONS:** CONTROLLED — all 150 records remain ADMIN_PRIVADO, unapproved, pending rights/verification/lifecycle, with empty public/demo/external-processing permissions. No production or Investor audience registration.
+- **BLK-CORRECTION-MAPPING:** IMPLEMENTED / VERIFY ON RUN — eight NULL targets remain NULL; six inferred candidates unresolved; one archive-verified relation mapped but unapplied/unapproved; six Miami variants remain separate and unresolved.
+- **BLK-REAL-EVIDENCE-REVIEW:** OPEN — inspect the private run's per-case locators, claim links and routing decisions. No raw report/answer/testimony is placed in Git or ordinary Gmail.
+- **BLK-INVESTOR-POSITIVE-BROWSER-JOURNEY:** OPEN — this staging import does not approve or enable public/Investor access.
+- **BLK-P0-OWNER-ACCEPTANCE:** OPEN — no formal P0 completion/acceptance claim until local evidence and human review are recorded, followed by Cristian's disposition and settled shareholder milestone definitions.
+
+The earlier five-source OpenAI facet run remains a separate historical diagnostic. It is not permission to send the larger PRECERT package to an external provider.
