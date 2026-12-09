@@ -55,3 +55,18 @@
 | Purpose-specific evaluation marker | Yashas | NOT APPLIED HERE | Apply only after five-point preflight passes; backup is created first. |
 | 20-case Core A/B/C benchmark | Yashas | NOT RUN HERE | Run with explicit provider; review all expected-vs-observed outcomes and source/locator traces. |
 | Owner review / P0 acceptance | Cristian | OPEN | Review the redacted output and record accept / punch list. |
+
+### Final owner-evaluation runner hardening — merged
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Per-case source isolation | Yashas | MERGED | PR #9 squash merge 19200405c52a6f7bba85cc67a595b245d7cfcbf9. Each benchmark case is isolated to its own source-line hash. |
+| Exact staging collection pin | Yashas | MERGED | Owner-evaluation scope requires vm_cristian_canonical_staging_20261207; any other collection is refused. |
+| Claim-bearing chunk preflight | Yashas | MERGED | Claim-bearing chunks fail closed before the scope marker is written. |
+| Core test suite | CI | PASS | Merge commit Core CI: 320 passed; compilation, dependency consistency and whitespace checks passed. |
+| Secret Scan | CI | PASS | Merge commit Secret Scan success. |
+| Local evaluation installer | Yashas | PREPARED | ZIP contains exact manifest, 20-case benchmark, verifier, checksums and one-command PowerShell installer; no raw testimony or secrets. |
+| Windows Qdrant preflight | Yashas | NOT RUN HERE | Installer checks exact five eligible pending/private testimony points on the user's loopback staging collection. |
+| Scope marker and backup | Yashas | NOT RUN HERE | Installer backs up the five selected points, adds only evaluation-specific metadata and verifies readback. |
+| 20-case OpenAI evaluation | Yashas | NOT RUN HERE | Installer records expected/observed A/B/C, private answers, trace IDs and source locators in git-ignored output. |
+| Human answer/locator review | Yashas + Cristian | OPEN | Review local report before formal P0 acceptance. |
