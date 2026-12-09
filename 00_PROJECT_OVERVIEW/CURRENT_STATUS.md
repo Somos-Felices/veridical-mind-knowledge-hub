@@ -130,3 +130,11 @@ PR #9 ensures a benchmark question can retrieve only the exact source-line hash 
 The private five-record evaluation kit now includes an installer script that creates a separate detached worktree from `origin/main`, leaves the existing dirty Core worktree untouched, reuses its current Python environment and local config, verifies the source archive, checks exactly five points in loopback Qdrant, backs up/applies the separate evaluation marker, and runs the 20-case OpenAI benchmark. The kit contains no testimony text or credentials.
 
 The hosted environment cannot execute the user's Windows loopback Qdrant. Therefore the five-point preflight, apply, 20-case run, and manual review remain not run here. P0 is still IN PROGRESS / NOT FORMALLY ACCEPTED until the generated private local report is reviewed.
+
+## 9 December — Windows installer path-discovery fix
+
+The first Windows installer attempt stopped before any repository or Qdrant operation. PowerShell unwrapped the single result from the candidate-path pipeline into a scalar string; indexing `$candidates[0]` therefore returned the first character `C`, which Resolve-Path could not resolve.
+
+A corrected local kit was rebuilt with explicit `List[string]` candidate handling. It is `VERIDICAL_MIND_OWNER_EVALUATION_PREP_2026-12-09_FIXED.zip` (SHA-256 `013b1c27bfddb1827afe0d512f1892d9b9c75cd7cca2d07f8b4cb32b77350192`). ZIP CRC passed. Canonical package verifier passed: five original R1 line hashes, five BIO/source mappings, privacy checks, zero correction/Miami overlap and 20 benchmark records.
+
+User must extract the FIXED ZIP into a new temporary directory; do not reuse the previous extracted installer. The original attempt failed before git fetch/worktree creation, before environment copying, before Qdrant access and before any LLM call. No source or staging state was changed by the failed attempt.
