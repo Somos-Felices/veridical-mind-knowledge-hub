@@ -43,6 +43,5 @@ The original 20-case report still has three classification mismatches: two expec
 - No source permissions or public/Investor permissions were expanded.
 - No Qdrant canonical records, staging points, or lifecycle state were modified in this follow-up.
 - No new provider run was made; the 20-case diagnostic remains the original 17/20 result.
-- No Watal or other unverified reviewer identity is part of this review record.
 
 **Overall P0: OPEN / NOT FORMALLY ACCEPTED.**
