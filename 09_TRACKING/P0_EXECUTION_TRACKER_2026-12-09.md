@@ -149,3 +149,17 @@
 | Offline multilingual comparison | Yashas | OPEN — local | Script reads exactly five owner-authorized points and compares baseline vs multilingual text/query embeddings; zero Qdrant writes, zero generation API calls. Run from existing detached evaluation worktree. |
 | Separate multilingual vector experiment / real Gateway run | Yashas | NOT STARTED | Only consider after read-only scores justify it; use a separate private collection and retain all source permissions. |
 | P0 owner acceptance | Cristian | OPEN | No benchmark pass, positive browser journey or formal acceptance yet. |
+
+### 9 December — offline multilingual embedding comparison completed
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Read-only comparison execution | Yashas | PASS | 5 exact authorized points read; zero Qdrant writes; zero generation-provider calls; local report `embedding-comparison-20261209T064336Z.json`. |
+| Existing English MiniLM offline score | Yashas | DIAGNOSTIC | 11/20 expected category-label matches; observed B=10, C=10, A=0. This is direct source-text cosine/IR evaluation, not live Core Gateway acceptance. |
+| Multilingual MiniLM offline score | Yashas | DIAGNOSTIC | 11/20 expected category-label matches; observed B=10, C=10, A=0. Some English↔Spanish similarities improve materially, but all English cases still fail lexical answerability. |
+| Cross-language answerability | Yashas | OPEN / BLOCKER | Current token-overlap gate rejects all five English probes even when multilingual similarities improve. Needs bilingual semantic/facet coverage, not embedding model swap alone. |
+| A/B distinction | Yashas + reviewer | OPEN / BLOCKER | Spanish A IR and B IR distributions overlap; one global IR threshold cannot safely separate complete from partial support. Need claim/facet completeness assessment. |
+| Existing Qdrant vectors / permissions | Yashas | PRESERVED | Diagnostic made no writes. Do not switch model or re-embed canonical points until a separate isolated collection and proper acceptance plan exist. |
+| Next A/B/C engine revision | Yashas | NOT STARTED | Design question-facet coverage: A all requested facts supported; B some supported plus missing/uncertain facts; C no requested factual facet supported. Attribution to first-person testimony remains mandatory. |
+| Live provider-backed rerun | Yashas | HOLD | Do not rerun full provider benchmark until bilingual answerability and A/B facet completeness pass local unit/acceptance tests. |
+| P0 acceptance | Cristian | OPEN | Offline embedding comparison is not a live Gateway acceptance and does not close P0. |
