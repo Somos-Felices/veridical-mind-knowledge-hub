@@ -19,3 +19,16 @@
 
 ## Evidence interpretation
 A code path is not evidence of production operation. Unit tests cover only specified properties and fixtures. A synthetic Qdrant test does not prove private autobiographical corpus behaviour. A message reporting local staging does not mean the GitHub reviewer ran that staging system.
+
+## 9 December 2026 — post-merge integration and provider update
+
+## 9 December integration evidence addendum
+
+| Requirement | New evidence | Remaining proof |
+|---|---|---|
+| Core local provider transport | PR #7 merged at `fa05fb82c046d8f6f63020c5270f361008d8ee24`; Core CI + Secret Scan successful; loopback proxy bypass and redirect rejection covered | Live model run with approved staged records and redacted trace |
+| Investor/Core timeout | Investor PR #4 merged at `9c7aa5e334351d778e103a272d7257e8d96e1fae`; local Investor suite reported 34/34 passing | Positive real-corpus browser journey |
+| Synthetic integrated generation | OpenAI synthetic E2E passed for Cristian and Karen synthetic identities; cross-corpus, refusal, revocation and cleanup checks passed | Does not replace private-corpus factual evaluation |
+| Real-corpus P0 | 104+46 staging reported locally; canonical line hashes reported 104/104 and 46/46 | Fresh real-evidence A/B/qualified/C run, 20-case benchmark, claim/source locator review and owner sign-off |
+
+Evidence grades remain separate: remote GitHub checks are verified remotely; local test and staging reports are engineering-reported; synthetic E2E is not real-corpus acceptance.
