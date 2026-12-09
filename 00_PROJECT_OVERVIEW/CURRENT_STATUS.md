@@ -65,3 +65,16 @@ Cristian said he would send $150 for the current month; receipt is unverified an
 - The 104 BIO + 46 testimony (150-point) isolated staging state remains an engineering-reported local result from 8 Dec; this Hub has not connected to the local Windows Docker/Qdrant runtime.
 - P0 engineering integration is substantially complete and the provider-selection blocker is removed. Formal P0 acceptance still requires the real-evidence evaluation run and its redacted traces/benchmark, the positive Investor/Core browser journey evidence, and Cristian's milestone acceptance.
 - Proposed founder walkthrough date: Friday, 11 December 2026, subject to the local real-evidence run and owner scheduling. This is a proposal, not a confirmed booking.
+
+## 9 December correction — historical real-staging A/B/C traces
+
+A further review of the 7 December local engineering session found a prior in-process Core run against the then-existing 150-point canonical staging collection. It reported Category A, B and C trace IDs:
+- A: `81b294f8-0eab-473f-bb62-6845cc96ac06`
+- B: `90524428-58a0-4c38-916d-14f3b8870738`
+- C: `165fb519-afa6-4a43-b993-44dc5a828586`
+
+The run used the local deterministic extractive adapter; no external provider was called. The session log says an initial A attempt was conservatively classified B, then the A probe was narrowed; it also records a later transient Qdrant timeout after A/B results were captured. The underlying raw trace payloads, questions, full answer text and per-claim locators are not present in the accessible handover record. Treat the three IDs as **historical local execution evidence (agent-reported)**, not independently re-played evidence.
+
+A later 7 December metadata-only reconciliation changed all 150 staging points from an erroneous legacy approved state to pending/unverified, rights pending, lifecycle pending, `ADMIN_PRIVADO`, with external processing denied. The ordinary approved-only retriever then returned zero answer-eligible results; a separate diagnostic retriever returned pending-labelled candidates without invoking the Gateway. Thus the earlier A/B/C traces prove that the decision/generation plumbing was exercised before the governance correction, but they do not prove accepted A/B answers on the current post-reconciliation corpus state.
+
+For current evaluation, use Cristian's 9 December approved narrow first-person testimony scope only, with record-level exclusions and a new redacted trace package. Keep all sources `ADMIN_PRIVADO`.
