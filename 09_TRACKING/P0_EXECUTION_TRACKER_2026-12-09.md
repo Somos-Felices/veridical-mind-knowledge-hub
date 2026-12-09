@@ -145,7 +145,7 @@
 | Core validation for answerability follow-up | CI | PASS | 329 passed in 7.68s; dependency/compile checks and Secret Scan passed. |
 | Remaining A threshold gap | Yashas / Cristian input | OPEN | Spanish direct A IR_max 0.6079–0.7541 vs theta_A 0.80. Threshold must not be changed without owner calibration. |
 | Cross-language retrieval gap | Yashas | OPEN / MEASURE | English-to-Spanish IR 0.0485–0.2962 with current English model. Do not mix query-only multilingual vectors with existing indexed vectors. |
-| Read-only embedding comparison utility | Yashas | MERGED | Core PR #13 merge `6403d145ad6f96c6050f951904fdf306d6080d3e`; PR-head 332 tests passed in 5.40s; Secret Scan success. Merge-commit checks pending when recorded. |
+| Read-only embedding comparison utility | Yashas | MERGED | Core PR #13 merge `6403d145ad6f96c6050f951904fdf306d6080d3e`; PR-head and merge-commit validation passed: **332 tests in 5.40s**; compile/dependency/whitespace checks passed; Secret Scan success. |
 | Offline multilingual comparison | Yashas | OPEN — local | Script reads exactly five owner-authorized points and compares baseline vs multilingual text/query embeddings; zero Qdrant writes, zero generation API calls. Run from existing detached evaluation worktree. |
 | Separate multilingual vector experiment / real Gateway run | Yashas | NOT STARTED | Only consider after read-only scores justify it; use a separate private collection and retain all source permissions. |
 | P0 owner acceptance | Cristian | OPEN | No benchmark pass, positive browser journey or formal acceptance yet. |
