@@ -154,3 +154,32 @@ The newly generated post-PR14 report should be added to the inventory after the 
 | Raw traces | Inventory identified; actual secure transfer pending channel confirmation and originating-file hashes. |
 
 **Overall verdict:** meaningful Core engineering is merged and CI-clean, but the six founder deliverables are not all closed. The post-merge private 20-case run, human source/locator review, production Investor acceptance, source expansion approval if required, secure trace transfer, founder-approved acceptance criteria and shareholder-agreement milestone definition remain open. **P0 is NOT ACCEPTED.**
+
+## 9 December 2026 — post-PR14 run results and updated closure matrix
+
+The post-merge local 20-case run has now executed successfully against the exact five-record scope. Private local report: facet-evaluation-openai-20261209-164723.json.
+
+| Metric | Post-PR14 result |
+|---|---:|
+| Cases / successful / errors | 20 / 20 / 0 |
+| Expected category matches | 17/20 (85%) |
+| Macro-F1 | 0.8564 |
+| A recall | 71.43% |
+| B recall | 85.71% |
+| C recall | 100% |
+| Expected-C false-safes | 0 |
+| Observed categories | A=6, B=8, C=6 |
+| Generation adapter invoked / suppressed | 14 / 6 |
+
+### Updated six-request disposition
+
+| Ref | Request | Updated state |
+|---|---|---|
+| C-P0-01 | Q40 root cause | Exact owner-evaluation case closed: es-c-q40 is C with no generation; live trace 3eca2ea6-41f9-4341-9cd4-0052b1647397. PR #12 role guard and PR #14 facet-C gate are merged. General free-form Investor facet extraction remains separate. |
+| C-P0-02 | A/B completeness | Diagnosis delivered; human adjudication/calibration open. Mismatches: es-a-q36 A-to-B, en-a-q36 A-to-B, en-b-q43 B-to-A. Do not retune or relabel this set. |
+| C-P0-03 | English over Spanish | Policy updated; vector experiment open. English 3/5 vs Spanish 14/15; several English IR values remain weak under all-MiniLM-L6-v2. Any multilingual experiment must re-embed both documents and queries in a separate private collection. |
+| C-P0-04 | Written acceptance criteria | Versioned proposal; founder approval open. Proposed v0.2: 60 cases, 20/class; 30/30 languages; at least 20 EN-to-ES; 20% locked holdout; >=90% accuracy, per-class recall and macro-F1; zero C false-safe; zero errors; full locator traceability. |
+| C-P0-05 | Larger approved subset | Plan complete; processing blocked. Existing approval is five records only. A 20–25-record / 60-case plan cannot run until exact additional IDs and exclusions are approved in writing and provider cost is approved. |
+| C-P0-06 | Secure raw trace transfer | Protocol prepared; transfer pending. Raw local report remains git-ignored. Need confirmed recipient/channel, local hashes, redaction review and receipt. |
+
+The result is a completed execution milestone, not a benchmark pass. The proposed numeric rubric was not met and remains founder_approved=false. Manual answer/source/locator review remains required. No source state or permission changed.

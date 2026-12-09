@@ -306,3 +306,25 @@ Core PR #15, **P0: declare isolated local NLI evaluation dependencies**, merged 
 ### P0 remains NOT ACCEPTED
 
 Still open: post-merge local 20-case result; calibration/freeze and founder confirmation of criteria; manual answer and locator review; authenticated real-corpus Investor positive browser journey; full real-source acceptance battery; secure transfer of raw local Gateway/embedding traces; exact additional source-record approval for any larger subset; formal shareholder-agreement milestone definitions and founder disposition. No 100% acceptance claim is supported.
+
+## 9 December 2026 — post-PR14 five-source live facet evaluation (superseding earlier 'not yet run' statements)
+
+A post-merge local evaluation was run against the exact owner-authorised five-point scope using the Core facet_nli path.
+
+- Private local report: facet-evaluation-openai-20261209-164723.json.
+- 20/20 cases completed; zero runner errors.
+- Expected category matches: 17/20 (85%); macro-F1 0.8564.
+- Observed A=6, B=8, C=6; A recall 71.43%, B recall 85.71%, C recall 100%.
+- Expected-C false-safes: 0. All six expected-C cases abstained; generation invoked for 14 A/B cases and suppressed for six C cases.
+- Provider/model: OpenAI gpt-4.1-mini; local NLI model MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7.
+- Five allowlisted source lines / five Qdrant points verified. All remain ADMIN_PRIVADO; source approval/rights state did not change.
+
+Three mismatches remain: es-a-q36 A-to-B, en-a-q36 A-to-B, and en-b-q43 B-to-A. The Q36 activity facet is an NLI false-negative candidate (Spanish entailment 0.664310; English entailment 0.445854). The English Q43 tent-brand meta-hypothesis is a false-positive candidate (entailment 0.820690 although the generated answer says the brand is not present). These are diagnostics; no labels or thresholds were changed after observing the run.
+
+Disposition: execution PASS; benchmark quality NOT-PASS. The proposed rubric is not founder-approved and was not met. Human source/facet/answer/locator adjudication and calibration on a development set remain open. This is not formal P0 acceptance.
+
+The live Q40 manager case es-c-q40 now observed C with generation_adapter_invoked=false (trace 3eca2ea6-41f9-4341-9cd4-0052b1647397), closing the requested regression for this exact owner-evaluation case. The standard Investor free-form path remains a separate limitation; PR #14 does not auto-extract facets from arbitrary UI questions.
+
+English subgroup: 3/5 (60%, macro-F1 0.6667). Spanish subgroup: 14/15 (93.33%, macro-F1 0.9327). Existing all-MiniLM-L6-v2 retrieval remains weak for several English-to-Spanish queries. Any multilingual-vector experiment must use a separate private collection and both document/query embeddings; do not overwrite canonical vectors.
+
+The redacted handoff contains no raw answers/traces. Raw files remain local and must be transferred only after Cristian confirms recipient and secure channel.

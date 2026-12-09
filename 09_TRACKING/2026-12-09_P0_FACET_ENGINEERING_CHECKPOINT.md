@@ -80,3 +80,13 @@ The runner's candidate benchmark rubric is 90% accuracy, 90% recall for each A/B
 The A/B/C facet evaluation capability and its optional local NLI dependencies are now merged into Core main and CI/Secret Scan are green. This is meaningful engineering completion, not P0 acceptance. The next substantive evidence is the post-merge local 20-case owner evaluation, then manual review and the still-open Investor/governance/formal acceptance gates.
 
 **P0 remains NOT ACCEPTED. No 100% completion claim is authorised by the current evidence.**
+
+## 9 December 2026 — superseding post-merge execution update
+
+The previously planned Windows post-PR14 run is now complete using explicit OpenAI generation and local CPU NLI. Private local report: facet-evaluation-openai-20261209-164723.json.
+
+Result: 20/20 successful cases, zero runner errors, 17/20 expected-category matches (85%), macro-F1 0.8564, expected-C false-safes 0, observed A=6/B=8/C=6. Q40 manager query is now C with no generation invocation (trace 3eca2ea6-41f9-4341-9cd4-0052b1647397). The benchmark does not meet the proposed 90% rubric, which remains not founder-approved.
+
+Three mismatches require human review: es-a-q36 A-to-B; en-a-q36 A-to-B; en-b-q43 B-to-A. Do not retune or relabel this same 20-case set.
+
+English subgroup scored 3/5 (60%) versus Spanish 14/15 (93.33%); an isolated multilingual document+query vector experiment remains open. Additional source records require exact written owner approval; raw traces require a confirmed secure recipient/channel and transfer receipt. This supersedes the earlier 'not yet run' status only for the five-source 20-case evaluation.

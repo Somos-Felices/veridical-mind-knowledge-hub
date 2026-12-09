@@ -219,3 +219,19 @@
 | Post-PR14 Q40 validation | Yashas | OPEN | Local five-source 20-case facet run must show `es-c-q40` as C with zero generation invocations. |
 
 Do not reuse the original CSV with the incorrect invocation flags. The reconciliation does not change the original category labels, match count or source scope. Details: `09_TRACKING/2026-12-09_P0_PER_CASE_CSV_RECONCILIATION.md`.
+
+### 9 December — post-PR14 OpenAI facet evaluation executed
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Post-PR14 20-case facet execution | Yashas | EXECUTED — 20/20; quality NOT PASSED | Private local report facet-evaluation-openai-20261209-164723.json; 0 runner errors; 17/20 matches (85%); macro-F1 0.8564. |
+| Category-C suppression / Q40 role regression | Yashas | LIVE CASE PASS | All 6 expected-C cases observed C, zero C false-safes; es-c-q40 trace 3eca2ea6-41f9-4341-9cd4-0052b1647397, generation not invoked. |
+| A/B completeness diagnostics | Yashas + Cristian/reviewer | DIAGNOSTIC COMPLETE; REVIEW OPEN | Three mismatches: es-a-q36, en-a-q36, en-b-q43. Do not retune the same 20-case set. |
+| English-over-Spanish | Yashas | PROPOSAL UPDATED; EXPERIMENT OPEN | English 3/5 (60%) vs Spanish 14/15 (93.33%); multilingual document+query vectors required for any experiment. |
+| Acceptance criteria v0.2 | Yashas / Cristian | PROPOSED; NOT APPROVED | 60-case/20-per-class, 30/30 language, >=20 EN-to-ES, >=90% accuracy/per-class recall/macro-F1, zero C false-safe, zero errors, 100% locator traceability, 20% locked holdout. Written owner approval required. |
+| Larger approved subset | Cristian / Yashas | PLAN READY; BLOCKED ON RECORD-LEVEL APPROVAL | Current approval remains exactly five records; do not ingest/evaluate more without exact written additional IDs and exclusions. |
+| Secure trace transfer | Yashas / Cristian | PENDING SECURE CHANNEL | Raw report remains local/git-ignored; obtain recipient/channel confirmation, local SHA-256 inventory, redaction review and receipt. |
+| Positive real-corpus Investor browser journey | Yashas / Cristian | NOT VERIFIED / PERMISSION-BOUND | Five owner-evaluation points remain pending/unverified and ADMIN_PRIVADO; do not enable them as user-facing Investor corpus data. Requires separately approved Investor audience/corpus mapping. |
+| Formal P0 acceptance | Cristian | OPEN | Criteria approval, human review, any required expansion, secure transfer and shareholder-milestone definitions remain outstanding. |
+
+The 17/20 result supersedes the earlier 9/20 baseline for the post-PR14 owner-evaluation path. It does not erase the historical baseline; both remain separate dated runs.
