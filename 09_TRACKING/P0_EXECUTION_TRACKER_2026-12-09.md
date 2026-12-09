@@ -163,3 +163,11 @@
 | Next A/B/C engine revision | Yashas | NOT STARTED | Design question-facet coverage: A all requested facts supported; B some supported plus missing/uncertain facts; C no requested factual facet supported. Attribution to first-person testimony remains mandatory. |
 | Live provider-backed rerun | Yashas | HOLD | Do not rerun full provider benchmark until bilingual answerability and A/B facet completeness pass local unit/acceptance tests. |
 | P0 acceptance | Cristian | OPEN | Offline embedding comparison is not a live Gateway acceptance and does not close P0. |
+
+### 9 December — reviewed facet matrix added
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Case-level requested/supported/missing fact mapping | Yashas | DOCUMENTED | `09_TRACKING/OWNER_EVAL_FACET_MATRIX_2026-12-09.md` covers all 20 cases and defines A=all requested facets, B=partial facet support, C=no requested facet support. |
+| Scalar IR threshold calibration | Yashas / reviewer | NOT SUFFICIENT | Alternate Spanish A and B IR distributions overlap. No single `theta_A` can correctly separate the reviewed cases without misclassification. Do not tune from this slice. |
+| Next MCG architecture | Yashas | OPEN | Implement and test a bilingual, facet-aware support/qualification decision before another provider-backed run. Category C must suppress generation; evidence must retain original source/locator attribution. |
