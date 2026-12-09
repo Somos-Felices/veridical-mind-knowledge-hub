@@ -90,3 +90,12 @@ No source status, public permission, rights, verification, lifecycle, or audienc
 - **BLK-P0-OWNER-ACCEPTANCE:** OPEN — no formal P0 completion/acceptance claim until local evidence and human review are recorded, followed by Cristian's disposition and settled shareholder milestone definitions.
 
 The earlier five-source OpenAI facet run remains a separate historical diagnostic. It is not permission to send the larger PRECERT package to an external provider.
+
+
+## 9 December 2026, 19:04 IST — Qdrant timeout recovery
+
+- **BLK-KITTYKILLS-QDRANT-HTTP-TIMEOUT:** mitigated in code. First V5 run reached local embedding/NLI completion then timed out during local Qdrant apply. Exact request and whether some points were written are unknown from the old console log.
+- Recovery merged as Core PR #19 / `9f75caf9efc726aea9a2abd8c5e18864a88391f3`; CI 366 passed; Secret Scan passed. It configures 180s Qdrant timeout, three retry attempts for repeat-safe transport failures, deterministic 16-point upsert batches, scroll pages of 32, and detailed per-operation logs.
+- **BLK-KITTYKILLS-LOCAL-STAGING-RUN:** remains OPEN until the operator re-runs V5 after the new Core main merge and supplies the private acceptance report. Existing pinned partial state, if any, is reconciled through deterministic IDs/fingerprints; conflict detection remains fail-closed.
+- The timeout was a local Qdrant client response failure, not a model-provider timeout. Offline NLI/embedding preflight succeeded. No Ollama or OpenAI calls were made.
+- External API processing with PRECERT data remains prohibited pending Cristian's explicit approval. A configured API key is not permission.
