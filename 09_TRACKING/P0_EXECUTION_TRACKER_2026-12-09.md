@@ -1,0 +1,34 @@
+# P0 Execution Tracker — 9 December 2026
+
+**Technical lead:** Yashas Sadananda
+**Project owner / acceptance:** Cristian José Núñez Gana
+**Status:** Engineering integration complete; formal P0 acceptance open.
+**Evidence policy:** distinguish remote-verified GitHub checks, local engineering reports, synthetic test results and real-corpus acceptance. Do not mark a work item accepted because code or a test exists.
+
+| Work item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Core provider and loopback transport | Yashas | DONE — merged | PR #7 squash merge `fa05fb82c046d8f6f63020c5270f361008d8ee24`; Core CI and Secret Scan green. |
+| Investor/Core request timeout | Yashas | DONE — merged | PR #4 merge `9c7aa5e334351d778e103a272d7257e8d96e1fae`; PR #5 closed as duplicate. |
+| Investor regression tests | Yashas | DONE — local report | 34/34 passed on latest local test run. |
+| Canonical package structural/hash validation | Yashas | DONE — local report | 104 BIO, 46 testimonies, 15 corrections, 6 unresolved variants, 14 research questions; 104/104 and 46/46 line hashes matched. |
+| Isolated canonical staging | Yashas | DONE — engineering-reported | 150 records reported reconciled/retrievable in `vm_cristian_canonical_staging_20261207`; capture fresh runtime manifest tied to merged Core SHA. |
+| Synthetic OpenAI end-to-end | Yashas | DONE — test passed | Two synthetic identities generated responses; cross-corpus, invalid-metadata, logout, source-revocation and cleanup tests passed. No real private source material used. |
+| Provider choice for P0 | Cristian (direction relayed by Yashas) | CLEARED | Any suitable LLM/provider is acceptable for planned evaluation; no model-choice blocker. Keep `ADMIN_PRIVADO` and data governance. |
+| Real-source factual evaluation | Yashas | OPEN — final P0 proof | Run supported / qualified inference / abstain tests against permitted staged sources; retain redacted prompts, claims, source locators, model/run details and MCG decisions. |
+| 20-case factual benchmark | Yashas; Cristian review | OPEN | Execute and report case-by-case expected vs observed result, including source support and abstention. |
+| Positive Investor/Core browser journey | Yashas | OPEN | Capture authenticated browser journey producing a real grounded/qualified answer from staging, with provenance trace. Synthetic API E2E is not a substitute. |
+| Correction, idempotency, revocation, bilingualism and audience-control acceptance | Yashas; Cristian review | PARTIAL / OPEN | Preserve 8 NULL targets and 6 Miami variants; attach results for the actual staged corpus. |
+| P0 owner acceptance | Cristian | OPEN | Review the redacted evidence package and record accept / punch-list decision. |
+| Founder walkthrough | Yashas + Cristian | PROPOSED | Friday, 11 December 2026; time to be agreed. Not yet confirmed. |
+
+## Scope and governance
+
+- Canonical counts are tied to the operational package version reported on 7–8 December; preserve 104 BIOs, 46 testimonies, 15 corrections, eight NULL targets, six Miami variants and 14 research questions.
+- Keep original package ZIPs under `06_ARCHIVOS_ORIGINALES_NO_INGESTAR` as audit-only.
+- Keep all source records `ADMIN_PRIVADO`; do not reclassify sources, flatten attributions, force correction targets or convert unresolved research questions into facts.
+- The updated provider direction clears the LLM/model choice for P0 evaluation. It does not remove data-subject rights, third-party privacy, production or public-release controls.
+- Do not include raw private source material, P01–P10 correspondence, recordings, transcripts or secrets in the founder handoff ZIP.
+
+## Acceptance decision
+
+**Do not mark P0 formally complete yet.** The engineering foundations, merged integrations and synthetic end-to-end acceptance are complete. The final real-corpus factual benchmark, positive browser journey evidence and owner acceptance must be recorded before the milestone is declared accepted.
