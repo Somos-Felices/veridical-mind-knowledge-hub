@@ -112,3 +112,14 @@
 | Answerability validation | Yashas | OPEN | Current gate is token-overlap based. Inspect Q40 salary false-positive and Q36 / English false-negatives; add intent/slot regression tests. |
 | P0 A/B/C acceptance | Cristian / Yashas | NOT ACCEPTED | Do not relabel cases or adjust MCG thresholds/formula to force a pass. Capture IR/threshold/answerability diagnostics, fix with tests, then rerun. |
 | Human answer/source/locator review | Yashas + Cristian | OPEN | Private report remains on Windows, git-ignored. Review locally; do not commit raw answers or source text. |
+
+### 9 December — answerability correction and diagnostics merged
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Unsupported salary query false-positive guard | Yashas | MERGED | Core PR #11, squash commit `701e979572e08c0dca0817834b7a83f1ba2692d2`. Exact-pay questions require payment-specific evidence plus an amount marker; workplace-only evidence no longer suffices. |
+| Answerability / MCG diagnostics | Yashas | MERGED | Private report now records answerability sufficiency/term overlap, per-case IR_max, IR_avg, ICR, configured theta_A/theta_B/Top-K and embedding model. |
+| Core validation | CI | PASS | PR head and merge commit each: **326 passed**; compile/dependency/whitespace checks passed; Secret Scan passed. Merge-commit CI: 326 passed in 6.48s. |
+| Threshold / IR preservation | Yashas | PRESERVED | No MCG threshold, IR formula or ICD value changed. |
+| Local re-evaluation | Yashas | OPEN | Re-run the 20-case evaluation from the existing detached worktree after fast-forwarding it to Core main; do not rerun installer or reapply markers. Review new per-case metrics before any more tuning. |
+| Multilingual cross-encoder / embeddings | Yashas | OPEN / EXPERIMENT REQUIRED | Current query model is English-oriented. Any bilingual experiment must re-embed only the five selected points into a separate private collection; do not change original staging vectors or use a query-only model swap. |
