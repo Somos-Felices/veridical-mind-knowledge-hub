@@ -81,3 +81,16 @@
 | Local five-point preflight/apply | Yashas | NOT RUN IN HOSTED SESSION | Requires the user's Windows Docker/Qdrant loopback. Installer stops before Qdrant write unless exactly five points pass. |
 | 20-case OpenAI benchmark | Yashas | NOT RUN IN HOSTED SESSION | Runs only after preflight and backup; captures raw answers and traces in git-ignored local output. |
 | Manual answer/source/locator review | Yashas + Cristian | OPEN | Complete after run report is generated. |
+
+### 9 December — staging identity mismatch diagnosed and code fix merged
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Local read-only mismatch diagnosis | Yashas | DONE | Q37 diagnostic: canonical source lineage `SRC-013`; staging point has `document_id=Q37`, `source_id=TEST:Q37`; exact source-line hash matched. No Qdrant writes occurred. |
+| Core source identity fix | Yashas | MERGED | PR #10 squash merge `1d676c99402d4e01f70adf9b25cc058769cac5ff`. Explicit per-hash map binds document ID and exact staging point source ID. |
+| PR checks | CI | PASS | PR-head Core CI and Secret Scan passed. Merge-commit Secret Scan passed; merge-commit Core CI was still running when recorded. |
+| Updated private kit | Yashas | PREPARED / VERIFIED | `VERIDICAL_MIND_OWNER_EVALUATION_PREP_2026-12-09_IDENTITY_FIX.zip`; SHA-256 `5dd30b31eac53d8073de1457e264097221792728da95c38a3a23dc4913f2b0c8`; ZIP CRC/internal checksums/source verifier pass. |
+| Fresh local evaluation worktree | Yashas | PREPARED | New installer creates `veridical-mind-core-owner-eval-identity`; prior failed evaluation worktree and dirty original Core checkout are left untouched. |
+| Five-point Qdrant preflight | Yashas | OPEN | Run updated kit; it must validate all five exact hash/document/point mappings and all pending/private governance fields. |
+| Apply / 20-case LLM evaluation | Yashas | NOT RUN | Installer only proceeds after all five preflight checks pass; backup precedes additive evaluation marker. |
+| Human review / P0 acceptance | Yashas + Cristian | OPEN | Review every answer and source/locator trace; do not mark P0 complete yet. |
