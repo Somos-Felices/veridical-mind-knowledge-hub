@@ -32,3 +32,14 @@
 ## Acceptance decision
 
 **Do not mark P0 formally complete yet.** The engineering foundations, merged integrations and synthetic end-to-end acceptance are complete. The final real-corpus factual benchmark, positive browser journey evidence and owner acceptance must be recorded before the milestone is declared accepted.
+
+### First-person evaluation execution — 9 December
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Source selection | Yashas | PREPARED | Five first-person testimony lines Q36/Q37/Q40/Q43/Q44 from SRC-013; mapped to five BIO IDs; exact original R1 hashes and BIO/source trace rows verified. |
+| Source exclusions | Yashas | PREPARED | No provisional privacy restriction, no related-person list, no corrections or Miami overlap; all five remain ADMIN_PRIVADO. Other 41 extracts remain outside this batch. |
+| Core evaluation path | Yashas | PR OPEN | Core PR #8 adds hash-locked retriever, guarded additive scope marker, lifecycle-tombstone check, Core Gateway benchmark runner and tests. |
+| Scope preflight / backup / apply | Yashas | NOT RUN ON WINDOWS | Run against the existing loopback staging collection; require exactly five points; backup before additive marker. |
+| 20-case benchmark | Yashas | NOT RUN ON WINDOWS | Five Spanish A, five Spanish B, five Spanish C and five English cross-language probes; preserve all mismatches. |
+| Human answer/source review | Yashas + Cristian | OPEN | Review generated answers and source/locator traces. |
