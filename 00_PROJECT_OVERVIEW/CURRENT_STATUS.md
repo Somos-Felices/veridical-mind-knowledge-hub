@@ -328,3 +328,13 @@ The live Q40 manager case es-c-q40 now observed C with generation_adapter_invoke
 English subgroup: 3/5 (60%, macro-F1 0.6667). Spanish subgroup: 14/15 (93.33%, macro-F1 0.9327). Existing all-MiniLM-L6-v2 retrieval remains weak for several English-to-Spanish queries. Any multilingual-vector experiment must use a separate private collection and both document/query embeddings; do not overwrite canonical vectors.
 
 The redacted handoff contains no raw answers/traces. Raw files remain local and must be transferred only after Cristian confirms recipient and secure channel.
+
+## 9 December 2026, 18:58 IST — KittyKills PRECERT staging importer merged
+
+**Newest status supersedes older canonical-staging task notes below:** Cristian's latest message authorises the complete 104 BIO + 46 preserved testimony package to be ingested into staging only. It explicitly prohibits external API processing with the package, access-level changes, and indexing the five original ZIP audit copies as new facts.
+
+- Core PR #17 is merged to main as `c281a691d378f4449a2ccac7557d64d621877b97`. PR-head CI reports 363 passed; Secret Scan succeeded; merge-commit Core CI and Secret Scan succeeded. PR #16 was closed unmerged as a duplicate.
+- The merged importer maps 104 BIOs and 46 testimonies to Core sources, pending claims, source locators and claim-source links. All remain ADMIN_PRIVADO/unapproved/pending. It preserves 15 corrections (8 NULL, 6 inferred and unresolved, 1 archive-verified but not approved/applied) and six Miami variants as separate unresolved non-corrections. Five original ZIPs are verified as audit copies only.
+- The acceptance runner is pinned to the separate local collection `vm_cristian_precrt_staging_20261209`. It includes package integrity, idempotency, source ablation, synthetic in-memory revocation lifecycle, bilingual local embeddings/NLI facet routing, Investor audience control and unchanged Core/Investor collection counts. It blocks all non-loopback network access and forces local model caches; it does not read OpenAI/Ollama keys or make external provider calls.
+- **Important: local Windows execution is still pending.** Core CI validates code, not the user's local Qdrant data. Do not mark ingestion/acceptance as run until a private local acceptance report is produced. The execution status and exact run requirements are in `09_TRACKING/2026-12-09_KITTYKILLS_PRECERT_STAGING_MERGE_CHECKPOINT.md`.
+- Formal P0 acceptance remains open. The local recording-adapter NLI probe does not certify factual answer correctness, live generation, positive Investor browser flow, avatar playback, or founder sign-off.

@@ -235,3 +235,28 @@ Do not reuse the original CSV with the incorrect invocation flags. The reconcili
 | Formal P0 acceptance | Cristian | OPEN | Criteria approval, human review, any required expansion, secure transfer and shareholder-milestone definitions remain outstanding. |
 
 The 17/20 result supersedes the earlier 9/20 baseline for the post-PR14 owner-evaluation path. It does not erase the historical baseline; both remain separate dated runs.
+
+## 9 December 2026, 18:58 IST — full PRECERT staging implementation merged
+
+This is the latest execution-state addendum and supersedes earlier notes that staging ingest was scoped only to five records or required a further source-scope decision. Cristian's newest instruction authorises all 104 BIOs + 46 preserved testimony extracts into staging only; all remain ADMIN_PRIVADO and no external API processing is authorised.
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Full KittyKills PRECERT staging importer | Yashas | DONE — merged | Core PR #17 merge `c281a691d378f4449a2ccac7557d64d621877b97`; CI 363 passed; Secret Scan and merge-commit workflows green. |
+| Typed correction / Miami variant models | Yashas | DONE — merged | 15 corrections typed; 8 NULL targets retained; 6 inferred links remain unresolved; 1 archive-verified link maps to a claim but is unapproved/unapplied; 6 Miami variants remain separate and unresolved. |
+| Package/source integrity implementation | Yashas | DONE — merged | 24 manifest entries, five audit ZIP CRCs/hashes, 150 source-line hashes and 104 BIO traceability rows verified by the local runner. |
+| External API isolation | Yashas | DONE — code/CI reviewed | Only local Qdrant loopback is allowed; offline model cache enforced; OpenAI/Ollama values not read; external API/provider calls = 0 by design. |
+| Local staging execution | Yashas | NOT YET RUN | Execute V3 wrapper against Windows local Qdrant and cached embedding/NLI models. This is the next required operator action; no local collection writes are claimed yet. |
+| Local acceptance report | Yashas | PENDING | Capture private report, collection/point counts, package/Core digests and all PASS/FAIL checks. Raw report stays git-ignored. |
+| Human factual answer/locator review | Yashas + Cristian | OPEN | The staging battery's local fake adapter tests routing, not answer correctness; review real evidence/results separately. |
+| Positive authenticated Investor browser journey | Yashas | OPEN | Not covered by this importer; requires separate user-facing staging E2E. |
+| P0 founder acceptance | Cristian | OPEN | Requires completed evidence, human review and agreed milestone definitions. |
+
+### Staging boundaries
+- Collection: `vm_cristian_precrt_staging_20261209`; corpus: `cristian-kittykills-precert-stage-20261209`.
+- Sources remain unapproved, ADMIN_PRIVADO, rights-pending, verification/lifecycle pending, no demo/public/external-processing permission, no identity resolver registration.
+- Original ZIPs are verified but not indexed. Questions/modules/traceability are sidecar metadata, not facts.
+- Revocation lifecycle is tested with a synthetic in-memory fixture; no real Cristian source is revoked.
+- 20-case/43-facet benchmark is the existing five-testimony diagnostic, not a fabricated 150-record gold set.
+
+See `09_TRACKING/2026-12-09_KITTYKILLS_PRECERT_STAGING_MERGE_CHECKPOINT.md` for implementation and exact limitations.

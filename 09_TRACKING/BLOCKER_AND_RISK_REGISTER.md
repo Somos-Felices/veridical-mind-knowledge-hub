@@ -77,3 +77,15 @@ The five-record source status, access control and source governance remain uncha
 | BLK-SHAREHOLDER-MILESTONE-DEFINITION | Formal P0 acceptance | OPEN | Cristian/counsel settle milestone definitions and record founder disposition. |
 
 No source status, public permission, rights, verification, lifecycle, or audience access changed by the post-PR14 run. The OpenAI run used 14 generation invocations; the attached report contains no token/cost ledger, so no spend figure is asserted. Do not conduct further paid calls without a written estimate and explicit approval.
+
+## 9 December 2026, 18:58 IST — KittyKills PRECERT staging importer merged
+
+The founder's newest request authorises staging ingestion of the 104 BIO + 46 testimony records, with ADMIN_PRIVADO preserved and no external API processing. The engineering implementation is merged as Core PR #17 / commit `c281a691d378f4449a2ccac7557d64d621877b97`; CI 363 passed, Secret Scan passed, and merge-commit workflows succeeded.
+
+- **BLK-KITTYKILLS-LOCAL-STAGING-RUN:** OPEN — code is merged but not yet executed against Yashas's Windows loopback Qdrant. Exit: successful private acceptance report showing 150 documents, Qdrant point count, idempotency, ablation, synthetic revocation probe, bilingual embeddings/NLI, audience-control and unchanged main/Investor collection counts.
+- **BLK-KITTYKILLS-LOCAL-MODEL-CACHE:** PRE-FLIGHT — runner requires local cached baseline FastEmbed, multilingual FastEmbed and multilingual NLI models. It forces offline mode and fails before Qdrant writes when a cache is missing. Do not download data or models during this run.
+- **BLK-REAL-ANSWER-QUALITY:** OPEN — 20-case/43-facet local NLI/Gateway diagnostic uses a recording stub; no genuine LLM generation or human answer quality is established.
+- **BLK-INVESTOR-POSITIVE-BROWSER-JOURNEY:** OPEN — no positive authenticated browser journey from these newly staged sources is included in PR #17.
+- **BLK-SECURE-RAW-TRACE-TRANSFER:** OPEN — only after run and review, agree an approved secure channel with Cristian, hash the trace package, transfer, and record receipt. No raw private answers/traces in Git, Hub, or ordinary email.
+
+All 150 records remain ADMIN_PRIVADO and pending. No correction is applied or approved, the eight NULL targets remain NULL, six inferred links are unresolved, and six Miami variants remain separate non-corrections. No production or Investor permission changes are made.
