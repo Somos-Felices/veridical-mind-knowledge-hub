@@ -206,3 +206,16 @@
 | Formal P0 acceptance / shareholder milestones | Cristian / counsel | OPEN | Resolve milestone definitions in shareholder agreement, then record dated formal disposition. |
 
 **P0 status after engineering merge:** Core facet-aware owner-evaluation capability is merged and CI/Secret Scan are green. Local private evaluation, manual review, browser acceptance, source expansion (if approved), secure trace transfer and formal acceptance remain open. P0 remains NOT ACCEPTED.
+
+
+### 9 December — reconciliation of the per-case generation-invocation CSV
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Original per-case CSV invocation column | Yashas | CORRECTED DERIVATIVE PREPARED | The original CSV marked nine observed-B cases as `generation_invoked=No`, while the original live Gateway run output explicitly reported `generation_adapter_invoked=True` for all ten B cases. |
+| Corrected redacted CSV | Yashas | PREPARED LOCALLY | `11_PER_CASE_A_B_C_CLASSIFICATIONS_2026-12-09_CORRECTED.csv`; sets generation Yes for observed A/B and No for C, and adds an `expected_c_false_safe` column. |
+| Actual expected-C false-safe | Yashas | CONFIRMED IN ORIGINAL RUN | Only `es-c-q40`: expected C, observed B, generation invoked. Normal qualified B generation is not itself an unsafe C false-safe. |
+| Benchmark result | CI / Yashas | UNCHANGED | 9/20 (45%); observed A=0, B=10, C=10; generation invoked for 10 B cases. |
+| Post-PR14 Q40 validation | Yashas | OPEN | Local five-source 20-case facet run must show `es-c-q40` as C with zero generation invocations. |
+
+Do not reuse the original CSV with the incorrect invocation flags. The reconciliation does not change the original category labels, match count or source scope. Details: `09_TRACKING/2026-12-09_P0_PER_CASE_CSV_RECONCILIATION.md`.
