@@ -1,7 +1,7 @@
 # Current Project Status — Evidence Snapshot
 
-**Snapshot date:** 8 December 2026.  
-**Latest relevant communication:** Yashas message at 18:09 on 8 Dec in the preprocessed WhatsApp export.  
+**Snapshot date:** 9 December 2026 (Asia/Kolkata).  
+**Latest relevant communication:** Cristian's WhatsApp approval at 09:08 on 9 Dec, supplied as screenshot excerpts and user transcription; record `COMMS-2026-12-09-01`.  
 **Evidence type:** mixture of source-documented engineering code, dated test reports and engineering-reported local staging. This is not a live deployment check.
 
 | Workstream | Documented state | Evidence qualification |
@@ -10,7 +10,7 @@
 | Investor application | Implemented/tested; 33 tests reported in baseline | Not rerun; production entry point does not register a media adapter. |
 | Evidence/MCG | A/B/C decision and Category C suppression code/tests exist | Synthetic/public fixture tests do not prove private real-corpus factual accuracy. |
 | Canonical staging | 104 BIO + 46 testimony records reportedly reconciled and locally retrievable in isolated staging on 8 Dec | WhatsApp engineering report; staging runtime not independently inspected here. |
-| Owner evaluation approval | Cristian's approval of a defined source subset for private local answer evaluation remains pending | Blocking owner-approval gate; all records remain ADMIN_PRIVADO. |
+| Owner evaluation approval | Cristian approved a first batch limited to his direct first-person testimony records for private local evaluation, with explicit exclusions and no external APIs | Narrow scope approved; local record-level source-ID mapping and exclusion verification remain execution prerequisites. No evaluation run is yet evidenced; all records remain ADMIN_PRIVADO. |
 | R1 audit copy | R1 ZIP listed under 06_ARCHIVOS_ORIGINALES_NO_INGESTAR | Audit copy only; do not ingest as a fresh source set. |
 | Four identities | Four server-side logical identity keys exist | Investor README reports Cristian development target, Karen onboarding pending, Demian and Marcela not onboarded. |
 | Voice/avatar | Provider-neutral contracts, jobs and synthetic tests exist | Live provider-backed synchronized browser playback not accepted; app registers no production adapter. |
@@ -34,3 +34,14 @@ This is an engineering-reported update from the communication export, not an ind
 6. Close production hosting, processor, retention/deletion, backup/restore and incident-response gates.
 7. Confirm patent/PCT/assignment/corporate matters with counsel.
 8. Resolve the conflicting beta-ready and February POC schedule language with an explicit owner decision.
+
+
+## 9 December owner approval update
+
+Cristian's 9 Dec WhatsApp message authorises a first batch of **his direct first-person testimony records** for private local evaluation only. It excludes the 11 inherited unvalidated records, sensitive material concerning children/family/other people, unresolved corrections and Miami variants. All material stays `ADMIN_PRIVADO`; no external APIs or third-party transfer are authorised.
+
+This supersedes the 8 Dec statement that all evaluation approval was pending, but only for the narrow category and purpose above. The authorisation is not for all 150 records and does not reclassify any data. Before execution, Yashas must identify the exact eligible source IDs locally, produce an exclusion manifest, fail closed on ambiguity and confirm no external calls. The evaluation has not yet been reported as run.
+
+## 9 December payment and company-formalisation update
+
+Cristian said he would send $150 for the current month; receipt is unverified and the payment category/continuing terms are unspecified. He also said he is arranging lawyer funding for both companies, shareholder structure and Yashas's formal inclusion. This is intent/planning only; no incorporation, appointment, equity, employment or executed agreement is evidenced.

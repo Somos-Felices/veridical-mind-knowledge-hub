@@ -11,3 +11,10 @@ SRC-00019 package; SRC-00089 BIO_CANONICO_104; SRC-00090 CORRECCIONES_15_PRECERT
 
 ## Coverage gaps
 This GitHub review has package inventory, extracted project history and the owner/engineering reports, not the local ADMIN_PRIVADO staging database or raw data. No 150-row record-level contents are added to Git. Do not infer that validation of package schemas proves evidence accuracy or owner approval.
+
+
+## 9 Dec 2026 owner-authorisation evidence
+
+`COMMS-2026-12-09-01` records Cristian's explicit approval for a first private local evaluation batch limited to his direct first-person testimony records, with the stated exclusions and no external APIs. The source evidence was provided as WhatsApp screenshots and a transcription by Yashas; raw screenshots and raw voice notes are not committed.
+
+**Not yet evidenced:** exact local source-ID manifest, excluded-set counts/checks, isolation/network verification, evaluation run ID, traces or accepted answer-quality results. This communication authorises the narrow purpose; it does not prove execution or acceptance.

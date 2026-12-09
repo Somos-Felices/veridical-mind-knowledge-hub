@@ -11,3 +11,10 @@ The 6 Dec package was supplied under explicit staging-only instructions. Cristia
 
 ## Unresolved coverage
 The private record contents and staging database are not in Git. The R1 ZIP is listed in an audit-only folder; do not claim it was separately ingested. The reported 150 local rows are not independently verified by this repository review. Source inventory/processing ledger counts are not real-corpus acceptance metrics.
+
+
+## 9 Dec 2026 owner-authorisation update
+
+`COMMS-2026-12-09-01` documents the scoped approval for Cristian's direct first-person testimony records for private local evaluation, together with the explicit exclusions and no-external-API boundary.
+
+No private records or staging database were inspected or added to Git in this update. The source-ID manifest, excluded-set proof, local runtime/run ID, traces and evaluation results remain outstanding.

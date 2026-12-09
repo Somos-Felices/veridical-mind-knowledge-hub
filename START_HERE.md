@@ -54,3 +54,10 @@ Keep proposed, founder-confirmed, source-documented, implemented, automated-test
 
 ## Coverage limitations
 The Git-tracked preprocessed directory currently contains 92 files, including 88 document derivatives, three communication text exports and media metadata. The source catalogue has 2,027 rows; the processing ledger has 10,550 rows: 5,553 indexed, 4,964 copied and 33 review-required. These outcomes are not proof that every discovered source was substantively analysed. Three media items were metadata-probed only; the available All mails extraction is a short stub, not a complete mailbox. See 11_SOURCE_REGISTRY/SOURCE_COVERAGE_AND_GAPS.md.
+
+
+## Latest founder update — 9 December 2026
+
+Cristian approved a first **private local evaluation** batch limited to his direct first-person testimony records, with explicit exclusions and no external APIs. All data remains `ADMIN_PRIVADO`. Do not run the evaluation until the local eligible-source manifest and fail-closed exclusions are verified. This does not authorise all 150 records. See `02_FOUNDER_COMMUNICATIONS/2026-12-09_CRISTIAN_APPROVAL_AND_COMMITMENTS.md` and `00_PROJECT_OVERVIEW/CURRENT_STATUS.md`.
+
+A separate Gili Eco Connect idea is preserved in `18_INBOX/NEW_DOCUMENTS/GILI_ECO_CONNECT/`; it is not a Veridical Mind workstream.

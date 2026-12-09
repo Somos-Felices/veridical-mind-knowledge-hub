@@ -2,7 +2,7 @@
 
 | ID | Workstream | Blocker / risk | State | Exit evidence |
 |---|---|---|---|---|
-| BLK-OWNER-APPROVAL-150 | Data governance | Cristian must approve the exact canonical source subset and purpose for private local answer evaluation. | Open; 8 Dec report says pending. | Written approval naming source IDs, purpose, scope and restrictions. |
+| BLK-OWNER-APPROVAL-150 | Data governance | Apply Cristian's 9 Dec approval for his direct first-person testimony records to a record-level local manifest and prove all exclusions. | **Owner scope approved 9 Dec; execution gate open pending exact eligible-ID manifest and fail-closed exclusion evidence.** | Local eligible source-ID manifest; excluded-set/count report for 11 inherited unvalidated records and the other stated exclusions; provenance/authorship checks; isolation/no-network evidence. Do not expand beyond the approved category/purpose. |
 | BLK-REAL-CORPUS-E2E | Real corpus | Real evidence/claim support and abstention not accepted by baseline; later staging report is not the same as E2E acceptance. | Open | Approved manifest, dedicated corpus, redacted query traces and benchmark. |
 | BLK-IDENTITY-READINESS | Four identities | Cristian source approval pending; Karen onboarding pending; Demian/Marcela not onboarded in app README. | Open per person | Consent, approved corpus, mapping, isolation, media rights and individual acceptance. |
 | BLK-LIVE-PROVIDER | Voice/avatar | Contracts exist; production adapter not registered; live synchronized playback unverified. | Open | Consent, provider terms, credentials, adapter, browser E2E and deletion/retention. |
@@ -17,3 +17,10 @@
 
 ## Operating principles
 Do not solve approval blockers by modifying source status. Do not use synthetic fixtures to close a real-corpus blocker. Do not make production or clinical claims from design documents. Preserve evidence and contradictory states.
+
+
+## 9 December blocker reassessment
+
+The 9 Dec message resolves the prior *owner decision* for the narrow batch of Cristian's direct first-person testimony records. It does **not** resolve the execution control. Keep `BLK-OWNER-APPROVAL-150` open until the local candidate manifest and all exclusion checks are complete. Do not ask for broader approval, infer broader permission or include ambiguous records.
+
+The $150 payment statement is promised but receipt-unverified. Company/shareholder/formal-role arrangements are founder-stated intentions pending counsel-prepared and executed documents; do not record as completed corporate action.

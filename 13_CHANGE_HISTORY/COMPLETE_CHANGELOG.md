@@ -17,3 +17,8 @@
 | 8 Dec 2026 | 150 BIO/testimony records reported locally staged; source subset approval still pending. | WhatsApp 18:09 | Engineering report, not independently runtime verified. |
 
 This is a selected reconstruction, not every Git commit or message. Consult source and repository history for deeper chronology.
+
+
+| 9 Dec 2026 | Cristian approved a first private local evaluation batch limited to his direct first-person testimony records, with explicit exclusions and no external APIs; data remains ADMIN_PRIVADO. | `COMMS-2026-12-09-01` | Narrow permission only; exact local source-ID manifest/exclusion validation pending; no evaluation run evidenced. |
+| 9 Dec 2026 | Founder stated $150 would be sent for the current month and described lawyer/company/shareholder/formal-role arrangements being prepared. | `COMMS-2026-12-09-01` | Payment receipt and executed legal documents not evidenced; do not infer employment or equity. |
+| 9 Dec 2026 | Gili Eco Connect one-pager received and summarized as a separate founder initiative. | `SRC-02028` | Early concept only; not a Veridical Mind workstream or approved engagement. |

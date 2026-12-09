@@ -31,3 +31,9 @@ The 8 Dec message reports 104 BIO + 46 testimony records in isolated staging. Pr
 
 ## Communications and code
 SRC-00055 identifies the WhatsApp ZIP; readable text is under 20_PREPROCESSED_SOURCES/COMMUNICATIONS. SRC-00004 is the All mails PDF, but its extracted derivative is only a short stub. App repo commit identifiers are indexed in 05_ENGINEERING and git_repos.json.
+
+
+## 9 Dec 2026 incremental intake
+
+- `COMMS-2026-12-09-01`: redacted derivative of the founder WhatsApp approval and administration update, retained under `02_FOUNDER_COMMUNICATIONS/2026-12-09_CRISTIAN_APPROVAL_AND_COMMITMENTS.md`. Raw screenshots/voice notes are not committed.
+- `SRC-02028`: *Gili Eco Connect - One Pager(1).pdf*, one-page attachment supplied in the 9 Dec WhatsApp exchange. A SHA-256 fingerprint and source summary are recorded in `11_SOURCE_REGISTRY/SOURCE_INTAKE_APPENDIX_2026-12-09.md` and `18_INBOX/NEW_DOCUMENTS/GILI_ECO_CONNECT/README.md`. Original binary is not committed in this update. It is a separate initiative, not Veridical Mind evidence or scope.

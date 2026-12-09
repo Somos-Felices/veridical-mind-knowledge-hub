@@ -27,3 +27,8 @@ Core owns identity/corpus resolution, retrieval, evidence decision and generatio
 ## Product and release boundaries
 
 Do not claim zero hallucinations, perfect memory, digital immortality, clinical treatment, universal reliability or a production SLA without evidence. A citation is not itself proof of entailment. Synthetic testing is not real-corpus validation. A working API route does not prove a participant's corpus or media permissions are approved.
+
+
+## 9 December 2026 administrative update
+
+Cristian stated that he is arranging legal funding/advice to establish both companies, determine the shareholder structure, bring Yashas formally into the company and complete the relevant paperwork. This is a founder-stated intention, not evidence of completed incorporation, a formal appointment, employment, share issuance or an executed shareholder/contributor agreement. Exact entity, role, authority, equity and compensation terms remain unverified and must be established through counsel-prepared and executed documents. See `COMMS-2026-12-09-01`.

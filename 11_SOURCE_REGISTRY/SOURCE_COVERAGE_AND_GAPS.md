@@ -28,3 +28,10 @@ An index row does not prove analysis. A copied binary is not a cloud-readable de
 
 ## Policy
 When source is missing, excluded, unprocessed or restricted, record that status. Do not infer contents from filename or metadata. Do not mark DISCOVERED as fully processed.
+
+
+## 9 Dec 2026 incremental intake
+
+A new append-only intake note records `SRC-02028`, the one-page Gili Eco Connect PDF supplied in the conversation. Its SHA-256 is recorded in the associated inbox note. The PDF's content was reviewed and summarised, but the original binary was not copied into this Git commit; the source remains the original conversation attachment. Do not count it as part of the existing 2,027-row source catalogue or 10,550-outcome processing ledger.
+
+The same date's founder approval is recorded as redacted communication derivative `COMMS-2026-12-09-01`. Raw WhatsApp screenshots and voice-note binaries are not committed. This intake does not resolve the incomplete All mails extraction or any pre-existing source coverage gap.

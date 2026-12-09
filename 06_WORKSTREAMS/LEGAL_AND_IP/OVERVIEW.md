@@ -8,3 +8,8 @@ Legal evidence resides in founder/technical communications, NDA and patent-relat
 
 ## Current state
 Legal/IP work is active and requires verification. The Hub contains source documents and discussion of INAPI/PCT/assignment matters, but no current counsel opinion or official registry evidence that establishes the complete legal position.
+
+
+## 9 December founder administration statement
+
+Cristian said he is arranging lawyer funding and intends to settle the setup of both companies, shareholder structure, Yashas's formal inclusion and associated paperwork. Record this as a founder-stated plan under preparation only. No company filing, appointment, shareholder/equity grant, employment or contributor agreement was provided. This workstream remains open pending counsel-prepared and executed evidence. Reference: `COMMS-2026-12-09-01`.

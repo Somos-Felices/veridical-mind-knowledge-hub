@@ -19,3 +19,8 @@ The 28 November End-to-End Development Plan targets a February 2027 controlled P
 
 ## Chronology coverage limits
 The WhatsApp export is the main chronological communication source. The extracted All mails PDF is a 415-byte stub and does not support full email-thread reconstruction. Some milestones are documented by reports or commit summaries rather than original meeting minutes.
+
+
+| 9 Dec 2026, 09:08 | Cristian authorises a narrow first private local evaluation batch limited to his direct first-person testimony records, with explicit exclusions and no external APIs; all material remains ADMIN_PRIVADO. | Founder WhatsApp message supplied as screenshot excerpt/transcription; `COMMS-2026-12-09-01`; no evaluation run evidenced. |
+| 9 Dec 2026 | Cristian states he will send $150 for the current month and is arranging counsel/company/shareholder/formal-role paperwork for both companies and Yashas. | Founder WhatsApp message; payment receipt and executed legal documents not evidenced. |
+| 9 Dec 2026 | Gili Eco Connect one-page concept shared as a separate founder initiative, not a Veridical Mind workstream. | PDF one-pager and related WhatsApp context; source `SRC-02028`; proposal only. |
