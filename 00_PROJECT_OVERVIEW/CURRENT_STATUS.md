@@ -87,3 +87,19 @@ For current evaluation, use Cristian's 9 December approved narrow first-person t
 - A private local preparation kit contains the scope manifest, 20-case Spanish/English A/B/C benchmark and a standard-library package verifier. It contains no raw testimony text and is not committed to Git.
 - Core PR #8 (feat/p0-owner-authorized-evaluation-scope) adds a separate purpose-bound retriever, guarded read-only preflight/apply script, evaluation runner, unit tests and operator documentation. The normal approved-only retriever remains unchanged.
 - PR #8 is open and CI is in progress. The Windows loopback Qdrant preflight, metadata-marker application and live provider evaluation have not yet been run from the current hosted environment. Do not mark the five-source evaluation complete until its local report and trace IDs are attached.
+
+## 9 December — owner-evaluation code merged
+
+Core PR #8, Add purpose-bound owner-authorized private testimony evaluation, was squash-merged into Core main as commit 38bfee3871b86a6966cb8d657d67176133a3d404.
+
+Remote verification:
+- Core CI: 318 passed; Python compilation, dependency consistency and patch-whitespace checks passed.
+- Secret Scan: success.
+- The normal approved-only QdrantRetriever was not changed.
+- New path: OwnerEvaluationRetriever restricts every query to exact source-line hashes, one-to-one private pending testimonial points, the specific scope ID and approval reference, ADMIN_PRIVADO, current pending source/rights/lifecycle states, no claim-bearing chunks and no source-lifecycle tombstones.
+- The authorisation script is read-only by default. Apply mode backs up only the five selected point payloads/vectors before adding purpose-specific metadata fields. It does not change approval, rights, verification, lifecycle, access or the general external-processing flag.
+- The evaluation runner uses Core QueryService and GenerationGateway with the existing MCG config, captures per-case A/B/C and source/locator trace data, and saves private answers only under git-ignored local data/intake/cristian/private_eval_runs.
+
+The five-record scope and 20-case benchmark were verified against the uploaded canonical archive and embedded original R1 ZIP: 5/5 original source-line hashes, 5/5 BIO/source trace mappings, 5/5 privacy checks, zero correction/Miami overlap. The private evaluation preparation ZIP contains no raw source text.
+
+**Not yet run:** the apply step and the 20-case generation run against the existing Windows loopback Qdrant staging collection. Remote CI does not substitute for that local runtime execution. P0 remains in progress until the local run report and manual source/answer/locator review are complete.
