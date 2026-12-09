@@ -254,3 +254,5 @@ Local execution of Core's `scripts/compare_owner_eval_embeddings.py` completed a
 5. Preserve the existing `theta_A`, `theta_B`, IR formula and five original Qdrant vectors until a properly labelled calibration set justifies a model/policy change.
 
 The last completed live provider-backed run remains the 20-case run at 9/20 before the latest answerability corrections. The 11/20 numbers above are an offline comparison score, not a new live-run acceptance. No source metadata, permissions, vector collections or live query results were changed by this diagnostic. **P0 remains NOT ACCEPTED.**
+
+A source-grounded question-facet matrix is now recorded at `09_TRACKING/OWNER_EVAL_FACET_MATRIX_2026-12-09.md`. It maps the 20 A/B/C cases to requested, supported and missing fact facets and defines the next decision contract: A=all requested facets supported; B=some supported and some missing; C=none supported. This clarifies why the scalar IR threshold alone is insufficient and supplies a reviewable acceptance matrix for a future facet-aware MCG component.
