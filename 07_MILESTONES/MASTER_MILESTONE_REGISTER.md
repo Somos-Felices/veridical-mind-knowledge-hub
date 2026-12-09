@@ -35,3 +35,18 @@ The 28 Nov plan targets a February 2027 controlled POC (15 Feb provisional). A 3
 ## 9 Dec scoped permission update
 
 The 9 Dec founder message advances the permission gate for the first local evaluation batch: Cristian's direct first-person testimony records only. The exact record manifest and exclusion enforcement remain to be produced locally. This is not a milestone acceptance, real-corpus E2E pass or production approval.
+
+## 9 December 2026 — post-merge integration and provider update
+
+- Core PR #7 is merged; Core CI and Secret Scan are green on the squash merge commit `fa05fb82c046d8f6f63020c5270f361008d8ee24`.
+- Investor PR #4 is merged at `9c7aa5e334351d778e103a272d7257e8d96e1fae`; duplicate PR #5 is closed.
+- Synthetic OpenAI Investor/Core E2E passed for two synthetic identities with cross-corpus, invalid-metadata, session-revocation, source-revocation and cleanup checks.
+- Cristian's later provider direction, as relayed by Yashas, removes the LLM/provider-choice restriction for the planned P0 evaluation. It does not remove source governance, ADMIN_PRIVADO, identity attribution, or production/release gates.
+- **P0 status: engineering integration complete; milestone acceptance remains open** until the real-corpus factual benchmark and positive browser journey are evidenced and the owner accepts the result.
+
+### Updated next gates
+1. Execute the approved real-evidence test set against the staged data with the selected LLM; capture redacted claims, source locators, MCG outcomes and model/run metadata.
+2. Complete the 20-case factual benchmark (supported, qualified inference and abstention), including bilingual cases where required by the acceptance plan.
+3. Capture a successful positive Investor-to-Core browser journey against the staged data, plus negative identity/access tests.
+4. Record the exact Core SHA, staging collection/point counts, run ID, test results and known limitations in the evidence manifest.
+5. Hold the founder walkthrough and obtain explicit P0 acceptance or a numbered punch list.
