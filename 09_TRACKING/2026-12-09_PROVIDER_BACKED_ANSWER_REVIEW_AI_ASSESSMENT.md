@@ -41,7 +41,7 @@ The 14 generated A/B answers were compared against the corresponding excerpts in
 
 The Spanish and English A variants (`es-a-q36`, `en-a-q36`) are classified A by the expected labels but B by the evaluator. The generated answers are cautious and do not assert certainty that the speaker personally performed the trench work. The supplied partial extract contains the trench phrase and Tel Aviv/heat context, but its subject/agency is not explicit in the excerpt available for this assessment.
 
-**Disposition:** preserve the original expected and observed labels. Do not silently relabel this run. The delegated reviewer must decide whether the source-level activity fact is directly supported or ambiguous; if the gold fact is changed, create a new versioned benchmark rather than editing this run in place.
+**Disposition:** preserve the original expected and observed labels. Do not silently relabel this run. Conservative AI assessment: the supplied partial excerpt does not establish the actor, so the activity facet is AMBIGUOUS on the available source. A prospective versioned gold-set revision may classify the affected A cases as B only after the delegated reviewer confirms this adjudication. Do not edit this run in place or treat a post-hoc relabel as a valid locked-holdout pass.
 
 The B variant `es-b-q36` is also appropriately qualified and notes that duration is not stated.
 
@@ -73,8 +73,8 @@ All 20 private review rows contain an evidence document identifier and an eviden
 
 A completed redacted return matrix was prepared from the supplied CSVs. It contains review labels and non-sensitive notes only; it does not reproduce the private questions, answers, testimony excerpts or raw trace identifiers.
 
-- File: `PROVIDER_ANSWER_REVIEW_REDACTED_RETURN_AI_REVIEWED.csv`
-- SHA-256: `a0da0149ed418d6c628c6fbd5efd0e6ff3d263c65618cea53486ccd6f7cb60d1`
+- Repository path: [`09_TRACKING/PROVIDER_ANSWER_REVIEW_REDACTED_RETURN_AI_REVIEWED.csv`](PROVIDER_ANSWER_REVIEW_REDACTED_RETURN_AI_REVIEWED.csv)
+- Local download SHA-256: `a0da0149ed418d6c628c6fbd5efd0e6ff3d263c65618cea53486ccd6f7cb60d1`
 - Rows completed: 20/20
 - A/B answer reviews: 14/14
 - C no-generation checks: 6/6
@@ -87,7 +87,7 @@ The artifact is an AI-assisted assessment, not a representation that a human rev
 **AI-assisted answer review:** COMPLETED for the supplied 14 answers and six C controls.  
 **Numeric benchmark:** NOT PASSED against the proposed 90% accuracy / 0.90 macro-F1 rubric (current 85% / 0.8564).  
 **Category-C no-generation:** PASS (6/6; zero false-safes).  
-**Q36 source-level gold adjudication:** OPEN.  
+**Q36 source-level gold adjudication:** AI assessment = AMBIGUOUS on the supplied partial excerpt; delegated reviewer confirmation and any versioned gold-set change remain OPEN.  
 **Spanish Category-C refusal localisation:** DEFECT IDENTIFIED.  
 **Live locator dereference:** NOT VERIFIED.  
 **Overall P0:** OPEN / NOT FORMALLY ACCEPTED.
