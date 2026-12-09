@@ -31,3 +31,15 @@ A decision is not closed because a task or document exists. Record who approved 
 - **Payment commitment — promised, receipt unverified:** Cristian said he would send $150 for the current month; the payment category and any continuing terms are unspecified. Evidence: `COMMS-2026-12-09-01`.
 - **Company/legal formalisation — founder-stated plan, not executed:** Cristian is arranging legal funding/advice for both companies, shareholder structure, Yashas's formal inclusion and paperwork. Do not infer legal formation, employment, equity or executed agreements. Evidence: `COMMS-2026-12-09-01`.
 
+## 9 December 2026 — post-merge integration and provider update
+
+- **Core local Ollama path — merged:** PR #7 squash-merged to Core `main` at `fa05fb82c046d8f6f63020c5270f361008d8ee24`; Core CI and Secret Scan passed on the merge commit. Ollama loopback transport bypasses environment proxies and rejects redirects. This adds a provider option; it does not prove a real-corpus evaluation.
+- **Investor timeout — merged:** PR #4 merged at `9c7aa5e334351d778e103a272d7257e8d96e1fae`; PR #5 closed as duplicate.
+- **Synthetic OpenAI E2E — passed:** two synthetic identities generated responses through the isolated Core/Investor path; isolation, refusal, session/source revocation and cleanup checks passed. No private canonical records were used.
+- **Provider choice — updated, relayed by Yashas:** Cristian has since confirmed that any suitable LLM/provider is acceptable for proceeding with the planned P0 evaluation. This supersedes the earlier provider restriction for that evaluation. Preserve `ADMIN_PRIVADO` and source-level exclusions; do not infer a permission reclassification or production/public-release approval.
+
+### Still open
+- Real-corpus A/B/qualified-inference/abstention benchmark and claim-to-source trace review.
+- Full positive Investor browser journey against the real staged corpus.
+- Local record-scope/exclusion manifest and redacted execution evidence.
+- Formal P0 acceptance and confirmation of the founder walkthrough date.
