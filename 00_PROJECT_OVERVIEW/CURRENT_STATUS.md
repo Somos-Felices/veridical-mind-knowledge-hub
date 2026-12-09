@@ -224,3 +224,33 @@ Core PR #13, **Add read-only multilingual embedding comparison for owner evaluat
 The new `scripts/compare_owner_eval_embeddings.py` reads and revalidates exactly the five authorized points from the loopback staging collection, re-embeds those five point texts and the 20 questions under the existing English model and FastEmbed's multilingual MiniLM model, and compares cosine similarity, IR, answerability and unchanged MCG outcomes. It performs **zero Qdrant writes and zero generation-provider calls**, writes a redacted local report under git-ignored private evaluation output, and does not change canonical vectors.
 
 **Next local diagnostic:** update the existing detached worktree to Core main and run the read-only embedding comparison script. This is not a new installer run, does not repeat the 20-case OpenAI benchmark and does not apply any markers. Use the results to decide whether a separate re-embedded copy and real Gateway rerun are justified. The original canonical staging vectors remain unchanged. P0 remains NOT ACCEPTED pending successful source-backed A/B/C acceptance, manual answer/locator review, positive browser journey and owner acceptance.
+
+## 9 December — read-only multilingual embedding comparison completed
+
+Local execution of Core's `scripts/compare_owner_eval_embeddings.py` completed against the already-purpose-authorized five-point private slice.
+
+**Execution boundary verified by the script output:**
+- `AUTHORIZED_POINTS_READ=5`
+- `QDRANT_WRITES=0`
+- `GENERATION_PROVIDER_CALLS=0`
+- MCG remained `theta_A=0.80`, `theta_B=0.30`, `Top-K=10`.
+- Private report: `data/intake/cristian/private_eval_runs/embedding-comparison-20261209T064336Z.json`.
+
+**Results from the comparison's offline direct source-text cosine/IR calculation (not a live Gateway run):**
+- Existing English MiniLM: 11/20 category-label matches; B=10, C=10, A=0.
+- Multilingual MiniLM: 11/20 category-label matches; B=10, C=10, A=0.
+- The alternate model improved some English-to-Spanish similarities: Q36 A probe 0.2962 → 0.6142; Q43 B probe 0.0485 → 0.3453; Q44 B probe 0.2833 → 0.6019. Q40 A probe improved 0.1268 → 0.3646. All English probes were still rejected by the current lexical answerability gate (`ALT_ANSWERABLE=False`).
+- Spanish expected-A IR values under the alternate model were Q36 0.7385, Q37 0.7186, Q40 0.4771, Q43 0.6560, Q44 0.6970. None reached `theta_A=0.80`.
+- Spanish expected-B values and A values overlap substantially, so a single IR threshold cannot safely separate full from partial support.
+
+**Decision:** do not switch the existing staging embedding model or re-embed the canonical collection based on this comparison. The multilingual model is promising for cross-language similarity but did not improve total benchmark-category agreement, and the lexical answerability gate remains the dominant blocker for English questions. The comparison script re-embeds the exact five source texts in memory and computes direct source/query cosine; it is explicitly offline model selection evidence, not retrieval/Gateway answer acceptance.
+
+### Required architecture work before another full run
+
+1. Replace the current boolean keyword-overlap gate as the final A/B/C arbiter. It can detect some obvious missing slots (salary/manager/brand/street) but does not decompose compound questions into supported versus unsupported requested facts.
+2. Add question-facet / claim-level support assessment so A means all requested factual facets are supported, B means at least one requested facet is supported but one or more are missing/uncertain, and C means none are supported. This must remain attribution-aware for first-person recollection.
+3. Add bilingual semantic evidence handling; merely changing the embedding model cannot fix a language-blind lexical gate.
+4. Validate against the five Q36/Q37/Q40/Q43/Q44 excerpts with independently reviewed facet annotations, negative cases and Category C no-generation assertions before running another provider-backed benchmark.
+5. Preserve the existing `theta_A`, `theta_B`, IR formula and five original Qdrant vectors until a properly labelled calibration set justifies a model/policy change.
+
+The last completed live provider-backed run remains the 20-case run at 9/20 before the latest answerability corrections. The 11/20 numbers above are an offline comparison score, not a new live-run acceptance. No source metadata, permissions, vector collections or live query results were changed by this diagnostic. **P0 remains NOT ACCEPTED.**
