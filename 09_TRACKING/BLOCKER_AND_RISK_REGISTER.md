@@ -32,3 +32,9 @@ The $150 payment statement is promised but receipt-unverified. Company/sharehold
 - **Positive browser journey:** remains open. API-level synthetic E2E and an observed unsupported/Category-C UI result do not prove the positive real-corpus answer journey.
 - **Staging evidence:** 150 points in the local staging collection are reported by the engineering team; this Hub has not independently connected to the local runtime. Capture a fresh redacted runtime manifest tied to the merged Core SHA.
 - **Data governance:** `ADMIN_PRIVADO` remains unchanged. Preserve exclusions for ambiguous provenance, inherited unvalidated material and sensitive third-party records; do not modify source status as a shortcut.
+
+## 9 December A/B/C trace reconciliation
+
+A 7 December local in-process Core run previously reported A/B/C trace IDs on the then-existing staging collection (A `81b294f8-0eab-473f-bb62-6845cc96ac06`; B `90524428-58a0-4c38-916d-14f3b8870738`; C `165fb519-afa6-4a43-b993-44dc5a828586`). The local deterministic adapter was used and no external provider was called. The raw trace payloads and exact Q/A/locator mapping are not available in the current handover record.
+
+The later 7 December metadata reconciliation correctly moved the 150 canonical points to pending/unverified/rights-pending, kept `ADMIN_PRIVADO`, and caused ordinary approved-only retrieval to return zero. This intentionally invalidated the old collection's eligibility for further active A/B answers pending human approval. Historical trace IDs should not be discarded, but a new approved-subset evaluation run with source locators is still required before P0 real-evidence acceptance.
