@@ -26,7 +26,7 @@ This is an engineering-reported update from the communication export, not an ind
 
 ## Immediate release gates
 
-1. Obtain written owner approval listing the exact source subset and purpose for local answer evaluation.
+1. Apply the 9 Dec owner approval by producing the exact local manifest of Cristian's direct first-person testimony records and confirming the 11 inherited unvalidated records, sensitive child/family/third-party material, unresolved corrections and Miami variants are excluded.
 2. Capture reproducible staging evidence (package digest, Core commit, runtime, run ID, collection/point counts) without disclosing private content.
 3. Run real-evidence supported/qualified/abstain tests locally, with no external API.
 4. Complete participant-specific onboarding and negative identity-isolation tests.

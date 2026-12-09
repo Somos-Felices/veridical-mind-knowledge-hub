@@ -25,8 +25,9 @@
 A decision is not closed because a task or document exists. Record who approved what, when and with which evidence.
 
 
-| 9 Dec 2026 — narrow private local evaluation approval | **Founder-confirmed, scoped** | Cristian authorised a first batch of his direct first-person testimony records for private local evaluation. Excludes 11 inherited unvalidated records, sensitive information about children/family/other people, unresolved corrections and Miami variants. Everything remains ADMIN_PRIVADO; no external APIs. | WhatsApp screenshot/transcription supplied by Yashas; `COMMS-2026-12-09-01`. Approval does not cover all 150 records or production/external processing. |
+## 9 December 2026 founder updates
 
-| 9 Dec 2026 — legal/company formalisation intention | **Founder-stated plan; not executed** | Cristian is arranging legal funding/advice for both companies, shareholder structure, Yashas's formal inclusion and paperwork. | `COMMS-2026-12-09-01`; do not infer legal formation, employment, equity or executed agreements. |
+- **Scoped evaluation approval — confirmed:** Cristian authorised private local evaluation of his direct first-person testimony records only. The 11 inherited unvalidated records, sensitive child/family/third-party material, unresolved corrections and Miami variants are excluded. All material remains ADMIN_PRIVADO; no external APIs. This does not cover all 150 records or production/external processing. Evidence: `COMMS-2026-12-09-01`.
+- **Payment commitment — promised, receipt unverified:** Cristian said he would send $150 for the current month; the payment category and any continuing terms are unspecified. Evidence: `COMMS-2026-12-09-01`.
+- **Company/legal formalisation — founder-stated plan, not executed:** Cristian is arranging legal funding/advice for both companies, shareholder structure, Yashas's formal inclusion and paperwork. Do not infer legal formation, employment, equity or executed agreements. Evidence: `COMMS-2026-12-09-01`.
 
-| 9 Dec 2026 — monthly payment statement | **Promised; receipt unverified** | Cristian said he would send $150 for the current month. Category and continuing terms unspecified. | `COMMS-2026-12-09-01`; update only on receipt/payment evidence.
