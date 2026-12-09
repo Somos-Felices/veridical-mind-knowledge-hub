@@ -88,7 +88,7 @@
 |---|---|---|---|
 | Local read-only mismatch diagnosis | Yashas | DONE | Q37 diagnostic: canonical source lineage `SRC-013`; staging point has `document_id=Q37`, `source_id=TEST:Q37`; exact source-line hash matched. No Qdrant writes occurred. |
 | Core source identity fix | Yashas | MERGED | PR #10 squash merge `1d676c99402d4e01f70adf9b25cc058769cac5ff`. Explicit per-hash map binds document ID and exact staging point source ID. |
-| PR checks | CI | PASS | PR-head Core CI and Secret Scan passed. Merge-commit Secret Scan passed; merge-commit Core CI was still running when recorded. |
+| PR checks | CI | PASS | PR-head Core CI and Secret Scan passed. Merge-commit Core CI: 321 passed in 6.54s; compile/dependency/whitespace checks passed. Merge-commit Secret Scan passed. |
 | Updated private kit | Yashas | PREPARED / VERIFIED | `VERIDICAL_MIND_OWNER_EVALUATION_PREP_2026-12-09_IDENTITY_FIX.zip`; SHA-256 `5dd30b31eac53d8073de1457e264097221792728da95c38a3a23dc4913f2b0c8`; ZIP CRC/internal checksums/source verifier pass. |
 | Fresh local evaluation worktree | Yashas | PREPARED | New installer creates `veridical-mind-core-owner-eval-identity`; prior failed evaluation worktree and dirty original Core checkout are left untouched. |
 | Five-point Qdrant preflight | Yashas | OPEN | Run updated kit; it must validate all five exact hash/document/point mappings and all pending/private governance fields. |
