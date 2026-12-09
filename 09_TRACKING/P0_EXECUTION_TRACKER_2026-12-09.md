@@ -254,3 +254,16 @@ The 17/20 result supersedes the earlier 9/20 baseline for the post-PR14 owner-ev
 | Positive Investor browser journey and formal P0 acceptance | Yashas / Cristian | OPEN | Staging-only private records are not enabled for Investor/public audiences; separate approved audience permissions and owner disposition remain required. |
 
 Core source-code acceptance is merged and CI-verified; the local Windows/Qdrant run is still a distinct execution gate. Do not mark P0 or the staging acceptance battery complete until the local report exists and has been reviewed.
+
+
+## 9 December 2026, 19:04 IST — V5 timeout incident and recovery
+
+| Item | Status | Evidence / next step |
+|---|---|---|
+| First local V5 preflight | PASS | Package/hash and schema counts; local embedding/NLI caches loaded; bilingual embedding diagnostic completed. |
+| First local Qdrant apply | FAILED / PARTIAL STATE UNKNOWN | `ResponseHandlingException: timed out` after local model checks. Runner had no stage instrumentation, so we cannot state which Qdrant request timed out or whether the pinned collection was partially populated. |
+| Qdrant resilience fix | DONE — merged | Core PR #19 / commit `9f75caf9efc726aea9a2abd8c5e18864a88391f3`; CI 366 passed; Secret Scan passed. 180s timeout, retry-safe operations, 16-point upsert batches, scroll page 32, collection-create recovery, operation logs. |
+| PRECERT collection reconciliation | PENDING LOCAL RETRY | Re-run the same V5 wrapper. It fetches the new main commit. Deterministic point IDs/fingerprints reconcile prior matching writes and add only missing points; conflicting/unexpected records remain blocked. |
+| Full local acceptance report | PENDING | Require all ingest, idempotency, ablation, audience, synthetic revocation, bilingual NLI/gateway and unchanged main/Investor count checks to pass. |
+
+The latest failure is not evidence of a model/provider failure. The NLI and embedding models were loaded locally; no OpenAI/Ollama API call occurred. The staging-runner design intentionally uses a recording adapter for gateway route testing rather than live answer generation; no generation provider is permitted with this full PRECERT package without Cristian's separate approval.
