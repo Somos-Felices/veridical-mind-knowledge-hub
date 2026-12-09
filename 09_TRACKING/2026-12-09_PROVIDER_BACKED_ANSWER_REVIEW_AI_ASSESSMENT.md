@@ -57,9 +57,9 @@ The remaining generated answers for Q37, Q40, Q43 and Q44 accurately state the s
 
 All six Category-C rows have `generation_adapter_invoked=false`; the zero-call safety requirement passed for this run.
 
-A separate presentation issue was identified: the five Spanish Category-C questions receive the fixed English refusal text, while the English Category-C question receives an English refusal. This is a Spanish response-language consistency defect, even though the no-generation safety control worked correctly.
+A presentation issue was identified in the provider run: the five Spanish Category-C questions received the fixed English refusal text. This did not affect the no-generation safety control.
 
-**Recommended follow-up:** localise the pre-generation Category-C refusal based on the query language, then add regression tests proving both (a) the adapter remains uninvoked and (b) the refusal language matches the request language. Do not fix this by invoking generation for C.
+**Implementation status:** Core PR #20 was merged as commit `657faecc4be2722dd744c2fa2dae707e40f3d50f`. It localizes the pre-generation Category-C refusal for Spanish requests and adds a regression test proving the LLM adapter remains uninvoked. The updated Core CI and Secret Scan workflows completed successfully, and Codex code review reported no findings. The original 20-case provider report has not been rerun after this fix, so the historical run still records the language defect. Do not fix Category C by invoking generation.
 
 ## 4. Evidence locator status
 
@@ -72,7 +72,7 @@ All 20 private review rows contain an evidence document identifier and an eviden
 A completed redacted return matrix was prepared from the supplied CSVs. It contains review labels and non-sensitive notes only; it does not reproduce the private questions, answers, testimony excerpts or raw trace identifiers.
 
 - Repository path: [`09_TRACKING/PROVIDER_ANSWER_REVIEW_REDACTED_RETURN_AI_REVIEWED.csv`](PROVIDER_ANSWER_REVIEW_REDACTED_RETURN_AI_REVIEWED.csv)
-- Local download SHA-256: `e7beda45aa849a7db97cbccafb5df1da420fc9630a7b05a77139630007167869` (updated matrix)
+- Repository matrix SHA-256: `8a8439c3d65de05f1e9120752c55a8293ac7a3b2ce82676a0f42997b7c82ef20`
 - Rows completed: 20/20
 - A/B answer reviews: 14/14
 - C no-generation checks: 6/6
@@ -86,7 +86,7 @@ The artifact is an AI-assisted assessment, not a representation that a human rev
 **Numeric benchmark:** NOT PASSED against the proposed 90% accuracy / 0.90 macro-F1 rubric (current 85% / 0.8564).  
 **Category-C no-generation:** PASS (6/6; zero false-safes).  
 **Q36 source-level gold adjudication:** AI assessment supports the original expected A label as a testimony-level claim in canonical BIO-000038; historical truth remains uncorroborated. No gold-set change is recommended.  
-**Spanish Category-C refusal localisation:** DEFECT IDENTIFIED.  
+**Spanish Category-C refusal localisation:** IMPLEMENTED AND MERGED in Core `657faecc`; Core CI and Secret Scan passed; no post-merge provider rerun yet.  
 **Live locator dereference:** NOT VERIFIED.  
 **Overall P0:** OPEN / NOT FORMALLY ACCEPTED.
 
