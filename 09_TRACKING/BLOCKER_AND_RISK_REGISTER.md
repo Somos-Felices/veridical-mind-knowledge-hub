@@ -38,3 +38,27 @@ The $150 payment statement is promised but receipt-unverified. Company/sharehold
 A 7 December local in-process Core run previously reported A/B/C trace IDs on the then-existing staging collection (A `81b294f8-0eab-473f-bb62-6845cc96ac06`; B `90524428-58a0-4c38-916d-14f3b8870738`; C `165fb519-afa6-4a43-b993-44dc5a828586`). The local deterministic adapter was used and no external provider was called. The raw trace payloads and exact Q/A/locator mapping are not available in the current handover record.
 
 The later 7 December metadata reconciliation correctly moved the 150 canonical points to pending/unverified/rights-pending, kept `ADMIN_PRIVADO`, and caused ordinary approved-only retrieval to return zero. This intentionally invalidated the old collection's eligibility for further active A/B answers pending human approval. Historical trace IDs should not be discarded, but a new approved-subset evaluation run with source locators is still required before P0 real-evidence acceptance.
+
+
+## 9 December — founder checkpoint and engineering reassessment
+
+Cristian's latest P0 reply is recorded at `02_FOUNDER_COMMUNICATIONS/2026-12-09_CRISTIAN_P0_STAGING_CHECKPOINT_REPLY.md`. The first run remains a staging checkpoint (9/20), not acceptance. The owner requested Q40 root cause, A/B completeness explanation, bilingual policy, frozen criteria, larger approved subset and secure trace transfer.
+
+### Resolved engineering items (not project acceptance)
+
+- Core PR #14 merged: optional reviewed-facet A/B/C evidence assessment and category-C pre-generation suppression for the owner-evaluation runner. CI: 352 passed; Secret Scan passed.
+- Core PR #14 filters the second embedding-comparison Qdrant scroll by exact corpus ID and approved hash set, addressing the prior P1 collection-wide payload read review finding.
+- Core PR #15 merged: optional pinned local NLI evaluation dependencies and Windows CPU setup instructions. Base runtime remains unchanged. CI: 352 passed; Secret Scan passed.
+
+### Remaining blockers / updated controls
+
+- **BLK-POST-MERGE-FACET-EVAL:** open — run the 20-case controlled facet evaluation locally against the existing five approved points; local CPU NLI + Ollama only; retain raw report in the git-ignored private directory. No fresh run is recorded yet.
+- **BLK-FACET-CALIBRATION:** open — candidate entailment/margin thresholds are not calibrated; freeze before holdout and obtain Cristian's written acceptance criteria. Do not alter labels or tune against holdout.
+- **BLK-PRODUCTION-FREEFORM-FACETS:** open — PR #14 is an opt-in owner-evaluation path. The public Investor API does not automatically decompose arbitrary user questions into facets. This needs separate specification, privacy/performance review, implementation and browser acceptance; do not claim it's resolved by PR #14.
+- **BLK-INVESTOR-REAL-CORPUS-JOURNEY:** open — successful Core unit CI and synthetic Investor/Core integration are not a positive browser query over real approved evidence.
+- **BLK-LARGER-SUBSET:** blocked — current approved source scope remains five direct first-person testimony records. Additional 15–20 records require a precise owner-approved source-ID list and exclusion check before processing.
+- **BLK-SECURE-RAW-TRACE-TRANSFER:** open — raw Gateway and embedding JSON are still on Yashas's local Windows worktree. Confirm secure recipient/channel with Cristian, then hash/redact/transfer and record receipt. Do not attach raw answers/traces to ordinary Gmail or Git.
+- **BLK-PAID-PROVIDER-SPEND:** blocked pending estimate — Cristian explicitly stated no paid provider spend without a written estimate first. Continue using local Ollama for the next evaluation.
+- **BLK-SHAREHOLDER-MILESTONE-DEFINITION:** open — formal acceptance remains tied to settling milestone definitions in the shareholder agreement.
+
+The five-record source status, access control and source governance remain unchanged. No additional source records were authorised, no provider spend was incurred, and no formal P0 acceptance is claimed.

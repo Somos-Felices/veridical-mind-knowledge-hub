@@ -273,3 +273,36 @@ Local execution of Core's `scripts/compare_owner_eval_embeddings.py` completed a
 The last completed live provider-backed run remains the 20-case run at 9/20 before the latest answerability corrections. The 11/20 numbers above are an offline comparison score, not a new live-run acceptance. No source metadata, permissions, vector collections or live query results were changed by this diagnostic. **P0 remains NOT ACCEPTED.**
 
 A source-grounded question-facet matrix is now recorded at `09_TRACKING/OWNER_EVAL_FACET_MATRIX_2026-12-09.md`. It maps the 20 A/B/C cases to requested, supported and missing fact facets and defines the next decision contract: A=all requested facets supported; B=some supported and some missing; C=none supported. This clarifies why the scalar IR threshold alone is insufficient and supplies a reviewable acceptance matrix for a future facet-aware MCG component.
+
+
+## 9 December — Cristian staging checkpoint and facet-aware Core merge
+
+Cristian replied to the founder handoff and explicitly confirmed that the 9/20 result is a staging checkpoint, not formal P0 acceptance. His requested closure items and wording are recorded in `02_FOUNDER_COMMUNICATIONS/2026-12-09_CRISTIAN_P0_STAGING_CHECKPOINT_REPLY.md`. His top priority is the unsupported manager question `es-c-q40` invoking generation. He also requests an A-category explanation, English-question/Spanish-source policy, frozen criteria, larger approved subset plan and secure trace transfer. He stated that no paid provider spend is allowed without a written estimate; formal acceptance follows settlement of milestone definitions in the shareholder agreement.
+
+### Core implementation now merged
+
+Core PR #14, **P0: add bilingual facet-aware evidence routing for owner evaluation**, merged to Core main as `8da27b29664f479b652838ec796be17253d3ccae`.
+
+- Adds opt-in reviewed-facet NLI support for controlled owner evaluation.
+- A = every reviewed requested factual facet is supported by retrieved documentary evidence.
+- B = some facets supported and some missing/uncertain; the qualified prompt names the supported and not-established facets.
+- C = no requested facets supported; Gateway abstains before generation. Missing evaluator with a supplied facet set fails closed.
+- The runner can accept a private local JSONL facet mapping and reports per-case generation flags, confusion matrix, accuracy, per-category precision/recall/F1, macro-F1, language metrics, Category-C false-safes and trace/locator IDs.
+- The default legacy Gateway path remains backward-compatible when no reviewed facets are supplied. This is an opt-in owner-evaluation path; it does not automatically extract facets for arbitrary production Investor queries.
+- The read-only embedding comparison's Qdrant scroll now filters by exact corpus ID and authorized source-line hashes, fixing the P1 scope-read concern on PR #13.
+- No source approval/rights/permission field, vector, collection or MCG threshold was changed.
+
+**Validation:** Core CI on the merge commit completed successfully: **352 passed in 6.22s**. Secret Scan also succeeded.
+
+Core PR #15, **P0: declare isolated local NLI evaluation dependencies**, merged as `4778fce98cbd93154e5c600eb0f35c3391b7d372`. It adds an optional pinned NLI evaluation dependency group (PyTorch 2.14.1, Transformers 5.17.0, SentencePiece 0.2.1) and CPU-only Windows setup instructions. These remain excluded from the base production runtime / Docker dependency set. PR CI: 352 passed; Secret Scan succeeded.
+
+### Immediate execution state
+
+- 20-case owner-evaluation facet mapping (43 reviewed facts) exists only in the private local artifact directory and is deliberately not committed to Git.
+- The existing Windows owner-evaluation worktree, five-point Qdrant staging collection, source manifest, exact source-line hashes, backup and purpose-bound marker are to be reused; do not rerun installation or reapply the marker.
+- The next run must use local CPU NLI inference and local Ollama generation, not a paid provider. The NLI model download is public model weight retrieval only; testimony/questions remain local.
+- No post-PR14 live run is recorded yet. Candidate entailment/margin floors are experimental and are not founder-approved acceptance thresholds.
+
+### P0 remains NOT ACCEPTED
+
+Still open: post-merge local 20-case result; calibration/freeze and founder confirmation of criteria; manual answer and locator review; authenticated real-corpus Investor positive browser journey; full real-source acceptance battery; secure transfer of raw local Gateway/embedding traces; exact additional source-record approval for any larger subset; formal shareholder-agreement milestone definitions and founder disposition. No 100% acceptance claim is supported.
