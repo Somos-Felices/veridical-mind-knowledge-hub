@@ -195,3 +195,17 @@ PR-head CI: 326 passed in 6.15s; PR-head full Git-history Secret Scan passed. Me
 This correction is regression-tested with Spanish and English payment questions against workplace-only evidence. It is a targeted false-positive guard, not a claim that the entire 20-case benchmark now passes. The English cross-language retrieval limitation remains open; the current `all-MiniLM-L6-v2` embedding is English-oriented, and any multilingual experiment must re-embed a copy of only the five permitted points in a separate collection so the original staging vectors remain unchanged.
 
 **Next local step:** update the existing detached evaluation worktree to Core main `701e979` and rerun the 20-case script only (do not rerun the installer, reapply metadata markers or recreate the source collection). The new private report will include the missing IR and answerability diagnostics. The earlier 9/20 result remains the only completed local benchmark result until a fresh run is recorded. P0 is still NOT ACCEPTED.
+
+## 9 December — answerability anchor / partial-support correction merged
+
+Core PR #12, `Tighten answerability anchors and preserve partial evidence`, was squash-merged as `1f53d69bdc3b1606127f4ec99ca3c6442c1a8fcc`.
+
+Observed defects addressed:
+- Q36 partial Spanish prompt had relevant task evidence but fell just below the previous 0.5 lexical overlap cutoff (0.4286); default relevance cutoff reduced to 0.4 so it can be qualified rather than refused.
+- Q40-C asks for the manager of Octopus. The prior lexical gate counted the place name Octopus as evidence despite no manager/role information. A role-intent gate now requires role-bearing terms in evidence and returns insufficient evidence otherwise.
+
+Regression tests use the exact Q36 and Q40 first-person extracts, including a Gateway test proving that the unsupported manager query is Category C with no generation call even when the raw IR would otherwise clear theta_A. PR-head Core CI: **329 passed in 6.40s**; Secret Scan passed. Merge-commit CI and Secret Scan were still running when recorded.
+
+No MCG threshold, IR formula, source metadata, privacy classification, original vector or canonical collection was modified.
+
+**Next verification:** rerun the existing 20-case benchmark from the already-authorized five-point set using Core main `1f53d69`. This run is required to confirm that Q36-B changes to qualified B and Q40-C changes to abstention C. It will not by itself fix the five A/B scalar-IR overlap or English cross-language retrieval. P0 remains NOT ACCEPTED pending that rerun and a separate multilingual-vector experiment.
