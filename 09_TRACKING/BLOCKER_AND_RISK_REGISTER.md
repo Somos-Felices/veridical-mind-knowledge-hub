@@ -62,3 +62,18 @@ Cristian's latest P0 reply is recorded at `02_FOUNDER_COMMUNICATIONS/2026-12-09_
 - **BLK-SHAREHOLDER-MILESTONE-DEFINITION:** open — formal acceptance remains tied to settling milestone definitions in the shareholder agreement.
 
 The five-record source status, access control and source governance remain unchanged. No additional source records were authorised, no provider spend was incurred, and no formal P0 acceptance is claimed.
+
+## 9 December 2026 — post-PR14 evaluation blocker reassessment
+
+| ID | Workstream | Updated state | Exit evidence / next action |
+|---|---|---|---|
+| BLK-POST-MERGE-FACET-EVAL | Five-source owner evaluation | CLOSED — execution only; benchmark quality NOT PASSED | Post-PR14 20/20 executed, 0 errors, 17/20 (85%), macro-F1 0.8564, C false-safes 0. |
+| BLK-FACET-CALIBRATION | A/B facet semantics | OPEN | Adjudicate Q36 activity false-negative candidates and Q43 brand false-positive candidate against original source; calibrate on development data, then lock holdout. No post-hoc tuning. |
+| BLK-EN-ES-RETRIEVAL | English-to-Spanish retrieval | OPEN | English subgroup 3/5 vs Spanish 14/15; compare multilingual model with both source and query re-embedding in a separate private collection. |
+| BLK-ACCEPTANCE-CRITERIA | Founder acceptance contract | PROPOSED v0.2 | 60 cases / 20 per class, 30/30 languages, >=20 EN-to-ES, 20% locked holdout, >=90% accuracy/recall/macro-F1, zero C false-safe, zero errors, full locator traceability. Obtain written approval. |
+| BLK-LARGER-SUBSET | Additional source approval | BLOCKED | Five records remain the only approved scope. Obtain exact written record IDs and exclusions before any further ingestion/evaluation. |
+| BLK-SECURE-RAW-TRACE-TRANSFER | Raw report delivery | OPEN — channel dependency | Obtain confirmed recipient and secure channel; hash exact Windows files locally, review redaction, transfer, and record receipt. |
+| BLK-INVESTOR-REAL-CORPUS-JOURNEY | Positive Investor browser flow | NOT VERIFIED / PERMISSION-BOUND | Owner-evaluation points remain pending/unverified and ADMIN_PRIVADO; positive Investor query needs separately approved user-facing corpus/audience configuration. Do not bypass. |
+| BLK-SHAREHOLDER-MILESTONE-DEFINITION | Formal P0 acceptance | OPEN | Cristian/counsel settle milestone definitions and record founder disposition. |
+
+No source status, public permission, rights, verification, lifecycle, or audience access changed by the post-PR14 run. The OpenAI run used 14 generation invocations; the attached report contains no token/cost ledger, so no spend figure is asserted. Do not conduct further paid calls without a written estimate and explicit approval.
