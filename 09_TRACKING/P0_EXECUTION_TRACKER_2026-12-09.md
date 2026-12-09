@@ -123,3 +123,15 @@
 | Threshold / IR preservation | Yashas | PRESERVED | No MCG threshold, IR formula or ICD value changed. |
 | Local re-evaluation | Yashas | OPEN | Re-run the 20-case evaluation from the existing detached worktree after fast-forwarding it to Core main; do not rerun installer or reapply markers. Review new per-case metrics before any more tuning. |
 | Multilingual cross-encoder / embeddings | Yashas | OPEN / EXPERIMENT REQUIRED | Current query model is English-oriented. Any bilingual experiment must re-embed only the five selected points into a separate private collection; do not change original staging vectors or use a query-only model swap. |
+
+### 9 December — answerability anchor and partial-support guard merged
+
+| Item | Owner | Status | Evidence / next step |
+|---|---|---|---|
+| Q36 partial evidence false-negative | Yashas | FIX MERGED | PR #12 lowers lexical relevance cutoff from 0.5 to 0.4; exact source-backed Q36 partial query regression added. The response remains qualified by the existing B gateway instruction. |
+| Q40 manager identity false-positive | Yashas | FIX MERGED | Role-intent check requires role-bearing evidence; exact Q40 "manager of Octopus" query no longer treats place mention alone as support. Gateway test proves C/no generation even at high raw IR. |
+| Core automated validation | CI | PASS (PR HEAD) | 329 tests passed in 6.40s; dependency/compile/whitespace checks passed; Secret Scan passed. Merge-commit workflows still running when recorded. |
+| Existing Qdrant evaluation scope | Yashas | PRESERVED | No additional source points, payload markers, approvals, rights, lifecycle fields, permissions or vectors changed by PR #12. |
+| Re-run 20-case evaluation | Yashas | OPEN | Update existing detached worktree to merged Core main; run only benchmark script. Do not reinstall or reapply the marker. |
+| Expected scalar-IR A/B overlap | Yashas / Cristian | OPEN — DESIGN/CONFIG DECISION | A/B score distributions overlap; a single theta_A cannot perfectly separate curated labels. Needs approved architecture/threshold calibration decision, not arbitrary tuning. |
+| English-Spanish cross-language retrieval | Yashas | OPEN — ISOLATED EXPERIMENT | Use multilingual query and document embeddings together in a separate private copy of the five records. No query-only model swap or change to original vectors. |
