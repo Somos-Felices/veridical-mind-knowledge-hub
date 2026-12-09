@@ -43,3 +43,23 @@ The 7 December local session records a real-staging A/B/C Core run against the t
 Evidence grade: **AGENT-REPORTED historical local execution**. The accessible session record does not include raw trace payloads, exact test questions, output text or the per-claim source/locator associations. The same session states that a first A probe returned B and was narrowed; a later Qdrant timeout occurred after A/B outputs were captured.
 
 A later 7 December governance reconciliation reset all 150 points to pending/unverified/rights-pending while preserving `ADMIN_PRIVADO`; regular approved-only retrieval then returned zero, and the diagnostic retriever did not call the Gateway. Therefore these historical traces are valid evidence that the local decision pipeline was exercised at that earlier checkpoint, but are **not** final accepted real-corpus A/B responses under the corrected source lifecycle. Re-run only with Cristian's currently approved first-person subset and preserve exact redacted source/locator traces.
+
+
+ 
+## 9 December V5 local execution addendum
+
+| Requirement | New evidence | Disposition / remaining proof |
+|---|---|---|
+| PRECERT package integrity | 24/24 manifest entries; 5/5 embedded audit ZIPs; originals not indexed as facts | PASS, operator-reported local run |
+| 150-point isolated staging | 150 documents/points; 104 BIO + 46 testimony; 150 hashes, claims, claim-source links and locators | PASS for local staging |
+| Idempotency | 150 after initial write and unchanged after repeat | PASS |
+| Ablation | Ablated source excluded; no Qdrant delete or canonical-vector mutation | PASS for tested filter |
+| Revocation | Synthetic in-memory record removed from retrieval after tombstone; no real source altered | PARTIAL; real-source lifecycle test open |
+| A/B/C facet diagnostic | 17/20, 85%, macro-F1 0.8564; recalls A 71.43%, B 85.71%, C 100%; zero expected-C false-safes | NOT ACCEPTED against proposed numerical criteria; three mismatches |
+| Q40 manager false-safe | `es-c-q40` returned C; generation adapter not invoked | PASS for exact regression case only |
+| Bilingual retrieval | Baseline and multilingual model both 17/20 top-1; English 4/5→5/5, Spanish 13/15→12/15 | Diagnostic only; no aggregate gain |
+| Audience control | Ordinary Investor retrieval returns zero; no demo permission or identity registration | Negative path PASS; positive browser journey open |
+| Corrections/variants | 15 corrections, 8 NULL targets, 6 inferred links pending, 1 archive-verified unapplied, 6 Miami unresolved | PASS for preservation/no mutation |
+| Provider isolation | Zero external API/provider calls; local recording adapter only | PASS for offline run |
+
+This is operator-reported Windows runtime evidence. The Knowledge Hub did not independently access the local Qdrant instance or private report.
