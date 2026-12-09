@@ -179,3 +179,19 @@ Core's current default query embedding is `sentence-transformers/all-MiniLM-L6-v
 The runner enables the current `assess_answerability` gate, but that function is a lexical token-overlap heuristic, not semantic entailment. The observed Q40 salary case (expected C, observed B, generation invoked) is a false-positive signal requiring inspection of the exact local evidence text and answerability decision. The Q36 English/Spanish negative cases show false-negative risk. Do not lower `theta_A`/`theta_B`, change the patent-aligned IR formula, relabel benchmark expectations, or enable an experimental NLI critic without separate evaluation and owner approval.
 
 **Current P0 status: NOT ACCEPTED.** The current run is successful execution evidence, not successful A/B/C acceptance. Required next steps: capture redacted per-case IR/threshold and answerability diagnostics; confirm the exact point embedding model and configured MCG thresholds from local metadata/config; design a separate five-point multilingual-vector experiment; strengthen answerability intent/slot checks with regression tests; rerun only after those diagnostics and code tests pass. Keep all five points `ADMIN_PRIVADO`. The original canonical collection and original five vectors must remain unchanged.
+
+## 9 December — answerability false-positive guard and per-case diagnostics merged
+
+Core PR #11, `Guard exact payment answerability and expose MCG evaluation diagnostics`, was squash-merged as `701e979572e08c0dca0817834b7a83f1ba2692d2`.
+
+The change:
+- requires an explicit payment statement plus an amount marker for exact salary/payment questions, preventing a place name or street number from being treated as pay evidence;
+- returns the answerability decision (sufficiency, matched terms, query terms and coverage) on the gateway response;
+- records per-case `IR_max`, `IR_avg`, `ICR`, answerability diagnostics, active MCG thresholds/Top-K and embedding model in the private local evaluation report;
+- leaves MCG thresholds, IR formula, normal embedding default and generation-before-classification policy unchanged.
+
+PR-head CI completed with **326 passed in 6.15s**, and the full Git-history Secret Scan passed. Merge-commit workflows were still running when this note was written.
+
+This correction is regression-tested with Spanish and English payment questions against workplace-only evidence. It is a targeted false-positive guard, not a claim that the entire 20-case benchmark now passes. The English cross-language retrieval limitation remains open; the current `all-MiniLM-L6-v2` embedding is English-oriented, and any multilingual experiment must re-embed a copy of only the five permitted points in a separate collection so the original staging vectors remain unchanged.
+
+**Next local step:** update the existing detached evaluation worktree to Core main `701e979` and rerun the 20-case script only (do not rerun the installer, reapply metadata markers or recreate the source collection). The new private report will include the missing IR and answerability diagnostics. The earlier 9/20 result remains the only completed local benchmark result until a fresh run is recorded. P0 is still NOT ACCEPTED.
