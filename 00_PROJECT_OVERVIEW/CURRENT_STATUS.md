@@ -219,7 +219,7 @@ A follow-on Core main commit `1f53d69bdc3b1606127f4ec99ca3c6442c1a8fcc` tightene
 
 The measured first-run A-category misses remain distinct: the five Spanish expected-A cases have IR_max values from 0.6079 to 0.7541, below the unchanged `theta_A=0.80`. The English-to-Spanish cases have substantially lower IR (0.0485–0.2962). Do not lower MCG thresholds or change the IR formula to force expected labels.
 
-Core PR #13, **Add read-only multilingual embedding comparison for owner evaluation**, was squash-merged as `6403d145ad6f96c6050f951904fdf306d6080d3e`. PR-head checks: **332 passed in 5.40s**, Secret Scan success. At the time of this note, merge-commit Core CI and Secret Scan were still running.
+Core PR #13, **Add read-only multilingual embedding comparison for owner evaluation**, was squash-merged as `6403d145ad6f96c6050f951904fdf306d6080d3e`. PR-head checks: **332 passed in 5.40s**, Secret Scan success. Merge-commit Core CI: **332 passed in 5.40s**; compile/dependency/whitespace checks passed. Merge-commit Secret Scan: success.
 
 The new `scripts/compare_owner_eval_embeddings.py` reads and revalidates exactly the five authorized points from the loopback staging collection, re-embeds those five point texts and the 20 questions under the existing English model and FastEmbed's multilingual MiniLM model, and compares cosine similarity, IR, answerability and unchanged MCG outcomes. It performs **zero Qdrant writes and zero generation-provider calls**, writes a redacted local report under git-ignored private evaluation output, and does not change canonical vectors.
 
