@@ -152,3 +152,30 @@ A corrected private kit was rebuilt as `VERIDICAL_MIND_OWNER_EVALUATION_PREP_202
 The updated installer uses a fresh detached worktree `veridical-mind-core-owner-eval-identity`; it does not overwrite or remove the earlier `veridical-mind-core-owner-eval` worktree and does not modify the user's existing dirty Core checkout.
 
 **Still outstanding:** execute the identity-fix kit against the Windows loopback Qdrant. Its five-point read-only preflight must match all exact source hashes, document IDs and point IDs before any evaluation marker is applied. The metadata apply, 20-case LLM run, positive browser journey and manual answer/source/locator review are not yet evidenced. P0 remains open and is not formally accepted.
+
+## 9 December — first owner-authorised 20-case evaluation executed
+
+The corrected Windows identity-fix kit successfully:
+- fetched Core main at `1d676c99402d4e01f70adf9b25cc058769cac5ff`;
+- created a separate detached worktree and passed its focused tests (27/27);
+- re-verified the canonical package, 5/5 original R1 testimony hashes, 5/5 BIO/source trace mappings, 5/5 privacy checks, zero correction/Miami overlap and all 20 benchmark cases;
+- passed read-only Qdrant preflight for exactly five private pending points;
+- created a pre-write backup (SHA-256 `8f046eafa988582ce9935e9b1d07c7e2638c819929e1260cf7c03457aab76b5a`);
+- applied only the purpose-bound evaluation marker to five points. Source approval, rights, verification, lifecycle, permission and general external-processing fields were reported unchanged.
+
+The 20-case provider-backed run completed with 20 successful cases and zero runner errors, but **category acceptance failed at 9/20 (45%)**. Observed categories: B=10, C=10, A=0. Mismatch pattern from the redacted local console summary:
+- all five Spanish expected-A cases were observed B;
+- one Spanish expected-B case (Q36) was observed C;
+- four other Spanish expected-B cases were observed B;
+- four Spanish expected-C cases were observed C, but Q40 expected-C was observed B and invoked generation;
+- all five English cross-language probes were observed C (one expected-C case correctly abstained; four expected-A/B cases did not retrieve/qualify).
+
+For all observed Category C cases, the console summary reports `generation_adapter_invoked=false`; observed A/B outcomes invoked the generation adapter. The private report remains local at `data/intake/cristian/private_eval_runs/cristian-first-person-2026-12-09-20261209T060935Z.json`; it contains private question/answer/trace data and was not committed or uploaded.
+
+### Technical diagnosis — next work
+
+Core's current default query embedding is `sentence-transformers/all-MiniLM-L6-v2`, which FastEmbed labels English-only. This is a likely explanation for the English-to-Spanish failures and may contribute to the Spanish similarity scores. FastEmbed supports `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384 dimensions) as a multilingual alternative. The selected five points currently carry vectors from their ingestion model; changing the query model alone would create an invalid mixed vector space. Therefore, any multilingual experiment must re-embed a copy of only the five approved records into a separate, dedicated private evaluation collection, leaving the canonical staging collection and its vectors untouched.
+
+The runner enables the current `assess_answerability` gate, but that function is a lexical token-overlap heuristic, not semantic entailment. The observed Q40 salary case (expected C, observed B, generation invoked) is a false-positive signal requiring inspection of the exact local evidence text and answerability decision. The Q36 English/Spanish negative cases show false-negative risk. Do not lower `theta_A`/`theta_B`, change the patent-aligned IR formula, relabel benchmark expectations, or enable an experimental NLI critic without separate evaluation and owner approval.
+
+**Current P0 status: NOT ACCEPTED.** The current run is successful execution evidence, not successful A/B/C acceptance. Required next steps: capture redacted per-case IR/threshold and answerability diagnostics; confirm the exact point embedding model and configured MCG thresholds from local metadata/config; design a separate five-point multilingual-vector experiment; strengthen answerability intent/slot checks with regression tests; rerun only after those diagnostics and code tests pass. Keep all five points `ADMIN_PRIVADO`. The original canonical collection and original five vectors must remain unchanged.
