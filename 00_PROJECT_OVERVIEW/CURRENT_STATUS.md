@@ -138,3 +138,17 @@ The first Windows installer attempt stopped before any repository or Qdrant oper
 A corrected local kit was rebuilt with explicit `List[string]` candidate handling. It is `VERIDICAL_MIND_OWNER_EVALUATION_PREP_2026-12-09_FIXED.zip` (SHA-256 `013b1c27bfddb1827afe0d512f1892d9b9c75cd7cca2d07f8b4cb32b77350192`). ZIP CRC passed. Canonical package verifier passed: five original R1 line hashes, five BIO/source mappings, privacy checks, zero correction/Miami overlap and 20 benchmark records.
 
 User must extract the FIXED ZIP into a new temporary directory; do not reuse the previous extracted installer. The original attempt failed before git fetch/worktree creation, before environment copying, before Qdrant access and before any LLM call. No source or staging state was changed by the failed attempt.
+
+## 9 December — owner-evaluation source identity correction
+
+The first Windows execution of the owner-evaluation installer fetched Core main, created its isolated worktree, passed the focused tests (26/26) and verified the canonical archive package. Its read-only Qdrant preflight stopped on `source_id_mismatch`; no evaluation marker was applied and no provider was called.
+
+A subsequent read-only diagnostic identified the reason for Q37: the canonical archive record maps testimony Q37 to originating source `SRC-013`, while the staging point uses `document_id=Q37` and point-level `source_id=TEST:Q37`. These are distinct identity layers. The source archive confirms Q37's `fuente_original=SRC-013` and the exact R1 line hash. The code had incorrectly compared the archive-level source ID directly to the point-level ID.
+
+Core PR #10, **Bind owner evaluation to canonical testimony point identities**, was squash-merged as `1d676c99402d4e01f70adf9b25cc058769cac5ff`. It adds an explicit per-hash identity map and validates the exact testimony document ID plus staging point ID in both preflight and retrieval. The ordinary approved-only retriever is unchanged; no source metadata or approval/privacy state is rewritten. PR Core CI and Secret Scan passed; merge-commit Core CI was still running at the time of this note, and merge-commit Secret Scan passed.
+
+A corrected private kit was rebuilt as `VERIDICAL_MIND_OWNER_EVALUATION_PREP_2026-12-09_IDENTITY_FIX.zip` (SHA-256 `5dd30b31eac53d8073de1457e264097221792728da95c38a3a23dc4913f2b0c8`). Its package verifier again reports 5/5 original R1 line hashes, 5/5 BIO/source trace mappings, 5/5 privacy checks, zero correction/Miami overlap and 20 benchmark cases. ZIP CRC and internal SHA256SUMS checks pass. The manifest explicitly binds each hash to its testimony document ID and staging point ID.
+
+The updated installer uses a fresh detached worktree `veridical-mind-core-owner-eval-identity`; it does not overwrite or remove the earlier `veridical-mind-core-owner-eval` worktree and does not modify the user's existing dirty Core checkout.
+
+**Still outstanding:** execute the identity-fix kit against the Windows loopback Qdrant. Its five-point read-only preflight must match all exact source hashes, document IDs and point IDs before any evaluation marker is applied. The metadata apply, 20-case LLM run, positive browser journey and manual answer/source/locator review are not yet evidenced. P0 remains open and is not formally accepted.
