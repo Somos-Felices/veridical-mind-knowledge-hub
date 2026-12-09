@@ -50,3 +50,11 @@ The 9 Dec founder message advances the permission gate for the first local evalu
 3. Capture a successful positive Investor-to-Core browser journey against the staged data, plus negative identity/access tests.
 4. Record the exact Core SHA, staging collection/point counts, run ID, test results and known limitations in the evidence manifest.
 5. Hold the founder walkthrough and obtain explicit P0 acceptance or a numbered punch list.
+
+
+ 
+## Later 9 December V5 run — staging milestone complete, P0 acceptance open
+
+The V5 Windows runner completed against the dedicated PRECERT collection. The 150-point import and repeat-import idempotency, package verification, ablation, synthetic revocation fixture, correction preservation, audience-negative path and unchanged Core/Investor counts passed on operator-reported local evidence. Full details and digests: `09_TRACKING/2026-12-09_PRECERT_V5_LOCAL_EXECUTION_AND_P0_CLOSURE.md`.
+
+The bounded local staging-ingestion milestone is complete. The 20-case A/B/C diagnostic is 17/20 (85%) and does not meet the proposed criteria; revocation remains synthetic-only; no positive Investor browser journey was performed. P0 is not formally accepted until human adjudication, founder-approved criteria/holdout, any required source approvals, real-source revocation plan/evidence, secure trace transfer and Cristian's written disposition are complete.
