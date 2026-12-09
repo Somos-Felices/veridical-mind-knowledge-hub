@@ -103,3 +103,20 @@ Remote verification:
 The five-record scope and 20-case benchmark were verified against the uploaded canonical archive and embedded original R1 ZIP: 5/5 original source-line hashes, 5/5 BIO/source trace mappings, 5/5 privacy checks, zero correction/Miami overlap. The private evaluation preparation ZIP contains no raw source text.
 
 **Not yet run:** the apply step and the 20-case generation run against the existing Windows loopback Qdrant staging collection. Remote CI does not substitute for that local runtime execution. P0 remains in progress until the local run report and manual source/answer/locator review are complete.
+
+## 9 December — per-case source isolation merged and local runner prepared
+
+Core PR #9, `Isolate each owner-evaluation case to its approved source line`, was squash-merged to Core main as `19200405c52a6f7bba85cc67a595b245d7cfcbf9`.
+
+Merge-commit validation:
+- Core CI: **320 passed**; compile, dependency and whitespace checks passed.
+- Secret Scan: success.
+- The runner constructs a separate retrieval scope for each benchmark case, so each question can retrieve only its own allowed source-line hash.
+- The exact staging collection is now pinned in the owner-evaluation scope; the authorizer and runner refuse any other collection.
+- Claim-bearing chunks are refused during the read-only preflight before any metadata write.
+
+A private local Windows installer kit is prepared as `VERIDICAL_MIND_OWNER_EVALUATION_PREP_2026-12-09.zip`. It contains the five-hash scope manifest, 20-case benchmark, source package verifier, checksum list and PowerShell installer. It contains no raw testimony content or credentials. Its verifier was run against the uploaded canonical package and embedded original R1 archive: 5/5 source-line hashes, 5/5 BIO/source trace mappings, 5/5 privacy checks and zero correction/Miami overlap.
+
+The installer creates a separate detached Core worktree at fetched origin/main, leaves the existing dirty main worktree untouched, copies the existing local configuration without printing secrets, runs tests and archive verification, then runs the five-point read-only Qdrant preflight. It applies the purpose-bound marker and runs the 20-case OpenAI benchmark only if exactly five eligible private pending testimony points are found.
+
+**Still not run from this hosted environment:** the user's Windows loopback Qdrant preflight, five-point metadata marker application, and real-model 20-case evaluation. The installer is prepared for that local runtime. P0 remains in progress until the local report, category outcomes, answers, source/locator traces and manual review are complete.
