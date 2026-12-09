@@ -4,13 +4,30 @@
 **Latest relevant communication:** Cristian's WhatsApp approval at 09:08 on 9 Dec, supplied as screenshot excerpts and user transcription; record `COMMS-2026-12-09-01`.  
 **Evidence type:** mixture of source-documented engineering code, dated test reports and engineering-reported local staging. This is not a live deployment check.
 
+## Latest P0 snapshot — 9 December 2026, 12:20 IST
+
+**Current verdict: ENGINEERING HANDOFF READY FOR FOUNDER REVIEW; P0 ACCEPTANCE NOT COMPLETE.** This current snapshot supersedes older statements below that the local five-point evaluation had not yet run.
+
+- Canonical archive and five selected source-line hashes validated.
+- Exact five-point Qdrant preflight passed locally; pre-write backup created; purpose-bound evaluation marker applied without changing approval, rights, verification, lifecycle, permission or general external-processing fields.
+- First live provider-backed 20-case run: 20 executions, zero runner errors, **9/20 expected category matches**. This is a failed category acceptance result, not a pass.
+- Core PRs #10–#13 are merged; latest merge Core CI 332 passed; Secret Scan passed.
+- Offline embedding comparison: baseline 11/20 and multilingual 11/20; zero Qdrant writes/provider calls. No model switch made.
+- The later payment/role/partial-evidence corrections are merged, but a fresh live Gateway benchmark after those fixes has not run.
+- Positive Investor browser journey, full real-source acceptance battery, human answer/locator review and written owner acceptance remain open.
+
+**Founder handoff:** `09_TRACKING/CRISTIAN_P0_FOUNDER_HANDOFF_2026-12-09.md`.
+
+The raw private answers/traces remain in the local git-ignored evaluation folder; they are not in the Hub or founder handoff attachment.
+
+
 | Workstream | Documented state | Evidence qualification |
 |---|---|---|
-| Core | Implemented and tested; 272 tests reported in 6 Dec baseline | Not rerun in this review; real approved-corpus end-to-end acceptance remains separate. |
+| Core | PRs #10–#13 merged; latest merge Core CI 332 passed and Secret Scan passed | Code CI verified; first private real-corpus run completed but A/B/C category acceptance failed 9/20. |
 | Investor application | Implemented/tested; 33 tests reported in baseline | Not rerun; production entry point does not register a media adapter. |
-| Evidence/MCG | A/B/C decision and Category C suppression code/tests exist | Synthetic/public fixture tests do not prove private real-corpus factual accuracy. |
-| Canonical staging | 104 BIO + 46 testimony records reportedly reconciled and locally retrievable in isolated staging on 8 Dec | WhatsApp engineering report; staging runtime not independently inspected here. |
-| Owner evaluation approval | Cristian approved a first batch limited to his direct first-person testimony records for private local evaluation, with explicit exclusions and no external APIs | Narrow scope approved; local record-level source-ID mapping and exclusion verification remain execution prerequisites. No evaluation run is yet evidenced; all records remain ADMIN_PRIVADO. |
+| Evidence/MCG | Live 20-case provider run executed (9/20); payment/role/partial-evidence fixes merged; offline embedding comparison completed (11/20 for each model) | No post-fix live rerun; no general facet-aware bilingual decision component; human answer/locator review open. |
+| Canonical staging | 104 BIO + 46 testimony input package validated; five selected testimony points passed local Qdrant preflight and evaluation marker application | Five-point local state directly evidenced by Windows output; full 150-point acceptance battery is not closed. |
+| Owner evaluation approval | Narrow five-record first-person slice evaluated under purpose-bound private scope | Five points remain ADMIN_PRIVADO and pending/unverified; first live run completed 20/20 executions with 9/20 category matches; post-fix live rerun and formal acceptance open. |
 | R1 audit copy | R1 ZIP listed under 06_ARCHIVOS_ORIGINALES_NO_INGESTAR | Audit copy only; do not ingest as a fresh source set. |
 | Four identities | Four server-side logical identity keys exist | Investor README reports Cristian development target, Karen onboarding pending, Demian and Marcela not onboarded. |
 | Voice/avatar | Provider-neutral contracts, jobs and synthetic tests exist | Live provider-backed synchronized browser playback not accepted; app registers no production adapter. |
