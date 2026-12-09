@@ -120,3 +120,13 @@ A private local Windows installer kit is prepared as `VERIDICAL_MIND_OWNER_EVALU
 The installer creates a separate detached Core worktree at fetched origin/main, leaves the existing dirty main worktree untouched, copies the existing local configuration without printing secrets, runs tests and archive verification, then runs the five-point read-only Qdrant preflight. It applies the purpose-bound marker and runs the 20-case OpenAI benchmark only if exactly five eligible private pending testimony points are found.
 
 **Still not run from this hosted environment:** the user's Windows loopback Qdrant preflight, five-point metadata marker application, and real-model 20-case evaluation. The installer is prepared for that local runtime. P0 remains in progress until the local report, category outcomes, answers, source/locator traces and manual review are complete.
+
+## 9 December — final hardening PR merged
+
+Core PR #9 was squash-merged as `19200405c52a6f7bba85cc67a595b245d7cfcbf9`. The merge-commit CI is green: **320 passed**, compilation/dependency/whitespace checks passed, and Secret Scan succeeded.
+
+PR #9 ensures a benchmark question can retrieve only the exact source-line hash assigned to that case, pins the collection name in the scope manifest and both scripts, and refuses claim-bearing chunks before the metadata marker is applied.
+
+The private five-record evaluation kit now includes an installer script that creates a separate detached worktree from `origin/main`, leaves the existing dirty Core worktree untouched, reuses its current Python environment and local config, verifies the source archive, checks exactly five points in loopback Qdrant, backs up/applies the separate evaluation marker, and runs the 20-case OpenAI benchmark. The kit contains no testimony text or credentials.
+
+The hosted environment cannot execute the user's Windows loopback Qdrant. Therefore the five-point preflight, apply, 20-case run, and manual review remain not run here. P0 is still IN PROGRESS / NOT FORMALLY ACCEPTED until the generated private local report is reviewed.
