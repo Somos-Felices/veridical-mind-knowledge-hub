@@ -94,8 +94,6 @@ The artifact is an AI-assisted assessment, not a representation that a human rev
 
 The project operator stated that Cristian delegated authority for this review phase to the operator. This note therefore does not request or imply a new Cristian review. It records an AI-assisted assessment for the delegated reviewer to confirm. It does not expand source permissions, authorise external processing, approve production/public use, or change the status of the underlying private testimony.
 
-Watal has not been independently notified or recorded as a reviewer in this evidence. No GitHub identity/contact is inferred; a review request should only be issued once the intended Watal account is unambiguously identified.
-
 ## 7. Guardrails preserved
 
 - No raw private answers, questions, testimony excerpts, credentials or report JSON are committed.
