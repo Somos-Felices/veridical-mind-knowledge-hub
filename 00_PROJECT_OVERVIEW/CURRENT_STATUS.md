@@ -351,3 +351,15 @@ Core PR #19 has now merged as `9f75caf9efc726aea9a2abd8c5e18864a88391f3`; PR-hea
 The failed V5 log does not establish whether a pinned PRECERT staging collection or some points were partially written. The existing deterministic point IDs/fingerprints make a retry reconciliation safe: matching existing points are retained, missing points are inserted, and conflicts/unexpected points are rejected. Re-run the same V5 wrapper; it fetches current Core main and updates its clean dedicated worktree.
 
 The no-external-provider rule remains intact. The runner uses local FastEmbed and local multilingual NLI plus an in-process recording adapter. Cristian's explicit no-external-API-with-this-data instruction remains controlling; a configured OpenAI key does not override it. Local staging execution and the acceptance report remain pending.
+
+
+ 
+## Later 9 December 2026 — V5 local PRECERT execution
+
+The later V5 Windows operator execution supersedes earlier same-day status text that the local staging run had not yet occurred. The local transcript reached the runner's completion banner and returned to PowerShell; the private report status is `EXECUTED; HUMAN REVIEW REQUIRED`. This is operator-provided local runtime evidence; the Hub did not independently connect to Windows/Qdrant.
+
+The dedicated collection `vm_cristian_precrt_staging_20261209` contains 150 staged points (104 BIO + 46 preserved testimony). Package/audit integrity, initial ingestion, deterministic idempotency (150 remained 150), source ablation, synthetic-fixture revocation, audience-negative retrieval, correction preservation, and unchanged Core/Investor collection counts passed. External API/provider calls were zero. All source records remain `ADMIN_PRIVADO`, pending/unapproved, with no public, external-processing or Investor permissions.
+
+The separate 20-case / 43-facet diagnostic scored 17/20 (85%; macro-F1 0.8564), with zero expected-C false-safes. Q40 manager-identity returned C with no generation-adapter invocation. Three mismatches remain: es-a-q36 A→B, en-a-q36 A→B, en-b-q43 B→A. The read-only bilingual embedding comparison returned 17/20 top-1 source hits for each model; the multilingual model improved English 4/5→5/5 but Spanish fell 13/15→12/15. No canonical vectors changed.
+
+**Current disposition:** V5 PRECERT local staging milestone complete within its tested scope. Overall P0 remains OPEN / NOT FORMALLY ACCEPTED pending human review, criteria approval/locked holdout, any additional source approvals, real-source revocation evidence, positive Investor browser E2E after permissioning, secure trace transfer and Cristian's formal disposition. Full redacted ledger: `09_TRACKING/2026-12-09_PRECERT_V5_LOCAL_EXECUTION_AND_P0_CLOSURE.md`.

@@ -14,3 +14,11 @@ SRC-00019 canonical pre-certification package; SRC-00089 BIO_CANONICO_104; SRC-0
 ## 9 Dec approval status
 
 The owner permission gate is resolved for the stated narrow category and purpose. The next gate is local record selection and verification against the exclusions; ambiguous records must not enter the batch. This is not approval for all 150 records, corpus promotion, production use or external processing.
+
+
+ 
+## Later 9 December V5 execution update
+
+The V5 Windows operator run has now completed locally. The 150-point private PRECERT collection has 104 BIO + 46 testimony records; the identical repeat import remained at 150. The run reports package integrity, source ablation, synthetic revocation fixture, negative Investor retrieval, correction/variant preservation and Core/Investor count invariants passing; zero external API/provider calls. Evidence is operator-reported local runtime output, not independently executed by this Hub.
+
+The 20-case/43-facet A/B/C diagnostic matched 17/20 (85%; macro-F1 0.8564), with zero expected-C false-safes and three mismatches. Q40 manager-identity now returns C/no-generation in this exact local path. Revocation remains synthetic-only; positive Investor E2E remains unrun. Overall P0 is not formally accepted. See `09_TRACKING/2026-12-09_PRECERT_V5_LOCAL_EXECUTION_AND_P0_CLOSURE.md`.

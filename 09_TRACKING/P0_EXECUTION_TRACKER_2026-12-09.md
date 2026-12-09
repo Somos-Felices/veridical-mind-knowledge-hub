@@ -267,3 +267,11 @@ Core source-code acceptance is merged and CI-verified; the local Windows/Qdrant 
 | Full local acceptance report | PENDING | Require all ingest, idempotency, ablation, audience, synthetic revocation, bilingual NLI/gateway and unchanged main/Investor count checks to pass. |
 
 The latest failure is not evidence of a model/provider failure. The NLI and embedding models were loaded locally; no OpenAI/Ollama API call occurred. The staging-runner design intentionally uses a recording adapter for gateway route testing rather than live answer generation; no generation provider is permitted with this full PRECERT package without Cristian's separate approval.
+
+
+ 
+## Later 9 December V5 local execution result
+
+The earlier tracker items marked local ingestion and the V5 diagnostic "not run" are superseded within the precise scope of the completed operator run. V5 reports: 150/150 staging points; 150 after repeat ingestion; package/audit integrity pass; ablation pass; synthetic-only revocation pass; audience-negative pass; correction/variant preservation; unchanged Core/Investor collection counts; zero external API/provider calls. The 20-case/43-facet diagnostic returned 17/20 (85%, macro-F1 0.8564), zero expected-C false-safes and the exact Q40 manager question as C/no-generation. Three category mismatches remain.
+
+**Close the bounded V5 local staging execution task. Do not close overall P0.** Outstanding: human answer/source/locator review, source-owner adjudication of three mismatches, founder-approved criteria and locked holdout, additional source approval before expansion, real-source revocation evidence, positive Investor browser E2E after permissioning, secure trace transfer, and Cristian's formal disposition. See `09_TRACKING/2026-12-09_PRECERT_V5_LOCAL_EXECUTION_AND_P0_CLOSURE.md`.

@@ -183,3 +183,19 @@ The post-merge local 20-case run has now executed successfully against the exact
 | C-P0-06 | Secure raw trace transfer | Protocol prepared; transfer pending. Raw local report remains git-ignored. Need confirmed recipient/channel, local hashes, redaction review and receipt. |
 
 The result is a completed execution milestone, not a benchmark pass. The proposed numeric rubric was not met and remains founder_approved=false. Manual answer/source/locator review remains required. No source state or permission changed.
+
+ 
+## Later 9 December V5 execution — six-deliverable status refresh
+
+V5 has now supplied the local execution evidence that was missing when the earlier response was written. The bounded staging run completed; the 20-case/43-facet diagnostic is 17/20 (85%), macro-F1 0.8564, with three remaining mismatches. Q40 manager-identity is now C/no-generation in the exact tested route. The bilingual embedding comparison is 17/20 for both models overall, with English improvement offset by a Spanish decrease. No external provider calls were made by V5.
+
+| Ref | Current state |
+|---|---|
+| C-P0-01 Q40 root cause/regression | Exact Q40 regression passes locally as C/no-generation. General user-supplied facet extraction/Investor UI still not accepted. |
+| C-P0-02 A/B completeness | Explanation and controlled diagnostic exist; two expected-A cases remain B and one expected-B case becomes A. Human adjudication/calibration remain open. |
+| C-P0-03 English over Spanish | Policy and read-only comparison recorded; no aggregate retrieval gain; not accepted for production. |
+| C-P0-04 criteria | Proposed only; founder approval remains false. |
+| C-P0-05 larger subset | Plan exists; expansion beyond five exact authorised testimony records is not permitted without additional record-level written approval. |
+| C-P0-06 secure traces | Pending confirmed recipient/secure channel, local hash/size inventory, sensitive review, transfer and receipt. Raw report remains local/git-ignored. |
+
+The 150-point staging ingest is not a 150-record factual answer benchmark. The 20-case diagnostic is limited to the five-record owner-authorised evaluation material. Overall P0 remains open.
