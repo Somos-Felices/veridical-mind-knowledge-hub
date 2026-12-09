@@ -171,3 +171,13 @@
 | Case-level requested/supported/missing fact mapping | Yashas | DOCUMENTED | `09_TRACKING/OWNER_EVAL_FACET_MATRIX_2026-12-09.md` covers all 20 cases and defines A=all requested facets, B=partial facet support, C=no requested facet support. |
 | Scalar IR threshold calibration | Yashas / reviewer | NOT SUFFICIENT | Alternate Spanish A and B IR distributions overlap. No single `theta_A` can correctly separate the reviewed cases without misclassification. Do not tune from this slice. |
 | Next MCG architecture | Yashas | OPEN | Implement and test a bilingual, facet-aware support/qualification decision before another provider-backed run. Category C must suppress generation; evidence must retain original source/locator attribution. |
+### 9 December — consolidated founder handoff
+
+| Gate | Status | Evidence / action |
+|---|---|---|
+| Founder handoff package | PREPARED | `VERIDICAL_MIND_CRISTIAN_P0_FOUNDER_HANDOFF_2026-12-09.zip`; contains executive verdict, engineering merges, local evaluation evidence, acceptance matrix, remaining work, non-claims and message to Cristian. No raw testimony, private answers, recordings or secrets included. |
+| Hub founder handoff record | COMMITTED | `09_TRACKING/CRISTIAN_P0_FOUNDER_HANDOFF_2026-12-09.md`; commit `d35cfa9fde44abeefff5b5982a47cb758ed86965`. |
+| Current status snapshot | UPDATED | `00_PROJECT_OVERVIEW/CURRENT_STATUS.md`; latest snapshot supersedes older historical rows that said the five-point run had not yet occurred. |
+| P0 acceptance | OPEN | First live run = 9/20; no post-fix live rerun; manual answer/locator review, positive browser journey, real-source acceptance battery and founder sign-off outstanding. |
+
+**Submission recommendation:** send the package now as an engineering handoff for founder review, clearly labelled not yet accepted. Cristian should adjudicate the A/B/C facet gold labels and decide whether the remaining gates are required before P0 sign-off.
