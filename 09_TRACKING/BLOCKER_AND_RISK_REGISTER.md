@@ -24,3 +24,11 @@ Do not solve approval blockers by modifying source status. Do not use synthetic 
 The 9 Dec message resolves the prior *owner decision* for the narrow batch of Cristian's direct first-person testimony records. It does **not** resolve the execution control. Keep `BLK-OWNER-APPROVAL-150` open until the local candidate manifest and all exclusion checks are complete. Do not ask for broader approval, infer broader permission or include ambiguous records.
 
 The $150 payment statement is promised but receipt-unverified. Company/shareholder/formal-role arrangements are founder-stated intentions pending counsel-prepared and executed documents; do not record as completed corporate action.
+
+## 9 December 2026 — post-merge integration and provider update
+
+- **Provider/model selection:** resolved for the planned P0 evaluation based on Yashas's latest report of Cristian's approval to use any suitable LLM/provider. This supersedes the earlier external-API restriction for that evaluation scope.
+- **Real-corpus P0 acceptance:** remains open. The synthetic OpenAI E2E is green but does not establish factual support, correct qualification, traceability or abstention over the private staged corpus. Required exit evidence: real evaluation output, redacted source locators and the 20-case benchmark.
+- **Positive browser journey:** remains open. API-level synthetic E2E and an observed unsupported/Category-C UI result do not prove the positive real-corpus answer journey.
+- **Staging evidence:** 150 points in the local staging collection are reported by the engineering team; this Hub has not independently connected to the local runtime. Capture a fresh redacted runtime manifest tied to the merged Core SHA.
+- **Data governance:** `ADMIN_PRIVADO` remains unchanged. Preserve exclusions for ambiguous provenance, inherited unvalidated material and sensitive third-party records; do not modify source status as a shortcut.
