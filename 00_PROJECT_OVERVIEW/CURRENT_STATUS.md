@@ -45,3 +45,23 @@ This supersedes the 8 Dec statement that all evaluation approval was pending, bu
 ## 9 December payment and company-formalisation update
 
 Cristian said he would send $150 for the current month; receipt is unverified and the payment category/continuing terms are unspecified. He also said he is arranging lawyer funding for both companies, shareholder structure and Yashas's formal inclusion. This is intent/planning only; no incorporation, appointment, equity, employment or executed agreement is evidenced.
+
+## 9 December 2026 — post-merge integration and provider update
+
+### Verified repository integration
+- Core PR #7, `Add loopback-only local Ollama generation path`, is squash-merged to `main` as `fa05fb82c046d8f6f63020c5270f361008d8ee24`. The final PR-head workflows and the merge-commit workflows both report Core CI and Secret Scan as completed successfully. The PR-head security fix explicitly bypasses environment proxies for loopback Ollama traffic and rejects redirects.
+- Investor PR #4, configurable upstream Core timeout, is merged as `9c7aa5e334351d778e103a272d7257e8d96e1fae`. PR #5 was a duplicate and is closed.
+- Investor's latest local test report is 34/34 passing. Treat this as a local execution report, not a fresh run performed by this Hub update.
+
+### Synthetic end-to-end result
+- The isolated synthetic Investor/Core E2E was subsequently completed with explicit OpenAI selection (`gpt-4.1-mini`): both synthetic identities received generated responses; identity/corpus separation, invalid metadata refusal, session revocation, source revocation and temporary-collection cleanup passed; the production `veridical_udv` collection count was unchanged.
+- This was a synthetic-data integration test. It does not establish factual correctness against Cristian's private corpus, nor replace the 20-case real-evidence benchmark or a live positive browser demonstration.
+
+### Latest provider direction (relayed by Yashas)
+- Yashas reports that Cristian has since confirmed that the team may use any suitable LLM/provider and proceed with the planned P0 evaluation without a model-provider restriction. This later direction supersedes the earlier no-external-API restriction for the evaluation work covered by that approval.
+- Keep source data classified `ADMIN_PRIVADO`. This provider decision does not itself change classifications, ownership, attribution, third-party rights, or the previously stated exclusions for ambiguous/inherited or sensitive third-party material.
+
+### Current P0 position
+- The 104 BIO + 46 testimony (150-point) isolated staging state remains an engineering-reported local result from 8 Dec; this Hub has not connected to the local Windows Docker/Qdrant runtime.
+- P0 engineering integration is substantially complete and the provider-selection blocker is removed. Formal P0 acceptance still requires the real-evidence evaluation run and its redacted traces/benchmark, the positive Investor/Core browser journey evidence, and Cristian's milestone acceptance.
+- Proposed founder walkthrough date: Friday, 11 December 2026, subject to the local real-evidence run and owner scheduling. This is a proposal, not a confirmed booking.
