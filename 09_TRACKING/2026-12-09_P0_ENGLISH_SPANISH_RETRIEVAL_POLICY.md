@@ -1,0 +1,5 @@
+# English questions over Spanish sources — policy proposal
+
+Preserve original Spanish source text and locators. Use one compatible multilingual embedding model for both document and query vectors; never change query-only against existing vectors. Run read-only comparison over the five approved records. If justified, re-embed copies in a separate private experiment collection, leaving canonical/staging vectors untouched. Keep multilingual facet NLI as a separate support stage and report Spanish/English metrics separately. Generate in the question's language, attribute recollections to the speaker, cite original Spanish locators, and preserve uncertainty.
+
+Current run: English 3/5 (60%; macro-F1 0.6667), Spanish 14/15 (93.33%; macro-F1 0.9327). English retrieval scores remain weak for several cases. The previous read-only MiniLM comparison was 11/20 for both baseline and multilingual MiniLM under the old scalar/lexical route; no Qdrant writes or generation calls. A full isolated multilingual-vector experiment and live Gateway validation remain open.
