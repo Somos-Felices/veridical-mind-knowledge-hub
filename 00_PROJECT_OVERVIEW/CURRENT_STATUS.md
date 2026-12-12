@@ -9,7 +9,7 @@
 
 **Disposition: Core engineering implementation integrated; P0 formal acceptance remains OPEN.** This note supersedes the older engineering-state summaries below where they conflict with later repository evidence; it does not supersede source-owner or audience permissions.
 
-- Core main: `96bc35a702f85b9b4eeefc2154f017a0a93c655e`.
+- Core main: `e6d1955c1628e3d42d42b8637e3f9a0a4b718929` (latest runtime/provider-policy code: `96bc35a702f85b9b4eeefc2154f017a0a93c655e`; later commits are docs-only).
 - PR #35: OpenAI API default generation provider; Ollama explicit local opt-in; per-source external-provider guard; `460 passed` on PR CI and Secret Scan passed.
 - PR #36: request-local external-processing capability for the exact owner-evaluation scope only; `461 passed` on PR and merge-commit CI; Secret Scan passed.
 - Investor routes enforce synthetic-only evidence and negative tests exclude records missing either synthetic marker.
