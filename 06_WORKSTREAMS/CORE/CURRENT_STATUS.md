@@ -1,7 +1,7 @@
 # Core Engineering and Evidence-Governed Engine — Current Status
 
 **Snapshot:** 12 December 2026 (Asia/Kolkata).  
-**Core main:** `96bc35a702f85b9b4eeefc2154f017a0a93c655e`.
+**Core main:** `e6d1955c1628e3d42d42b8637e3f9a0a4b718929` (latest runtime/provider-policy code revision: `96bc35a702f85b9b4eeefc2154f017a0a93c655e`; later commits are documentation-only).
 
 ## Integrated engineering
 
