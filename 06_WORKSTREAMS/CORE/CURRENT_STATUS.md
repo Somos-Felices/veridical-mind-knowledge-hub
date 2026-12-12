@@ -1,11 +1,26 @@
 # Core Engineering and Evidence-Governed Engine — Current Status
 
-**Snapshot:** 8 December 2026.
+**Snapshot:** 12 December 2026 (Asia/Kolkata).  
+**Core main:** `96bc35a702f85b9b4eeefc2154f017a0a93c655e`.
 
-The Core is implemented with source ingestion/governance, UDV records, Qdrant retrieval, IR, A/B/C answerability gate, RPA, MRM trace and provider-neutral avatar contracts. The 6 Dec project baseline reported 272 passing tests; this repository review did not rerun the local suite. Real approved-corpus E2E, live generation and production readiness remain separate unaccepted gates.
+## Integrated engineering
+
+- OpenAI API is the default generation provider; Ollama remains explicit local opt-in.
+- Embeddings and optional multilingual NLI remain local.
+- The Generation Gateway blocks hosted inference unless every prompt evidence source is synthetic public E2E material, has valid source-level external-processing authorization, or receives a request-local capability from the exact separately authorized owner-evaluation scope.
+- The owner-evaluation provider capability is derived only from the validated scope manifest and matching point metadata; it is not persisted to Qdrant and does not change the general external-processing flag.
+- Investor routes enforce synthetic-only retrieval; adversarial tests prove that records without either synthetic marker are excluded.
+- PR #35: merged at `4fcee7e3cfea174d4e8eab33e31c4db12d497585`; PR CI 460 passed, Secret Scan passed.
+- PR #36: merged at `96bc35a702f85b9b4eeefc2154f017a0a93c655e`; PR CI 461 passed, Secret Scan passed. Merge-commit CI should be refreshed before recording final status.
+- The previous synthetic app→Core→Qdrant→OpenAI E2E passed on the prior Core revision using synthetic fixtures only. A fresh local Windows loopback E2E on current main remains outstanding.
+
+## Evaluation boundary
+
+The exact five-source owner-evaluation path is distinct from Investor mode. OpenAI use is conditional on `allow_external_provider=true`, a separate non-empty provider approval reference, matching point markers and current owner approval. Missing or conflicting authorization must stop the real-corpus OpenAI request. Do not mutate source permissions, the general external-processing field, source status, rights, lifecycle or demo audience to force a run.
+
+The historical 18/20 benchmark result is development evidence and overlaps calibration. It is not an independent acceptance holdout. Keep expected labels and thresholds frozen.
 
 ## Verification boundary
-Core main head inspected at 1d66a757. Files inspected include docs/ARCHITECTURE.md, BACKEND_READINESS.md, MANUAL_INGESTION.md, DEPLOYMENT.md, PROVIDER_OPERATIONS.md, SECURITY.md, source_registry.py, retriever.py, ir.py, classifier.py, gateway.py, query_service.py, logger.py and avatar contract/orchestrator paths. Tests include source-registry, ingestion validation, retrieval isolation and Category C suppression. Historical 4 Dec acceptance report says Core 263 tests and Investor 30; 6 Dec context later reports 272/33. These are dated reports, not fresh results.
 
-## Dependencies
-Owner-approved real-source manifest and corpus; dedicated investor collection; current Qdrant/runtime readiness; real supported/qualified/abstain queries with claim/locator validation; live provider generation; privacy and deployment operations; proof that Category C suppresses LLM, TTS and renderer at the actual provider boundary.
+Repository CI validates code, not the user's Windows Qdrant runtime. No current-main local E2E is claimed by this repository snapshot. See `06_WORKSTREAMS/CORE/EVIDENCE_INDEX.md`, the Core repository's `docs/P0_CLOSEOUT_EXECUTION_HANDOFF_2026-12-12.md` and `09_TRACKING/2026-12-12_P0_AGENT_CLOSEOUT_HANDOFF.md`.
+
