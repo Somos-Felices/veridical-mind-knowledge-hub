@@ -820,5 +820,47 @@
     ],
     "supersedes": [],
     "superseded_by": []
+  },
+  {
+    "id": "DEC-OPENAI-GENERATION-DEFAULT-20261212",
+    "record_type": "decision",
+    "title": "OpenAI API selected as Core default model-generation provider with source-scoped authorization",
+    "description": "On 12 Dec 2026, the Core provider factory was changed so OpenAI API is the default model-generation provider; Ollama remains explicit loopback-only opt-in. FastEmbed embeddings and optional multilingual NLI remain local. Before hosted generation, the Gateway requires every source to be an explicitly synthetic public E2E fixture or carry valid source-level external-processing permission. The exact owner-evaluation path receives a request-local, non-persisted capability only when the exact scope manifest and matching point metadata carry allow_external_provider=true and a non-empty provider approval reference. General source permission, ADMIN_PRIVADO classification, approval/rights/lifecycle and Investor audience permissions are not changed. Investor routes remain synthetic-only. This is a technical provider-selection decision, not blanket external-processing consent, not permission for real-corpus Investor access, and not formal P0 acceptance.",
+    "created_at": "2026-12-12",
+    "updated_at": "2026-12-12",
+    "status": "implemented_and_CI_verified_local_runtime_E2E_pending",
+    "confidence": "automated_tested",
+    "workstream": "core",
+    "source_ids": [],
+    "related_records": [
+      "WS-CORE",
+      "REPO-CORE",
+      "DEC-STAGING-NO-EXTERNAL-API",
+      "BLK-OWNER-APPROVAL-150",
+      "WS-REAL-CORPUS"
+    ],
+    "supersedes": [],
+    "superseded_by": []
+  },
+  {
+    "id": "TL-2026-12-12-CORE-P0-PROVIDER-BOUNDARY",
+    "record_type": "timeline_event",
+    "title": "Core OpenAI default, source-scoped provider gate and synthetic-only Investor boundary merged",
+    "description": "On 12 Dec 2026, Core PR #35 merged the OpenAI default and source-level external-processing gate (PR/merge CI 460 tests passed, Secret Scan passed). PR #36 merged a request-local owner-evaluation provider capability derived only from the exact validated scope manifest and matching point markers (PR/merge CI 461 tests passed, Secret Scan passed). Investor synthetic-only retrieval and adversarial exclusion tests were already merged in PRs #33 and #34. Latest Core main at the time of this record was e6d1955c1628e3d42d42b8637e3f9a0a4b718929; follow-on commits included documentation-only handoff/setup updates. A previous synthetic OpenAI E2E passed on an earlier main, but a fresh local Windows loopback-Qdrant E2E on current main remains outstanding. Formal P0 acceptance remains open.",
+    "created_at": "2026-12-12",
+    "updated_at": "2026-12-12",
+    "status": "engineering_integrated_automated_tests_pass_local_e2e_pending",
+    "confidence": "automated_tested",
+    "workstream": "core",
+    "source_ids": [],
+    "related_records": [
+      "WS-CORE",
+      "REPO-CORE",
+      "DEC-OPENAI-GENERATION-DEFAULT-20261212",
+      "BLK-OWNER-APPROVAL-150",
+      "BLK-REAL-CORPUS"
+    ],
+    "supersedes": [],
+    "superseded_by": []
   }
 ]

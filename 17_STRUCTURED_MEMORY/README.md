@@ -8,3 +8,12 @@ indexes/veridical_memory.db is a generated SQLite FTS5 snapshot containing recor
 
 ## Historical discipline
 Do not overwrite old events/decisions. Add a new dated record, connect it to earlier record IDs and use supersession relationships where appropriate. Confidence describes evidence quality; status describes lifecycle. An engineering-reported result is not live_verified.
+
+
+## 12 December 2026 memory additions
+
+Two structured records were added to `records/master_records.json`:
+- `DEC-OPENAI-GENERATION-DEFAULT-20261212` — OpenAI API is the Core generation default; Ollama is explicit opt-in; source-scoped authorization remains mandatory; Investor remains synthetic-only.
+- `TL-2026-12-12-CORE-P0-PROVIDER-BOUNDARY` — records PR #35/#36 integration and the still-pending current-main local Windows synthetic E2E / formal P0 acceptance.
+
+The SQLite FTS5 file is a generated snapshot and has not been refreshed by this GitHub change. After synchronizing the Hub locally, run the documented `memory_cli.py ingest` and `memory_cli.py validate` commands, verify record/document counts, then commit only the intended generated index and inbox manifest updates. Until then, use current Markdown/JSON records as the authoritative searchable context.
