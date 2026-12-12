@@ -49,7 +49,7 @@ A separate Gili Eco Connect concept was also shared. It is catalogued as a separ
 
 The current Core main SHA is `96bc35a702f85b9b4eeefc2154f017a0a93c655e`. PR #35 made OpenAI API the default generation provider (Ollama is opt-in) and added a fail-closed Gateway policy: hosted generation requires either explicitly synthetic public E2E evidence or valid external-processing authorization for every evidence source. PR #36 connects the existing purpose-bound owner-evaluation provider authorization to that gate through a request-local, non-persisted capability. It requires the exact owner-evaluation manifest to set `allow_external_provider=true` and provide a separate `provider_approval_reference`; the general source flag and all ADMIN_PRIVADO approval/rights/lifecycle fields remain unchanged.
 
-PR #35 CI passed 460 tests and Secret Scan passed. PR #36 PR CI passed 461 tests and Secret Scan passed; merge-commit Core CI was still running at the time of this snapshot. Current-main merge verification should be refreshed before claiming a merge-commit CI pass.
+PR #35 CI passed 460 tests and Secret Scan passed. PR #36 PR and merge-commit Core CI passed 461 tests; Secret Scan passed.
 
 Investor routes are synthetic-only by implementation. OpenAI provider default does not create Investor audience permissions. The standard local task still outstanding is a fresh Windows loopback synthetic OpenAI app→Core→Qdrant E2E run on current main. No local Windows/Qdrant execution is claimed by this Hub update.
 
