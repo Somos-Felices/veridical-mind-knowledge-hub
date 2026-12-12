@@ -1,6 +1,6 @@
 # VERIDICAL MIND — PROJECT CONTEXT
 
-**Snapshot:** 9 December 2026 (Asia/Kolkata)  
+**Snapshot:** 12 December 2026 (Asia/Kolkata)  
 **Founder/project owner:** Cristian José Núñez Gana  
 **Technical lead:** Yashas Sadananda  
 **Knowledge Hub:** Somos-Felices/veridical-mind-knowledge-hub
@@ -43,3 +43,16 @@ Read START_HERE.md, KNOWLEDGE_SOURCE_OF_TRUTH.md, AI_AGENT_PROTOCOL.md, 00_PROJE
 Cristian stated that he would send $150 for the current month (receipt unverified) and that he is arranging legal funding/advice for setting up both companies, the shareholder structure, Yashas's formal inclusion and related paperwork. These are statements of intent and a payment commitment, not evidence of receipt, completed incorporation, employment, share issuance or executed agreements. Exact role and financial terms remain for formal documentation.
 
 A separate Gili Eco Connect concept was also shared. It is catalogued as a separate, unvalidated initiative in 18_INBOX and is not part of Veridical Mind's product scope.
+
+
+## 12 December 2026 — current Core engineering and provider state
+
+The current Core main SHA is `96bc35a702f85b9b4eeefc2154f017a0a93c655e`. PR #35 made OpenAI API the default generation provider (Ollama is opt-in) and added a fail-closed Gateway policy: hosted generation requires either explicitly synthetic public E2E evidence or valid external-processing authorization for every evidence source. PR #36 connects the existing purpose-bound owner-evaluation provider authorization to that gate through a request-local, non-persisted capability. It requires the exact owner-evaluation manifest to set `allow_external_provider=true` and provide a separate `provider_approval_reference`; the general source flag and all ADMIN_PRIVADO approval/rights/lifecycle fields remain unchanged.
+
+PR #35 CI passed 460 tests and Secret Scan passed. PR #36 PR CI passed 461 tests and Secret Scan passed; merge-commit Core CI was still running at the time of this snapshot. Current-main merge verification should be refreshed before claiming a merge-commit CI pass.
+
+Investor routes are synthetic-only by implementation. OpenAI provider default does not create Investor audience permissions. The standard local task still outstanding is a fresh Windows loopback synthetic OpenAI app→Core→Qdrant E2E run on current main. No local Windows/Qdrant execution is claimed by this Hub update.
+
+The previously recorded owner-evaluation result (18/20) remains development evidence and overlaps calibration; it is not independent acceptance evidence. Real-corpus OpenAI evaluation may run only if the exact local owner-evaluation manifest and point markers already carry valid separate provider authorization and do not conflict with the latest owner instruction. Do not edit the manifest or source metadata to create permission.
+
+See `08_DECISIONS/2026-12-12_OPENAI_GENERATION_DEFAULT_AND_DATA_GUARD.md` and `09_TRACKING/2026-12-12_P0_AGENT_CLOSEOUT_HANDOFF.md`.
