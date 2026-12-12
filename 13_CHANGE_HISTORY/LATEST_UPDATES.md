@@ -1,6 +1,6 @@
 # Latest Project Updates
 
-**Snapshot:** 9 December 2026 (Asia/Kolkata). This is a source-linked update, not a live service check.
+**Snapshot:** 12 December 2026 (Asia/Kolkata). Historical entries below remain dated and are not overwritten. This is a source-linked update, not a live service check.
 
 - **8 Dec 18:09 — canonical staging report:** Yashas reports 104 BIO + 46 testimony records (150 total) reconciled/preserved and retrievable in isolated local staging; security/regression reportedly passed. Cristian approval of a defined subset for private local answer evaluation remained pending. Data remains ADMIN_PRIVADO; no external API or third-party transfer is authorised. Source: WhatsApp export, package SRC-00019 and records SRC-00089–SRC-00106.
 - **6 Dec — canonical package governance:** staging-only, ADMIN_PRIVADO, no external API; eight NULL correction targets remain NULL, six Miami variants remain open questions, six inferred correction links await human review, and original ZIPs under 06_ARCHIVOS_ORIGINALES_NO_INGESTAR are audit copies.
@@ -25,3 +25,14 @@ Owner approval for private local evaluation subset; real evidence-backed E2E; pe
 - **9 Dec — synthetic OpenAI E2E:** isolated Core/Investor E2E passed for two synthetic identities; generated responses, cross-corpus sentinel, invalid metadata refusal, logout/session revocation, source revocation and temporary collection cleanup passed. No private source text was used.
 - **9 Dec — provider direction update:** Yashas reports Cristian confirmed that any suitable LLM/provider may be used to proceed with the planned P0 evaluation. This supersedes the earlier model-provider restriction for that evaluation; `ADMIN_PRIVADO` and data-source exclusions remain.
 - **9 Dec — P0 status:** engineering integration is complete; formal P0 acceptance remains open pending real-corpus factual evaluation, 20-case benchmark, positive browser journey evidence and founder acceptance. Proposed founder walkthrough: Friday 11 Dec 2026, not yet confirmed.
+
+
+## 12 December 2026 — Core provider and P0 engineering closeout
+
+- **OpenAI default merged:** Core PR #35 merged at `4fcee7e3cfea174d4e8eab33e31c4db12d497585`. OpenAI API is the default generation provider; Ollama is explicit local opt-in. Embeddings and optional NLI remain local. PR CI: 460 passed; Secret Scan passed.
+- **Purpose-bound owner-evaluation provider bridge merged:** Core PR #36 merged at `96bc35a702f85b9b4eeefc2154f017a0a93c655e`. It derives an in-memory, request-local capability only from the exact validated owner-evaluation manifest and matching point metadata; it does not persist or modify the general external-processing source flag. PR CI: 461 passed; Secret Scan passed. Merge-commit CI also completed with 461 passed and Secret Scan success.
+- **Investor synthetic-only boundary:** PR #33 and #34 in Core ensure Investor routes retrieve only explicit synthetic public E2E sources; adversarial records missing either synthetic marker are excluded.
+- **Current local runtime gate:** the synthetic OpenAI app→Core→loopback-Qdrant E2E must be rerun once on current main from the user's Windows environment. A previous synthetic pass used an earlier revision. The Core repo now contains a copy/paste local agent prompt at `docs/P0_CLOSEOUT_EXECUTION_HANDOFF_2026-12-12.md`.
+- **Real corpus:** an OpenAI owner-evaluation call is conditional on the exact local scope manifest and point-level authorization already authorizing it. Do not change flags/scope to force execution. Real-corpus Investor mode remains synthetic-only/prohibited.
+- **P0:** engineering integration complete; formal acceptance remains open pending fresh local E2E, 18/20 result audit and human answer/source/locator review, Q36 adjudication, independent evaluation/holdout and written milestone acceptance.
+
