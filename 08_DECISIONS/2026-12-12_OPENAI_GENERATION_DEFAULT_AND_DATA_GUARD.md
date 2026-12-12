@@ -16,7 +16,7 @@ Use the OpenAI API as the default model-generation provider for Veridical Mind C
 - PR #35 PR CI: 460 tests passed; Secret Scan passed.
 - PR #36 PR CI: 461 tests passed; Secret Scan passed.
 - Core main at time of this record: `96bc35a702f85b9b4eeefc2154f017a0a93c655e`.
-- The merge-commit Core CI after PR #36 was still in progress when this record was written; verify it separately.
+- The PR-head and merge-commit Core CI both passed 461 tests; merge-commit Secret Scan passed.
 - The Core README, setup/environment docs, provider tests and owner-evaluation documentation were updated.
 
 ## Data-processing boundary
