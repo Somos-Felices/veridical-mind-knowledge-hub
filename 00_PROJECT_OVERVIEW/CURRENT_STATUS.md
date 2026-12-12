@@ -11,7 +11,7 @@
 
 - Core main: `96bc35a702f85b9b4eeefc2154f017a0a93c655e`.
 - PR #35: OpenAI API default generation provider; Ollama explicit local opt-in; per-source external-provider guard; `460 passed` on PR CI and Secret Scan passed.
-- PR #36: request-local external-processing capability for the exact owner-evaluation scope only; `461 passed` on PR CI and Secret Scan passed. Merge-commit CI was still in progress at this snapshot.
+- PR #36: request-local external-processing capability for the exact owner-evaluation scope only; `461 passed` on PR and merge-commit CI; Secret Scan passed.
 - Investor routes enforce synthetic-only evidence and negative tests exclude records missing either synthetic marker.
 - Embeddings and optional multilingual NLI remain local. OpenAI API is used for model generation; this does not mean every source may be sent externally.
 - Prior synthetic E2E passed on Core SHA `5372546f627d7b6440a57741c99952a2ce5c4380`, using only synthetic fixture content and OpenAI. A fresh synthetic E2E on the current main (including PR #35/#36) is still required from the local Windows/Qdrant runtime; this Hub has not run that local command.
