@@ -15,7 +15,7 @@ Use the OpenAI API as the default model-generation provider for Veridical Mind C
 - PR #36 merged to Core main as `96bc35a702f85b9b4eeefc2154f017a0a93c655e`.
 - PR #35 PR CI: 460 tests passed; Secret Scan passed.
 - PR #36 PR CI: 461 tests passed; Secret Scan passed.
-- Core main at time of this record: `96bc35a702f85b9b4eeefc2154f017a0a93c655e`.
+- Core main at time of this record: `e6d1955c1628e3d42d42b8637e3f9a0a4b718929`; the runtime/provider-policy changes are in `96bc35a702f85b9b4eeefc2154f017a0a93c655e`, and later commits update only the agent handoff/setup documents.
 - The PR-head and merge-commit Core CI both passed 461 tests; merge-commit Secret Scan passed.
 - The Core README, setup/environment docs, provider tests and owner-evaluation documentation were updated.
 
