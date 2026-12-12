@@ -15,7 +15,7 @@ No local runtime, Qdrant instance, environment secrets or test output was execut
 
 ## 12 December 2026 — provider boundary and synthetic-only Investor enforcement
 
-Core main verified: `96bc35a702f85b9b4eeefc2154f017a0a93c655e`.
+Core main verified: `e6d1955c1628e3d42d42b8637e3f9a0a4b718929` (runtime/provider-policy code revision: `96bc35a702f85b9b4eeefc2154f017a0a93c655e`).
 
 - PR #35 (`4fcee7e3cfea174d4e8eab33e31c4db12d497585)): OpenAI API default, Ollama explicit opt-in, fail-closed source-level external-processing policy. PR CI 460 passed; Secret Scan passed.
 - PR #36 (`96bc35a702f85b9b4eeefc2154f017a0a93c655e)): bridge to the separately approved owner-evaluation provider scope using a request-local, non-persisted authorization marker. PR and merge-commit CI 461 passed; Secret Scan passed.
