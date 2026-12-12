@@ -7,7 +7,7 @@
 | BLK-IDENTITY-READINESS | Four identities | Cristian's narrow first-person testimony evaluation scope was approved 9 Dec; this is not full identity onboarding. Karen onboarding pending; Demian/Marcela not onboarded in app README. | Open per person | Consent, approved corpus, mapping, isolation, media rights and individual acceptance. |
 | BLK-LIVE-PROVIDER | Voice/avatar | Contracts exist; production adapter not registered; live synchronized playback unverified. | Open | Consent, provider terms, credentials, adapter, browser E2E and deletion/retention. |
 | BLK-PRIVACY-CONTRACTS | Legal/deployment | Hosting, processors, retention/deletion, backup/restore and incident operations not evidenced complete. | Open | Approved contracts, data map, retention matrix, tested controls/runbooks. |
-| BLK-LIVE-GENERATION | Core/deployment | Live OpenAI generation depends on approved credentials/network and successful runtime test. | Unverified | Dated approved-data request, sanitized response and MRM trace. |
+| BLK-LIVE-GENERATION | Core/deployment | OpenAI is the default generation provider; synthetic app→Core→Qdrant E2E on current main still needs local Windows execution. Real-corpus generation is only within the existing owner-evaluation manifest's exact provider-authorized scope. | Local current-main E2E pending; real-corpus scope conditional | Sanitized synthetic E2E result; for owner evaluation, exact scope manifest + provider reference + matching point markers and aggregate report. |
 | BLK-MEMORY-INDEX-DRIFT | Knowledge Hub | SQLite FTS5 is a binary generated snapshot and cannot auto-update when GitHub Markdown/JSON changes. | Open after this remote content update | Local reindex, counts checked, validation and new DB commit. |
 | BLK-EMAIL-COVERAGE | Communications | All mails derivative is a 415-byte stub, not a reconstructed mailbox. | Open | Approved complete email export with threads/headers/attachments. |
 | BLK-MEDIA-TRANSCRIPTION | Media | Three audio/video items were metadata-probed only; no full transcript in Hub. | Review required | Local authorised transcription and human review with timecodes. |
@@ -99,3 +99,8 @@ The earlier five-source OpenAI facet run remains a separate historical diagnosti
 - **BLK-KITTYKILLS-LOCAL-STAGING-RUN:** remains OPEN until the operator re-runs V5 after the new Core main merge and supplies the private acceptance report. Existing pinned partial state, if any, is reconciled through deterministic IDs/fingerprints; conflict detection remains fail-closed.
 - The timeout was a local Qdrant client response failure, not a model-provider timeout. Offline NLI/embedding preflight succeeded. No Ollama or OpenAI calls were made.
 - External API processing with PRECERT data remains prohibited pending Cristian's explicit approval. A configured API key is not permission.
+
+
+## 12 December 2026 — blocker refresh
+
+Core provider selection is resolved (OpenAI API default), and automated code validation is green on the PR/merge commits. The current local Windows synthetic E2E remains the only immediate technical execution item. The 18/20 owner-evaluation benchmark remains development evidence; report integrity, human answer/locator review and Q36 adjudication remain open. Any real-corpus OpenAI call must be limited to the already-approved exact owner-evaluation scope and stop if the local manifest/provider reference is absent or conflicts with current owner instructions. No real-corpus Investor route is to be tested.

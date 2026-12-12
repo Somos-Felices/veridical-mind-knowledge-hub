@@ -1,8 +1,22 @@
 # Core Engineering and Evidence-Governed Engine — Blockers and Dependencies
 
-Owner-approved real-source manifest and corpus; dedicated investor collection; current Qdrant/runtime readiness; real supported/qualified/abstain queries with claim/locator validation; live provider generation; privacy and deployment operations; proof that Category C suppresses LLM, TTS and renderer at the actual provider boundary.
+**Updated:** 12 December 2026.
 
-## Required exit evidence
-Reconcile the local Core commit and environment. Run source-registry/ingestion/retrieval/MCG tests. With owner-approved sources only, use a dedicated collection and record a redacted manifest digest, collection/point count, query IDs and evidence locators. Verify A/B/C, zero generation/media on C, cross-corpus isolation and MRM without external transfer.
+## Engineering gates
 
-A blocker closes only when the owner/technical evidence required above is present, dated and linked from EVIDENCE_INDEX.md. A passing unrelated unit test or a directory existing does not close it.
+1. Re-run the repository-owned synthetic OpenAI Investor/Core E2E from the current Core main on the local Windows machine with loopback Qdrant. The previous pass predates PR #35/#36.
+2. Complete local report-integrity verification for the existing purpose-bound owner-evaluation report and confirm the private worksheet remains available for human answer/source/locator review.
+3. For any fresh real-corpus OpenAI evaluation, verify the exact existing owner-evaluation scope manifest has `allow_external_provider=true`, a non-empty provider approval reference, and point-level purpose markers that match. Stop if any field or latest owner direction is conflicting. Never edit source permissions or manifests to force the run.
+4. Do not run real-corpus material through Investor routes: those routes are synthetic-only.
+
+## Owner / human gates
+
+- Q36 source-owner/curator adjudication against the original available source material.
+- Independent reviewer designated by Cristian; confidentiality terms; founder-designated secure channel; actual quote and written spending approval before any engagement.
+- A separate development set using distinct source records. Any source beyond the exact first approved five-line set needs written approval first. Do not reuse the frozen 20-case evaluation as an independent holdout.
+- Independently labelled acceptance holdout, written P0 milestone definitions and Cristian's formal acceptance/disposition.
+- Positive real-corpus Investor access remains prohibited until source permissions and Investor audience permissions are separately recorded.
+
+## Evidence discipline
+
+The 18/20 result is a development result, not an independent acceptance pass. No threshold tuning, label changes, source-scope expansion or metadata promotion is permitted to make acceptance appear complete. No full P0 acceptance or production readiness is claimed until each gate has dated evidence.

@@ -1,10 +1,29 @@
 # Current Project Status — Evidence Snapshot
 
-**Snapshot date:** 9 December 2026 (Asia/Kolkata).  
+**Snapshot date:** 12 December 2026 (Asia/Kolkata). Historical entries below retain their original dates.  
 **Latest relevant communication:** Cristian's WhatsApp approval at 09:08 on 9 Dec, supplied as screenshot excerpts and user transcription; record `COMMS-2026-12-09-01`.  
 **Evidence type:** mixture of source-documented engineering code, dated test reports and engineering-reported local staging. This is not a live deployment check.
 
-## Latest P0 snapshot — 9 December 2026, 12:20 IST
+ 
+## Latest P0 engineering snapshot — 12 December 2026
+
+**Disposition: Core engineering implementation integrated; P0 formal acceptance remains OPEN.** This note supersedes the older engineering-state summaries below where they conflict with later repository evidence; it does not supersede source-owner or audience permissions.
+
+- Core main: `96bc35a702f85b9b4eeefc2154f017a0a93c655e`.
+- PR #35: OpenAI API default generation provider; Ollama explicit local opt-in; per-source external-provider guard; `460 passed` on PR CI and Secret Scan passed.
+- PR #36: request-local external-processing capability for the exact owner-evaluation scope only; `461 passed` on PR and merge-commit CI; Secret Scan passed.
+- Investor routes enforce synthetic-only evidence and negative tests exclude records missing either synthetic marker.
+- Embeddings and optional multilingual NLI remain local. OpenAI API is used for model generation; this does not mean every source may be sent externally.
+- Prior synthetic E2E passed on Core SHA `5372546f627d7b6440a57741c99952a2ce5c4380`, using only synthetic fixture content and OpenAI. A fresh synthetic E2E on the current main (including PR #35/#36) is still required from the local Windows/Qdrant runtime; this Hub has not run that local command.
+- Real-corpus owner evaluation can use OpenAI only if its exact local scope manifest already authorizes it with `allow_external_provider=true`, a non-empty separate provider approval reference and matching point-level markers. The code does not change or infer these permissions. Do not widen the five-source scope.
+- Real-corpus Investor mode remains disabled/synthetic-only and is not part of this E2E.
+- The 18/20 owner-evaluation result remains a development result, not an independent holdout. No retuning/relabeling of the frozen 20-case benchmark.
+
+**Still open:** current-main local synthetic OpenAI E2E; owner-evaluation report integrity and human answer/source/locator review; Q36 source-owner adjudication; independently designated reviewer and confidentiality/secure-channel/cost approval for any new development set; independent acceptance holdout; written milestone definitions and Cristian's formal P0 disposition. No full P0 acceptance or production readiness is claimed.
+
+The copy/paste local execution instructions are in the Core repository at `docs/P0_CLOSEOUT_EXECUTION_HANDOFF_2026-12-12.md` and are indexed in `09_TRACKING/2026-12-12_P0_AGENT_CLOSEOUT_HANDOFF.md`.
+
+## Historical P0 snapshot — 9 December 2026, 12:20 IST
 
 **Current verdict: ENGINEERING HANDOFF READY FOR FOUNDER REVIEW; P0 ACCEPTANCE NOT COMPLETE.** This current snapshot supersedes older statements below that the local five-point evaluation had not yet run.
 

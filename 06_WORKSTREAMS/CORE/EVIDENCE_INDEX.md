@@ -11,3 +11,15 @@ Core main head inspected at 1d66a757. Files inspected include docs/ARCHITECTURE.
 
 ## Coverage gaps
 No local runtime, Qdrant instance, environment secrets or test output was executed in this GitHub reconstruction. Test counts may differ across revisions. Synthetic/public fixtures do not establish correctness on approved personal corpora. Patent-protected parameters are intentionally omitted.
+
+
+## 12 December 2026 — provider boundary and synthetic-only Investor enforcement
+
+Core main verified: `96bc35a702f85b9b4eeefc2154f017a0a93c655e`.
+
+- PR #35 (`4fcee7e3cfea174d4e8eab33e31c4db12d497585)): OpenAI API default, Ollama explicit opt-in, fail-closed source-level external-processing policy. PR CI 460 passed; Secret Scan passed.
+- PR #36 (`96bc35a702f85b9b4eeefc2154f017a0a93c655e)): bridge to the separately approved owner-evaluation provider scope using a request-local, non-persisted authorization marker. PR and merge-commit CI 461 passed; Secret Scan passed.
+- Investor PR #33: synthetic-only retrieval guard on Investor routes.
+- Investor PR #34: adversarial negative tests exclude approved-looking points missing either synthetic marker.
+- Current-main local Windows synthetic OpenAI E2E has not yet been rerun after PR #35/#36. The Core repository contains the execution handoff: `docs/P0_CLOSEOUT_EXECUTION_HANDOFF_2026-12-12.md`.
+- Source permissions and Investor audiences remain independent from provider choice. No OpenAI real-corpus call is permitted unless the exact scope manifest and point metadata already demonstrate the separately approved provider authorization.

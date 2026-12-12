@@ -4,6 +4,7 @@
 |---|---|---|---|
 | Evidence-state discipline | Confirmed project rule | Implemented, tested, integrated, live-verified and accepted are separate states. | 6 Dec blueprint and Knowledge Hub instructions. |
 | Provider-neutral adapters | Implemented at contract level | Keep voice/avatar providers behind replaceable adapters; Core remains answer authority. | Core 1d66a757, Investor 7cc5b7d5; no live provider acceptance. |
+| OpenAI Core generation default | Implemented in Core main 12 Dec | OpenAI API is the default model-generation provider; Ollama is explicit local opt-in. This is a provider-selection decision, not blanket source-transfer or Investor permission. | Core PR #35/#36; 96bc35a702f85b9b4eeefc2154f017a0a93c655e; source-specific and owner-evaluation scopes remain separately enforced. |
 | P01–P10 exclusion | Owner instruction | P01–P10 excluded from inspection, indexing, retrieval and demos. | POC scope addendum and Core source registry. |
 | Canonical staging only | Founder-confirmed 6 Dec | 104 BIO + 46 testimony package staging only, ADMIN_PRIVADO, no external API or third-party transfer. | WhatsApp and SRC-00019, SRC-00089–SRC-00106. |
 | NULL correction targets | Founder-confirmed 6 Dec | Eight correction rows retain NULL target BIO; do not force-map. | SRC-00090 and WhatsApp. |
@@ -16,7 +17,7 @@
 - Exact local source-ID manifest and exclusion proof for the 9 Dec owner-approved first-person testimony evaluation batch.
 - Controlling release class/date.
 - Approved corpus manifests per identity.
-- Final provider/model choice and budget.
+- Provider choice is now OpenAI API for Core model generation; API usage budget and source-specific external-processing permissions remain separately governed.
 - Voice/likeness rights and provider retention terms per participant.
 - Production hosting, region, processor agreements, retention/deletion and backup policy.
 - Patent/PCT/assignment/entity status verified by counsel.
@@ -43,3 +44,8 @@ A decision is not closed because a task or document exists. Record who approved 
 - Full positive Investor browser journey against the real staged corpus.
 - Local record-scope/exclusion manifest and redacted execution evidence.
 - Formal P0 acceptance and confirmation of the founder walkthrough date.
+
+
+## 12 December 2026 — OpenAI default and execution guard
+
+OpenAI API is the selected Core model-generation provider by default; Ollama is not the default. Core main PR #35/#36 is integrated and its PR checks passed (460 and 461 tests respectively; Secret Scan passed). The exact owner-evaluation provider reference can authorize OpenAI only within its validated source-line scope. No general source permission or Investor audience is inferred. See `2026-12-12_OPENAI_GENERATION_DEFAULT_AND_DATA_GUARD.md`.
