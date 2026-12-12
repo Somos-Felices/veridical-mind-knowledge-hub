@@ -11,7 +11,7 @@
 - The owner-evaluation provider capability is derived only from the validated scope manifest and matching point metadata; it is not persisted to Qdrant and does not change the general external-processing flag.
 - Investor routes enforce synthetic-only retrieval; adversarial tests prove that records without either synthetic marker are excluded.
 - PR #35: merged at `4fcee7e3cfea174d4e8eab33e31c4db12d497585`; PR CI 460 passed, Secret Scan passed.
-- PR #36: merged at `96bc35a702f85b9b4eeefc2154f017a0a93c655e`; PR CI 461 passed, Secret Scan passed. Merge-commit CI should be refreshed before recording final status.
+- PR #36: merged at `96bc35a702f85b9b4eeefc2154f017a0a93c655e`; PR and merge-commit CI 461 passed, Secret Scan passed.
 - The previous synthetic app→Core→Qdrant→OpenAI E2E passed on the prior Core revision using synthetic fixtures only. A fresh local Windows loopback E2E on current main remains outstanding.
 
 ## Evaluation boundary
