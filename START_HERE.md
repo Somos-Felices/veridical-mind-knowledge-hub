@@ -56,8 +56,19 @@ Keep proposed, founder-confirmed, source-documented, implemented, automated-test
 The Git-tracked preprocessed directory currently contains 92 files, including 88 document derivatives, three communication text exports and media metadata. The source catalogue has 2,027 rows; the processing ledger has 10,550 rows: 5,553 indexed, 4,964 copied and 33 review-required. These outcomes are not proof that every discovered source was substantively analysed. Three media items were metadata-probed only; the available All mails extraction is a short stub, not a complete mailbox. See 11_SOURCE_REGISTRY/SOURCE_COVERAGE_AND_GAPS.md.
 
 
-## Latest founder update — 9 December 2026
+## Historical founder update — 9 December 2026
 
 Cristian approved a first **private local evaluation** batch limited to his direct first-person testimony records, with explicit exclusions and no external APIs. All data remains `ADMIN_PRIVADO`. Do not run the evaluation until the local eligible-source manifest and fail-closed exclusions are verified. This does not authorise all 150 records. See `02_FOUNDER_COMMUNICATIONS/2026-12-09_CRISTIAN_APPROVAL_AND_COMMITMENTS.md` and `00_PROJECT_OVERVIEW/CURRENT_STATUS.md`.
 
 A separate Gili Eco Connect idea is preserved in `18_INBOX/NEW_DOCUMENTS/GILI_ECO_CONNECT/`; it is not a Veridical Mind workstream.
+
+
+## Latest engineering update — 12 December 2026
+
+Core main has OpenAI API as its default model-generation provider; Ollama is an explicit local opt-in, not the default. Embeddings and optional NLI remain local. Before any OpenAI request, the Core Gateway checks source-level or separately validated purpose-bound owner-evaluation authorization. A configured API key does not bypass data permissions.
+
+The Investor routes remain synthetic-only. Do not send real-corpus material through Investor mode. The current Core main is `96bc35a702f85b9b4eeefc2154f017a0a93c655e` (PR #35 and #36 merged). PR #35 CI passed 460 tests and PR #36 CI passed 461 tests; PR #36 merge-commit CI was still running when this note was prepared. See `08_DECISIONS/2026-12-12_OPENAI_GENERATION_DEFAULT_AND_DATA_GUARD.md`, `06_WORKSTREAMS/CORE/CURRENT_STATUS.md` and `09_TRACKING/2026-12-12_P0_AGENT_CLOSEOUT_HANDOFF.md`.
+
+The next local technical action is one current-main synthetic OpenAI Investor/Core E2E rerun from the user's Windows loopback Qdrant environment, using the repository-owned launcher. The execution prompt is linked from the Core repository's `docs/P0_CLOSEOUT_EXECUTION_HANDOFF_2026-12-12.md`. A real-corpus owner-evaluation OpenAI run is permitted only when the exact local scope manifest and all corresponding point markers already contain valid separate provider approval; no scope or source metadata may be changed to force it.
+
+Formal P0 acceptance remains open. The frozen 20-case 18/20 result is development evidence, not an independent holdout. Q36 adjudication, independent human answer/locator review, any separate development set and written milestone acceptance remain outstanding.
