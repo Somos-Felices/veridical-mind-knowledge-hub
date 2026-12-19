@@ -70,3 +70,13 @@ All downstream dates depend on P0 acceptance in January, source availability, ow
 ## Historical snapshots
 
 Older dated content below is retained as history and must not be treated as the current state where it conflicts with the 19 December owner update or current main-branch code.
+
+
+## 19 December 2026 — PRs merged and CI verified
+
+The continuation documentation has now been merged into the two application repositories:
+- Core PR #46 merged to `main`: `f1dd1421ac7093a355a18786797e560c47d356c5`. Core CI and Secret Scan both passed on the PR head.
+- Investor Demos PR #8 merged to `main`: `16af617ebd5e4e4c6e6985dfc06bd2cdf143b885`. Investor Application CI and Secret Scan both passed on the PR head.
+- Knowledge Hub PR #19 was already merged to `master`.
+
+These are documentation-only application PRs. Passing CI verifies repository checks, not local Qdrant factual FMT acceptance, external-beta readiness, production deployment or provider approval. No runtime tests against private local assets were possible through GitHub.
