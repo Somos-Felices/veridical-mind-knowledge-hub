@@ -27,10 +27,10 @@ See `08_DECISIONS/2026-12-19_CRISTIAN_OWNER_DECISIONS_AND_ENGINEERING_RESUMPTION
 | Repository | Default branch / SHA | Reviewed state |
 |---|---|---|
 | Core | `main` / `d1e6f24fdd83b7822284e9363831acd255927399` | 19 Dec review confirms provider factory defaults to `LLM_PROVIDER=off`, Category C suppression and a hosted-provider pause for real corpus. |
-| Investor Demos | `main` / `ebfd1c62a83253b5bc45687455edfa86267ab84a` | 19 Dec review confirms shared-code internal demo, signed session cookie/rate limiting and media unavailable/provider_not_configured. |
+| Investor Demos | `main` / `9d9269ec4aed479276b5a7fd29b03b81fb8e027b` | 19 Dec review confirms shared-code internal demo, signed session cookie/rate limiting and media unavailable/provider_not_configured. |
 | Knowledge Hub | `master` / `29c2910e8602e79ab19346806f13c4ee0dde58c7` | Owner decision record PR #19 merged; latest status/change-history snapshots updated. |
 
-Previously reported results include 485 Core tests and 41 Investor tests passing, plus a synthetic E2E pass. In addition, the complete Core CI and Secret Scan passed on both PR #47 and PR #48 heads and post-merge `main`. Investor Application CI and Secret Scan also passed on PR #9 and post-merge `main`. Synthetic E2E covers plumbing and synthetic data only; it does not prove FMT corpus correctness, external-beta readiness or live media.
+Previously reported results include 485 Core tests and 41 Investor tests passing, plus a synthetic E2E pass. In addition, the complete Core CI and Secret Scan passed on both PR #47 and PR #48 heads and post-merge `main`. Investor Application CI and Secret Scan also passed on PRs #9 and #10 and post-merge `main`. PR #11 also passed both checks after its expiry-sweep correction and was merged. Synthetic E2E covers plumbing and synthetic data only; it does not prove FMT corpus correctness, external-beta readiness or live media.
 
 ## P0 and FMT state
 
@@ -113,3 +113,11 @@ This improves session correctness but does not close the FMT source-evidence, P0
 - Investor Application CI and Secret Scan passed on PR head `77fc90082961fb3e4382a04835b7855747fb633e` and post-merge `main`.
 
 These are code-level lifecycle correctness fixes. They do not satisfy the FMT source/version/locator evidence gate, independent human review, external-beta identity-provider selection, or production deployment requirements. The deployment topology remains one replica while state is process-local.
+
+## 19 December 2026 — Investor application expiry and memory-scrubbing follow-through
+
+**Investor Demos PR #10** merged at `11b0ecf6fca28e8b574d588299f27c42170ae77f` (provider-owned buffers are zeroed after protected copies are made; intermediate stream chunks and aggregation buffers are scrubbed; integration test confirms protected playback survives until terminal deletion). CI and Secret Scan passed.
+
+**Investor Demos PR #11** merged at `9d9269ec4aed479276b5a7fd29b03b81fb8e027b`: https://github.com/Somos-Felices/veridical-mind-investor-demos/pull/11. A periodic bounded cleanup sweeps expired in-memory protected media even without incoming requests, revokes expired server sessions, aborts/removes their jobs, expires jobs at TTL and clears the timer on server close. An injected-clock integration test checks that stored buffers are zeroed, entries/jobs disappear and the expired session is rejected. The final PR head `b3ed5c5027f6d9330cd0610f2b140c6a4d8e268c` passed Investor Application CI and Secret Scan.
+
+This closes a real cleanup gap in the in-memory single-instance demo. It does not replace persistent multi-replica storage or meet external-beta account, source, clinical, reviewer or deployment gates.
