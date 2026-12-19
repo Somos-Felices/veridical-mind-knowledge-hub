@@ -26,11 +26,11 @@ See `08_DECISIONS/2026-12-19_CRISTIAN_OWNER_DECISIONS_AND_ENGINEERING_RESUMPTION
 
 | Repository | Default branch / SHA | Reviewed state |
 |---|---|---|
-| Core | `main` / `dd3f2c98b4bce674a47550e1a66f1ab5d517543e` | 19 Dec review confirms provider factory defaults to `LLM_PROVIDER=off`, Category C suppression and a hosted-provider pause for real corpus. |
-| Investor Demos | `main` / `175ad27d6235e728c661342ac0db66ab43b2b565` | 19 Dec review confirms shared-code internal demo, signed session cookie/rate limiting and media unavailable/provider_not_configured. |
-| Knowledge Hub | `master` | Owner decision record authored on `codex/owner-decisions-resume-20261219`; not yet merged. |
+| Core | `main` / `c79fdd1030089db0136a151d994f860723be56fc` | 19 Dec review confirms provider factory defaults to `LLM_PROVIDER=off`, Category C suppression and a hosted-provider pause for real corpus. |
+| Investor Demos | `main` / `16af617ebd5e4e4c6e6985dfc06bd2cdf143b885` | 19 Dec review confirms shared-code internal demo, signed session cookie/rate limiting and media unavailable/provider_not_configured. |
+| Knowledge Hub | `master` / `29c2910e8602e79ab19346806f13c4ee0dde58c7` | Owner decision record PR #19 merged; latest status/change-history snapshots updated. |
 
-Previously reported latest tests: Core 485 passed, Investor 41 passed, synthetic E2E passed. These are prior results, not a new test run from this GitHub review. The synthetic E2E tests plumbing and synthetic data only; it does not prove FMT corpus correctness, external-beta readiness or live media.
+Previously reported results include 485 Core tests and 41 Investor tests passing, plus a synthetic E2E pass. In addition, the complete Core CI suite passed on the PR #47 head after the session lifecycle changes described below. The post-merge `main` CI run was still in progress at this snapshot. Synthetic E2E covers plumbing and synthetic data only; it does not prove FMT corpus correctness, external-beta readiness or live media.
 
 ## P0 and FMT state
 
@@ -80,3 +80,17 @@ The continuation documentation has now been merged into the two application repo
 - Knowledge Hub PR #19 was already merged to `master`.
 
 These are documentation-only application PRs. Passing CI verifies repository checks, not local Qdrant factual FMT acceptance, external-beta readiness, production deployment or provider approval. No runtime tests against private local assets were possible through GitHub.
+
+
+## 19 December 2026 — Core session lifecycle implementation merged
+
+Core PR #47 was merged to `main` as `c79fdd1030089db0136a151d994f860723be56fc` after the full Core CI suite and Secret Scan passed on PR head `65078f45db80c1c6fff7dc7bbec17930fd37d7e7`.
+
+The merge contains actual runtime changes, not just documentation:
+- `src/avatar/session.py`: session operations now acquire the registered session in a consistent manager-to-session lock order; expiry, removal and active operations no longer race across separate map/session locks.
+- `begin_turn` validates state before recording the final-event ID, so a rejected transition no longer consumes that ID and blocks a valid retry.
+- Event IDs reject blank values and are capped at 256 characters.
+- `src/avatar/orchestrator.py`: expiry cancels active presentation, bounds the cancel wait, and clears stale runtime and VAD endpoint state.
+- Added regression tests for retry-safe event handling, expiry cancellation/capacity reclamation, event-ID validation and orchestrator runtime cleanup.
+
+This improves session correctness but does not close the FMT source-evidence, P0 human-review, external-beta identity-provider or production-deployment gates. The post-merge Core CI and Secret Scan runs were in progress when this entry was written.
