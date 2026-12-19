@@ -20,8 +20,8 @@ Full record: `08_DECISIONS/2026-12-19_CRISTIAN_OWNER_DECISIONS_AND_ENGINEERING_R
 
 ## Current verified repository baselines (reviewed 19 Dec)
 
-- Core `main`: `c79fdd1030089db0136a151d994f860723be56fc`. PR #47 adds session lifecycle race hardening and expired avatar runtime cleanup; generation remains off by default and real-corpus hosted processing remains paused.
-- Investor Demos `main`: `16af617ebd5e4e4c6e6985dfc06bd2cdf143b885`. Current app is an internal shared-code demo; text proxy is present; media remains `provider_not_configured`. No approved participant media integration.
+- Core `main`: `d1e6f24fdd83b7822284e9363831acd255927399`. PRs #47 and #48 harden conversation session and media-job lifecycles; generation remains off by default and real-corpus hosted processing remains paused.
+- Investor Demos `main`: `ebfd1c62a83253b5bc45687455edfa86267ab84a`. Current app is an internal shared-code demo; text proxy is present; media remains `provider_not_configured` unless an explicitly approved adapter is injected. No approved participant media integration.
 - Knowledge Hub `master`: `29c2910e8602e79ab19346806f13c4ee0dde58c7`; owner-decision PR #19 merged and current status/change-history snapshots updated.
 
 ## Current engineering disposition
@@ -52,3 +52,12 @@ Core PR #47: https://github.com/Somos-Felices/veridical-mind-core/pull/47 — me
 Changes: serialized session-map/session-record operations against expiry/removal races; made `begin_turn` state validation atomic with event-ID acceptance; rejected blank/overlong (over 256 character) event IDs; and ensured expired avatar sessions cancel presentation and release runtime/VAD state. Regression tests cover invalid-state retry, expiry cancellation and capacity reuse, event-ID bounds, and expiry cleanup. Full Core CI and Secret Scan passed on the PR head `65078f45db80c1c6fff7dc7bbec17930fd37d7e7`. Post-merge checks were running at the time of this update.
 
 This is an application-code change. It does not make the FMT factual catalog accepted, grant hosted-provider permission, or make the internal shared-code demo suitable for external beta.
+
+## 19 December 2026 — further runtime lifecycle fixes
+
+- Core PR #48 merged at `d1e6f24fdd83b7822284e9363831acd255927399`: https://github.com/Somos-Felices/veridical-mind-core/pull/48. Thread-safe job registry, atomic state snapshots/transitions, thread-safe cancellation signalling, terminal-event idempotency and concurrent capacity/race tests.
+- Core PR #48 full test suite and Secret Scan passed on PR head `f71bbfbc6eaea3128fa86f853ee0be66d0ec024f` and post-merge `main`.
+- Investor Demos PR #9 merged at `ebfd1c62a83253b5bc45687455edfa86267ab84a`: https://github.com/Somos-Felices/veridical-mind-investor-demos/pull/9. Terminal playback state cannot be reopened by late contradictory reports; provider output returned after cancellation is discarded; duplicate shadowed event route removed.
+- Investor PR #9 application tests and Secret Scan passed on PR head `77fc90082961fb3e4382a04835b7855747fb633e` and post-merge `main`.
+
+These changes reduce state-race and media-retention risks. They do not enable providers or satisfy FMT factual acceptance, human review, external-beta identity-provider or deployment gates.
