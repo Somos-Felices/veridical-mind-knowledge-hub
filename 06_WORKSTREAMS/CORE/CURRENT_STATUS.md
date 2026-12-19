@@ -1,26 +1,39 @@
 # Core Engineering and Evidence-Governed Engine — Current Status
 
-**Snapshot:** 12 December 2026 (Asia/Kolkata).  
-**Core main:** `e6d1955c1628e3d42d42b8637e3f9a0a4b718929` (latest runtime/provider-policy code revision: `96bc35a702f85b9b4eeefc2154f017a0a93c655e`; later commits are documentation-only).
+**Snapshot:** 19 December 2026 (Asia/Kolkata).  
+**Core main:** `dd3f2c98b4bce674a47550e1a66f1ab5d517543e`.
 
-## Integrated engineering
+## Current provider and policy state
 
-- OpenAI API is the default generation provider; Ollama remains explicit local opt-in.
-- Embeddings and optional multilingual NLI remain local.
-- The Generation Gateway blocks hosted inference unless every prompt evidence source is synthetic public E2E material, has valid source-level external-processing authorization, or receives a request-local capability from the exact separately authorized owner-evaluation scope.
-- The owner-evaluation provider capability is derived only from the validated scope manifest and matching point metadata; it is not persisted to Qdrant and does not change the general external-processing flag.
-- Investor routes enforce synthetic-only retrieval; adversarial tests prove that records without either synthetic marker are excluded.
-- PR #35: merged at `4fcee7e3cfea174d4e8eab33e31c4db12d497585`; PR CI 460 passed, Secret Scan passed.
-- PR #36: merged at `96bc35a702f85b9b4eeefc2154f017a0a93c655e`; PR and merge-commit CI 461 passed, Secret Scan passed.
-- The previous synthetic app→Core→Qdrant→OpenAI E2E passed on the prior Core revision using synthetic fixtures only. A fresh local Windows loopback E2E on current main remains outstanding.
+- Normal Core generation defaults to `LLM_PROVIDER=off`.
+- Category C suppresses LLM invocation before provider use.
+- While Cristian's 19 Dec pause is in force, hosted generation is permitted only for the repository's isolated synthetic public E2E fixtures, where every selected evidence item has `source_type=synthetic_e2e_test` and `metadata.sensitivity_level=synthetic_public`.
+- Source-level external-processing metadata, historic owner-evaluation markers and a configured API key do not override the latest owner pause.
+- The owner-evaluation runner explicitly stops real-corpus OpenAI requests. Do not weaken the pause or mutate source metadata/manifest to force a run.
+- The optional local Ollama provider remains an explicit opt-in; it must stay on loopback. Local processing does not grant source approval or public/Investor audience permission.
+- Embeddings and optional NLI evaluation remain local.
 
-## Evaluation boundary
+## Current Core implementation
 
-The exact five-source owner-evaluation path is distinct from Investor mode. OpenAI use is conditional on `allow_external_provider=true`, a separate non-empty provider approval reference, matching point markers and current owner approval. Missing or conflicting authorization must stop the real-corpus OpenAI request. Do not mutate source permissions, the general external-processing field, source status, rights, lifecycle or demo audience to force a run.
+The inspected request path is FastAPI -> identity/request validation -> QueryService -> local embedding -> Qdrant retrieval -> IR ranking -> MCG / optional facet evidence gate -> GenerationGateway or deterministic RPA -> MRM. Source governance is fail closed. Investor query routes resolve identity and corpus on the server, filter exact corpus/approval/permission fields, and serialize sanitized evidence.
 
-The historical 18/20 benchmark result is development evidence and overlaps calibration. It is not an independent acceptance holdout. Keep expected labels and thresholds frozen.
+Category A/B can reach generation only when provider and data gates permit it. Category C is a control-flow refusal and never invokes the generation adapter. Avatar orchestration revalidates consent scopes before media work; Category C does not invoke TTS or renderer.
 
-## Verification boundary
+## FMT factual evaluation
 
-Repository CI validates code, not the user's Windows Qdrant runtime. No current-main local E2E is claimed by this repository snapshot. See `06_WORKSTREAMS/CORE/EVIDENCE_INDEX.md`, the Core repository's `docs/P0_CLOSEOUT_EXECUTION_HANDOFF_2026-12-12.md` and `09_TRACKING/2026-12-12_P0_AGENT_CLOSEOUT_HANDOFF.md`.
+`evals/phase6/fmt_factual_catalog.jsonl` contains 20 stable FMT factual cases. All remain `EVIDENCE_DEPENDENCY_UNAVAILABLE` because approved source/version/locator mappings are absent. Synthetic adversarial turns exercise fail-closed and abstention paths but do not count as FMT factual acceptance. Do not change frozen IDs/labels/thresholds to obtain a result.
+
+The owner-evaluation path for historical five-source private first-person material is not currently usable for hosted processing: Cristian's 19 Dec direction is local/synthetic only until separate written approval, and the script explicitly blocks real-corpus OpenAI. Do not modify data/markers to bypass the policy. Local factual evaluation still requires the actual authorized local source package, manifest and Qdrant point map.
+
+## Remaining Core work, in priority order
+
+1. **P0 acceptance evidence:** preserve frozen benchmark; complete independent Q43 adjudication and human answer/source/locator/language review when Cristian supplies the promised reviewer register, criteria and secure transfer path.
+2. **FMT local slice:** obtain/verify owner-approved text source/version/exact locator package before factual activation. Implement against synthetic/local fixtures in the meantime. Preserve biography, first-person representation and language.
+3. **Privacy/operations:** session-only flow, minimal/redacted logs, deletion request handling, backup/restore with revocation replay and incident containment.
+4. **Provider tests:** ElevenLabs/local comparison and HeyGen free test-avatar spike only on safe synthetic data; no participant upload, paid plan or provider activation.
+5. **Release safety:** external beta must use individual accounts, role controls, stronger admin auth, per-avatar permissions and server-side expiry/revocation; internal shared-code app remains internal only.
+
+## Prior verification report (not rerun in this update)
+
+The last recorded clean main validation was 485 passing Core tests; Investor Demos 41 passing tests; synthetic E2E passed in the separate report. This GitHub documentation update did not execute those suites or a local Qdrant runtime.
 
