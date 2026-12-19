@@ -21,7 +21,7 @@ Full record: `08_DECISIONS/2026-12-19_CRISTIAN_OWNER_DECISIONS_AND_ENGINEERING_R
 ## Current verified repository baselines (reviewed 19 Dec)
 
 - Core `main`: `d1e6f24fdd83b7822284e9363831acd255927399`. PRs #47 and #48 harden conversation session and media-job lifecycles; generation remains off by default and real-corpus hosted processing remains paused.
-- Investor Demos `main`: `ebfd1c62a83253b5bc45687455edfa86267ab84a`. Current app is an internal shared-code demo; text proxy is present; media remains `provider_not_configured` unless an explicitly approved adapter is injected. No approved participant media integration.
+- Investor Demos `main`: `9d9269ec4aed479276b5a7fd29b03b81fb8e027b`. Current app is an internal shared-code demo; text proxy is present; production entry point has no provider adapter and media remains unavailable by default. Protected binary media is in-memory, session-bound, TTL-limited and zeroed on deletion/expiry. No approved participant media integration.
 - Knowledge Hub `master`: `29c2910e8602e79ab19346806f13c4ee0dde58c7`; owner-decision PR #19 merged and current status/change-history snapshots updated.
 
 ## Current engineering disposition
@@ -61,3 +61,10 @@ This is an application-code change. It does not make the FMT factual catalog acc
 - Investor PR #9 application tests and Secret Scan passed on PR head `77fc90082961fb3e4382a04835b7855747fb633e` and post-merge `main`.
 
 These changes reduce state-race and media-retention risks. They do not enable providers or satisfy FMT factual acceptance, human review, external-beta identity-provider or deployment gates.
+
+## 19 December 2026 — Investor binary media retention and expiry fixes
+
+- PR #10 merged at `11b0ecf6fca28e8b574d588299f27c42170ae77f`: provider-owned buffers, stream chunks and intermediate aggregation data are zeroed after the protected copy is made; test verifies media playback while retained and zeroing/deletion at terminal cleanup. Investor CI and Secret Scan passed.
+- PR #11 merged at `9d9269ec4aed479276b5a7fd29b03b81fb8e027b`: periodic TTL sweep now zeroes protected media at expiry without waiting for another request, revokes expired sessions and aborts/removes associated media jobs. Job TTL cleanup and timer disposal on server close are covered. Final PR head `b3ed5c5027f6d9330cd0610f2b140c6a4d8e268c` passed Investor CI and Secret Scan.
+
+The application remains a single-process/internal demo. Do not describe volatile in-memory zeroization as a replacement for an approved durable, multi-replica store or production account/role infrastructure.
