@@ -1,7 +1,7 @@
 # Core Engineering and Evidence-Governed Engine — Current Status
 
 **Snapshot:** 19 December 2026 (Asia/Kolkata).  
-**Core main:** `d1e6f24fdd83b7822284e9363831acd255927399`.
+**Core main:** `33565497a6ab6ea1e9b958fa1d236c08b8bc7c98`.
 
 ## Current provider and policy state
 
@@ -33,9 +33,9 @@ The owner-evaluation path for historical five-source private first-person materi
 4. **Provider tests:** ElevenLabs/local comparison and HeyGen free test-avatar spike only on safe synthetic data; no participant upload, paid plan or provider activation.
 5. **Release safety:** external beta must use individual accounts, role controls, stronger admin auth, per-avatar permissions and server-side expiry/revocation; internal shared-code app remains internal only.
 
-## Prior verification report (not rerun in this update)
+## Latest verified CI (19 December 2026)
 
-The last recorded clean main validation was 485 passing Core tests; Investor Demos 41 passing tests; synthetic E2E passed in the separate report. This GitHub documentation update did not execute those suites or a local Qdrant runtime.
+The current Core main SHA 33565497a6ab6ea1e9b958fa1d236c08b8bc7c98 passed Core CI and full-history Secret Scan. Core CI reported 511 passed; dependency check, Python compilation and git diff check also passed. This is repository automation, not a run against the unavailable local Windows/Qdrant/private FMT environment.
 
 
 
@@ -59,3 +59,18 @@ Core PR #48 merged at `d1e6f24fdd83b7822284e9363831acd255927399` after full CI a
 Investor Demos PR #9 merged at `ebfd1c62a83253b5bc45687455edfa86267ab84a`. It applies terminal-state idempotency to the browser/media job flow, discards buffered provider assets returned after cancellation, and removes a duplicate shadowed event handler. Full Investor Application CI and Secret Scan passed both on PR head and post-merge `main`.
 
 The remaining blockers below are unchanged: source-backed FMT factual acceptance, independent Q43/human review, owner-approved external authentication/storage selection, environment verification and release authorization. These runtime fixes do not make the product ready for external beta.
+
+## 19 December 2026 — provider governance and runtime closeout
+
+Merged Core PRs #49–#60 on main (33565497a6ab6ea1e9b958fa1d236c08b8bc7c98):
+- External Langfuse telemetry requires a separate explicit approval flag, non-placeholder approval reference, credentials and explicit HTTPS destination. It is default-off; credentials alone do not authorize telemetry. Source and built observer remain synchronized.
+- MRM records are thread-safe across bounded in-memory retention, JSONL rotation/appends and audiovisual enrichment. Trace lookup is lock-protected.
+- Avatar session state is returned only as immutable snapshots. State-checked event acceptance is atomic for VAD, partial and input-error events; invalid-state events do not consume IDs. Cancellation state is exposed as a boolean rather than a mutable internal Event.
+- ElevenLabs and LiveAvatar require separate written approval references in runtime readiness and deployment validation; example settings keep them blank and providers disabled.
+- First-Cristian sequence does not require future participants' voice IDs until their corpus mappings exist. Unconfigured identities remain not_configured.
+- LiveAvatar LITE only accepts the official public Sandbox avatar ID; participant-specific avatar IDs are not used in LITE.
+- Runtime provider readiness rejects embedded placeholder/synthetic/fake values.
+
+Verified: PR #60 final head and post-merge main passed Core CI and Secret Scan; current Core CI reports 511 tests passed. These readiness tests make no external provider calls.
+
+P0 source evidence, reviewer designation, confidentiality/secure channel, Q36/Q43 disposition, human validation and formal acceptance remain open. No new corpus data or labels were modified.
