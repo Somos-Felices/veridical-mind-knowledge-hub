@@ -20,9 +20,9 @@ Full record: `08_DECISIONS/2026-12-19_CRISTIAN_OWNER_DECISIONS_AND_ENGINEERING_R
 
 ## Current verified repository baselines (reviewed 19 Dec)
 
-- Core `main`: `dd3f2c98b4bce674a47550e1a66f1ab5d517543e`. README/provider factory show generation off by default; Core setup and owner-evaluation runbook keep real-corpus hosted processing paused.
-- Investor Demos `main`: `175ad27d6235e728c661342ac0db66ab43b2b565`. Current app is an internal shared-code demo; text proxy is present; media remains `provider_not_configured`. No approved participant media integration.
-- Knowledge Hub: this dated owner-decision update is under branch `codex/owner-decisions-resume-20261219`; PR review/merge remains a separate step.
+- Core `main`: `c79fdd1030089db0136a151d994f860723be56fc`. PR #47 adds session lifecycle race hardening and expired avatar runtime cleanup; generation remains off by default and real-corpus hosted processing remains paused.
+- Investor Demos `main`: `16af617ebd5e4e4c6e6985dfc06bd2cdf143b885`. Current app is an internal shared-code demo; text proxy is present; media remains `provider_not_configured`. No approved participant media integration.
+- Knowledge Hub `master`: `29c2910e8602e79ab19346806f13c4ee0dde58c7`; owner-decision PR #19 merged and current status/change-history snapshots updated.
 
 ## Current engineering disposition
 
@@ -43,3 +43,12 @@ The dated 12 December and earlier records below retain their original content an
 - Knowledge Hub PR #19 merged earlier.
 
 The changes are documentation and operational-gate updates, not a claim of live deployment, FMT factual acceptance or external-beta readiness.
+
+
+## 19 December 2026 — Core runtime implementation merged
+
+Core PR #47: https://github.com/Somos-Felices/veridical-mind-core/pull/47 — merged to `main` at `c79fdd1030089db0136a151d994f860723be56fc`.
+
+Changes: serialized session-map/session-record operations against expiry/removal races; made `begin_turn` state validation atomic with event-ID acceptance; rejected blank/overlong (over 256 character) event IDs; and ensured expired avatar sessions cancel presentation and release runtime/VAD state. Regression tests cover invalid-state retry, expiry cancellation and capacity reuse, event-ID bounds, and expiry cleanup. Full Core CI and Secret Scan passed on the PR head `65078f45db80c1c6fff7dc7bbec17930fd37d7e7`. Post-merge checks were running at the time of this update.
+
+This is an application-code change. It does not make the FMT factual catalog accepted, grant hosted-provider permission, or make the internal shared-code demo suitable for external beta.
