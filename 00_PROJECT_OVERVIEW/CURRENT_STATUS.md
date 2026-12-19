@@ -26,11 +26,11 @@ See `08_DECISIONS/2026-12-19_CRISTIAN_OWNER_DECISIONS_AND_ENGINEERING_RESUMPTION
 
 | Repository | Default branch / SHA | Reviewed state |
 |---|---|---|
-| Core | `main` / `d1e6f24fdd83b7822284e9363831acd255927399` | 19 Dec review confirms provider factory defaults to `LLM_PROVIDER=off`, Category C suppression and a hosted-provider pause for real corpus. |
-| Investor Demos | `main` / `9d9269ec4aed479276b5a7fd29b03b81fb8e027b` | 19 Dec review confirms shared-code internal demo, signed session cookie/rate limiting and media unavailable/provider_not_configured. |
-| Knowledge Hub | `master` / `29c2910e8602e79ab19346806f13c4ee0dde58c7` | Owner decision record PR #19 merged; latest status/change-history snapshots updated. |
+| Core | `main` / `33565497a6ab6ea1e9b958fa1d236c08b8bc7c98` | 19 Dec review confirms provider factory defaults to `LLM_PROVIDER=off`, Category C suppression and a hosted-provider pause for real corpus. |
+| Investor Demos | `main` / `4bec84873355759d244158f15996f94e6c064e3e` | 19 Dec review confirms shared-code internal demo, signed session cookie/rate limiting and media unavailable/provider_not_configured. |
+| Knowledge Hub | `master` / `6026a243b92fc0a110de4f788332dac25dc756ff` | Owner decision record PR #19 merged; latest status/change-history snapshots updated. |
 
-Previously reported results include 485 Core tests and 41 Investor tests passing, plus a synthetic E2E pass. In addition, the complete Core CI and Secret Scan passed on both PR #47 and PR #48 heads and post-merge `main`. Investor Application CI and Secret Scan also passed on PRs #9 and #10 and post-merge `main`. PR #11 also passed both checks after its expiry-sweep correction and was merged. Synthetic E2E covers plumbing and synthetic data only; it does not prove FMT corpus correctness, external-beta readiness or live media.
+Current GitHub Actions on the latest application mains passed: Core CI + Secret Scan at `33565497a6ab6ea1e9b958fa1d236c08b8bc7c98` (511 tests passed, plus dependency/compile/diff checks); Investor Application CI + Secret Scan at `4bec84873355759d244158f15996f94e6c064e3e` (52 tests passed, plus JavaScript syntax checks). Historical synthetic E2E remains separate evidence for synthetic plumbing only; it does not prove FMT corpus correctness, external-beta readiness or live media.
 
 ## P0 and FMT state
 
@@ -121,3 +121,13 @@ These are code-level lifecycle correctness fixes. They do not satisfy the FMT so
 **Investor Demos PR #11** merged at `9d9269ec4aed479276b5a7fd29b03b81fb8e027b`: https://github.com/Somos-Felices/veridical-mind-investor-demos/pull/11. A periodic bounded cleanup sweeps expired in-memory protected media even without incoming requests, revokes expired server sessions, aborts/removes their jobs, expires jobs at TTL and clears the timer on server close. An injected-clock integration test checks that stored buffers are zeroed, entries/jobs disappear and the expired session is rejected. The final PR head `b3ed5c5027f6d9330cd0610f2b140c6a4d8e268c` passed Investor Application CI and Secret Scan.
 
 This closes a real cleanup gap in the in-memory single-instance demo. It does not replace persistent multi-replica storage or meet external-beta account, source, clinical, reviewer or deployment gates.
+
+## Latest engineering snapshot — 19 December 2026, after Core PRs #49–#60 and Investor PRs #10–#16
+
+Core main: 33565497a6ab6ea1e9b958fa1d236c08b8bc7c98. PRs #49–#60 are merged. New controls cover default-off Langfuse external telemetry requiring an explicit approval flag, non-placeholder written approval reference, explicit HTTPS host and credentials; MRM thread-safe retention/JSONL/AV enrichment; immutable session lifecycle API snapshots and atomic state-checked event acceptance; provider readiness requiring separate written approval references; actual configured identity-count reporting; first-Cristian-only readiness without demanding IDs for unconfigured participants; and rejection of placeholder/synthetic provider IDs. LiveAvatar LITE readiness is constrained to the official public Sandbox avatar ID and marks per-participant avatar IDs as unused in LITE mode. Core CI (511 tests) and Secret Scan both passed on this main SHA.
+
+Investor Demos main: 4bec84873355759d244158f15996f94e6c064e3e. PRs #10–#16 are merged. Further work covers provider-input/stream/intermediate buffer zeroization; scheduled TTL expiry and session revocation; late provider outputs returned after timeout/cancellation; abort-raced async stream chunks and iterator-finalizer return buffers; transactional audio/video pair insertion with rollback/scrubbing; and terminal cancellation when the browser disconnects during media generation. Investor CI (52 tests) and Secret Scan both passed on this main SHA.
+
+The Investor runtime remains single-process and in-memory. Session state, rate limits, media jobs and protected media are not yet durable across replicas. The production entrypoint still has no enabled media provider; the app remains an internal shared-code demo. No external provider, paid plan, participant media, production deploy, or external beta was exercised.
+
+No change to formal P0/FMT disposition: the approved FMT source/version/locator mapping, owner source register, independent reviewer, confidentiality/secure-transfer arrangement, Q36/Q43 disposition, human review and formal acceptance remain open. These controls harden the software boundary but cannot manufacture source evidence or owner approval.
