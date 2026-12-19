@@ -34,3 +34,12 @@ Full record: `08_DECISIONS/2026-12-19_CRISTIAN_OWNER_DECISIONS_AND_ENGINEERING_R
 ## Historical record
 
 The dated 12 December and earlier records below retain their original content and authority for their respective dates. Where there is a conflict, the 19 December owner decisions and current main-branch source take precedence.
+
+
+## 19 December 2026 — continuation PRs merged
+
+- Core PR #46 merged: `f1dd1421ac7093a355a18786797e560c47d356c5`; Core CI and Secret Scan passed.
+- Investor Demos PR #8 merged: `16af617ebd5e4e4c6e6985dfc06bd2cdf143b885`; Investor CI and Secret Scan passed.
+- Knowledge Hub PR #19 merged earlier.
+
+The changes are documentation and operational-gate updates, not a claim of live deployment, FMT factual acceptance or external-beta readiness.
