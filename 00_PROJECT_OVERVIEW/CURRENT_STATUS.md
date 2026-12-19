@@ -26,11 +26,11 @@ See `08_DECISIONS/2026-12-19_CRISTIAN_OWNER_DECISIONS_AND_ENGINEERING_RESUMPTION
 
 | Repository | Default branch / SHA | Reviewed state |
 |---|---|---|
-| Core | `main` / `c79fdd1030089db0136a151d994f860723be56fc` | 19 Dec review confirms provider factory defaults to `LLM_PROVIDER=off`, Category C suppression and a hosted-provider pause for real corpus. |
-| Investor Demos | `main` / `16af617ebd5e4e4c6e6985dfc06bd2cdf143b885` | 19 Dec review confirms shared-code internal demo, signed session cookie/rate limiting and media unavailable/provider_not_configured. |
+| Core | `main` / `d1e6f24fdd83b7822284e9363831acd255927399` | 19 Dec review confirms provider factory defaults to `LLM_PROVIDER=off`, Category C suppression and a hosted-provider pause for real corpus. |
+| Investor Demos | `main` / `ebfd1c62a83253b5bc45687455edfa86267ab84a` | 19 Dec review confirms shared-code internal demo, signed session cookie/rate limiting and media unavailable/provider_not_configured. |
 | Knowledge Hub | `master` / `29c2910e8602e79ab19346806f13c4ee0dde58c7` | Owner decision record PR #19 merged; latest status/change-history snapshots updated. |
 
-Previously reported results include 485 Core tests and 41 Investor tests passing, plus a synthetic E2E pass. In addition, the complete Core CI suite passed on the PR #47 head after the session lifecycle changes described below. The post-merge `main` CI run was still in progress at this snapshot. Synthetic E2E covers plumbing and synthetic data only; it does not prove FMT corpus correctness, external-beta readiness or live media.
+Previously reported results include 485 Core tests and 41 Investor tests passing, plus a synthetic E2E pass. In addition, the complete Core CI and Secret Scan passed on both PR #47 and PR #48 heads and post-merge `main`. Investor Application CI and Secret Scan also passed on PR #9 and post-merge `main`. Synthetic E2E covers plumbing and synthetic data only; it does not prove FMT corpus correctness, external-beta readiness or live media.
 
 ## P0 and FMT state
 
@@ -94,3 +94,22 @@ The merge contains actual runtime changes, not just documentation:
 - Added regression tests for retry-safe event handling, expiry cancellation/capacity reclamation, event-ID validation and orchestrator runtime cleanup.
 
 This improves session correctness but does not close the FMT source-evidence, P0 human-review, external-beta identity-provider or production-deployment gates. The post-merge Core CI and Secret Scan runs were in progress when this entry was written.
+
+## 19 December 2026 — media job lifecycle fixes merged and verified
+
+**Core PR #48**: https://github.com/Somos-Felices/veridical-mind-core/pull/48 — merged to `main` at `d1e6f24fdd83b7822284e9363831acd255927399`.
+
+- `src/avatar/jobs.py` now uses a re-entrant lock around registry reads, creates, pruning, cancellation and state transitions. Cancellation uses `threading.Event`, because Core's job API handlers are synchronous/threadpool handlers. Atomic snapshots and event recording prevent late playback events from replacing terminal states.
+- Core avatar status, registration, playback-event and presentation-report routes use those registry methods rather than mutating shared job objects.
+- Regression tests cover concurrent capacity admission, cancel-versus-complete races, event idempotency and session ownership.
+- Full Core CI and Secret Scan passed on PR head `f71bbfbc6eaea3128fa86f853ee0be66d0ec024f` and post-merge `main`.
+
+**Investor Demos PR #9**: https://github.com/Somos-Felices/veridical-mind-investor-demos/pull/9 — merged to `main` at `ebfd1c62a83253b5bc45687455edfa86267ab84a`.
+
+- Terminal media-job states are now idempotent; contradictory late failure/interruption events cannot overwrite a completed/cancelled/failed job.
+- Provider work returned after cancellation/session teardown is discarded before protected buffers are stored.
+- Duplicate shadowed event handler removed. Browser acknowledgement handling only applies state/cleanup for matching terminal outcomes.
+- Added integration tests for late failure after completion and a provider that returns buffered output after cancellation.
+- Investor Application CI and Secret Scan passed on PR head `77fc90082961fb3e4382a04835b7855747fb633e` and post-merge `main`.
+
+These are code-level lifecycle correctness fixes. They do not satisfy the FMT source/version/locator evidence gate, independent human review, external-beta identity-provider selection, or production deployment requirements. The deployment topology remains one replica while state is process-local.
