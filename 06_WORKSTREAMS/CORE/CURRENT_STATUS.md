@@ -1,7 +1,7 @@
 # Core Engineering and Evidence-Governed Engine — Current Status
 
 **Snapshot:** 19 December 2026 (Asia/Kolkata).  
-**Core main:** `dd3f2c98b4bce674a47550e1a66f1ab5d517543e`.
+**Core main:** `c79fdd1030089db0136a151d994f860723be56fc`.
 
 ## Current provider and policy state
 
@@ -37,3 +37,17 @@ The owner-evaluation path for historical five-source private first-person materi
 
 The last recorded clean main validation was 485 passing Core tests; Investor Demos 41 passing tests; synthetic E2E passed in the separate report. This GitHub documentation update did not execute those suites or a local Qdrant runtime.
 
+
+
+## 19 December 2026 — session lifecycle hardening merged
+
+Core PR #47 merged at `c79fdd1030089db0136a151d994f860723be56fc` after full CI and Secret Scan passed on PR head `65078f45db80c1c6fff7dc7bbec17930fd37d7e7`.
+
+Runtime changes:
+- Session operations now acquire a registered record with consistent manager-to-session locking, preventing expiry/removal from racing state transitions.
+- `begin_turn` checks the conversation state before consuming the final event ID; invalid-state attempts can be retried without being treated as duplicates.
+- Event IDs must be nonblank and no longer than 256 characters.
+- Expired avatar sessions cancel active presentation and clear runtime/VAD state, with a bounded presenter-cancel wait.
+- New regression tests cover each of these behaviours.
+
+The full Core CI test suite passed on the PR head. The post-merge CI and Secret Scan runs were still in progress at this snapshot. This work closes a session-lifecycle correctness gap only; it does not satisfy source-backed FMT acceptance, Q43 independent review, external-beta authentication, deployment or provider-approval gates.
