@@ -1,7 +1,7 @@
 # Core Engineering and Evidence-Governed Engine — Current Status
 
 **Snapshot:** 19 December 2026 (Asia/Kolkata).  
-**Core main:** `c79fdd1030089db0136a151d994f860723be56fc`.
+**Core main:** `d1e6f24fdd83b7822284e9363831acd255927399`.
 
 ## Current provider and policy state
 
@@ -50,4 +50,12 @@ Runtime changes:
 - Expired avatar sessions cancel active presentation and clear runtime/VAD state, with a bounded presenter-cancel wait.
 - New regression tests cover each of these behaviours.
 
-The full Core CI test suite passed on the PR head. The post-merge CI and Secret Scan runs were still in progress at this snapshot. This work closes a session-lifecycle correctness gap only; it does not satisfy source-backed FMT acceptance, Q43 independent review, external-beta authentication, deployment or provider-approval gates.
+Full Core CI and Secret Scan also passed on PR #48 head `f71bbfbc6eaea3128fa86f853ee0be66d0ec024f` and post-merge `main`. This work closes a session-lifecycle correctness gap only; it does not satisfy source-backed FMT acceptance, Q43 independent review, external-beta authentication, deployment or provider-approval gates.
+
+## 19 December 2026 — media-job registry and API concurrency fix
+
+Core PR #48 merged at `d1e6f24fdd83b7822284e9363831acd255927399` after full CI and Secret Scan passed on the PR head and after merge. Registry state changes are protected by a re-entrant lock; synchronous job APIs now use thread-safe cancellation events, consistent snapshots and atomic event recording. A late failure cannot overwrite completed/cancelled state. The API no longer mutates job objects outside the registry. Concurrency tests cover capacity races and cancel-versus-complete ordering.
+
+Investor Demos PR #9 merged at `ebfd1c62a83253b5bc45687455edfa86267ab84a`. It applies terminal-state idempotency to the browser/media job flow, discards buffered provider assets returned after cancellation, and removes a duplicate shadowed event handler. Full Investor Application CI and Secret Scan passed both on PR head and post-merge `main`.
+
+The remaining blockers below are unchanged: source-backed FMT factual acceptance, independent Q43/human review, owner-approved external authentication/storage selection, environment verification and release authorization. These runtime fixes do not make the product ready for external beta.
