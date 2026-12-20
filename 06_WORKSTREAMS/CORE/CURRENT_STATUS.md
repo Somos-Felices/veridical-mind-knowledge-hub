@@ -121,4 +121,3 @@ The local infrastructure check on 1 December 2026 verified snapshot byte counts 
 
 Core PR #73 merged at `75c866ef28971746f63f05ff5915c46413513ed9`. The local MeloTTS evaluation report now records exact Python/platform and installed Torch, torchaudio, Transformers, NumPy and soundfile distribution versions. PR-head Core CI passed 602 tests; Secret Scan passed; post-merge Core CI passed 602 tests and Secret Scan passed. Core main has no open PRs.
 
-Qdrant snapshot integrity was recorded as verified for two development collections, but isolated restore failed with WAL deserialization errors. Recovery remains unverified; local snapshot artifacts, version/image digest and restore logs are required. No source collection was changed. Production ingestion remains blocked pending successful isolated restore plus encrypted off-host backup approval.
