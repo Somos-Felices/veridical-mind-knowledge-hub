@@ -61,3 +61,7 @@ Q36 source-owner disposition received; Q43 independent review, approved first-pe
 
 - Core PR #71 merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da: process peak RSS/CUDA VRAM metrics and complete offline BERT masked-LM weight/shard validation. Core CI passed 599 tests; Secret Scan and post-merge Core CI passed.
 - Core PR #72 opened at head 9177333a22e913914e651ccb226cf4a7832863ca: align operator config checker with generation disabled by default, fix 500 ms PCM documentation and tighten exact synthetic smoke payload assertion. Secret Scan passed; Core CI was still in progress.
+
+## Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e
+
+Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e: operator config checker defaults to generation off, PCM documentation corrected to 24,000 bytes/500 ms, and synthetic HeyGen smoke payload checks exact duration. Post-merge Core CI passed 601 tests and Secret Scan passed.
