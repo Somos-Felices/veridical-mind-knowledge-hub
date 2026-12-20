@@ -16,3 +16,10 @@ The 19 December direction authorizes only:
 - Local hosting remains current; cloud options are research-only until the company-owned account, region, cost, data terms and written approval are set.
 
 This narrow public Sandbox smoke does not authorize a participant-specific avatar, private corpus text, source testimony, any other provider, external beta or clinical feature. If the Free plan/account is not confirmed in the HeyGen account UI, do not execute the smoke script.
+
+## 20 December 2026 — offline MeloTTS and emergency controls merged
+
+- Core PR #67 adds a local synthetic-only EN/ES MeloTTS evaluation harness; it requires reviewed source/model/BERT versions, local hashes and offline cache. It is not an approved production engine and has not been run against local weights.
+- Core PR #65 prepares but does not execute the HeyGen Free public Sandbox smoke. Execute only after local account UI confirms the Free plan and the local API credential is configured; no participant footage or custom avatar.
+- Core #68 and Investor #21 add emergency shutdown switches; Cristian owns shutdown and written restart approval.
+- The formal provider boundary does not change: ElevenLabs remains disabled until ZRM entitlement, provider terms, company account and separate written scope are evidenced.
