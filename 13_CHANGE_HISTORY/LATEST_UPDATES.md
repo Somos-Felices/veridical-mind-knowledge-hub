@@ -218,3 +218,9 @@ Core PR #74 merged at `47dd73fc80ba48b90ce68d1c7d318a4315f51626`: bind MRM trace
 Investor PR #22 merged at `eaeb1e040f75f304c042a176eae933b72bfeabd2`: abort session queries on logout/expiry/emergency shutdown, notify Core to delete session-bound state, and retry with opaque IDs only when Core is temporarily unavailable. Investor CI passed 65 tests and Secret Scan passed.
 
 Session and job state remains in-process and single-instance. Persistent MRM JSONL and optional Langfuse telemetry remain aggregate-only; no conversation transcript or media is persisted.
+
+## 20 December 2026 — Core PR #75 Qdrant runbook merged
+
+Core PR #75 merged at ea8ba2dc41a7c7ee7615f200691d2fa4469d7f66; Core CI and Secret Scan passed. It adds a controlled collection snapshot backup/restore procedure covering version compatibility, per-node snapshot requirements, aliases, SHA-256, snapshot-priority restore, new isolated target and aggregate-only verification. No snapshot or restore was executed; the prior WAL deserialization failure remains unresolved and production ingestion remains blocked.
+
+Cristian's 19 December owner direction withdrew the 31 December 2026 external-beta date as unrealistic and made downstream planning contingent on P0 acceptance in January 2027. The proposed 30 June 2027 candidate remains a proposal only, not an approved commitment or go-live authorization.
