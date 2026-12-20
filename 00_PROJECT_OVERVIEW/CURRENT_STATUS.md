@@ -201,6 +201,11 @@ Official Qdrant snapshot rules have been checked. Collection snapshots are versi
 
 Next attempt is blocked until local source/target image digests/versions, original snapshots and full restore/startup logs are available. The only acceptable test target is a fresh isolated Qdrant instance and a new collection name absent from that instance. No source collection, current snapshot, or live storage directory may be overwritten. Production ingestion remains blocked pending successful recovery and approved encrypted off-host backup/access/retention/RPO/RTO controls. Official source: https://qdrant.tech/documentation/operations/snapshots/
 
+
+## Superseding release decision — 20 December 2026
+
+External beta is NO-GO / NOT READY. Cristian withdrew the 31 December 2026 target as unrealistic on 19 December. First complete P0/FMT owner and human acceptance in January 2027; there is no owner-approved external-beta date. The proposed 30 June 2027 candidate is not a commitment. The current frozen 20-case evaluation is still NOT PASSED (18/20; Category A recall 0.7143), human review remains at 0/14 answers, 0/20 locators and 0/14 language items, and Q43/source approval/Qdrant restore/external identity/provider/operational gates remain open. See [Core's dated beta-readiness assessment](https://github.com/Somos-Felices/veridical-mind-core/blob/main/docs/BETA_READINESS_ASSESSMENT_2026-12-20.md).
+
 ## Latest repository status — 20 December 2026
 
 Core PR #74 merged at `47dd73fc80ba48b90ce68d1c7d318a4315f51626`. It binds Core MRM traces to the opaque signed Investor session ID; adds authenticated `POST /investor-demo/session/end`; deletes only that session's in-memory traces/query vectors/source references and session-owned media-job records; requires presentation telemetry to match session ownership; and uses bounded tombstones to prevent a late synchronous query from recreating data after logout. The cleanup route remains available during Core emergency shutdown. Core CI passed 611 tests and Secret Scan passed on final main.
