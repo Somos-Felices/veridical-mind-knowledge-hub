@@ -12,3 +12,11 @@ Before a controlled beta or production claim:
 - Obtain counsel/owner approval for corporate, IP, privacy, participant and commercial arrangements.
 
 Core's /live, /health and /ready endpoints have different meanings; process liveness does not establish dependency readiness. A provider configuration flag does not prove a successful provider session.
+
+## 20 December 2026 — hosting options researched (no deployment)
+
+Two future hosting candidates were reviewed only:
+- AWS Lightsail fixed monthly VM (Mumbai and São Paulo regions available; published $24/month 4 GB and $44/month 8 GB bundles at review time). Could simplify a single-node self-managed Qdrant/Core/Investor pilot, but OS, ingress, secrets, backups and HA remain team responsibilities.
+- Google Cloud Run usage-based containers (Mumbai and Santiago regions listed). Better for stateless APIs and scale-to-zero, but the disposable filesystem and autoscaling mean current process-local session/rate/job/media state and local Qdrant cannot be carried over unchanged.
+
+Decision: remain local as Cristian instructed. No provider account, project, resource, purchase or deployment was created. A company-owned account, owner-selected region, processor/data terms, hard monthly cap, durable shared state, tested backup/restore and written purchase approval remain prerequisites.
