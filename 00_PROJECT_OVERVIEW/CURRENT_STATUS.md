@@ -190,3 +190,7 @@ Core PR #71 merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da. It adds whole-pr
 Core PR #72 is open, not merged. It aligns scripts/check_config.py with the LLM_PROVIDER=off runtime default, corrects the documented 24,000-byte / 500 ms audio ceiling, and tightens the synthetic HeyGen smoke test to that exact payload. Latest PR head: 9177333a22e913914e651ccb226cf4a7832863ca. Secret Scan passed; Core CI is in progress.
 
 Latest Core main: cab2e7d32db8b5cc9763c618470bc6ff13dc59da. Investor main remains cf5dba4da4766fe6f943d3b45b4395a1b1e98609. The local MeloTTS evaluation and live HeyGen account smoke remain unexecuted; no model weights or BERT cache were downloaded and no live provider call was made.
+
+## Superseding Core main snapshot — 20 December 2026
+
+Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e. Core main is now cff2eaf766fea20f32336cb07f14463096c6dd0e. PR #72 aligned scripts/check_config.py with LLM_PROVIDER=off, corrected the 24,000-byte/500 ms PCM documentation and tightened the synthetic HeyGen smoke test to an exact 24,000-byte payload. Post-merge Core CI passed 601 tests and Secret Scan passed. The latest merged Core batch is PRs #70–#72; no open PRs remain in Core.
