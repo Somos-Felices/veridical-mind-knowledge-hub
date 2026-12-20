@@ -23,3 +23,7 @@ This narrow public Sandbox smoke does not authorize a participant-specific avata
 - Core PR #65 prepares but does not execute the HeyGen Free public Sandbox smoke. Execute only after local account UI confirms the Free plan and the local API credential is configured; no participant footage or custom avatar.
 - Core #68 and Investor #21 add emergency shutdown switches; Cristian owns shutdown and written restart approval.
 - The formal provider boundary does not change: ElevenLabs remains disabled until ZRM entitlement, provider terms, company account and separate written scope are evidenced.
+
+## 20 December 2026 — emergency restart semantics
+
+Core PR #69 makes the Core shutdown switch latched until process restart. Investor PR #21 already follows the same latched model. Cristian remains the owner of emergency shutdown and written restart approval. Changing an environment flag back to false while either process is running is not a restart authorization.
