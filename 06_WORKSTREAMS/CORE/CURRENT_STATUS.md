@@ -101,18 +101,14 @@ Final Core main: `858288428a3e637f1f761c961dd0e68f68ca627d`. Post-merge Core CI 
 
 Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`. `CORE_EMERGENCY_SHUTDOWN=true` is now latched in app state on the first request after activation; changing the environment variable back to false in-process does not reopen routes. A process restart is required to clear the latch. The regression suite verifies that behavior. Post-merge Core CI passed with 592 tests and Secret Scan passed on main SHA `354123d768164d4ac04c2f555407de4b48314726`.
 
-## 20 December 2026 — local TTS cache validation hardening
+## Current Core status — 20 December 2026
 
-Core PR #70 merged at `5fba234048aa517983777815392b87da228f80dc`. It now requires immutable commit SHAs for EN/ES MeloTTS model revisions and validates local BERT `config.json`, `tokenizer_config.json` and `vocab.txt` against the reviewed offline cache revision. PR-head Core CI passed 594 tests and Secret Scan passed; post-merge workflows on main passed.
+Core main is cff2eaf766fea20f32336cb07f14463096c6dd0e. PRs #70–#72 are merged:
+- PR #70: immutable model commit revisions and offline BERT tokenizer/config/vocabulary checks.
+- PR #71: whole-process peak RSS and per-language CUDA VRAM telemetry; real BERT masked-LM weights or complete safe shards required; malformed/path-traversing shard-index values fail closed.
+- PR #72: operator config checker defaults to generation off, 24,000-byte / 500 ms PCM documentation and exact synthetic smoke payload verification.
+Post-merge Core CI passed 601 tests and Secret Scan passed. No open Core PRs remain.
 
-Core PR #71 is open and not merged. Its latest head `efe74592aaf059d5870da3fb8eb421703a8c61cd` adds cross-platform process peak RSS and per-language CUDA peak VRAM metrics, and verifies BERT masked-LM model weights or safe sharded weight indexes before offline inference. Secret Scan passed on the latest head; Core CI is in progress.
+Generation remains off by default. External generation is limited to the isolated synthetic public test fixture path; no real-corpus OpenAI processing. Provider adapters remain disabled. Core emergency shutdown is latched until process restart; Cristian owns written restart approval.
 
-## Superseding Core update — 20 December 2026
-
-Core PR #71 merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da. The offline MeloTTS harness now reports whole-process peak RSS and per-language CUDA peak VRAM. It requires actual BERT masked-LM weight files or a complete safe shard index in addition to pinned tokenizer/config/vocabulary files; malformed or path-traversing shard-index values fail closed. Core CI passed 599 tests; Secret Scan and post-merge Core CI passed.
-
-Core PR #72 is open, not merged. It makes scripts/check_config.py default to LLM_PROVIDER=off and reports the disabled state rather than displaying OpenAI as a default. It also aligns backend readiness documentation and the synthetic smoke payload test with the 24,000-byte/500 ms PCM limit. Latest head: 9177333a22e913914e651ccb226cf4a7832863ca. Secret Scan passed; Core CI is in progress.
-
-## Superseding Core PR #72 completion — 20 December 2026
-
-Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e. The operational config checker now defaults to LLM_PROVIDER=off and explicitly reports the disabled state. Backend readiness docs and the HeyGen smoke test now match the exact 24,000-byte/500 ms PCM ceiling. Post-merge Core CI passed 601 tests; Secret Scan passed on main. No open Core PRs remain.
+The local MeloTTS harness has not been run with real model assets; the HeyGen account smoke has not been executed. Approved FMT source/version/locator evidence and the local Qdrant staging mapping remain outstanding. Q36 disposition is received; Q43 reviewer/secure worksheet and human reviews remain pending. Frozen benchmark remains unchanged.
