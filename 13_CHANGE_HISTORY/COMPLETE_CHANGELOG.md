@@ -22,3 +22,15 @@ This is a selected reconstruction, not every Git commit or message. Consult sour
 | 9 Dec 2026 | Cristian approved a first private local evaluation batch limited to his direct first-person testimony records, with explicit exclusions and no external APIs; data remains ADMIN_PRIVADO. | `COMMS-2026-12-09-01` | Narrow permission only; exact local source-ID manifest/exclusion validation pending; no evaluation run evidenced. |
 | 9 Dec 2026 | Founder stated $150 would be sent for the current month and described lawyer/company/shareholder/formal-role arrangements being prepared. | `COMMS-2026-12-09-01` | Payment receipt and executed legal documents not evidenced; do not infer employment or equity. |
 | 9 Dec 2026 | Gili Eco Connect one-pager received and summarized as a separate founder initiative. | `SRC-02028` | Early concept only; not a Veridical Mind workstream or approved engagement. |
+
+## 20 December 2026 — repository engineering continuation
+
+- Core PR #61 merged at `ad06238d0eba1368e0ab82ca7b78a2d9177632cd`: session TTL and capacity configuration validation.
+- Core PR #62 merged at `949be5e83325bc1e03b51b41a31a491a13f5d3ba`: Langfuse HTTPS destination URL validation; source/build copies synchronized.
+- Core PR #63 merged at `9733e550983e4f2f463753f7a87a8a1af3660b7d`: embedded placeholder marker rejection in server identity mapping while preserving synthetic/fixture local identifiers.
+- Core PR #64 merged at `0b6cb3b85cec683f5cf843f3d855206b3679a597`: bounded numeric configuration for ElevenLabs and LiveAvatar adapters. Final Core main passed 572 tests and Secret Scan.
+- Investor Demos PR #17 merged at `1b663e4b2d8cefbf5928a2182fa1288c9d938a72`: active/terminal media-job health semantics and bounded retention.
+- Investor Demos PR #18 merged at `0580bb9c32786604b3e5441ee88c727070277820`: default terminal retention capped by media TTL.
+- Investor Demos PR #19 merged at `c23b194e370f89a7a4368d934796230e608a1b48`: fallback terminal-failure timestamps and retention regression test. Final Investor main passed 55 tests and Secret Scan.
+
+Q36 source-owner disposition is received; Q43 independent-review materials remain pending. Source package/version/locator evidence, local Qdrant mapping and human-review completion remain blocked on private owner/local evidence. These code changes do not constitute FMT acceptance or external-beta readiness.

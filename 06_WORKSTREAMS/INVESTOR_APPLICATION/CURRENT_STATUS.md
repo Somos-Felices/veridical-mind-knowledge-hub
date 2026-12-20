@@ -38,3 +38,14 @@ CI verifies automated tests and static checks only. No live external media provi
 ## Release disposition
 
 Internal-demo engineering hardening has advanced. External beta is **NOT READY** and production deployment is **NOT PERFORMED**. Do not treat passing synthetic CI as proof of real-corpus correctness or participant authorization.
+
+## 20 December 2026 — media-job metrics and terminal retention merged
+
+Merged Investor Demos PRs #17–#19:
+- PR #17 separates active and terminal media-job counts in `/api/health`, exposes registry capacity and retention settings, preserves active jobs at capacity by evicting terminal records first, and removes terminal records in scheduled cleanup.
+- PR #18 ensures the default terminal retention interval does not exceed the overall media TTL.
+- PR #19 stamps fallback terminal failures and adds an injected-clock regression test for failed-job polling and expiry.
+
+Final Investor Demos main: `c23b194e370f89a7a4368d934796230e608a1b48`. Post-merge Investor Application CI passed (55 tests) and Secret Scan passed. All added provider behavior tests use synthetic fixtures; no external provider call or participant media was used.
+
+These changes improve in-memory lifecycle semantics only. The app remains single-process and internal-demo-only. Individual accounts/roles, stronger admin authentication, per-avatar permissions, reviewed durable shared storage, approved local runtime/restore tests, source/reviewer evidence and owner release acceptance remain outstanding. No provider was activated, no purchase or hosting deploy occurred, and external beta remains NOT READY.

@@ -106,3 +106,34 @@ Investor Application CI and Secret Scan passed on latest main; Investor CI repor
 ### Release boundary
 
 No provider was activated, no paid account/subscription/purchase was made, no participant media was uploaded, and no cloud hosting or production deployment occurred. These are internal engineering hardening changes only. P0 factual FMT acceptance and external-beta readiness remain open pending owner-approved sources, exact locator mapping, independent review, confidentiality/secure transfer, owner dispositions and release approvals.
+
+## 20 December 2026 — repository engineering continuation
+
+### Core runtime, identity configuration and provider bounds
+
+Core PRs #61–#64 are merged. Final main: `0b6cb3b85cec683f5cf843f3d855206b3679a597`.
+
+- [PR #61](https://github.com/Somos-Felices/veridical-mind-core/pull/61): reject non-finite/non-positive session TTLs, oversized/unrepresentable TTLs and non-integer session capacity.
+- [PR #62](https://github.com/Somos-Felices/veridical-mind-core/pull/62): parse Langfuse destination URLs; reject missing hosts, malformed/out-of-range ports, userinfo, query/fragment strings and whitespace before client creation. Source and built observer remain synchronized.
+- [PR #63](https://github.com/Somos-Felices/veridical-mind-core/pull/63): reject embedded placeholder/example/test-only/fake markers across identity mapping fields while preserving legitimate synthetic/fixture local demo identifiers.
+- [PR #64](https://github.com/Somos-Felices/veridical-mind-core/pull/64): enforce finite positive request timeouts capped at 120 seconds, bounded retry backoff, integer retry/chunk limits and integer LiveAvatar session duration.
+
+Core CI passed with 572 tests on the final main SHA; Secret Scan passed. No external provider was invoked by these tests.
+
+### Investor media-job observability and retention
+
+Investor Demos PRs #17–#19 are merged. Final main: `c23b194e370f89a7a4368d934796230e608a1b48`.
+
+- [PR #17](https://github.com/Somos-Felices/veridical-mind-investor-demos/pull/17): report active and terminal jobs separately, expose bounded-capacity/retention values, prune terminal records before active work at capacity, and expire terminal records during scheduled cleanup.
+- [PR #18](https://github.com/Somos-Felices/veridical-mind-investor-demos/pull/18): ensure the default terminal retention never exceeds the effective media TTL.
+- [PR #19](https://github.com/Somos-Felices/veridical-mind-investor-demos/pull/19): stamp the finalizer's fallback failed state and verify failed-job terminal retention and expiry.
+
+Investor Application CI passed with 55 tests on final main; Secret Scan passed. Tests use synthetic fixtures only.
+
+### Governance and release boundary
+
+Q36 source-owner disposition has been received. Independent Q43 review remains pending Cristian's reviewer register, named reviewer, secure worksheet transfer and confidentiality instructions. Last recorded human-review counts remain 0/14 answers, 0/20 locators and 0/14 language reviews; private worksheets and local evidence are not available through GitHub.
+
+The approved Cristian/FMT source package, version manifest/hashes/locators and local Qdrant staging mapping remain outstanding. Preserve the historical frozen benchmark unchanged (20 cases; 18/20 category matches; accuracy 0.9000; macro-F1 0.9028; Category A recall 0.7143). No relabeling or rerun is authorized without approved evidence.
+
+No provider activation, paid calls/subscriptions, participant uploads, hosting purchase, production deployment, clinical claim or external beta occurred. Investor storage remains process-local and in-memory; the app is still internal-demo-only. The 31 December beta date remains withdrawn, and no replacement release date is approved.
