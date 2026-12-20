@@ -195,3 +195,8 @@ Core PR #73 merged at `75c866ef28971746f63f05ff5915c46413513ed9`. The local Melo
 
 Core main is `75c866ef28971746f63f05ff5915c46413513ed9`. PRs #70–#73 are merged; no open Core PRs. The local TTS harness remains unexecuted on actual model assets.
 
+## Qdrant restore plan clarified — 20 December 2026
+
+Official Qdrant snapshot rules have been checked. Collection snapshots are version-bound (same minor version, target patch equal/newer, or next minor); multi-node collections require a snapshot per shard-owning node; aliases are not part of collection snapshots; and the restore API can overwrite existing collection data. The prior matching byte-count/SHA-256 check does not establish successful restore. The WAL deserialization error remains undiagnosed.
+
+Next attempt is blocked until local source/target image digests/versions, original snapshots and full restore/startup logs are available. The only acceptable test target is a fresh isolated Qdrant instance and a new collection name absent from that instance. No source collection, current snapshot, or live storage directory may be overwritten. Production ingestion remains blocked pending successful recovery and approved encrypted off-host backup/access/retention/RPO/RTO controls. Official source: https://qdrant.tech/documentation/operations/snapshots/
