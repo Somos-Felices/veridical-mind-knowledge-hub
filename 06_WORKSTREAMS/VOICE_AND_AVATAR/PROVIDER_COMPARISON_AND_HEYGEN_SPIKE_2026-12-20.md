@@ -103,3 +103,11 @@ The harness passed mocked Core CI as part of PR #67; after PR #69, final Core ma
 Core PR #65's HeyGen public Sandbox smoke remains separate: dry-run by default, explicit Free-plan confirmation, synthetic non-speech PCM, LITE, 120-second cap, no retries and no A/V file persistence. It has not been executed against a live account.
 
 Core PR #68 adds the owner-controlled emergency route block. Investor PR #21 provides the latched cross-service application shutdown; both remain governed by Cristian's written restart authority.
+
+## Follow-up hardening — PRs #70 and #71
+
+Core PR #70 is merged at `5fba234048aa517983777815392b87da228f80dc`. In addition to checking tokenizer config, vocabulary and exact BERT snapshot revisions, the runner now requires immutable commit SHAs for the EN/ES model artifacts.
+
+Core PR #71 is open and not yet merged. It adds process-wide peak RSS reporting (bytes), CUDA peak allocated/reserved VRAM per language, and requires actual BERT masked-LM weights in each offline snapshot. It accepts either a standard `model.safetensors` / `pytorch_model.bin` file or a complete shard index whose named shards exist inside the snapshot; malformed/path-traversing shard names fail closed. PR-head Secret Scan passed; Core CI is still in progress.
+
+No real local model inference or human listening has been performed. These code guards and metrics do not constitute a model-quality result.
