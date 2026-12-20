@@ -42,3 +42,7 @@ Core PR #70 merged: immutable EN/ES model commit revisions and BERT tokenizer fi
 Core PR #71 merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da. The local evaluation reports process peak RSS and per-language CUDA VRAM peaks. It validates that pinned BERT snapshots contain tokenizer/config assets and actual masked-LM weight files or complete safe shards. Core CI passed 599 tests and Secret Scan passed. It has not been run with real model assets; no quality/latency or human-listening result is claimed.
 
 Core PR #72 remains open, not merged. It aligns the operator config checker with generation-off-by-default and corrects the 500 ms PCM ceiling. Latest head 9177333a22e913914e651ccb226cf4a7832863ca; Secret Scan passed, Core CI in progress.
+
+## Superseding provider/tooling status — 20 December 2026
+
+Core PR #72 is now merged at cff2eaf766fea20f32336cb07f14463096c6dd0e. The operational checker follows generation-off-by-default and the synthetic avatar smoke test asserts the exact 500 ms PCM signal size. Core main CI passed 601 tests and Secret Scan passed. The local MeloTTS harness remains unexecuted with real weights; the HeyGen Free public Sandbox smoke remains unexecuted against a live account. No quality/latency score or provider acceptance result exists.
