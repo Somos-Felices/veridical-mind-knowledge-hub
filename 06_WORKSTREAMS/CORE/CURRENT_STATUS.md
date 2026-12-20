@@ -99,4 +99,4 @@ Final Core main: `858288428a3e637f1f761c961dd0e68f68ca627d`. Post-merge Core CI 
 
 ## 20 December 2026 — emergency shutdown latch merged
 
-Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`. `CORE_EMERGENCY_SHUTDOWN=true` is now latched in app state on the first request after activation; changing the environment variable back to false in-process does not reopen routes. A process restart is required to clear the latch. The regression suite verifies that behavior. Secret Scan passed on the PR head; post-merge Core CI was still in progress at the time this status entry was written. Do not claim the new final test total until that workflow completes.
+Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`. `CORE_EMERGENCY_SHUTDOWN=true` is now latched in app state on the first request after activation; changing the environment variable back to false in-process does not reopen routes. A process restart is required to clear the latch. The regression suite verifies that behavior. Post-merge Core CI passed with 592 tests and Secret Scan passed on main SHA `354123d768164d4ac04c2f555407de4b48314726`.
