@@ -174,3 +174,11 @@ FMT source and human-review blockers remain unchanged: Q36 owner disposition rec
 ## Latest operational control update — 20 December 2026
 
 Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`: the Core emergency shutdown is latched until process restart, aligning its re-enable boundary with Investor PR #21. Changing the environment variable back to false while the service remains running cannot reopen data routes. Post-merge Core CI passed with 592 tests and Secret Scan passed on main SHA `354123d768164d4ac04c2f555407de4b48314726`. External beta remains NOT READY and owner-controlled restart approval remains mandatory.
+
+## Latest Core engineering update — 20 December 2026
+
+Core PR #70 merged at `5fba234048aa517983777815392b87da228f80dc`. It requires immutable 40-character commit revisions for the local EN/ES MeloTTS model assets and validates the local BERT tokenizer snapshot before the offline evaluation can start. Core CI on the PR head passed with 594 tests; Secret Scan passed. The post-merge workflows on final Core main also passed.
+
+Core PR #71 is open, not merged. It adds whole-process peak RSS and per-language CUDA VRAM measurements to the local TTS evaluation, and tightens the offline BERT snapshot check to require actual masked-LM weights or a complete safe shard index. Latest PR head at this snapshot: `efe74592aaf059d5870da3fb8eb421703a8c61cd`. Secret Scan passed; Core CI is still in progress. Do not count these changes as merged or tested until that workflow completes.
+
+Latest Core main: `5fba234048aa517983777815392b87da228f80dc`. Investor main remains `cf5dba4da4766fe6f943d3b45b4395a1b1e98609` (61 passing tests; Secret Scan passed). The actual MeloTTS local evaluation and HeyGen account smoke remain unexecuted; no model weights or BERT cache have been downloaded and no live provider call was made.
