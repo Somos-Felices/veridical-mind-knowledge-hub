@@ -65,3 +65,5 @@ Q36 source-owner disposition received; Q43 independent review, approved first-pe
 ## Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e
 
 Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e: operator config checker defaults to generation off, PCM documentation corrected to 24,000 bytes/500 ms, and synthetic HeyGen smoke payload checks exact duration. Post-merge Core CI passed 601 tests and Secret Scan passed.
+- Core PR #71 subsequently merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da; Core CI passed 599 tests and Secret Scan/post-merge CI passed.
+- Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e; generation-off config checker default, 24,000-byte/500 ms PCM docs and exact synthetic smoke payload tests. Final Core CI passed 601 tests and Secret Scan passed.
