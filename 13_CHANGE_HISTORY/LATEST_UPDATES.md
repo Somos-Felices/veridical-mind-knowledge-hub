@@ -147,3 +147,30 @@ Cristian's 19 December direction was translated into a bounded engineering scope
 - Hosting research compares AWS Lightsail (fixed VM bundles) with Google Cloud Run (usage-based stateless containers, Mumbai/Santiago regions). The current process-local app cannot be moved to autoscaling Cloud Run unchanged. Continue local hosting, with no account or purchase.
 
 No provider call, participant upload, model download, cloud account, deployment or purchase occurred. No source content, biography, first-person wording, language or benchmark label was changed.
+
+## 20 December 2026 — emergency controls and synthetic voice tooling
+
+### Core
+Core PRs #65–#68 merged. Final main: `858288428a3e637f1f761c961dd0e68f68ca627d`.
+- [PR #65](https://github.com/Somos-Felices/veridical-mind-core/pull/65): dry-run-default HeyGen LiveAvatar Free public Sandbox synthetic-only LITE smoke runner; actual provider test remains pending local account verification.
+- [PR #66](https://github.com/Somos-Felices/veridical-mind-core/pull/66): enforce 500 ms maximum mono PCM16/24 kHz chunk (24,000 bytes).
+- [PR #67](https://github.com/Somos-Felices/veridical-mind-core/pull/67): offline MeloTTS bilingual synthetic evaluation harness; reviewed engine/model/BERT assets are required and no network model downloads are allowed.
+- [PR #68](https://github.com/Somos-Felices/veridical-mind-core/pull/68): owner-controlled Core emergency shutdown switch plus runbook.
+
+Core CI passed (591 tests); Secret Scan passed on final main.
+
+### Investor Demos
+Investor PRs #20–#21 merged. Final main: `cf5dba4da4766fe6f943d3b45b4395a1b1e98609`.
+- [PR #20](https://github.com/Somos-Felices/veridical-mind-investor-demos/pull/20): one-hour default signed session, cookie-aligned expiry, memory-only browser transcript clearing, abort active query on logout/expiry, and clearing the submitted access code.
+- [PR #21](https://github.com/Somos-Felices/veridical-mind-investor-demos/pull/21): latched emergency shutdown, cancellation of in-flight Core/media work, revocation of in-memory sessions and removal of session-owned protected media.
+- Investor Application CI passed (61 tests); Secret Scan passed on final main.
+
+### Hosting shortlist correction
+Cristian's owner decision register identifies the two research options as DigitalOcean Basic Droplet in Bangalore (BLR1) and AWS Lightsail in Mumbai (ap-south-1). Current official list-price examples are $48/month for DigitalOcean (8 GiB/4 vCPU/160 GiB/5,000 GiB transfer) and $44/month for Lightsail (8 GiB/2 vCPU/160 GiB/5 TB standard transfer; 2.5 TB in Mumbai). No region/provider is selected and no account or resource has been created. Continue local hosting.
+
+### Release and evidence boundary
+No provider calls, paid subscriptions, account creation, participant uploads, model downloads, hosting purchases or production deployment occurred. The MeloTTS runner is prepared but not executed locally; the HeyGen test is prepared but not executed against the provider. The FMT source/version/locator package, local Qdrant mapping, Q43 reviewer materials and human reviews remain outstanding. Frozen benchmark unchanged. External beta remains NOT READY.
+
+## 20 December 2026 — Core emergency shutdown latch
+
+Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`. Shutdown is now latched in process state after the first request observes `CORE_EMERGENCY_SHUTDOWN=true`; setting the environment variable false in-process cannot silently reopen Core. Restart is required after Cristian's written approval. Secret Scan and post-merge Core CI passed on final main SHA `354123d768164d4ac04c2f555407de4b48314726`; Core CI reported 592 tests passed.

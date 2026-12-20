@@ -13,3 +13,11 @@ Do not enable a person or media feature because the backend has a route or contr
 - Local bilingual TTS has not been installed or benchmarked. MeloTTS is the first evaluation candidate; exact weights/voice asset licenses and local runtime requirements still need inspection. No model download or provider call has been made.
 - ElevenLabs ZRM entitlement is not evidenced. Official documentation restricts ZRM to select Enterprise customers, and voice-cloning endpoints themselves are not covered. Keep provider disabled until owner plan/terms/approval and Cristian's owner-managed clone setup are separately verified.
 - Hosting remains local. AWS Lightsail and Google Cloud Run have been researched only; no region/account/plan is selected and no purchase or deployment is permitted.
+
+## 20 December 2026 — harness ready; local/provider execution still blocked
+
+- MeloTTS harness is merged and CI-tested with fake models. Actual local run remains blocked on a clean exact-source checkout, EN/ES model assets, license/terms review, BERT model licenses/revisions and existing offline cache. No weights have been downloaded; no quality/latency results exist.
+- HeyGen public Sandbox smoke is merged but not run. Actual account Free-plan status/key unavailable in repository context.
+- ElevenLabs ZRM entitlement and company account are not evidenced; Cristian owns creating/verifying his own clone. No Engineering clone upload.
+- No hard monthly spend ceiling is set. Do not activate paid providers or cloud infrastructure.
+- Hosting shortlist is DigitalOcean BLR1 and AWS Lightsail Mumbai; no option selected or purchased. Continue local.

@@ -49,3 +49,11 @@ Merged Investor Demos PRs #17–#19:
 Final Investor Demos main: `c23b194e370f89a7a4368d934796230e608a1b48`. Post-merge Investor Application CI passed (55 tests) and Secret Scan passed. All added provider behavior tests use synthetic fixtures; no external provider call or participant media was used.
 
 These changes improve in-memory lifecycle semantics only. The app remains single-process and internal-demo-only. Individual accounts/roles, stronger admin authentication, per-avatar permissions, reviewed durable shared storage, approved local runtime/restore tests, source/reviewer evidence and owner release acceptance remain outstanding. No provider was activated, no purchase or hosting deploy occurred, and external beta remains NOT READY.
+
+## 20 December 2026 — session-only UI and emergency shutdown merged
+
+Merged Investor Demos PRs #20–#21 to `main`:
+- PR #20: default one-hour signed session (configurable from five minutes to two hours), cookie expiry aligned with server expiry, automatic browser session expiry, clear access code after login, abort in-flight query and stop playback on logout/expiry, and clear the in-memory visible transcript and unsent prompt. Clear Chat also aborts an in-flight request. No browser storage is used.
+- PR #21: default-off, latched `INVESTOR_EMERGENCY_SHUTDOWN` blocks all API routes except health and session-end; aborts in-flight Core requests, cancels active media jobs, deletes session-owned protected media and revokes all in-memory sessions. It remains latched until process restart.
+
+Final Investor Demos main: `cf5dba4da4766fe6f943d3b45b4395a1b1e98609`. The post-merge Investor Application CI passed (61 tests) and Secret Scan passed. Static UI assets remain available during shutdown; session/login/query/media APIs are blocked.

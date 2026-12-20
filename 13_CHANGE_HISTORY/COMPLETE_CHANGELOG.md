@@ -40,3 +40,18 @@ Q36 source-owner disposition is received; Q43 independent-review materials remai
 - Core PR #65 merged at `92ad41951f4155c20b35b620b1104a7eb2089df9`: dry-run-default LiveAvatar Free-plan public Sandbox smoke runner using generated non-speech PCM, explicit account Free-plan confirmation, 120-second session cap, no retries and no raw A/V file retention. Core PR checks passed with 576 tests and Secret Scan; the actual HeyGen smoke remains unexecuted pending local account/credential verification.
 - Provider comparison documents identify MeloTTS as the first local bilingual synthetic TTS candidate, Kokoro as an English-only secondary candidate and Piper as pending license review. No model downloads or provider calls were performed.
 - AWS Lightsail and Google Cloud Run were researched; hosting remains local, with no accounts, resources, purchases or deployments.
+
+## 20 December 2026 — emergency shutdown, session and synthetic voice work
+
+- Core PR #65 merged at `92ad41951f4155c20b35b620b1104a7eb2089df9`: opt-in, dry-run-default HeyGen LiveAvatar Free public Sandbox smoke harness using synthetic non-speech PCM, 120-second LITE cap and no A/V persistence.
+- Core PR #66 merged at `16bdeb72ac415a30fe91249f96a480fd92357a14`: exact 500 ms/24,000-byte PCM16 chunk boundary.
+- Core PR #67 merged at `9fc60989ecabc44020e3944b9fc4f859124211a8`: offline-only MeloTTS synthetic bilingual evaluation harness with reviewed and hash-pinned local model/encoder assets; no network downloads.
+- Core PR #68 merged at `858288428a3e637f1f761c961dd0e68f68ca627d`: owner-controlled Core emergency shutdown and runbook. Final Core CI passed 591 tests and Secret Scan passed.
+- Investor PR #20 merged at `f589f8a8b6c602c8b130439f2d98fb5a94349367`: one-hour default session, cookie-aligned expiry, memory-only transcript clear and active query/playback cancellation.
+- Investor PR #21 merged at `cf5dba4da4766fe6f943d3b45b4395a1b1e98609`: latched Investor emergency shutdown, cancellation of in-flight Core/media work, in-memory session revocation and protected media deletion. Final Investor CI passed 61 tests and Secret Scan passed.
+
+Hosting shortlist follows Cristian's owner decision: DigitalOcean Bangalore (BLR1) and AWS Lightsail Mumbai (ap-south-1). Research only; remain local and do not purchase. The previous Cloud Run comparison is retained as preliminary research, not one of the two owner-nominated options.
+
+Q36 source-owner disposition received; Q43 independent review, approved first-person source package/version/locator manifest, local Qdrant mapping and human reviews remain outstanding. Frozen benchmark remains unchanged. No participant media upload, provider call, purchase or deployment occurred.
+
+- Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`: latch `CORE_EMERGENCY_SHUTDOWN` until process restart; test that resetting the environment flag does not reopen data routes. Secret Scan passed; post-merge Core CI passed with 592 tests on `354123d768164d4ac04c2f555407de4b48314726`.

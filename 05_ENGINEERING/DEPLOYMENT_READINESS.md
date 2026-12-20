@@ -20,3 +20,18 @@ Two future hosting candidates were reviewed only:
 - Google Cloud Run usage-based containers (Mumbai and Santiago regions listed). Better for stateless APIs and scale-to-zero, but the disposable filesystem and autoscaling mean current process-local session/rate/job/media state and local Qdrant cannot be carried over unchanged.
 
 Decision: remain local as Cristian instructed. No provider account, project, resource, purchase or deployment was created. A company-owned account, owner-selected region, processor/data terms, hard monthly cap, durable shared state, tested backup/restore and written purchase approval remain prerequisites.
+
+## 20 December 2026 — owner-controlled emergency shutdown
+
+- Core PR #68 adds `CORE_EMERGENCY_SHUTDOWN=true`: all non-probe HTTP routes return 503 with request ID/retry hint. Safe GET probes remain.
+- Investor PR #21 adds `INVESTOR_EMERGENCY_SHUTDOWN=true`: the process latches shutdown until restart, aborts active Core requests/media jobs, revokes in-memory sessions and deletes session-owned protected media. Health and session-end remain available.
+- Operational procedure and limits are recorded in Core's `docs/EMERGENCY_SHUTDOWN_RUNBOOK.md`. The switches do not delete Qdrant collections/backups, rotate third-party credentials, isolate the host network or prove all layers are erased.
+- Cristian owns emergency shutdown and written restart authorization. Local, single-instance topology and external-beta blockers remain.
+
+## Core shutdown latch — 20 December 2026
+
+Core PR #69 makes emergency shutdown sticky in process state after the first request observes `CORE_EMERGENCY_SHUTDOWN=true`. A running process cannot be returned to service by changing the environment back to false; process restart is required. Cristian's written restart approval remains mandatory. Post-merge Core CI passed with 592 tests and Secret Scan passed on final main SHA `354123d768164d4ac04c2f555407de4b48314726`.
+
+## Owner-nominated hosting options — 20 December 2026
+
+The Cloud Run comparison in the earlier research is preliminary exploration, not one of Cristian's two requested shortlist options. The owner-nominated comparison is DigitalOcean Basic Droplet in Bangalore (BLR1) versus AWS Lightsail Linux in Mumbai (ap-south-1), documented in `HOSTING_OPTIONS_OWNER_SCOPE_2026-12-20.md`. Neither is selected or provisioned. Keep deployment local until company account ownership, region/data terms, hard spend ceiling and written purchase approval are established.

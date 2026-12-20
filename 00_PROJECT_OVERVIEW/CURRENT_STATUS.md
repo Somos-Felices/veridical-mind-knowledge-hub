@@ -158,3 +158,19 @@ The Q36 source-owner disposition has been received. Q43 remains with the indepen
 The exact approved Cristian/FMT first-person source package, version manifest, hashes, locator evidence and local Qdrant staging mapping remain outstanding. The historical frozen benchmark remains unchanged at 20 cases, 18/20 category matches, 0.9000 accuracy, 0.9028 macro-F1 and Category A recall 0.7143; it is not a passing acceptance result. Do not rerun or relabel it without approved evidence.
 
 These changes improve code-level lifecycle/configuration correctness only. They do not change owner text, language, biographies, source content, benchmark labels, clinical scope, provider approvals or release authorization.
+
+## Latest engineering snapshot — 20 December 2026, after Core PRs #65–#68 and Investor Demos PRs #20–#21
+
+Core main at the PR #68 snapshot: `858288428a3e637f1f761c961dd0e68f68ca627d`. Core PR #65–#68 merged: public HeyGen Free-plan dry-run smoke harness; 500 ms PCM contract; offline synthetic MeloTTS harness; owner-controlled emergency shutdown. Core CI passed with 591 tests and Secret Scan passed on that snapshot. PR #69 subsequently merged; final Core main is `354123d768164d4ac04c2f555407de4b48314726` with 592 tests.
+
+Investor Demos main: `cf5dba4da4766fe6f943d3b45b4395a1b1e98609`. PRs #20–#21 merged: one-hour default signed sessions with memory-only transcript clearing on logout/expiry; latched emergency shutdown aborting in-flight Core/media work, revoking sessions and deleting session-owned protected media. Post-merge Investor CI passed with 61 tests and Secret Scan passed.
+
+The local TTS harness has not been run against local model assets; the HeyGen smoke has not been run against a live account. No external provider calls, model downloads, participant uploads, cloud account/resource creation, purchase or production deployment occurred. Hosting research is limited to the owner-nominated DigitalOcean BLR1 and AWS Lightsail Mumbai options; remain local.
+
+Emergency shutdown: Core blocks non-probe routes when `CORE_EMERGENCY_SHUTDOWN=true`; Investor latches `INVESTOR_EMERGENCY_SHUTDOWN=true` until process restart, aborts active requests/jobs, revokes sessions and removes session-owned media. Cristian owns shutdown and written restart approval.
+
+FMT source and human-review blockers remain unchanged: Q36 owner disposition received; Q43 independent review pending; approved source/version/locator mapping and local Qdrant validation outstanding; last review counts 0/14 answers, 0/20 locators, 0/14 language. Frozen benchmark unchanged (20 cases; 18/20; Category A recall 0.7143). External beta remains NOT READY.
+
+## Latest operational control update — 20 December 2026
+
+Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`: the Core emergency shutdown is latched until process restart, aligning its re-enable boundary with Investor PR #21. Changing the environment variable back to false while the service remains running cannot reopen data routes. Post-merge Core CI passed with 592 tests and Secret Scan passed on main SHA `354123d768164d4ac04c2f555407de4b48314726`. External beta remains NOT READY and owner-controlled restart approval remains mandatory.

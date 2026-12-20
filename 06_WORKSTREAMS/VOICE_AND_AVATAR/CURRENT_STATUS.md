@@ -16,3 +16,19 @@ Cristian's 19 December direction is being implemented narrowly:
 - No external provider request has been made. The smoke script has not been executed because no API credential/account-plan state is available in repository context. It requires manual confirmation that the account is on the Free plan before `--execute`.
 
 The local TTS comparison has not yet been run on the local Windows runtime; no model weights were downloaded. No quality/latency figures are claimed. The Investor production entrypoint continues to have no enabled media provider.
+
+## 20 December 2026 — local synthetic TTS harness and avatar shutdown boundary
+
+- Core PR #67 now provides an offline-only MeloTTS harness for the fixed synthetic 20-English/20-Spanish prompt set. It does not download weights or BERT models; local execution requires a clean exact upstream checkout, reviewed license/terms, matching EN/ES config/checkpoint hashes and pinned local BERT cache. CI tests use fake models only.
+- No model weights were downloaded and no local Windows inference or listening review has been run. No latency/quality score is claimed.
+- Core PR #65 remains the dry-run-default HeyGen Free public Sandbox smoke runner. It has not been executed against the provider because account Free-plan status and a local key are not present in repository context.
+- ElevenLabs remains disabled. Cristian owns creating and verifying his own clone; Engineering has not uploaded voice or footage.
+- Core PR #68 adds request-level emergency shutdown. Investor PR #21 adds a latched emergency shutdown that cancels process-local sessions/jobs and deletes protected media. Cristian controls shutdown and written restart authorization.
+
+## 20 December 2026 — local evaluation harness and owner gates
+
+Core PR #67 provides the offline synthetic MeloTTS runner; it is CI-tested but not run against real local model assets. Execution requires the clean reviewed upstream checkout, reviewed engine/model/BERT licenses and terms, local SHA-matching EN/ES checkpoints/configs, pinned offline BERT cache and speaker keys. The 40 prompts are synthetic; no private testimony, provider, or model-download path is used. No audio quality or latency result is claimed.
+
+Core PR #65 is the dry-run-default public HeyGen Sandbox smoke. It remains unexecuted against the live provider pending manual Free-plan/account verification and a local API credential. Engineering has not uploaded footage or created a participant clone. ElevenLabs remains disabled pending ZRM entitlement and written provider scope; Cristian personally owns his own clone creation and verification.
+
+Core PR #69 and Investor PR #21 provide latched emergency shutdown controls. Cristian owns shutdown and written restart approval.

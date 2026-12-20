@@ -88,3 +88,18 @@ The standard HeyGen video-generation API is separate from LiveAvatar: API credit
 - HeyGen API credits (separate product): https://help.heygen.com/en/articles/10060327-heygen-api-pricing-credits-explained
 
 **All web facts checked 20 December 2026; verify plans, prices and terms again before any later account action.**
+
+## Core offline MeloTTS evaluation harness — merged 20 December 2026
+
+Core PR #67 adds a local-only evaluation runner using the tracked synthetic prompt set (20 EN and 20 ES). The harness:
+- Dry-run by default; requires `--execute`.
+- Requires a clean local MeloTTS Git checkout at the exact reviewed upstream commit and canonical origin.
+- Requires pre-existing EN/ES model config/checkpoints whose SHA-256 values match a human-reviewed license/terms record.
+- Requires pinned local BERT cache snapshots and `refs/main` commits matching the reviewed record; Hugging Face/Transformers offline flags are enabled before model import.
+- Saves summary metrics locally under ignored `.local/`; optional WAVs are synthetic-only and opt-in.
+
+The harness passed mocked Core CI as part of PR #67; after PR #69, final Core main passed 592 tests. No MeloTTS weights or BERT assets were downloaded, and no local Windows inference/listening result exists. Do not claim quality or latency until the real local run and human listening review are performed. No private testimony/participant text is permitted in the prompt set.
+
+Core PR #65's HeyGen public Sandbox smoke remains separate: dry-run by default, explicit Free-plan confirmation, synthetic non-speech PCM, LITE, 120-second cap, no retries and no A/V file persistence. It has not been executed against a live account.
+
+Core PR #68 adds the owner-controlled emergency route block. Investor PR #21 provides the latched cross-service application shutdown; both remain governed by Cristian's written restart authority.
