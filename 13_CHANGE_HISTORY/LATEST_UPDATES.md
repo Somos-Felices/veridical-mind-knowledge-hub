@@ -137,3 +137,13 @@ Q36 source-owner disposition has been received. Independent Q43 review remains p
 The approved Cristian/FMT source package, version manifest/hashes/locators and local Qdrant staging mapping remain outstanding. Preserve the historical frozen benchmark unchanged (20 cases; 18/20 category matches; accuracy 0.9000; macro-F1 0.9028; Category A recall 0.7143). No relabeling or rerun is authorized without approved evidence.
 
 No provider activation, paid calls/subscriptions, participant uploads, hosting purchase, production deployment, clinical claim or external beta occurred. Investor storage remains process-local and in-memory; the app is still internal-demo-only. The 31 December beta date remains withdrawn, and no replacement release date is approved.
+
+## 20 December 2026 — voice-provider and hosting decision research
+
+Cristian's 19 December direction was translated into a bounded engineering scope and recorded in `06_WORKSTREAMS/VOICE_AND_AVATAR/`:
+- MeloTTS is the first local bilingual English/Spanish candidate for a synthetic-only benchmark; Kokoro-82M is a secondary English candidate; Piper is held pending engine and per-voice licensing review.
+- ElevenLabs remains disabled. Official ZRM is restricted to select Enterprise accounts and does not cover voice-cloning endpoints. Cristian must create and verify his own clone; engineering has not uploaded any participant audio.
+- HeyGen LiveAvatar Free-plan public-avatar integration permits short LITE tests. Core PR #65 prepares a dry-run-default smoke script using only a fixed public Sandbox avatar and generated synthetic PCM. It has not been executed against HeyGen; manual confirmation of a Free account and local provider credentials remain required.
+- Hosting research compares AWS Lightsail (fixed VM bundles) with Google Cloud Run (usage-based stateless containers, Mumbai/Santiago regions). The current process-local app cannot be moved to autoscaling Cloud Run unchanged. Continue local hosting, with no account or purchase.
+
+No provider call, participant upload, model download, cloud account, deployment or purchase occurred. No source content, biography, first-person wording, language or benchmark label was changed.
