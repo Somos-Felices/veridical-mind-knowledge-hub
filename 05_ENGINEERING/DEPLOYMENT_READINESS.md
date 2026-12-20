@@ -42,6 +42,3 @@ The Core deployment runbook records that on 1 December 2026 the local infrastruc
 
 Next valid work requires the local Qdrant version/image digest, the failing restore logs and the local snapshot artifacts. Do not change source collections or overwrite any live collection while diagnosing. Restore into a fresh isolated Qdrant instance with a version supported by the snapshot. Encrypted off-host destination, access policy and backup retention remain unapproved/unconfigured; do not export private corpus snapshots to a personal cloud or external destination. Production ingestion remains blocked until a successful restore test.
 
-## Current backup/restore acceptance — unresolved
-
-The 1 December 2026 local Qdrant check verified snapshot byte counts and SHA-256 values for both development collections. The isolated restore attempt failed with WAL deserialization errors, so recovery is not verified. Obtain the local snapshot artifacts, exact Qdrant version/image digest and failure logs before attempting diagnosis. Never overwrite or copy a live Qdrant storage directory. Restore only into a new isolated instance with a compatible pinned version. An encrypted off-host destination, approved access and retention policy, and successful isolated restore remain prerequisites to real-corpus production ingestion.
