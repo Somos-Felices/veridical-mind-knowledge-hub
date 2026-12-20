@@ -30,3 +30,9 @@ Do not enable a person or media feature because the backend has a route or contr
 - No hard monthly spending ceiling is set. No paid provider or cloud infrastructure can be activated without a written provider/plan/cost/data-terms request and Cristian's approval.
 - Hosting remains local. DigitalOcean BLR1 and AWS Lightsail Mumbai are research-only; no option selected, no company account/resource created.
 - FMT source package/version/hashes/locators and local Qdrant mapping remain outstanding. Q36 disposition received; independent Q43 reviewer/secure worksheet and human reviews remain pending.
+
+## Session cleanup completed — 20 December 2026
+
+Core PR #74 and Investor PR #22 are merged. Logout, expiry and emergency shutdown now abort in-flight Investor queries, revoke the session, remove protected media and session jobs, and request Core deletion of session-bound MRM traces/vectors/source references. Late query completion is blocked by Core tombstones; retries retain only opaque session IDs. Core CI: 611 passed; Investor CI: 65 passed; both Secret Scans passed.
+
+Remaining blockers are unchanged: local MeloTTS model/BERT assets, compatible runtime and license/terms review are still needed for a real local run; HeyGen Free-plan/account and local API credential confirmation are still needed for Sandbox smoke; ElevenLabs/ZRM entitlement, company account, hard spend ceiling and explicit approval remain outstanding. No live provider call, model download or participant recording upload has occurred. Single-instance process-local state remains a deployment constraint.
