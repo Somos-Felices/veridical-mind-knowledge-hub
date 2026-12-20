@@ -36,3 +36,9 @@ Core PR #69 and Investor PR #21 provide latched emergency shutdown controls. Cri
 ## 20 December 2026 — local TTS cache and measurement status
 
 Core PR #70 merged: immutable EN/ES model commit revisions and BERT tokenizer file validation are now enforced by the offline MeloTTS runner. Core PR #71 is open, not merged; it adds process RSS and CUDA VRAM telemetry and validates local BERT masked-LM weights or safe complete shards. Secret Scan passed on the PR #71 head; Core CI is still in progress. No local model/encoder files have been downloaded or evaluated, and no latency/quality figures are claimed.
+
+## Superseding local TTS status — 20 December 2026
+
+Core PR #71 merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da. The local evaluation reports process peak RSS and per-language CUDA VRAM peaks. It validates that pinned BERT snapshots contain tokenizer/config assets and actual masked-LM weight files or complete safe shards. Core CI passed 599 tests and Secret Scan passed. It has not been run with real model assets; no quality/latency or human-listening result is claimed.
+
+Core PR #72 remains open, not merged. It aligns the operator config checker with generation-off-by-default and corrects the 500 ms PCM ceiling. Latest head 9177333a22e913914e651ccb226cf4a7832863ca; Secret Scan passed, Core CI in progress.
