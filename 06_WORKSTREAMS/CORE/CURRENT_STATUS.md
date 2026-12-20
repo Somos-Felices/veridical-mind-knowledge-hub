@@ -96,3 +96,7 @@ Core PRs #65–#68 are merged to `main`:
 - PR #68: default-off `CORE_EMERGENCY_SHUTDOWN` switch blocks all non-probe routes with 503 plus request ID and retry hint; the runbook defines Cristian's shutdown/restart authority and the required operational checks.
 
 Final Core main: `858288428a3e637f1f761c961dd0e68f68ca627d`. Post-merge Core CI passed (591 tests) and Secret Scan passed.
+
+## 20 December 2026 — emergency shutdown latch merged
+
+Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`. `CORE_EMERGENCY_SHUTDOWN=true` is now latched in app state on the first request after activation; changing the environment variable back to false in-process does not reopen routes. A process restart is required to clear the latch. The regression suite verifies that behavior. Secret Scan passed on the PR head; post-merge Core CI was still in progress at the time this status entry was written. Do not claim the new final test total until that workflow completes.
