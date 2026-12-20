@@ -173,4 +173,4 @@ FMT source and human-review blockers remain unchanged: Q36 owner disposition rec
 
 ## Latest operational control update — 20 December 2026
 
-Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`: the Core emergency shutdown is latched until process restart, aligning its re-enable boundary with Investor PR #21. Changing the environment variable back to false while the service remains running cannot reopen data routes. Secret Scan passed on the PR head; the post-merge Core CI workflow was still running when this update was recorded. External beta remains NOT READY and owner-controlled restart approval remains mandatory.
+Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`: the Core emergency shutdown is latched until process restart, aligning its re-enable boundary with Investor PR #21. Changing the environment variable back to false while the service remains running cannot reopen data routes. Post-merge Core CI passed with 592 tests and Secret Scan passed on main SHA `354123d768164d4ac04c2f555407de4b48314726`. External beta remains NOT READY and owner-controlled restart approval remains mandatory.
