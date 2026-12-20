@@ -21,3 +21,10 @@ Do not enable a person or media feature because the backend has a route or contr
 - ElevenLabs ZRM entitlement and company account are not evidenced; Cristian owns creating/verifying his own clone. No Engineering clone upload.
 - No hard monthly spend ceiling is set. Do not activate paid providers or cloud infrastructure.
 - Hosting shortlist is DigitalOcean BLR1 and AWS Lightsail Mumbai; no option selected or purchased. Continue local.
+
+## 20 December 2026 — updated offline TTS prerequisites
+
+- Core PR #70 is merged. Local EN/ES model assets must have immutable commit revisions and their exact config/checkpoint hashes must match the human-reviewed manifest.
+- The BERT cache must include matching immutable revisions, tokenizer/config/vocabulary files and actual Masked-LM weights (or a complete safe shard index with all shards). Core PR #71 adds this final weight-file gate but remains unmerged with CI in progress.
+- The actual local run still requires the clean reviewed MeloTTS checkout, compatible dedicated Python environment, reviewed asset/model/encoder license and training terms, local checkpoints, and pre-existing offline BERT cache. No weights were downloaded.
+- No latency/quality or human listening result exists. HeyGen live smoke and ElevenLabs remain gated as previously recorded.
