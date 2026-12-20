@@ -121,3 +121,10 @@ The local infrastructure check on 1 December 2026 verified snapshot byte counts 
 
 Core PR #73 merged at `75c866ef28971746f63f05ff5915c46413513ed9`. The local MeloTTS evaluation report now records exact Python/platform and installed Torch, torchaudio, Transformers, NumPy and soundfile distribution versions. PR-head Core CI passed 602 tests; Secret Scan passed; post-merge Core CI passed 602 tests and Secret Scan passed. Core main has no open PRs.
 
+## Session privacy cleanup — merged 20 December 2026
+
+Core PR #74 merged at `47dd73fc80ba48b90ce68d1c7d318a4315f51626`. Core now binds Investor query traces to the opaque 24-character session ID provided by the trusted Investor server. Authenticated `POST /investor-demo/session/end` removes that session's in-memory MRM trace records (including vectors and source references) and session-owned media-job registry entries; active jobs are cancelled. Presentation metrics must match the exact bound session. Bounded logout tombstones make a query finishing after logout fail closed and self-purge rather than reattach its trace. Session deletion remains available during Core emergency shutdown.
+
+Core CI passed 611 tests and Secret Scan passed on final main. Investor PR #22 is also merged; its server aborts active session queries and requests Core cleanup on logout, expiry and emergency shutdown. The cleanup retry queue contains opaque session IDs only.
+
+Persistent MRM JSONL and optional Langfuse records remain aggregate-only. In-memory MRM/session/job state is process-local; retain one Core replica. A multi-replica deployment requires a separately reviewed shared state and session ownership design.
