@@ -54,3 +54,7 @@ The current Investor Demos application is a single-process, in-memory internal d
 - Cloud Run disposable filesystem / persistence guidance: https://cloud.google.com/run/docs/overview/what-is-cloud-run
 
 Pricing and region availability reviewed 20 December 2026; confirm exact region SKUs, tax, currency and terms before any future request.
+
+## Owner-scope shortlist correction — DigitalOcean BLR1 and AWS Lightsail Mumbai
+
+Cristian's 19 December decision record identifies DigitalOcean Bangalore (BLR1) and AWS Lightsail Mumbai (ap-south-1) as the two requested hosting research options. The Cloud Run comparison above was preliminary additional exploration and is not one of the two owner-nominated shortlist entries. See [the owner-scope shortlist](HOSTING_OPTIONS_OWNER_SCOPE_2026-12-20.md) for the corrected two-option comparison using official pricing and regional availability checked on 20 December 2026. Neither is selected; remain local.
