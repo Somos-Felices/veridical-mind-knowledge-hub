@@ -76,3 +76,6 @@ Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e: operator config 
 - Core PR #74 merged at `47dd73fc80ba48b90ce68d1c7d318a4315f51626`: session-bound MRM trace deletion, session media-job removal, presentation session ownership checks and bounded tombstones for late query completion. Core CI passed 611 tests; Secret Scan passed.
 - Investor PR #22 merged at `eaeb1e040f75f304c042a176eae933b72bfeabd2`: abort in-flight session queries on logout/expiry/shutdown; notify Core of session end and retry opaque-ID cleanup after transient errors. Investor CI passed 65 tests; Secret Scan passed.
 - Both implementations remain process-local and single-instance; multi-replica deployment requires a separately reviewed shared-state/session ownership design.
+
+- Core PR #75 merged at ea8ba2dc41a7c7ee7615f200691d2fa4469d7f66: add controlled Qdrant snapshot backup/restore runbook and link it from deployment documentation. Core CI and Secret Scan passed. No snapshot/restore was executed; WAL recovery remains unverified.
+- 19 December owner direction: withdraw the 31 December 2026 beta target as unrealistic; downstream planning depends on P0 acceptance in January 2027. The proposed 30 June 2027 external-beta candidate remains non-binding and contingent, not an approved date.
