@@ -170,3 +170,7 @@ The local TTS harness has not been run against local model assets; the HeyGen sm
 Emergency shutdown: Core blocks non-probe routes when `CORE_EMERGENCY_SHUTDOWN=true`; Investor latches `INVESTOR_EMERGENCY_SHUTDOWN=true` until process restart, aborts active requests/jobs, revokes sessions and removes session-owned media. Cristian owns shutdown and written restart approval.
 
 FMT source and human-review blockers remain unchanged: Q36 owner disposition received; Q43 independent review pending; approved source/version/locator mapping and local Qdrant validation outstanding; last review counts 0/14 answers, 0/20 locators, 0/14 language. Frozen benchmark unchanged (20 cases; 18/20; Category A recall 0.7143). External beta remains NOT READY.
+
+## Latest operational control update — 20 December 2026
+
+Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`: the Core emergency shutdown is latched until process restart, aligning its re-enable boundary with Investor PR #21. Changing the environment variable back to false while the service remains running cannot reopen data routes. Secret Scan passed on the PR head; the post-merge Core CI workflow was still running when this update was recorded. External beta remains NOT READY and owner-controlled restart approval remains mandatory.
