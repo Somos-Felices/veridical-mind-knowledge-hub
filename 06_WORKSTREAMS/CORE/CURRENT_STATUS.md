@@ -73,4 +73,16 @@ Merged Core PRs #49–#60 on main (33565497a6ab6ea1e9b958fa1d236c08b8bc7c98):
 
 Verified: PR #60 final head and post-merge main passed Core CI and Secret Scan; current Core CI reports 511 tests passed. These readiness tests make no external provider calls.
 
-P0 source evidence, reviewer designation, confidentiality/secure channel, Q36/Q43 disposition, human validation and formal acceptance remain open. No new corpus data or labels were modified.
+P0 source evidence, reviewer designation, confidentiality/secure channel, Q36 source-owner disposition has been received; independent Q43 review, human validation and formal acceptance remain open. No new corpus data or labels were modified.
+
+## 20 December 2026 — session, configuration and provider hardening merged
+
+Merged Core PRs #61–#64 to main:
+- PR #61: finite positive session TTL validation, oversized TTL rejection and strict positive-integer `max_sessions`.
+- PR #62: robust Langfuse HTTPS URL parsing/validation before client initialization; source and built copies synchronized.
+- PR #63: embedded placeholder/example/test-only/fake marker rejection across corpus IDs, permissions, disclosure labels, voice IDs and avatar IDs. Synthetic and fixture identifiers remain valid local/demo values.
+- PR #64: finite timeouts capped at 120 seconds, retry backoff capped at 30 seconds, and strict integer validation for PCM chunk size, retry counts and LiveAvatar session duration.
+
+Final Core main: `0b6cb3b85cec683f5cf843f3d855206b3679a597`. Post-merge Core CI passed (572 tests) and Secret Scan passed. All changes are constructor/configuration and API guardrails; no provider calls were made.
+
+Q36 source-owner disposition has been received. Independent Q43 review remains pending Cristian's reviewer register, named reviewer, secure worksheet transfer and confidentiality terms. The approved FMT source package/version/manifest/hashes/locators and local Qdrant staging validation remain outstanding. Last recorded human-review counts remain 0/14 answer, 0/20 locator and 0/14 language reviews. The historical frozen benchmark remains unchanged and below the proposed Category A recall floor. No new corpus data or labels were modified.
