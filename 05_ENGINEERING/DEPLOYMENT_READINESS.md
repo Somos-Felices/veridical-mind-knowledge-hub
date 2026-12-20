@@ -42,3 +42,20 @@ The Core deployment runbook records that on 1 December 2026 the local infrastruc
 
 Next valid work requires the local Qdrant version/image digest, the failing restore logs and the local snapshot artifacts. Do not change source collections or overwrite any live collection while diagnosing. Restore into a fresh isolated Qdrant instance with a version supported by the snapshot. Encrypted off-host destination, access policy and backup retention remain unapproved/unconfigured; do not export private corpus snapshots to a personal cloud or external destination. Production ingestion remains blocked until a successful restore test.
 
+## Qdrant snapshot compatibility requirements — reviewed 20 December 2026
+
+Use the official [Qdrant snapshots documentation](https://qdrant.tech/documentation/operations/snapshots/) as the acceptance source:
+
+- A collection snapshot contains collection configuration, points, payloads and pre-built indexes. It does not include aliases; alias mappings must be captured and restored separately.
+- Restore compatibility is limited to the same minor version (target patch equal/newer than source) or the next minor version. Record source and target Qdrant versions and immutable image digests.
+- Distributed collections require a snapshot from every node that owns shards.
+- The collection recover API can overwrite existing collection data. Test only in a fresh isolated instance against a new, absent target collection name.
+- The recover API accepts an optional SHA-256 checksum. A matching local hash proves file integrity against the recorded hash, not successful extraction/WAL replay/recovery.
+
+The 1 December local test's WAL deserialization error is still undiagnosed. Exact source image digest/version, target image digest/version, original snapshot files and full target logs are required. Version incompatibility is a hypothesis to check, not a confirmed cause.
+
+### Restore acceptance gate
+
+No production ingest or backup/DR claim until a read-only preservation copy of the original snapshot is tested in a new isolated single-node instance, using a documented compatible pinned version and a new empty target collection. Capture restore response/startup logs, version/image digests, checksum, elapsed time, collection status, vector dimension/configuration and aggregate point count. Confirm aliases separately. Never restore over a source/development collection or mount/copy a live storage directory into the target.
+
+Encrypted off-host destination, access policy, retention, owner, restore responsibility and RPO/RTO remain unapproved/unconfigured. No personal cloud or other external destination may be used for private snapshots.
