@@ -12,3 +12,11 @@ Founder approval: false.
 - Written owner approval of the criteria version required before holdout run. A numerical pass alone is not formal acceptance.
 
 The post-PR14 20-case diagnostic baseline is 17/20 (85%), macro-F1 0.8564, A recall 71.43%, B recall 85.71%, C recall 100%, zero expected-C false-safes. It did not meet the proposed numeric floors. Do not retune or relabel the same set.
+
+## Superseding P0 status — 20 December 2026
+
+Founder approval remains false; v0.2 is a proposal, not an approved acceptance contract. The latest frozen 20-case result recorded on 11 December is 18/20 category matches, accuracy 0.9000, macro-F1 0.9028, Category A recall 0.7143, B recall 1.0000 and C recall 1.0000. It remains NOT PASSED because Category A recall is below the proposed 0.90 floor. Do not compare it as though the older post-PR14 17/20 diagnostic baseline were the latest result; preserve both as historical records, with the 11 December result controlling current status. Do not retune thresholds, relabel gold cases or rerun the same frozen set to obtain a pass.
+
+Human acceptance remains open at the last recorded counts: 0/14 answer items, 0/20 locator items and 0/14 language items. Q43 independent adjudication, exact approved source/version/locator mapping and written owner P0 disposition remain pending. Q36 source-owner disposition was received; preserve the existing record. Numeric performance alone cannot constitute P0 acceptance.
+
+Cristian's 19 December direction withdrew the 31 December 2026 beta target as unrealistic. P0 owner/human acceptance is the first priority in January 2027; no external-beta date is owner-approved.
