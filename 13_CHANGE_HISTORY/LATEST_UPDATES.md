@@ -173,4 +173,4 @@ No provider calls, paid subscriptions, account creation, participant uploads, mo
 
 ## 20 December 2026 — Core emergency shutdown latch
 
-Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`. Shutdown is now latched in process state after the first request observes `CORE_EMERGENCY_SHUTDOWN=true`; setting the environment variable false in-process cannot silently reopen Core. Restart is required after Cristian's written approval. Secret Scan passed on the PR head. Post-merge Core CI was still in progress at the time of this update; test totals are not yet refreshed.
+Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`. Shutdown is now latched in process state after the first request observes `CORE_EMERGENCY_SHUTDOWN=true`; setting the environment variable false in-process cannot silently reopen Core. Restart is required after Cristian's written approval. Secret Scan and post-merge Core CI passed on final main SHA `354123d768164d4ac04c2f555407de4b48314726`; Core CI reported 592 tests passed.
