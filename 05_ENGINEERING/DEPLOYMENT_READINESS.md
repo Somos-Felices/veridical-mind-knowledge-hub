@@ -35,3 +35,10 @@ Core PR #69 makes emergency shutdown sticky in process state after the first req
 ## Owner-nominated hosting options — 20 December 2026
 
 The Cloud Run comparison in the earlier research is preliminary exploration, not one of Cristian's two requested shortlist options. The owner-nominated comparison is DigitalOcean Basic Droplet in Bangalore (BLR1) versus AWS Lightsail Linux in Mumbai (ap-south-1), documented in `HOSTING_OPTIONS_OWNER_SCOPE_2026-12-20.md`. Neither is selected or provisioned. Keep deployment local until company account ownership, region/data terms, hard spend ceiling and written purchase approval are established.
+
+## Qdrant backup/restore acceptance — unresolved
+
+The Core deployment runbook records that on 1 December 2026 the local infrastructure check verified snapshot byte counts and SHA-256 values for both development collections, but the isolated restore attempt failed with Qdrant WAL deserialization errors. Therefore snapshot creation/integrity was checked, but recovery was not verified. No production backup or disaster-recovery claim is supported.
+
+Next valid work requires the local Qdrant version/image digest, the failing restore logs and the local snapshot artifacts. Do not change source collections or overwrite any live collection while diagnosing. Restore into a fresh isolated Qdrant instance with a version supported by the snapshot. Encrypted off-host destination, access policy and backup retention remain unapproved/unconfigured; do not export private corpus snapshots to a personal cloud or external destination. Production ingestion remains blocked until a successful restore test.
+
