@@ -195,4 +195,3 @@ Core PR #73 merged at `75c866ef28971746f63f05ff5915c46413513ed9`. The local Melo
 
 Core main is `75c866ef28971746f63f05ff5915c46413513ed9`. PRs #70–#73 are merged; no open Core PRs. The local TTS harness remains unexecuted on actual model assets.
 
-Qdrant backup/recovery is not verified: development snapshot byte counts and SHA-256 values matched in the 1 December check, but isolated restore failed with WAL deserialization errors. Do not claim disaster recovery. Local snapshot files, exact Qdrant image digest and restore logs are required to diagnose; production ingestion remains blocked pending successful isolated restore and an approved encrypted off-host backup destination.
