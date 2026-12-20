@@ -63,3 +63,9 @@ Encrypted off-host destination, access policy, retention, owner, restore respons
 ## Investor session-scoped memory topology — 20 December 2026
 
 Core PR #74 and Investor PR #22 implement session-bound in-memory MRM trace/vector/source-reference deletion and session job cleanup on logout, expiry and emergency shutdown. The retry queue contains only opaque IDs; persistent MRM JSONL/Langfuse remain aggregate-only. The Core and Investor session, request and job maps are process-local. Keep one Core replica and one Investor replica; a load-balanced or horizontally scaled deployment would require shared, atomic session ownership, query cancellation and tombstone/cleanup semantics before it is safe. No shared state service has been selected or approved.
+
+## Core collection snapshot runbook — merged 20 December 2026
+
+Core PR #75 merged at ea8ba2dc41a7c7ee7615f200691d2fa4469d7f66. The step-by-step operator procedure is maintained in [Core's Qdrant backup and restore runbook](https://github.com/Somos-Felices/veridical-mind-core/blob/main/docs/QDRANT_BACKUP_RESTORE_RUNBOOK.md). It includes collection snapshot creation/download/checksum, version compatibility, per-shard-owner-node handling, alias export, explicit snapshot restore priority, isolated target verification and no-payload reporting. It is a procedure only; no backup or restore was run as part of PR #75.
+
+Current evidence remains unchanged: 1 December snapshot byte-count/SHA-256 checks matched for two development collections, but isolated restore failed with WAL deserialization errors. Do not infer that matching checksum means recoverability. Keep production ingestion blocked until the original snapshots, exact source/target versions and image digests, complete restore logs and a successful fresh-instance restore are evidenced. Off-host destination, encryption, access, retention, owner and RPO/RTO still need written approval.
