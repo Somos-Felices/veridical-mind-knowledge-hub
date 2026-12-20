@@ -70,3 +70,9 @@ The recorded WAL deserialization error is not enough to identify the root cause.
 7. Separately approve encrypted off-host backup storage, access policy, retention, restore ownership and RPO/RTO targets. No private snapshots may be copied to personal cloud storage.
 
 This is a controlled next-step plan, not evidence that recovery has succeeded. The existing failure remains open.
+
+## Final Core operator and release references — 20 December 2026
+
+Core PR #75 merged at ea8ba2dc41a7c7ee7615f200691d2fa4469d7f66. The maintained collection snapshot/isolated restore operator procedure is [Core docs/QDRANT_BACKUP_RESTORE_RUNBOOK.md](https://github.com/Somos-Felices/veridical-mind-core/blob/main/docs/QDRANT_BACKUP_RESTORE_RUNBOOK.md). The procedure has not been run; source and target versions/image digests, snapshots and complete logs are still required to diagnose the prior WAL failure.
+
+Core PR #76 merged at d333771ba2b79faadec6ff47313db6d46b61ef7e and recorded [the external-beta NO-GO assessment](https://github.com/Somos-Felices/veridical-mind-core/blob/main/docs/BETA_READINESS_ASSESSMENT_2026-12-20.md). The 31 December 2026 target is withdrawn by the 19 December owner direction; P0 acceptance in January 2027 is first. No beta date is approved.
