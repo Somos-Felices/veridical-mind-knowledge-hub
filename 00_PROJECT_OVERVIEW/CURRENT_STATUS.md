@@ -130,7 +130,7 @@ Investor Demos main: 4bec84873355759d244158f15996f94e6c064e3e. PRs #10–#16 are
 
 The Investor runtime remains single-process and in-memory. Session state, rate limits, media jobs and protected media are not yet durable across replicas. The production entrypoint still has no enabled media provider; the app remains an internal shared-code demo. No external provider, paid plan, participant media, production deploy, or external beta was exercised.
 
-No change to formal P0/FMT disposition: the approved FMT source/version/locator mapping, owner source register, independent reviewer, confidentiality/secure-transfer arrangement, Q36 source-owner disposition has been received; independent Q43 review, human review and formal acceptance remain open. These controls harden the software boundary but cannot manufacture source evidence or owner approval.
+No change to formal P0/FMT acceptance: approved FMT source/version/locator evidence, the owner source register, the independent Q43 review materials, confidentiality/secure-transfer arrangements, human review and formal acceptance remain open. The Q36 source-owner disposition has been received. These code changes harden the software boundary but cannot manufacture source evidence or owner approval.
 
 ## Latest engineering snapshot — 20 December 2026, after Core PRs #61–#64 and Investor Demos PRs #17–#19
 
