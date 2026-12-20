@@ -36,3 +36,7 @@ Do not enable a person or media feature because the backend has a route or contr
 - The actual local run still requires the clean reviewed MeloTTS checkout, compatible dedicated Python environment, reviewed asset/model/encoder license and training terms, local checkpoints and pre-existing offline BERT cache. No weights were downloaded.
 - No latency/quality or human-listening result exists. HeyGen live smoke and ElevenLabs remain gated as previously recorded.
 - Core PR #72 remains open; it corrects the config checker, PCM documentation and smoke test to match the existing generation-off and 500 ms contracts. Latest Core CI is in progress.
+
+## Core PR #72 now merged — external/local execution still outstanding
+
+Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e; Core main CI passed 601 tests and Secret Scan passed. This closes the operator config/default and PCM documentation/test inconsistencies. It does not resolve the live execution blockers: local MeloTTS weights/BERT cache and reviewed licenses, manual HeyGen Free-plan/account confirmation and API key, ElevenLabs ZRM/company-account approval, or Cristian's owner-only voice clone creation. No live provider call/model download occurred.
