@@ -27,3 +27,7 @@ Decision: remain local as Cristian instructed. No provider account, project, res
 - Investor PR #21 adds `INVESTOR_EMERGENCY_SHUTDOWN=true`: the process latches shutdown until restart, aborts active Core requests/media jobs, revokes in-memory sessions and deletes session-owned protected media. Health and session-end remain available.
 - Operational procedure and limits are recorded in Core's `docs/EMERGENCY_SHUTDOWN_RUNBOOK.md`. The switches do not delete Qdrant collections/backups, rotate third-party credentials, isolate the host network or prove all layers are erased.
 - Cristian owns emergency shutdown and written restart authorization. Local, single-instance topology and external-beta blockers remain.
+
+## Core shutdown latch — 20 December 2026
+
+Core PR #69 makes emergency shutdown sticky in process state after the first request observes `CORE_EMERGENCY_SHUTDOWN=true`. A running process cannot be returned to service by changing the environment back to false; process restart is required. Cristian's written restart approval remains mandatory. Secret Scan passed on the PR head; post-merge CI must be checked before relying on the final test total.
