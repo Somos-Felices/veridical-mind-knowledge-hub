@@ -76,3 +76,5 @@ Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e: operator config 
 - Core PR #74 merged at `47dd73fc80ba48b90ce68d1c7d318a4315f51626`: session-bound MRM trace deletion, session media-job removal, presentation session ownership checks and bounded tombstones for late query completion. Core CI passed 611 tests; Secret Scan passed.
 - Investor PR #22 merged at `eaeb1e040f75f304c042a176eae933b72bfeabd2`: abort in-flight session queries on logout/expiry/shutdown; notify Core of session end and retry opaque-ID cleanup after transient errors. Investor CI passed 65 tests; Secret Scan passed.
 - Both implementations remain process-local and single-instance; multi-replica deployment requires a separately reviewed shared-state/session ownership design.
+
+- Core PR #76 merged at d333771ba2b79faadec6ff47313db6d46b61ef7e: dated external-beta NO-GO assessment and FMT schedule note updated to Cristian's 19 December owner direction. 31 December 2026 is withdrawn; P0 acceptance in January 2027 is first priority; no external-beta date is owner-approved.
