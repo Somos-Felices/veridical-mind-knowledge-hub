@@ -20,3 +20,10 @@ Two future hosting candidates were reviewed only:
 - Google Cloud Run usage-based containers (Mumbai and Santiago regions listed). Better for stateless APIs and scale-to-zero, but the disposable filesystem and autoscaling mean current process-local session/rate/job/media state and local Qdrant cannot be carried over unchanged.
 
 Decision: remain local as Cristian instructed. No provider account, project, resource, purchase or deployment was created. A company-owned account, owner-selected region, processor/data terms, hard monthly cap, durable shared state, tested backup/restore and written purchase approval remain prerequisites.
+
+## 20 December 2026 — owner-controlled emergency shutdown
+
+- Core PR #68 adds `CORE_EMERGENCY_SHUTDOWN=true`: all non-probe HTTP routes return 503 with request ID/retry hint. Safe GET probes remain.
+- Investor PR #21 adds `INVESTOR_EMERGENCY_SHUTDOWN=true`: the process latches shutdown until restart, aborts active Core requests/media jobs, revokes in-memory sessions and deletes session-owned protected media. Health and session-end remain available.
+- Operational procedure and limits are recorded in Core's `docs/EMERGENCY_SHUTDOWN_RUNBOOK.md`. The switches do not delete Qdrant collections/backups, rotate third-party credentials, isolate the host network or prove all layers are erased.
+- Cristian owns emergency shutdown and written restart authorization. Local, single-instance topology and external-beta blockers remain.
