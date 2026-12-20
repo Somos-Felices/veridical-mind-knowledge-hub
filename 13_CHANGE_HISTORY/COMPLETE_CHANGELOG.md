@@ -53,3 +53,5 @@ Q36 source-owner disposition is received; Q43 independent-review materials remai
 Hosting shortlist follows Cristian's owner decision: DigitalOcean Bangalore (BLR1) and AWS Lightsail Mumbai (ap-south-1). Research only; remain local and do not purchase. The previous Cloud Run comparison is retained as preliminary research, not one of the two owner-nominated options.
 
 Q36 source-owner disposition received; Q43 independent review, approved first-person source package/version/locator manifest, local Qdrant mapping and human reviews remain outstanding. Frozen benchmark remains unchanged. No participant media upload, provider call, purchase or deployment occurred.
+
+- Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`: latch `CORE_EMERGENCY_SHUTDOWN` until process restart; test that resetting the environment flag does not reopen data routes. Secret Scan passed on PR head; post-merge Core CI was still running when recorded.
