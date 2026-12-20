@@ -121,3 +121,7 @@ Core PR #71 merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da: whole-process pe
 Core PR #72 remains open, not merged. It aligns operational config checking with LLM_PROVIDER=off, corrects the documented 24,000-byte/500 ms PCM cap and tightens the synthetic smoke payload assertion. Secret Scan passed; Core CI in progress.
 
 No real local model inference or human listening has been performed. These code guards and metrics do not constitute a model-quality result.
+
+## Core PR #72 merged — config and PCM contract alignment
+
+Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e. The operator's config checker now defaults to LLM_PROVIDER=off, and the backend readiness documentation plus synthetic HeyGen test now use the exact 24,000-byte/500 ms PCM limit. Core post-merge CI passed 601 tests and Secret Scan passed. No provider call or local model evaluation was performed by this PR.
