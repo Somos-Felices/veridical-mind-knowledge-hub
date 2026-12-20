@@ -218,3 +218,9 @@ Core PR #74 merged at `47dd73fc80ba48b90ce68d1c7d318a4315f51626`: bind MRM trace
 Investor PR #22 merged at `eaeb1e040f75f304c042a176eae933b72bfeabd2`: abort session queries on logout/expiry/emergency shutdown, notify Core to delete session-bound state, and retry with opaque IDs only when Core is temporarily unavailable. Investor CI passed 65 tests and Secret Scan passed.
 
 Session and job state remains in-process and single-instance. Persistent MRM JSONL and optional Langfuse telemetry remain aggregate-only; no conversation transcript or media is persisted.
+
+## 20 December 2026 — external beta readiness assessed NO-GO
+
+Core's dated readiness assessment records NO-GO for external beta. Cristian's 19 December direction withdrew the 31 December 2026 beta target as unrealistic; P0 human/owner acceptance in January 2027 is the first priority, and there is no owner-approved external-beta date. The 30 June 2027 candidate remains a proposal only.
+
+The frozen FMT result remains 18/20 with Category A recall 0.7143 and is NOT PASSED under the proposed per-class floor. Human review is still 0/14 answers, 0/20 locators and 0/14 language items; Q43 adjudication, source/version/locator mapping, Qdrant restore, external identity controls, operational backup, provider approvals and owner go/no-go remain outstanding.
