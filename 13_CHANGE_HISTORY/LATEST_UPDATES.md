@@ -190,3 +190,13 @@ Core PR #72 is open, not merged. It corrects scripts/check_config.py to follow t
 ## 20 December 2026 — Core PR #72 merged
 
 Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e. It aligns scripts/check_config.py with generation disabled by default, corrects the 24,000-byte/500 ms PCM documentation, and tightens the synthetic HeyGen smoke assertion to the exact signal size. Post-merge Core CI passed 601 tests; Secret Scan passed. Core main has no open PRs.
+
+## 20 December 2026 — Core PRs #70–#72 complete
+
+Core PR #70 merged at 5fba234048aa517983777815392b87da228f80dc: immutable EN/ES model revision SHAs and pinned BERT tokenizer/config/vocabulary checks.
+
+Core PR #71 merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da: process peak RSS and per-language CUDA VRAM metrics; actual BERT masked-LM weights or complete safe shard indexes required. Core CI passed 599 tests and Secret Scan passed.
+
+Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e: operational config checker defaults to LLM_PROVIDER=off, PCM docs corrected to 24,000 bytes / 500 ms, exact synthetic HeyGen smoke signal test. Final post-merge Core CI passed 601 tests and Secret Scan passed. Core main has no open PRs.
+
+No local TTS evaluation or live provider smoke was run. No provider call, model download, participant upload or hosting purchase occurred.
