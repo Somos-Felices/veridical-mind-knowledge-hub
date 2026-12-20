@@ -46,3 +46,27 @@ This package runner is a staging ingestion and architecture acceptance battery, 
 Cristian's explicit instruction says any external API call with this data requires his approval, with zero exceptions. The configured OpenAI key is not used and does not override that instruction. No external generation call is made by the runner.
 
 Local execution remains open until the full private acceptance report proves ingestion, idempotency, ablation, audience control, synthetic revocation, bilingual gate behavior and unchanged Core/Investor collection counts.
+
+## Qdrant snapshot compatibility and safe restore plan — 20 December 2026
+
+Official Qdrant documentation reviewed for this incident:
+
+- [Collection snapshots](https://qdrant.tech/documentation/operations/snapshots/) are collection-specific archives containing collection configuration, points, payloads and pre-built indexes. Collection aliases are not included and must be recorded/recreated separately.
+- Snapshots are version-bound: a snapshot from one cluster can be restored only to the same minor version (target patch version equal to or newer than the source) or the next minor version. The exact source and target Qdrant versions therefore need to be known before another restore attempt.
+- In a distributed deployment, snapshots are node-local; every node holding collection shards needs its own snapshot.
+- The restore API can overwrite existing collection data. The isolated recovery test must use a fresh isolated Qdrant instance and a new target collection name that does not exist; never point a test restore at either source/development collection.
+- The restore API supports an optional SHA-256 checksum parameter. The earlier local file hash comparison is useful integrity evidence, but it did not prove the archive was structurally readable or recoverable.
+
+The recorded WAL deserialization error is not enough to identify the root cause. A source/target version mismatch is one hypothesis to rule out, not a diagnosis. Other causes cannot be distinguished without the exact source image digest/version, target image digest/version, snapshot artifacts and complete restore/startup logs.
+
+### Required evidence before another restore
+
+1. Preserve the original snapshot files read-only; record exact file names, byte sizes and SHA-256 values. Do not modify, repackage, extract-and-rebuild or delete them.
+2. Record the running source Qdrant server version and container image digest. Capture the intended restore image digest and confirm the snapshot compatibility rule above.
+3. Collect the complete restore response, target Qdrant startup logs and WAL deserialization stack/error context. Redact credentials and never paste payload/source text.
+4. Create a fresh isolated single-node Qdrant instance with a new volume and no mounted source storage directory. Restore to a new, absent collection name, with the version pinned to a documented supported target.
+5. Verify the collection status, vector configuration/dimension, aggregate point count and a bounded synthetic/metadata-only read. Do not dump payloads or source text.
+6. Record the exact restore result, elapsed time, checksums, source/target image digests and any limitations. A failed attempt leaves recovery unverified; do not proceed with production ingestion.
+7. Separately approve encrypted off-host backup storage, access policy, retention, restore ownership and RPO/RTO targets. No private snapshots may be copied to personal cloud storage.
+
+This is a controlled next-step plan, not evidence that recovery has succeeded. The existing failure remains open.

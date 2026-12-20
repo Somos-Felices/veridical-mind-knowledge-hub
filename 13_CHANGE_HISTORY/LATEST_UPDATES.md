@@ -210,3 +210,11 @@ The Core deployment runbook records a local check from 1 December 2026: snapshot
 Core PR #73 merged at `75c866ef28971746f63f05ff5915c46413513ed9`: local MeloTTS reports Python/platform and installed Torch, torchaudio, Transformers, NumPy and soundfile versions in each evaluation summary. PR-head Core CI passed 602 tests and Secret Scan passed; post-merge Core CI passed 602 tests and Secret Scan passed. Core PRs #70–#73 are merged; no open Core PRs.
 
 The existing 1 December Qdrant check verified snapshot byte counts and SHA-256 for both development collections but isolated recovery failed with WAL deserialization errors. Recovery remains unverified. Exact local Qdrant version/image digest, snapshot artifacts and failure logs are required; no restore claim is made.
+
+## 20 December 2026 — session-bound memory cleanup merged
+
+Core PR #74 merged at `47dd73fc80ba48b90ce68d1c7d318a4315f51626`: bind MRM traces to opaque Investor sessions; delete per-session in-memory traces/query vectors/source references and session media-job entries on authenticated end-session; require exact presentation-session ownership; add bounded tombstones so queries finishing after logout cannot reattach; keep erasure available during Core emergency shutdown. Core CI passed 611 tests and Secret Scan passed.
+
+Investor PR #22 merged at `eaeb1e040f75f304c042a176eae933b72bfeabd2`: abort session queries on logout/expiry/emergency shutdown, notify Core to delete session-bound state, and retry with opaque IDs only when Core is temporarily unavailable. Investor CI passed 65 tests and Secret Scan passed.
+
+Session and job state remains in-process and single-instance. Persistent MRM JSONL and optional Langfuse telemetry remain aggregate-only; no conversation transcript or media is persisted.

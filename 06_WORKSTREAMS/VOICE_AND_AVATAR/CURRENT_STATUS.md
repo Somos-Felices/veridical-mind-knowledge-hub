@@ -41,3 +41,9 @@ Core PR #69 and Investor PR #21 provide latched emergency shutdown controls. Cri
 - No MeloTTS model weights/BERT assets were downloaded and no local inference/listening test has been run. No quality/latency score exists.
 - ElevenLabs remains disabled. Cristian owns creating and verifying his own voice clone; Engineering has not uploaded participant audio/footage. ZRM entitlement, company account, provider terms, hard spend ceiling and distinct written approval remain outstanding.
 - No participant-specific avatar test, paid plan, cloud purchase or production deployment occurred. Cristian retains emergency shutdown and written restart authority.
+
+## Current session lifecycle and provider state — 20 December 2026
+
+Core PR #74 and Investor PR #22 are merged. Investor query traces are session-bound, in-memory Core MRM vectors/source references and session media-job entries are removed on logout/expiry/emergency shutdown, in-flight Investor query requests are aborted, and Core's bounded tombstone prevents a late query completion from restoring its trace. Investor CI passed 65 tests; Core CI passed 611 tests; both Secret Scans passed.
+
+This is memory/session isolation, not a provider readiness change: no local MeloTTS assets have been evaluated, no quality/latency result exists, HeyGen public Sandbox smoke remains unexecuted against a live account, and ElevenLabs remains disabled. No media/provider call or model download occurred. Core and Investor state is in-process; remain single-instance until an approved shared-state design exists.
