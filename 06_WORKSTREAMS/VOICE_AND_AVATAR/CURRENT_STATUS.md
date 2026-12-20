@@ -33,16 +33,11 @@ Core PR #65 is the dry-run-default public HeyGen Sandbox smoke. It remains unexe
 
 Core PR #69 and Investor PR #21 provide latched emergency shutdown controls. Cristian owns shutdown and written restart approval.
 
-## 20 December 2026 — local TTS cache and measurement status
+## Current voice and avatar execution status — 20 December 2026
 
-Core PR #70 merged: immutable EN/ES model commit revisions and BERT tokenizer file validation are now enforced by the offline MeloTTS runner. Core PR #71 is open, not merged; it adds process RSS and CUDA VRAM telemetry and validates local BERT masked-LM weights or safe complete shards. Secret Scan passed on the PR #71 head; Core CI is still in progress. No local model/encoder files have been downloaded or evaluated, and no latency/quality figures are claimed.
-
-## Superseding local TTS status — 20 December 2026
-
-Core PR #71 merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da. The local evaluation reports process peak RSS and per-language CUDA VRAM peaks. It validates that pinned BERT snapshots contain tokenizer/config assets and actual masked-LM weight files or complete safe shards. Core CI passed 599 tests and Secret Scan passed. It has not been run with real model assets; no quality/latency or human-listening result is claimed.
-
-Core PR #72 remains open, not merged. It aligns the operator config checker with generation-off-by-default and corrects the 500 ms PCM ceiling. Latest head 9177333a22e913914e651ccb226cf4a7832863ca; Secret Scan passed, Core CI in progress.
-
-## Superseding provider/tooling status — 20 December 2026
-
-Core PR #72 is now merged at cff2eaf766fea20f32336cb07f14463096c6dd0e. The operational checker follows generation-off-by-default and the synthetic avatar smoke test asserts the exact 500 ms PCM signal size. Core main CI passed 601 tests and Secret Scan passed. The local MeloTTS harness remains unexecuted with real weights; the HeyGen Free public Sandbox smoke remains unexecuted against a live account. No quality/latency score or provider acceptance result exists.
+- Core PR #65: dry-run-default HeyGen LiveAvatar Free public Sandbox smoke runner, synthetic non-speech PCM only, LITE, 120-second cap, no retries and no A/V persistence. It has not been run against a live account because Free-plan status and local API credentials are not available in repository context.
+- Core PR #67: offline synthetic MeloTTS evaluation harness for 20 EN and 20 ES prompts. PRs #70 and #71 now require immutable engine/model/BERT revisions, approved license/terms manifest, matching model hashes, complete offline tokenizer and masked-LM weights/shards; it reports whole-process peak RSS and per-language CUDA VRAM. Core PR #72 aligns generation-off config checks and exact 500 ms payload expectations.
+- All of these PRs are merged; Core main is cff2eaf766fea20f32336cb07f14463096c6dd0e and CI passed 601 tests with Secret Scan passed.
+- No MeloTTS model weights/BERT assets were downloaded and no local inference/listening test has been run. No quality/latency score exists.
+- ElevenLabs remains disabled. Cristian owns creating and verifying his own voice clone; Engineering has not uploaded participant audio/footage. ZRM entitlement, company account, provider terms, hard spend ceiling and distinct written approval remain outstanding.
+- No participant-specific avatar test, paid plan, cloud purchase or production deployment occurred. Cristian retains emergency shutdown and written restart authority.
