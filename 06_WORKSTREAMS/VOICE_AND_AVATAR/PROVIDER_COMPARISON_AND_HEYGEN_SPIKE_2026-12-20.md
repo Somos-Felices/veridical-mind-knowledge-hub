@@ -66,7 +66,7 @@ Core PR #65 adds `scripts/smoke_liveavatar_public_sandbox.py`:
 
 This is an integration smoke test, not proof of speech quality or a participant-specific avatar. It has not been executed against HeyGen: the repository does not contain provider credentials or account-plan evidence. Do not set the confirmation flag until the Free-plan status is verified in the account UI. Do not use custom-avatar creation, participant footage, a paid plan or API credit purchases.
 
-The standard HeyGen video-generation API is separate from LiveAvatar: its API pricing page says API credits have a $5 minimum purchase and no sandbox/free test credits. Do not confuse that API with the documented LiveAvatar Free integration allowance.
+The standard HeyGen video-generation API is separate from LiveAvatar: API credit purchases have a $5 minimum and there is no general video-generation sandbox/free-credit allowance. The API help page separately lists three one-time free text-to-speech generations; that limited TTS allowance is not a LiveAvatar streaming credit. Do not confuse either API product with the documented LiveAvatar Free integration allowance.
 
 ## Decision / release boundary
 
