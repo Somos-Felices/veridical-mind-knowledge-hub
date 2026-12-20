@@ -161,7 +161,7 @@ These changes improve code-level lifecycle/configuration correctness only. They 
 
 ## Latest engineering snapshot — 20 December 2026, after Core PRs #65–#68 and Investor Demos PRs #20–#21
 
-Core main: `858288428a3e637f1f761c961dd0e68f68ca627d`. Core PR #65–#68 merged: public HeyGen Free-plan dry-run smoke harness; 500 ms PCM contract; offline synthetic MeloTTS harness; owner-controlled emergency shutdown. Final Core CI passed with 591 tests and Secret Scan passed.
+Core main at the PR #68 snapshot: `858288428a3e637f1f761c961dd0e68f68ca627d`. Core PR #65–#68 merged: public HeyGen Free-plan dry-run smoke harness; 500 ms PCM contract; offline synthetic MeloTTS harness; owner-controlled emergency shutdown. Core CI passed with 591 tests and Secret Scan passed on that snapshot. PR #69 subsequently merged; final Core main is `354123d768164d4ac04c2f555407de4b48314726` with 592 tests.
 
 Investor Demos main: `cf5dba4da4766fe6f943d3b45b4395a1b1e98609`. PRs #20–#21 merged: one-hour default signed sessions with memory-only transcript clearing on logout/expiry; latched emergency shutdown aborting in-flight Core/media work, revoking sessions and deleting session-owned protected media. Post-merge Investor CI passed with 61 tests and Secret Scan passed.
 
