@@ -215,3 +215,11 @@ Investor PR #22 merged at `eaeb1e040f75f304c042a176eae933b72bfeabd2`. The Invest
 Latest main: Core `47dd73fc80ba48b90ce68d1c7d318a4315f51626`; Investor `eaeb1e040f75f304c042a176eae933b72bfeabd2`. Both PRs merged; no related open PRs. Persistent MRM JSONL and optional Langfuse telemetry remain aggregate-only; no conversation transcript is stored. These session/job stores are in-process and single-instance; multi-replica deployment remains unsupported until shared state/ownership is designed and approved.
 
 Qdrant backup/recovery is still not verified: snapshots had matching sizes/SHA-256, but the isolated restore attempt failed with WAL deserialization errors. Official snapshot version/overwrite constraints are now recorded in the incident runbook; local versions, digests, artifacts and logs are still required. Production ingestion remains blocked. The offline MeloTTS harness is not run with actual model assets; HeyGen live smoke and ElevenLabs remain gated. External beta remains NOT READY.
+
+## Latest Core main and release decision — 20 December 2026
+
+Core PR #76 merged at d333771ba2b79faadec6ff47313db6d46b61ef7e. It adds the dated external-beta NO-GO assessment and makes Cristian's 19 December direction explicit in the FMT acceptance schedule: the 31 December 2026 target was withdrawn, P0/FMT owner and human acceptance in January 2027 is first priority, and no external-beta date is owner-approved. The proposed 30 June 2027 candidate remains non-binding. Core PR CI passed and Secret Scan passed.
+
+Latest Core main: d333771ba2b79faadec6ff47313db6d46b61ef7e. Core PRs #74–#76 and the Qdrant runbook PR #75 are merged; no open Core PRs. Latest Investor main remains eaeb1e040f75f304c042a176eae933b72bfeabd2. Latest Knowledge Hub master before this sync: 6b8bbb545f14f3859b98d1e6ae38f8b72bea8bb8. All three repositories had no open PRs at the last status check.
+
+Core's dated beta-readiness report is [BETA_READINESS_ASSESSMENT_2026-12-20.md](https://github.com/Somos-Felices/veridical-mind-core/blob/main/docs/BETA_READINESS_ASSESSMENT_2026-12-20.md). The decision is NO-GO for external beta. The frozen 18/20 FMT result, human-review gaps, Q43/source mapping, Qdrant recovery, external identity, provider and operating controls remain blockers.

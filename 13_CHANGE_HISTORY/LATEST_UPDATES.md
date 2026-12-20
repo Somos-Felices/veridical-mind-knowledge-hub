@@ -224,3 +224,9 @@ Session and job state remains in-process and single-instance. Persistent MRM JSO
 Core's dated readiness assessment records NO-GO for external beta. Cristian's 19 December direction withdrew the 31 December 2026 beta target as unrealistic; P0 human/owner acceptance in January 2027 is the first priority, and there is no owner-approved external-beta date. The 30 June 2027 candidate remains a proposal only.
 
 The frozen FMT result remains 18/20 with Category A recall 0.7143 and is NOT PASSED under the proposed per-class floor. Human review is still 0/14 answers, 0/20 locators and 0/14 language items; Q43 adjudication, source/version/locator mapping, Qdrant restore, external identity controls, operational backup, provider approvals and owner go/no-go remain outstanding.
+
+## 20 December 2026 — Core PR #76 merged; external beta remains NO-GO
+
+Core PR #76 merged at d333771ba2b79faadec6ff47313db6d46b61ef7e. It adds a dated NO-GO external-beta readiness assessment and explicitly withdraws the 31 December beta target per Cristian's 19 December direction. P0/FMT owner and human acceptance in January 2027 is the first priority; no external-beta date is owner-approved. The 30 June 2027 candidate remains non-binding.
+
+Core PR #75 earlier merged the controlled Qdrant snapshot/restore runbook. The procedure remains unexecuted and WAL recovery remains unverified. Latest Core main is d333771ba2b79faadec6ff47313db6d46b61ef7e; PRs #74–#76 are merged and no open Core PRs remain.
