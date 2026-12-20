@@ -112,3 +112,7 @@ Post-merge Core CI passed 601 tests and Secret Scan passed. No open Core PRs rem
 Generation remains off by default. External generation is limited to the isolated synthetic public test fixture path; no real-corpus OpenAI processing. Provider adapters remain disabled. Core emergency shutdown is latched until process restart; Cristian owns written restart approval.
 
 The local MeloTTS harness has not been run with real model assets; the HeyGen account smoke has not been executed. Approved FMT source/version/locator evidence and the local Qdrant staging mapping remain outstanding. Q36 disposition is received; Q43 reviewer/secure worksheet and human reviews remain pending. Frozen benchmark remains unchanged.
+
+## Qdrant recovery status — 20 December 2026
+
+The local infrastructure check on 1 December 2026 verified snapshot byte counts and SHA-256 values for both development collections, but the isolated restore attempt failed with Qdrant WAL deserialization errors. Snapshot creation/integrity is not equivalent to recovery verification. The restore blocker cannot be resolved via GitHub: the local Qdrant version/image digest, snapshot files and failure logs are required. No claim of successful backup/restore is made. Do not overwrite or modify the source collections. Production ingestion remains blocked pending a successful isolated restore plus encrypted off-host backup destination, access and retention decisions.
