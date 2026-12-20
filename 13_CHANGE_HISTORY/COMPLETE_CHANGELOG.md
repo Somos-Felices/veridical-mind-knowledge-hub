@@ -69,3 +69,6 @@ Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e: operator config 
 - Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e; generation-off config checker default, 24,000-byte/500 ms PCM docs and exact synthetic smoke payload tests. Final Core CI passed 601 tests and Secret Scan passed.
 
 - 20 December 2026: reviewed the recorded 1 December Qdrant snapshot/restore check. Snapshot size and SHA-256 matched for both development collections, but isolated recovery failed with WAL deserialization errors. Recovery remains unverified; local snapshot artifacts, exact Qdrant version/image digest and logs are required. No source collection was modified.
+
+- Core PR #73 merged at `75c866ef28971746f63f05ff5915c46413513ed9`: add Python/platform and installed runtime dependency versions to offline MeloTTS evaluation reports. PR-head and post-merge Core CI passed 602 tests; Secret Scan passed.
+- Qdrant backup/restore status remains unresolved: 1 December snapshot checks matched size/SHA-256 for two development collections, but isolated restore failed with WAL deserialization errors. Recovery is not verified; no production backup/DR claim is supported.
