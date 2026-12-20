@@ -112,3 +112,7 @@ Core PR #71 is open and not merged. Its latest head `efe74592aaf059d5870da3fb8eb
 Core PR #71 merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da. The offline MeloTTS harness now reports whole-process peak RSS and per-language CUDA peak VRAM. It requires actual BERT masked-LM weight files or a complete safe shard index in addition to pinned tokenizer/config/vocabulary files; malformed or path-traversing shard-index values fail closed. Core CI passed 599 tests; Secret Scan and post-merge Core CI passed.
 
 Core PR #72 is open, not merged. It makes scripts/check_config.py default to LLM_PROVIDER=off and reports the disabled state rather than displaying OpenAI as a default. It also aligns backend readiness documentation and the synthetic smoke payload test with the 24,000-byte/500 ms PCM limit. Latest head: 9177333a22e913914e651ccb226cf4a7832863ca. Secret Scan passed; Core CI is in progress.
+
+## Superseding Core PR #72 completion — 20 December 2026
+
+Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e. The operational config checker now defaults to LLM_PROVIDER=off and explicitly reports the disabled state. Backend readiness docs and the HeyGen smoke test now match the exact 24,000-byte/500 ms PCM ceiling. Post-merge Core CI passed 601 tests; Secret Scan passed on main. No open Core PRs remain.
