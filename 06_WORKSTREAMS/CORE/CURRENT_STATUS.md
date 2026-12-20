@@ -86,3 +86,13 @@ Merged Core PRs #61–#64 to main:
 Final Core main: `0b6cb3b85cec683f5cf843f3d855206b3679a597`. Post-merge Core CI passed (572 tests) and Secret Scan passed. All changes are constructor/configuration and API guardrails; no provider calls were made.
 
 Q36 source-owner disposition has been received. Independent Q43 review remains pending Cristian's reviewer register, named reviewer, secure worksheet transfer and confidentiality terms. The approved FMT source package/version/manifest/hashes/locators and local Qdrant staging validation remain outstanding. Last recorded human-review counts remain 0/14 answer, 0/20 locator and 0/14 language reviews. The historical frozen benchmark remains unchanged and below the proposed Category A recall floor. No new corpus data or labels were modified.
+
+## 20 December 2026 — synthetic voice harness and emergency shutdown merged
+
+Core PRs #65–#68 are merged to `main`:
+- PR #65: opt-in, dry-run-default HeyGen LiveAvatar Free-plan smoke using the official public Sandbox avatar, generated non-speech PCM only, LITE, 120-second cap and no raw A/V persistence. The actual HeyGen account smoke remains unexecuted pending Free-plan confirmation and a local credential.
+- PR #66: corrected Core's PCM16 mono 24 kHz maximum chunk to 24,000 bytes, exactly 500 ms, with the exact boundary tested.
+- PR #67: offline-only MeloTTS evaluation harness with 40 synthetic prompts (20 EN/20 ES), clean reviewed engine checkout, local EN/ES model files and hash-verified license/terms record, pinned offline BERT cache, dry-run default and no provider calls. No model downloads or local benchmark run have occurred.
+- PR #68: default-off `CORE_EMERGENCY_SHUTDOWN` switch blocks all non-probe routes with 503 plus request ID and retry hint; the runbook defines Cristian's shutdown/restart authority and the required operational checks.
+
+Final Core main: `858288428a3e637f1f761c961dd0e68f68ca627d`. Post-merge Core CI passed (591 tests) and Secret Scan passed.
