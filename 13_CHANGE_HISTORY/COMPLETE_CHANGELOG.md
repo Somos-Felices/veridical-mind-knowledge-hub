@@ -54,4 +54,4 @@ Hosting shortlist follows Cristian's owner decision: DigitalOcean Bangalore (BLR
 
 Q36 source-owner disposition received; Q43 independent review, approved first-person source package/version/locator manifest, local Qdrant mapping and human reviews remain outstanding. Frozen benchmark remains unchanged. No participant media upload, provider call, purchase or deployment occurred.
 
-- Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`: latch `CORE_EMERGENCY_SHUTDOWN` until process restart; test that resetting the environment flag does not reopen data routes. Secret Scan passed on PR head; post-merge Core CI was still running when recorded.
+- Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`: latch `CORE_EMERGENCY_SHUTDOWN` until process restart; test that resetting the environment flag does not reopen data routes. Secret Scan passed; post-merge Core CI passed with 592 tests on `354123d768164d4ac04c2f555407de4b48314726`.
