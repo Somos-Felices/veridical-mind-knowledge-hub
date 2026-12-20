@@ -12,7 +12,7 @@ Cristian's 19 December direction is:
 - No paid subscriptions, purchases, participant footage or custom avatar training.
 - Continue to keep hosting local and only research possible later hosting options.
 
-The existing Core adapters already support ElevenLabs streaming TTS and LiveAvatar LITE with the fixed public Sandbox avatar. Core PR #65 adds a no-network-by-default, synthetic-only LiveAvatar smoke runner. The smoke runner has a dry-run default and will only execute after a separate explicit flag and local free-plan confirmation.
+The existing Core adapters already support ElevenLabs streaming TTS and LiveAvatar LITE with the fixed public Sandbox avatar. Core PR #65 merged at `92ad41951f4155c20b35b620b1104a7eb2089df9` with 576 passing Core tests and a passing Secret Scan on the PR head. It adds a no-network-by-default, synthetic-only LiveAvatar smoke runner. The smoke runner has a dry-run default and will only execute after a separate explicit flag and local free-plan confirmation.
 
 ## TTS comparison
 
