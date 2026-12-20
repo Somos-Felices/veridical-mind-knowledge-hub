@@ -21,3 +21,12 @@ Do not enable a person or media feature because the backend has a route or contr
 - ElevenLabs ZRM entitlement and company account are not evidenced; Cristian owns creating/verifying his own clone. No Engineering clone upload.
 - No hard monthly spend ceiling is set. Do not activate paid providers or cloud infrastructure.
 - Hosting shortlist is DigitalOcean BLR1 and AWS Lightsail Mumbai; no option selected or purchased. Continue local.
+
+## Current voice/avatar blockers — 20 December 2026
+
+- MeloTTS local execution still requires a clean exact upstream checkout, dedicated compatible Python environment, reviewed engine/model/BERT license and training terms, EN/ES model assets with matching SHA-256 and immutable commit revisions, and a complete existing offline BERT cache including masked-LM weights/shards. The harness has not been run locally and no model weights were downloaded.
+- HeyGen LiveAvatar Free Sandbox smoke remains unexecuted: manually confirm the account is on the Free plan and configure the local API credential before running the opt-in script. No footage or custom avatar.
+- ElevenLabs remains disabled; ZRM entitlement is not evidenced. Cristian owns creating/verifying his own clone. No participant recording upload or Engineering clone creation.
+- No hard monthly spending ceiling is set. No paid provider or cloud infrastructure can be activated without a written provider/plan/cost/data-terms request and Cristian's approval.
+- Hosting remains local. DigitalOcean BLR1 and AWS Lightsail Mumbai are research-only; no option selected, no company account/resource created.
+- FMT source package/version/hashes/locators and local Qdrant mapping remain outstanding. Q36 disposition received; independent Q43 reviewer/secure worksheet and human reviews remain pending.

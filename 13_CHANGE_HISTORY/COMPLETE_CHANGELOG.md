@@ -55,3 +55,15 @@ Hosting shortlist follows Cristian's owner decision: DigitalOcean Bangalore (BLR
 Q36 source-owner disposition received; Q43 independent review, approved first-person source package/version/locator manifest, local Qdrant mapping and human reviews remain outstanding. Frozen benchmark remains unchanged. No participant media upload, provider call, purchase or deployment occurred.
 
 - Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`: latch `CORE_EMERGENCY_SHUTDOWN` until process restart; test that resetting the environment flag does not reopen data routes. Secret Scan passed; post-merge Core CI passed with 592 tests on `354123d768164d4ac04c2f555407de4b48314726`.
+
+- Core PR #70 merged at `5fba234048aa517983777815392b87da228f80dc`: require immutable EN/ES model revision SHAs and validate BERT tokenizer/config/vocabulary files in the pinned offline cache. Core CI passed 594 tests and Secret Scan passed; post-merge workflows passed.
+- Core PR #71 opened at head `efe74592aaf059d5870da3fb8eb421703a8c61cd`: add process peak RSS and per-language CUDA VRAM telemetry and require real BERT Masked-LM weight files or complete safe shard indexes. Secret Scan passed; Core CI was in progress. Not merged as of this entry.
+
+- Core PR #71 merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da: process peak RSS/CUDA VRAM metrics and complete offline BERT masked-LM weight/shard validation. Core CI passed 599 tests; Secret Scan and post-merge Core CI passed.
+- Core PR #72 opened at head 9177333a22e913914e651ccb226cf4a7832863ca: align operator config checker with generation disabled by default, fix 500 ms PCM documentation and tighten exact synthetic smoke payload assertion. Secret Scan passed; Core CI was still in progress.
+
+## Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e
+
+Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e: operator config checker defaults to generation off, PCM documentation corrected to 24,000 bytes/500 ms, and synthetic HeyGen smoke payload checks exact duration. Post-merge Core CI passed 601 tests and Secret Scan passed.
+- Core PR #71 subsequently merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da; Core CI passed 599 tests and Secret Scan/post-merge CI passed.
+- Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e; generation-off config checker default, 24,000-byte/500 ms PCM docs and exact synthetic smoke payload tests. Final Core CI passed 601 tests and Secret Scan passed.

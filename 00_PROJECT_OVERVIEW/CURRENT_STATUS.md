@@ -171,6 +171,16 @@ Emergency shutdown: Core blocks non-probe routes when `CORE_EMERGENCY_SHUTDOWN=t
 
 FMT source and human-review blockers remain unchanged: Q36 owner disposition received; Q43 independent review pending; approved source/version/locator mapping and local Qdrant validation outstanding; last review counts 0/14 answers, 0/20 locators, 0/14 language. Frozen benchmark unchanged (20 cases; 18/20; Category A recall 0.7143). External beta remains NOT READY.
 
-## Latest operational control update — 20 December 2026
+## Current repository status — 20 December 2026
 
-Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`: the Core emergency shutdown is latched until process restart, aligning its re-enable boundary with Investor PR #21. Changing the environment variable back to false while the service remains running cannot reopen data routes. Post-merge Core CI passed with 592 tests and Secret Scan passed on main SHA `354123d768164d4ac04c2f555407de4b48314726`. External beta remains NOT READY and owner-controlled restart approval remains mandatory.
+Core main: cff2eaf766fea20f32336cb07f14463096c6dd0e. Core PRs #70–#72 are merged:
+- #70: immutable EN/ES MeloTTS asset revisions and pinned offline BERT tokenizer/config/vocabulary checks.
+- #71: process peak RSS and per-language CUDA VRAM metrics; require actual BERT masked-LM weights or complete safe shard indexes, rejecting malformed/path-traversing indexes.
+- #72: operator config checker defaults to LLM_PROVIDER=off, PCM documentation corrected to 24,000 bytes per 500 ms, exact synthetic HeyGen smoke payload assertion.
+Core CI passed 601 tests and Secret Scan passed. No open Core PRs.
+
+Investor Demos main: cf5dba4da4766fe6f943d3b45b4395a1b1e98609. PRs #20–#21 are merged; final Investor CI passed 61 tests and Secret Scan passed. Signed sessions are one-hour by default; browser transcript is memory-only and cleared on logout/expiry. Latched emergency shutdown cancels in-flight Core/media work, revokes in-memory sessions and removes session-owned protected media.
+
+Knowledge Hub has PR #23 open to sync this state. The offline MeloTTS harness is CI-tested but not run with local model files. The HeyGen public Sandbox smoke remains unexecuted against a live account. No provider call, model download, participant upload, hosting purchase or production deployment occurred.
+
+Governance blockers remain: exact approved Cristian/FMT source package/version manifest/hashes/locators, local Qdrant staging mapping validation, human review (last recorded 0/14 answers, 0/20 locators, 0/14 language), and independent Q43 reviewer/secure worksheet materials. Q36 source-owner disposition has been received. Frozen benchmark remains unchanged at 20 cases, 18/20 category matches, 0.9000 accuracy, 0.9028 macro-F1 and Category A recall 0.7143. External beta remains NOT READY. Hosting remains local; DigitalOcean BLR1 and AWS Lightsail Mumbai are research-only.

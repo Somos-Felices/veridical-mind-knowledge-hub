@@ -100,3 +100,15 @@ Final Core main: `858288428a3e637f1f761c961dd0e68f68ca627d`. Post-merge Core CI 
 ## 20 December 2026 — emergency shutdown latch merged
 
 Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`. `CORE_EMERGENCY_SHUTDOWN=true` is now latched in app state on the first request after activation; changing the environment variable back to false in-process does not reopen routes. A process restart is required to clear the latch. The regression suite verifies that behavior. Post-merge Core CI passed with 592 tests and Secret Scan passed on main SHA `354123d768164d4ac04c2f555407de4b48314726`.
+
+## Current Core status — 20 December 2026
+
+Core main is cff2eaf766fea20f32336cb07f14463096c6dd0e. PRs #70–#72 are merged:
+- PR #70: immutable model commit revisions and offline BERT tokenizer/config/vocabulary checks.
+- PR #71: whole-process peak RSS and per-language CUDA VRAM telemetry; real BERT masked-LM weights or complete safe shards required; malformed/path-traversing shard-index values fail closed.
+- PR #72: operator config checker defaults to generation off, 24,000-byte / 500 ms PCM documentation and exact synthetic smoke payload verification.
+Post-merge Core CI passed 601 tests and Secret Scan passed. No open Core PRs remain.
+
+Generation remains off by default. External generation is limited to the isolated synthetic public test fixture path; no real-corpus OpenAI processing. Provider adapters remain disabled. Core emergency shutdown is latched until process restart; Cristian owns written restart approval.
+
+The local MeloTTS harness has not been run with real model assets; the HeyGen account smoke has not been executed. Approved FMT source/version/locator evidence and the local Qdrant staging mapping remain outstanding. Q36 disposition is received; Q43 reviewer/secure worksheet and human reviews remain pending. Frozen benchmark remains unchanged.

@@ -32,3 +32,12 @@ Core PR #67 provides the offline synthetic MeloTTS runner; it is CI-tested but n
 Core PR #65 is the dry-run-default public HeyGen Sandbox smoke. It remains unexecuted against the live provider pending manual Free-plan/account verification and a local API credential. Engineering has not uploaded footage or created a participant clone. ElevenLabs remains disabled pending ZRM entitlement and written provider scope; Cristian personally owns his own clone creation and verification.
 
 Core PR #69 and Investor PR #21 provide latched emergency shutdown controls. Cristian owns shutdown and written restart approval.
+
+## Current voice and avatar execution status — 20 December 2026
+
+- Core PR #65: dry-run-default HeyGen LiveAvatar Free public Sandbox smoke runner, synthetic non-speech PCM only, LITE, 120-second cap, no retries and no A/V persistence. It has not been run against a live account because Free-plan status and local API credentials are not available in repository context.
+- Core PR #67: offline synthetic MeloTTS evaluation harness for 20 EN and 20 ES prompts. PRs #70 and #71 now require immutable engine/model/BERT revisions, approved license/terms manifest, matching model hashes, complete offline tokenizer and masked-LM weights/shards; it reports whole-process peak RSS and per-language CUDA VRAM. Core PR #72 aligns generation-off config checks and exact 500 ms payload expectations.
+- All of these PRs are merged; Core main is cff2eaf766fea20f32336cb07f14463096c6dd0e and CI passed 601 tests with Secret Scan passed.
+- No MeloTTS model weights/BERT assets were downloaded and no local inference/listening test has been run. No quality/latency score exists.
+- ElevenLabs remains disabled. Cristian owns creating and verifying his own voice clone; Engineering has not uploaded participant audio/footage. ZRM entitlement, company account, provider terms, hard spend ceiling and distinct written approval remain outstanding.
+- No participant-specific avatar test, paid plan, cloud purchase or production deployment occurred. Cristian retains emergency shutdown and written restart authority.

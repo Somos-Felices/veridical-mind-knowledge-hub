@@ -103,3 +103,25 @@ The harness passed mocked Core CI as part of PR #67; after PR #69, final Core ma
 Core PR #65's HeyGen public Sandbox smoke remains separate: dry-run by default, explicit Free-plan confirmation, synthetic non-speech PCM, LITE, 120-second cap, no retries and no A/V file persistence. It has not been executed against a live account.
 
 Core PR #68 adds the owner-controlled emergency route block. Investor PR #21 provides the latched cross-service application shutdown; both remain governed by Cristian's written restart authority.
+
+## Follow-up hardening — PRs #70 and #71
+
+Core PR #70 is merged at `5fba234048aa517983777815392b87da228f80dc`. In addition to checking tokenizer config, vocabulary and exact BERT snapshot revisions, the runner now requires immutable commit SHAs for the EN/ES model artifacts.
+
+Core PR #71 is open and not yet merged. It adds process-wide peak RSS reporting (bytes), CUDA peak allocated/reserved VRAM per language, and requires actual BERT masked-LM weights in each offline snapshot. It accepts either a standard `model.safetensors` / `pytorch_model.bin` file or a complete shard index whose named shards exist inside the snapshot; malformed/path-traversing shard names fail closed. PR-head Secret Scan passed; Core CI is still in progress.
+
+No real local model inference or human listening has been performed. These code guards and metrics do not constitute a model-quality result.
+
+## Follow-up hardening — PRs #70–#72
+
+Core PR #70 merged at 5fba234048aa517983777815392b87da228f80dc: immutable EN/ES model commit SHAs and pinned offline BERT tokenizer/config/vocabulary validation.
+
+Core PR #71 merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da: whole-process peak RSS and per-language CUDA peak allocated/reserved VRAM metrics; BERT snapshots must also contain actual masked-LM weights (model.safetensors or pytorch_model.bin) or a complete safe shard index with all named files present. Malformed and path-traversing shard-index values fail closed. Core CI passed 599 tests; Secret Scan and post-merge Core CI passed.
+
+Core PR #72 remains open, not merged. It aligns operational config checking with LLM_PROVIDER=off, corrects the documented 24,000-byte/500 ms PCM cap and tightens the synthetic smoke payload assertion. Secret Scan passed; Core CI in progress.
+
+No real local model inference or human listening has been performed. These code guards and metrics do not constitute a model-quality result.
+
+## Core PR #72 merged — config and PCM contract alignment
+
+Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e. The operator's config checker now defaults to LLM_PROVIDER=off, and the backend readiness documentation plus synthetic HeyGen test now use the exact 24,000-byte/500 ms PCM limit. Core post-merge CI passed 601 tests and Secret Scan passed. No provider call or local model evaluation was performed by this PR.
