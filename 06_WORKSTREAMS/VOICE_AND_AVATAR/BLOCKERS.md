@@ -28,3 +28,11 @@ Do not enable a person or media feature because the backend has a route or contr
 - The BERT cache must include matching immutable revisions, tokenizer/config/vocabulary files and actual Masked-LM weights (or a complete safe shard index with all shards). Core PR #71 adds this final weight-file gate but remains unmerged with CI in progress.
 - The actual local run still requires the clean reviewed MeloTTS checkout, compatible dedicated Python environment, reviewed asset/model/encoder license and training terms, local checkpoints, and pre-existing offline BERT cache. No weights were downloaded.
 - No latency/quality or human listening result exists. HeyGen live smoke and ElevenLabs remain gated as previously recorded.
+
+## Superseding offline TTS status — 20 December 2026
+
+- Core PR #70 is merged. Local EN/ES model assets must have immutable commit revisions and exact config/checkpoint hashes matching the human-reviewed manifest.
+- Core PR #71 is merged. The BERT cache must include matching immutable revisions, tokenizer/config/vocabulary files and actual masked-LM weights or a complete safe shard index with all shards present. Malformed/path-traversing shard-index values fail closed. Core CI passed 599 tests and Secret Scan passed.
+- The actual local run still requires the clean reviewed MeloTTS checkout, compatible dedicated Python environment, reviewed asset/model/encoder license and training terms, local checkpoints and pre-existing offline BERT cache. No weights were downloaded.
+- No latency/quality or human-listening result exists. HeyGen live smoke and ElevenLabs remain gated as previously recorded.
+- Core PR #72 remains open; it corrects the config checker, PCM documentation and smoke test to match the existing generation-off and 500 ms contracts. Latest Core CI is in progress.
