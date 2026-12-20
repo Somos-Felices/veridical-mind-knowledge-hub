@@ -55,3 +55,6 @@ Hosting shortlist follows Cristian's owner decision: DigitalOcean Bangalore (BLR
 Q36 source-owner disposition received; Q43 independent review, approved first-person source package/version/locator manifest, local Qdrant mapping and human reviews remain outstanding. Frozen benchmark remains unchanged. No participant media upload, provider call, purchase or deployment occurred.
 
 - Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`: latch `CORE_EMERGENCY_SHUTDOWN` until process restart; test that resetting the environment flag does not reopen data routes. Secret Scan passed; post-merge Core CI passed with 592 tests on `354123d768164d4ac04c2f555407de4b48314726`.
+
+- Core PR #70 merged at `5fba234048aa517983777815392b87da228f80dc`: require immutable EN/ES model revision SHAs and validate BERT tokenizer/config/vocabulary files in the pinned offline cache. Core CI passed 594 tests and Secret Scan passed; post-merge workflows passed.
+- Core PR #71 opened at head `efe74592aaf059d5870da3fb8eb421703a8c61cd`: add process peak RSS and per-language CUDA VRAM telemetry and require real BERT Masked-LM weight files or complete safe shard indexes. Secret Scan passed; Core CI was in progress. Not merged as of this entry.
