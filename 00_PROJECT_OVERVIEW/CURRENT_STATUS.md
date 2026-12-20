@@ -130,4 +130,31 @@ Investor Demos main: 4bec84873355759d244158f15996f94e6c064e3e. PRs #10–#16 are
 
 The Investor runtime remains single-process and in-memory. Session state, rate limits, media jobs and protected media are not yet durable across replicas. The production entrypoint still has no enabled media provider; the app remains an internal shared-code demo. No external provider, paid plan, participant media, production deploy, or external beta was exercised.
 
-No change to formal P0/FMT disposition: the approved FMT source/version/locator mapping, owner source register, independent reviewer, confidentiality/secure-transfer arrangement, Q36/Q43 disposition, human review and formal acceptance remain open. These controls harden the software boundary but cannot manufacture source evidence or owner approval.
+No change to formal P0/FMT disposition: the approved FMT source/version/locator mapping, owner source register, independent reviewer, confidentiality/secure-transfer arrangement, Q36 source-owner disposition has been received; independent Q43 review, human review and formal acceptance remain open. These controls harden the software boundary but cannot manufacture source evidence or owner approval.
+
+## Latest engineering snapshot — 20 December 2026, after Core PRs #61–#64 and Investor Demos PRs #17–#19
+
+Core main: `0b6cb3b85cec683f5cf843f3d855206b3679a597`. PRs #61–#64 are merged:
+- PR #61 validates finite positive session TTLs and integer session capacity.
+- PR #62 parses and validates Langfuse HTTPS destinations before creating the client; the source and built observer copies remain synchronized.
+- PR #63 rejects embedded placeholder/example/test/fake markers in server-side identity configuration while retaining valid synthetic/fixture identifiers for local demo mappings.
+- PR #64 bounds ElevenLabs and LiveAvatar timeouts, retry counts, PCM chunk sizes, retry backoff and session-duration configuration before client creation.
+
+Core CI passed with 572 tests and Secret Scan passed on this main SHA.
+
+Investor Demos main: `c23b194e370f89a7a4368d934796230e608a1b48`. PRs #17–#19 are merged:
+- PR #17 separates active from terminal job counts, exposes capacity/retention metrics, and expires terminal records on a bounded schedule.
+- PR #18 caps default terminal-job retention at the configured media TTL.
+- PR #19 stamps the fallback failed-job transition and verifies failed records expire after the terminal-retention interval.
+
+Investor Application CI passed with 55 tests and Secret Scan passed on this main SHA.
+
+No provider was activated, no paid provider call or subscription was made, no participant media was uploaded, no hosting was purchased, and no production deployment or external beta was performed. The Investor app remains an internal single-process/in-memory demo; passing synthetic CI is not evidence of real-corpus correctness or external-beta readiness.
+
+## FMT source and review disposition — 20 December 2026
+
+The Q36 source-owner disposition has been received. Q43 remains with the independent-review process pending Cristian's reviewer register, named reviewer, secure worksheet transfer and confidentiality instructions. Last recorded human-review counts remain 0/14 answer reviews, 0/20 locator reviews and 0/14 language reviews; the GitHub connection cannot verify the private worksheet or local evidence.
+
+The exact approved Cristian/FMT first-person source package, version manifest, hashes, locator evidence and local Qdrant staging mapping remain outstanding. The historical frozen benchmark remains unchanged at 20 cases, 18/20 category matches, 0.9000 accuracy, 0.9028 macro-F1 and Category A recall 0.7143; it is not a passing acceptance result. Do not rerun or relabel it without approved evidence.
+
+These changes improve code-level lifecycle/configuration correctness only. They do not change owner text, language, biographies, source content, benchmark labels, clinical scope, provider approvals or release authorization.
