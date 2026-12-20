@@ -58,3 +58,6 @@ Q36 source-owner disposition received; Q43 independent review, approved first-pe
 
 - Core PR #70 merged at `5fba234048aa517983777815392b87da228f80dc`: require immutable EN/ES model revision SHAs and validate BERT tokenizer/config/vocabulary files in the pinned offline cache. Core CI passed 594 tests and Secret Scan passed; post-merge workflows passed.
 - Core PR #71 opened at head `efe74592aaf059d5870da3fb8eb421703a8c61cd`: add process peak RSS and per-language CUDA VRAM telemetry and require real BERT Masked-LM weight files or complete safe shard indexes. Secret Scan passed; Core CI was in progress. Not merged as of this entry.
+
+- Core PR #71 merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da: process peak RSS/CUDA VRAM metrics and complete offline BERT masked-LM weight/shard validation. Core CI passed 599 tests; Secret Scan and post-merge Core CI passed.
+- Core PR #72 opened at head 9177333a22e913914e651ccb226cf4a7832863ca: align operator config checker with generation disabled by default, fix 500 ms PCM documentation and tighten exact synthetic smoke payload assertion. Secret Scan passed; Core CI was still in progress.
