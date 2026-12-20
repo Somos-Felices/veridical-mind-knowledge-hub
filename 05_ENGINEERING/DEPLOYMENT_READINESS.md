@@ -63,3 +63,9 @@ Encrypted off-host destination, access policy, retention, owner, restore respons
 ## Investor session-scoped memory topology — 20 December 2026
 
 Core PR #74 and Investor PR #22 implement session-bound in-memory MRM trace/vector/source-reference deletion and session job cleanup on logout, expiry and emergency shutdown. The retry queue contains only opaque IDs; persistent MRM JSONL/Langfuse remain aggregate-only. The Core and Investor session, request and job maps are process-local. Keep one Core replica and one Investor replica; a load-balanced or horizontally scaled deployment would require shared, atomic session ownership, query cancellation and tombstone/cleanup semantics before it is safe. No shared state service has been selected or approved.
+
+## Core runbook and beta readiness sync — 20 December 2026
+
+Core PR #75 merged at ea8ba2dc41a7c7ee7615f200691d2fa4469d7f66. The operator runbook is maintained in [Core docs/QDRANT_BACKUP_RESTORE_RUNBOOK.md](https://github.com/Somos-Felices/veridical-mind-core/blob/main/docs/QDRANT_BACKUP_RESTORE_RUNBOOK.md). It remains unexecuted; the WAL deserialization failure is unresolved and recovery is not verified.
+
+Core PR #76 merged at d333771ba2b79faadec6ff47313db6d46b61ef7e and records the external-beta NO-GO assessment plus the 19 December owner timeline direction. See [Core docs/BETA_READINESS_ASSESSMENT_2026-12-20.md](https://github.com/Somos-Felices/veridical-mind-core/blob/main/docs/BETA_READINESS_ASSESSMENT_2026-12-20.md). The 31 December beta target is withdrawn; P0 owner/human acceptance in January 2027 is the first priority, and there is no approved external-beta date.
