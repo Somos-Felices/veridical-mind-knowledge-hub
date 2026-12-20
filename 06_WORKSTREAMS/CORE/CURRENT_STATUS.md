@@ -100,3 +100,9 @@ Final Core main: `858288428a3e637f1f761c961dd0e68f68ca627d`. Post-merge Core CI 
 ## 20 December 2026 — emergency shutdown latch merged
 
 Core PR #69 merged at `354123d768164d4ac04c2f555407de4b48314726`. `CORE_EMERGENCY_SHUTDOWN=true` is now latched in app state on the first request after activation; changing the environment variable back to false in-process does not reopen routes. A process restart is required to clear the latch. The regression suite verifies that behavior. Post-merge Core CI passed with 592 tests and Secret Scan passed on main SHA `354123d768164d4ac04c2f555407de4b48314726`.
+
+## 20 December 2026 — local TTS cache validation hardening
+
+Core PR #70 merged at `5fba234048aa517983777815392b87da228f80dc`. It now requires immutable commit SHAs for EN/ES MeloTTS model revisions and validates local BERT `config.json`, `tokenizer_config.json` and `vocab.txt` against the reviewed offline cache revision. PR-head Core CI passed 594 tests and Secret Scan passed; post-merge workflows on main passed.
+
+Core PR #71 is open and not merged. Its latest head `efe74592aaf059d5870da3fb8eb421703a8c61cd` adds cross-platform process peak RSS and per-language CUDA peak VRAM metrics, and verifies BERT masked-LM model weights or safe sharded weight indexes before offline inference. Secret Scan passed on the latest head; Core CI is in progress.
