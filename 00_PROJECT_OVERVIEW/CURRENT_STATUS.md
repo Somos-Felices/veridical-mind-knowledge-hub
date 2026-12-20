@@ -182,3 +182,11 @@ Core PR #70 merged at `5fba234048aa517983777815392b87da228f80dc`. It requires im
 Core PR #71 is open, not merged. It adds whole-process peak RSS and per-language CUDA VRAM measurements to the local TTS evaluation, and tightens the offline BERT snapshot check to require actual masked-LM weights or a complete safe shard index. Latest PR head at this snapshot: `efe74592aaf059d5870da3fb8eb421703a8c61cd`. Secret Scan passed; Core CI is still in progress. Do not count these changes as merged or tested until that workflow completes.
 
 Latest Core main: `5fba234048aa517983777815392b87da228f80dc`. Investor main remains `cf5dba4da4766fe6f943d3b45b4395a1b1e98609` (61 passing tests; Secret Scan passed). The actual MeloTTS local evaluation and HeyGen account smoke remain unexecuted; no model weights or BERT cache have been downloaded and no live provider call was made.
+
+## Superseding Core snapshot — 20 December 2026
+
+Core PR #71 merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da. It adds whole-process peak RSS and per-language CUDA VRAM metrics to the local TTS evaluation, and requires actual BERT masked-LM weights or a complete safe shard index in the pinned offline cache. Core CI passed 599 tests; Secret Scan passed; post-merge Core CI passed 599 tests.
+
+Core PR #72 is open, not merged. It aligns scripts/check_config.py with the LLM_PROVIDER=off runtime default, corrects the documented 24,000-byte / 500 ms audio ceiling, and tightens the synthetic HeyGen smoke test to that exact payload. Latest PR head: 9177333a22e913914e651ccb226cf4a7832863ca. Secret Scan passed; Core CI is in progress.
+
+Latest Core main: cab2e7d32db8b5cc9763c618470bc6ff13dc59da. Investor main remains cf5dba4da4766fe6f943d3b45b4395a1b1e98609. The local MeloTTS evaluation and live HeyGen account smoke remain unexecuted; no model weights or BERT cache were downloaded and no live provider call was made.
