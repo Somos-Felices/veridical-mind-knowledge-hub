@@ -59,3 +59,7 @@ The 1 December local test's WAL deserialization error is still undiagnosed. Exac
 No production ingest or backup/DR claim until a read-only preservation copy of the original snapshot is tested in a new isolated single-node instance, using a documented compatible pinned version and a new empty target collection. Capture restore response/startup logs, version/image digests, checksum, elapsed time, collection status, vector dimension/configuration and aggregate point count. Confirm aliases separately. Never restore over a source/development collection or mount/copy a live storage directory into the target.
 
 Encrypted off-host destination, access policy, retention, owner, restore responsibility and RPO/RTO remain unapproved/unconfigured. No personal cloud or other external destination may be used for private snapshots.
+
+## Investor session-scoped memory topology — 20 December 2026
+
+Core PR #74 and Investor PR #22 implement session-bound in-memory MRM trace/vector/source-reference deletion and session job cleanup on logout, expiry and emergency shutdown. The retry queue contains only opaque IDs; persistent MRM JSONL/Langfuse remain aggregate-only. The Core and Investor session, request and job maps are process-local. Keep one Core replica and one Investor replica; a load-balanced or horizontally scaled deployment would require shared, atomic session ownership, query cancellation and tombstone/cleanup semantics before it is safe. No shared state service has been selected or approved.
