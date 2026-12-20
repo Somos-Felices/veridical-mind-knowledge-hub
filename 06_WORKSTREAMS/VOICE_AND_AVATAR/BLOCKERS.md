@@ -6,3 +6,10 @@ Participant voice/likeness consents; approved identity assets and corpus; provid
 For each identity, complete consent/rights and media inventory. Select a provider only after terms/retention/budget review. Configure server-only secrets/IDs, test A/B rendering and Category C no-media suppression, verify sync/interruption/cancel/failure and text fallback, then record owner acceptance.
 
 Do not enable a person or media feature because the backend has a route or contract. Only the named consent, corpus, runtime and acceptance evidence can close these gates.
+
+## 20 December 2026 — provider and hosting follow-through
+
+- HeyGen smoke script is prepared in Core PR #65. Actual Free-plan run remains unverified because the repository cannot establish account plan/key status; run only after account UI confirms Free plan and a local key is configured. No footage or custom avatar is needed.
+- Local bilingual TTS has not been installed or benchmarked. MeloTTS is the first evaluation candidate; exact weights/voice asset licenses and local runtime requirements still need inspection. No model download or provider call has been made.
+- ElevenLabs ZRM entitlement is not evidenced. Official documentation restricts ZRM to select Enterprise customers, and voice-cloning endpoints themselves are not covered. Keep provider disabled until owner plan/terms/approval and Cristian's owner-managed clone setup are separately verified.
+- Hosting remains local. AWS Lightsail and Google Cloud Run have been researched only; no region/account/plan is selected and no purchase or deployment is permitted.

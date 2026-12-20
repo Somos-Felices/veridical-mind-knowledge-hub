@@ -34,3 +34,9 @@ This is a selected reconstruction, not every Git commit or message. Consult sour
 - Investor Demos PR #19 merged at `c23b194e370f89a7a4368d934796230e608a1b48`: fallback terminal-failure timestamps and retention regression test. Final Investor main passed 55 tests and Secret Scan.
 
 Q36 source-owner disposition is received; Q43 independent-review materials remain pending. Source package/version/locator evidence, local Qdrant mapping and human-review completion remain blocked on private owner/local evidence. These code changes do not constitute FMT acceptance or external-beta readiness.
+
+## 20 December 2026 — free-plan synthetic avatar smoke preparation
+
+- Core PR #65 merged at `92ad41951f4155c20b35b620b1104a7eb2089df9`: dry-run-default LiveAvatar Free-plan public Sandbox smoke runner using generated non-speech PCM, explicit account Free-plan confirmation, 120-second session cap, no retries and no raw A/V file retention. Core PR checks passed with 576 tests and Secret Scan; the actual HeyGen smoke remains unexecuted pending local account/credential verification.
+- Provider comparison documents identify MeloTTS as the first local bilingual synthetic TTS candidate, Kokoro as an English-only secondary candidate and Piper as pending license review. No model downloads or provider calls were performed.
+- AWS Lightsail and Google Cloud Run were researched; hosting remains local, with no accounts, resources, purchases or deployments.
