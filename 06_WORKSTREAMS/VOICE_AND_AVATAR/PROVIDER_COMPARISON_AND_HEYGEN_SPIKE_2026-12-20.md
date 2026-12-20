@@ -98,7 +98,7 @@ Core PR #67 adds a local-only evaluation runner using the tracked synthetic prom
 - Requires pinned local BERT cache snapshots and `refs/main` commits matching the reviewed record; Hugging Face/Transformers offline flags are enabled before model import.
 - Saves summary metrics locally under ignored `.local/`; optional WAVs are synthetic-only and opt-in.
 
-The harness passed mocked Core CI as part of PR #67 and the final Core branch has 591 passing tests. No MeloTTS weights or BERT assets were downloaded, and no local Windows inference/listening result exists. Do not claim quality or latency until the real local run and human listening review are performed. No private testimony/participant text is permitted in the prompt set.
+The harness passed mocked Core CI as part of PR #67; after PR #69, final Core main passed 592 tests. No MeloTTS weights or BERT assets were downloaded, and no local Windows inference/listening result exists. Do not claim quality or latency until the real local run and human listening review are performed. No private testimony/participant text is permitted in the prompt set.
 
 Core PR #65's HeyGen public Sandbox smoke remains separate: dry-run by default, explicit Free-plan confirmation, synthetic non-speech PCM, LITE, 120-second cap, no retries and no A/V file persistence. It has not been executed against a live account.
 
