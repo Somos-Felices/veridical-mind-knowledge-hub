@@ -72,3 +72,7 @@ Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e: operator config 
 
 - Core PR #73 merged at `75c866ef28971746f63f05ff5915c46413513ed9`: add Python/platform and installed runtime dependency versions to offline MeloTTS evaluation reports. PR-head and post-merge Core CI passed 602 tests; Secret Scan passed.
 - Qdrant backup/restore status remains unresolved: 1 December snapshot checks matched size/SHA-256 for two development collections, but isolated restore failed with WAL deserialization errors. Recovery is not verified; no production backup/DR claim is supported.
+
+- Core PR #74 merged at `47dd73fc80ba48b90ce68d1c7d318a4315f51626`: session-bound MRM trace deletion, session media-job removal, presentation session ownership checks and bounded tombstones for late query completion. Core CI passed 611 tests; Secret Scan passed.
+- Investor PR #22 merged at `eaeb1e040f75f304c042a176eae933b72bfeabd2`: abort in-flight session queries on logout/expiry/shutdown; notify Core of session end and retry opaque-ID cleanup after transient errors. Investor CI passed 65 tests; Secret Scan passed.
+- Both implementations remain process-local and single-instance; multi-replica deployment requires a separately reviewed shared-state/session ownership design.
