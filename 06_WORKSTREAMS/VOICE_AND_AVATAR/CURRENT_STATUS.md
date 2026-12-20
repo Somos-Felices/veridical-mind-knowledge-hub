@@ -32,3 +32,7 @@ Core PR #67 provides the offline synthetic MeloTTS runner; it is CI-tested but n
 Core PR #65 is the dry-run-default public HeyGen Sandbox smoke. It remains unexecuted against the live provider pending manual Free-plan/account verification and a local API credential. Engineering has not uploaded footage or created a participant clone. ElevenLabs remains disabled pending ZRM entitlement and written provider scope; Cristian personally owns his own clone creation and verification.
 
 Core PR #69 and Investor PR #21 provide latched emergency shutdown controls. Cristian owns shutdown and written restart approval.
+
+## 20 December 2026 — local TTS cache and measurement status
+
+Core PR #70 merged: immutable EN/ES model commit revisions and BERT tokenizer file validation are now enforced by the offline MeloTTS runner. Core PR #71 is open, not merged; it adds process RSS and CUDA VRAM telemetry and validates local BERT masked-LM weights or safe complete shards. Secret Scan passed on the PR #71 head; Core CI is still in progress. No local model/encoder files have been downloaded or evaluated, and no latency/quality figures are claimed.
