@@ -30,4 +30,4 @@ Decision: remain local as Cristian instructed. No provider account, project, res
 
 ## Core shutdown latch — 20 December 2026
 
-Core PR #69 makes emergency shutdown sticky in process state after the first request observes `CORE_EMERGENCY_SHUTDOWN=true`. A running process cannot be returned to service by changing the environment back to false; process restart is required. Cristian's written restart approval remains mandatory. Secret Scan passed on the PR head; post-merge CI must be checked before relying on the final test total.
+Core PR #69 makes emergency shutdown sticky in process state after the first request observes `CORE_EMERGENCY_SHUTDOWN=true`. A running process cannot be returned to service by changing the environment back to false; process restart is required. Cristian's written restart approval remains mandatory. Post-merge Core CI passed with 592 tests and Secret Scan passed on final main SHA `354123d768164d4ac04c2f555407de4b48314726`.
