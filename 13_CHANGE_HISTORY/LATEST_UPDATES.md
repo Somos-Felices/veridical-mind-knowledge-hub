@@ -200,3 +200,7 @@ Core PR #71 merged at cab2e7d32db8b5cc9763c618470bc6ff13dc59da: process peak RSS
 Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e: operational config checker defaults to LLM_PROVIDER=off, PCM docs corrected to 24,000 bytes / 500 ms, exact synthetic HeyGen smoke signal test. Final post-merge Core CI passed 601 tests and Secret Scan passed. Core main has no open PRs.
 
 No local TTS evaluation or live provider smoke was run. No provider call, model download, participant upload or hosting purchase occurred.
+
+## 20 December 2026 — Qdrant recovery evidence reviewed
+
+The Core deployment runbook records a local check from 1 December 2026: snapshots for both development collections had matching byte counts and SHA-256 values, but the isolated restore attempt failed with Qdrant WAL deserialization errors. Recovery is not verified and no backup/DR claim can be made. Resolution needs local snapshot artifacts, exact Qdrant version/image digest and failure logs. No live collection was modified during this review.
