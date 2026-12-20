@@ -27,3 +27,9 @@ This narrow public Sandbox smoke does not authorize a participant-specific avata
 ## 20 December 2026 — emergency restart semantics
 
 Core PR #69 makes the Core shutdown switch latched until process restart. Investor PR #21 already follows the same latched model. Cristian remains the owner of emergency shutdown and written restart approval. Changing an environment flag back to false while either process is running is not a restart authorization.
+
+## 20 December 2026 — owner-nominated hosting shortlist
+
+The two hosting research options requested in Cristian's 19 December direction are DigitalOcean Basic Droplet in Bangalore (BLR1) and AWS Lightsail Linux in Mumbai (ap-south-1). The owner-scope shortlist and current official pricing/region references are in `05_ENGINEERING/HOSTING_OPTIONS_OWNER_SCOPE_2026-12-20.md`. No provider is selected, no company account/resource is created, and no purchase is authorized. Continue local hosting pending company ownership, data-location/processor review, written provider/plan/cost/data-terms request, a hard monthly ceiling and Cristian's written approval.
+
+Core PR #69 makes Core shutdown latched until process restart. Investor PR #21 already uses a latched shutdown. Cristian owns the shutdown decision and written restart authorization.
