@@ -70,3 +70,9 @@ The recorded WAL deserialization error is not enough to identify the root cause.
 7. Separately approve encrypted off-host backup storage, access policy, retention, restore ownership and RPO/RTO targets. No private snapshots may be copied to personal cloud storage.
 
 This is a controlled next-step plan, not evidence that recovery has succeeded. The existing failure remains open.
+
+## Operator runbook merged into Core — 20 December 2026
+
+Core PR #75 merged at ea8ba2dc41a7c7ee7615f200691d2fa4469d7f66. The maintained operator procedure is [docs/QDRANT_BACKUP_RESTORE_RUNBOOK.md](https://github.com/Somos-Felices/veridical-mind-core/blob/main/docs/QDRANT_BACKUP_RESTORE_RUNBOOK.md). It documents supported snapshot version compatibility, single-node/distributed considerations, separate alias capture, checksum verification, snapshot-priority recovery into a new isolated target, and aggregate-only verification.
+
+The procedure is not proof of recovery and was not executed in this environment. The 1 December WAL deserialization error remains undiagnosed. Do not overwrite source collections, do not use personal cloud storage, and do not resume production ingestion until an isolated restore succeeds and off-host backup controls are approved.
