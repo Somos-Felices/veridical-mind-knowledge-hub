@@ -204,3 +204,9 @@ No local TTS evaluation or live provider smoke was run. No provider call, model 
 ## 20 December 2026 — Qdrant recovery evidence reviewed
 
 The Core deployment runbook records a local check from 1 December 2026: snapshots for both development collections had matching byte counts and SHA-256 values, but the isolated restore attempt failed with Qdrant WAL deserialization errors. Recovery is not verified and no backup/DR claim can be made. Resolution needs local snapshot artifacts, exact Qdrant version/image digest and failure logs. No live collection was modified during this review.
+
+## 20 December 2026 — Core PR #73 merged and Qdrant recovery blocker recorded
+
+Core PR #73 merged at `75c866ef28971746f63f05ff5915c46413513ed9`: local MeloTTS reports Python/platform and installed Torch, torchaudio, Transformers, NumPy and soundfile versions in each evaluation summary. PR-head Core CI passed 602 tests and Secret Scan passed; post-merge Core CI passed 602 tests and Secret Scan passed. Core PRs #70–#73 are merged; no open Core PRs.
+
+The existing 1 December Qdrant check verified snapshot byte counts and SHA-256 for both development collections but isolated recovery failed with WAL deserialization errors. Recovery remains unverified. Exact local Qdrant version/image digest, snapshot artifacts and failure logs are required; no restore claim is made.
