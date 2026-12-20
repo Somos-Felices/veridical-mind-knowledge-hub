@@ -116,3 +116,9 @@ The local MeloTTS harness has not been run with real model assets; the HeyGen ac
 ## Qdrant recovery status — 20 December 2026
 
 The local infrastructure check on 1 December 2026 verified snapshot byte counts and SHA-256 values for both development collections, but the isolated restore attempt failed with Qdrant WAL deserialization errors. Snapshot creation/integrity is not equivalent to recovery verification. The restore blocker cannot be resolved via GitHub: the local Qdrant version/image digest, snapshot files and failure logs are required. No claim of successful backup/restore is made. Do not overwrite or modify the source collections. Production ingestion remains blocked pending a successful isolated restore plus encrypted off-host backup destination, access and retention decisions.
+
+## Current Core main — 20 December 2026
+
+Core PR #73 merged at `75c866ef28971746f63f05ff5915c46413513ed9`. The local MeloTTS evaluation report now records exact Python/platform and installed Torch, torchaudio, Transformers, NumPy and soundfile distribution versions. PR-head Core CI passed 602 tests; Secret Scan passed; post-merge Core CI passed 602 tests and Secret Scan passed. Core main has no open PRs.
+
+Qdrant snapshot integrity was recorded as verified for two development collections, but isolated restore failed with WAL deserialization errors. Recovery remains unverified; local snapshot artifacts, version/image digest and restore logs are required. No source collection was changed. Production ingestion remains blocked pending successful isolated restore plus encrypted off-host backup approval.
