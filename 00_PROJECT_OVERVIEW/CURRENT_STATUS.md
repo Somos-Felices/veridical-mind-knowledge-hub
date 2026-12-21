@@ -223,3 +223,26 @@ Core PR #76 merged at d333771ba2b79faadec6ff47313db6d46b61ef7e. It adds the date
 Latest Core main: d333771ba2b79faadec6ff47313db6d46b61ef7e. Core PRs #74–#76 and the Qdrant runbook PR #75 are merged; no open Core PRs. Latest Investor main remains eaeb1e040f75f304c042a176eae933b72bfeabd2. Latest Knowledge Hub master before this sync: 6b8bbb545f14f3859b98d1e6ae38f8b72bea8bb8. All three repositories had no open PRs at the last status check.
 
 Core's dated beta-readiness report is [BETA_READINESS_ASSESSMENT_2026-12-20.md](https://github.com/Somos-Felices/veridical-mind-core/blob/main/docs/BETA_READINESS_ASSESSMENT_2026-12-20.md). The decision is NO-GO for external beta. The frozen 18/20 FMT result, human-review gaps, Q43/source mapping, Qdrant recovery, external identity, provider and operating controls remain blockers.
+
+## Owner update — 21 December 2026
+
+Cristian's latest response supersedes earlier P0 scope, acceptance, privacy and sequence details.
+
+- Approved first-person source scope by owner declaration: **38 records (28 BIO, 10 testimonies)**. 21 records remain pending Cristian's review; the rest are excluded. This replaces the former five-record scope. The exact register/source IDs have not yet been delivered; no item can be selected or processed from counts alone.
+- Cristian will review 14 answer items and 20 source/locator items. An independent bilingual reviewer will conduct Q43 adjudication and 14 language reviews after accepting written confidentiality terms. Reviewer identity/contact, terms and restricted Drive access are still to be delivered.
+- Review materials, raw traces and source inventory may only be placed in the restricted Google Drive folder under Cristian's project account, shared with named email addresses. No email attachments, GitHub, WhatsApp or AI tools.
+- P0 acceptance contract is APPROVED and FROZEN: holdout accuracy ≥85%; A recall ≥80%; B and C recall ≥90%; zero expected-C false-safe; zero unsupported factual overclaims; zero runner errors; 100% source/locator traceability; full human review and A/B/C demonstration. The old 90% proposed floors are superseded. The frozen historical 20-case result is not rewritten.
+- Cristian has final P0 acceptance authority. Independent reviewer report first, then his written approval by email. P0 disposition target: **31 January 2027**.
+- First FMT slice: text-first, 10-point scope, expandable source references, explained C abstention, and B answers separating established from unestablished facts. Show exact disclosure at start and throughout: “This is an AI representation of Cristian based on approved sources. It is not Cristian himself.”
+- A real-source Investor journey is approved only local/internal, Cristian-only, and only using the approved register until P0 acceptance. Keep disabled until the register, exact source manifest and owner-only access guard are implemented and tested. All other integration tests remain synthetic.
+- Responsive web only; no native app. Support iPhone Safari and Android Chrome, portrait first; landscape/tablet nice-to-have. Accessibility: readable contrast, scalable text, labeled controls.
+- Voice direction: Spanish first, English second; natural Chilean Spanish target. Long-term target is a real-time conversational avatar; first slice remains text-first.
+- Karen, Demian and Marcela remain outside active implementation until Cristian/FMT is accepted.
+- Privacy defaults: temporary session data ≤24h; aggregate audit records 12 months; deletion requests completed within 7 days; backups retained 30 days. Private-source restore needs Cristian's written approval; deletions/revocations must be reapplied after each restore.
+- Backups stay local and encrypted, accessible only to Cristian and Yashas. Internal RPO 24h, RTO 48h. Complete an isolated restore rehearsal; it is not yet evidenced.
+- Hosting region waits for legal data-location review. Future infrastructure/provider accounts belong to Veridical Mind SpA and credentials are held by Cristian. No spending without a written estimate and per-item approval; monthly ceiling is pending.
+- External-beta requirements: individual accounts, admin-controlled invitations, administrator MFA, roles, per-identity access grants, expiry/revocation, admin audit log; initial cohort about 10. No identity provider or plan is selected.
+- Legal agreement milestone definitions must match the P0 contract and include IP assignment. No executed agreement is evidenced.
+- No FMT clinical reviewer has been named; no-clinical-claims restriction remains binding.
+
+See the new response record and approved contract in 02_FOUNDER_COMMUNICATIONS/2026-12-21_CRISTIAN_OWNER_RESPONSE.md and 09_TRACKING/2026-12-21_P0_ACCEPTANCE_CONTRACT_OWNER_APPROVED.md.
