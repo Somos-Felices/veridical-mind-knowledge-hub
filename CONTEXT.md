@@ -16,10 +16,10 @@ Source artifact + approved manifest → source-governance validation → immutab
 Core: FastAPI/Python, Qdrant and local FastEmbed. Investor: Node.js server/browser app for authentication, sessions, Core proxying and sanitised responses. Public site: separate React/Vite static site.
 
 ## Separate application repositories
-- Core: Somos-Felices/veridical-mind-core, main at 0dd37be8fd23a92d34991957ccecd62d47a98c64 (21 Dec P0 tooling, owner-evaluation controls).
-- Investor: Somos-Felices/veridical-mind-investor-demos, main at 0d19c17877861281d163d04581f730bc85f9f141 (21 Dec disclosure, A/B/C evidence display, responsive UI).
+- Core: Somos-Felices/veridical-mind-core, main at b6103d3b1cfd24c288b0f6b98ced91e50d4f4d82 (P0 evaluation, source/version/locator binding, local owner route and full acceptance audit).
+- Investor: Somos-Felices/veridical-mind-investor-demos, main at 247f65c2afb267fa75c51776ab8342acf39c9b79 (disclosure/A-B/C UI, local owner-only auth/session, other-identity rollout gate).
 - Public site: Somos-Felices/somos-felices-site, main head inspected at 915d7230; patent-disclosure cleanup at 3080bcc0.
-- Knowledge Hub: this repository, master at 00aab2d0b8872b769966b6cbd7114d56e9106787 (21 Dec owner decision and implementation status).
+- Knowledge Hub: this repository, master (21 Dec owner decisions and refreshed P0 implementation snapshot in PR #31).
 
 ## Historical 12 December 2026 status snapshot (retained for context)
 - Core implementation and 272 tests were reported in the 6 Dec baseline; they were not rerun by this Hub review. Real approved-corpus E2E remains separate.
@@ -85,7 +85,7 @@ Validated PR head: 9492688a44f22d74665ab588e9c1f3381726a02d.
 
 The PR adds private-only validation for the exact 38-record owner manifest and source-to-Qdrant mapping (including both canonical BIO and preserved testimony types); validation for the 60-case A/B/C, EN/ES catalogue; seeded and immutable holdout locking (default 30 cases, 10/category); private holdout and NLI-facet materialization; local-only P0 runner thresholds; and aggregate P0 audit checks. It includes synthetic fixtures only. On the PR head, Core CI passed 623 tests (run #293) and full-history Secret Scan passed (run #320), after which PR #78 was squash-merged. Post-merge CI on the squash commit was not separately confirmed in this snapshot.
 
-The evaluator is tooling only. It has not been run against private source data because the exact register, source mapping and actual adjudicated cases have not been received. No local Qdrant collection or source inventory was accessed through this GitHub work.
+The evaluator remains tooling only. It has not been run against private source data because the exact register, source mapping and actual adjudicated cases have not been received. No local Qdrant collection or source inventory was accessed through this GitHub work.
 
 ### Remaining owner/local acceptance blockers
 
@@ -94,8 +94,22 @@ The evaluator is tooling only. It has not been run against private source data b
 - Run the loopback-only local Qdrant preflight and local Ollama evaluation; audit the report against frozen floors.
 - Complete Cristian's reviews, independent confidentiality acceptance, Q43 adjudication and language reviews through the restricted Drive process.
 - Demonstrate A/B/C and obtain Cristian's written P0 disposition.
-- Keep the real-source Investor path disabled until a genuine owner-only identity boundary and the exact register are implemented and tested. The current shared demo access code does not prove the viewer is Cristian.
+- Keep the real-source Investor path disabled. The separate owner-only Core/Investor identity boundary is now implemented but all owner flags/credentials remain false/blank; the exact register, source-version/locator map and live Qdrant preflight are still missing. The shared preview code alone cannot authorize Cristian access.
 - Complete the isolated encrypted local Qdrant restore rehearsal only with the actual local backup, matching Qdrant version/image, verified host ACL/encryption and owner restore authorization. This has not been run or certified.
 - Hosting remains pending legal data-location review. No spending/provider purchase/hosting provisioning is approved. No participant voice/video, paid provider, additional identity or clinical claim is active. No external beta.
 
 Older sections in this file remain a historical record; this 21 December update controls wherever they conflict.
+
+
+
+### 21 December 2026 — further owner-boundary and P0 audit engineering
+
+**Core PR #79** — merged at `dab3a0450570e77e9a49c6c9b3a668bf5c06b9c1`. The owner-evaluation scope binds each allowed source-line hash to exact source version, canonical document ID, Qdrant point source ID and locator IDs. Live payload validation, local authorization preflight and P0 citation audit check those exact relationships.
+
+**Core PR #80** — merged at `0e2844b3cb9d63077ffb0db09af299908ddafaa5`. Added the separate loopback-only `/investor-demo/fmt-owner/query` route. It requires the service bearer, exact owner scope ID and local owner manifest gates; verifies exact 38-record scope and current Qdrant pending/private points; requires local Ollama; rejects hosted LLM/external telemetry; emits an exact scope echo and media-unavailable result. Validated PR head passed 634 Core tests and full-history Secret Scan. Runbook: `docs/FMT_LOCAL_OWNER_ONLY_ROUTE.md`.
+
+**Investor PR #24** — merged at `247f65c2afb267fa75c51776ab8342acf39c9b79`. Added a second distinct local Cristian owner code/session (HttpOnly, SameSite, bounded TTL, loopback-only) and enforces that session for Cristian query/media paths. Shared demo code alone cannot query Cristian; Investor rejects a Core response whose owner scope echo differs. Karen/Demian/Marcela remain blocked until FMT_FIRST_SLICE_ACCEPTED and their individual consent/verification pass. Validated PR head passed 71 Investor tests and full-history Secret Scan.
+
+**Core PR #81** — merged at `b6103d3b1cfd24c288b0f6b98ced91e50d4f4d82`. Completed the P0 aggregate audit report with explicit metric numerators/denominators, per-category precision/recall/F1, macro-F1, confusion matrix, EN/ES subgroup metrics, sanitized review completion counts, traceability and safety violations. It now requires local Ollama and checks exact bilingual B-section headings; Core prompt specifies those strings. Validated PR head passed 638 Core tests and full-history Secret Scan.
+
+All owner-only environment flags and credentials remain blank/false in repository examples. The exact owner register, private manifest, actual cases and local Qdrant mappings have not been supplied or activated. No private points have been authorized or queried; no real-source evaluation, user-device testing, or restore rehearsal is claimed. This code is not a deployment or P0 acceptance sign-off.

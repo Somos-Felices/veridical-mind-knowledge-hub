@@ -12,9 +12,9 @@ Cristian's 21 December response supersedes earlier conflicting P0 scope and rele
 - P0 evaluation: 60 human-adjudicated cases (20 A / 20 B / 20 C), 30 EN / 30 ES, at least 20 EN-question / ES-source; at least 20% stratified holdout locked before calibration. Frozen gates: accuracy ≥85%; A recall ≥80%; B/C recall ≥90%; zero expected-C false-safe; zero overclaims; zero runner errors; 100% required source/locator traceability; human review and A/B/C demo.
 - Reviews: Cristian owns 14 answer and 20 source/locator reviews. Independent bilingual reviewer owns Q43 and 14 language reviews after accepting written confidentiality terms. Reviewer identity, terms and restricted Drive access are pending. Review materials/traces/source inventory stay only in the restricted project Drive folder shared to named emails.
 - Cristian is the final P0 acceptance authority. Independent report first; then his written email acceptance. P0 disposition target is 31 January 2027, not beta launch approval.
-- FMT first slice: text-first, Cristian-only local/internal real-source journey. Keep real-source access disabled until the exact register and manifest are verified and a genuine owner-only identity boundary is implemented/tested. Shared access code is not proof of Cristian's identity. All other integration tests remain synthetic.
+- FMT first slice: text-first, Cristian-only local/internal real-source journey. The separate Core/Investor owner-only authentication and scope-enforced route are implemented, but remain disabled until the exact register, source versions, locators, point mapping and local Qdrant scope are verified. All owner flags remain false/blank. Shared access code alone does not prove Cristian's identity. All other integration tests remain synthetic.
 - Exact AI disclosure: "This is an AI representation of Cristian based on approved sources. It is not Cristian himself." Responsive web only; iPhone Safari and Android Chrome, portrait first. Spanish first, English second, Chilean Spanish target. No native app for the first slice.
-- Karen, Demian and Marcela remain outside active implementation until Cristian/FMT acceptance. No clinical claims until a clinical reviewer is named.
+- Karen, Demian and Marcela remain gated in Investor until FMT_FIRST_SLICE_ACCEPTED=true and their own individual verification/consent passes. No clinical claims until a clinical reviewer is named.
 - Temporary session data ≤24 hours; aggregate audit records 12 months; deletion requests ≤7 days; backups 30 days; private-source restore requires Cristian's written approval, and revocations/deletions must be reapplied after restore. Local encrypted backups only, Cristian/Yashas access, internal RPO 24 hours / RTO 48 hours.
 - Hosting region remains undecided pending legal data-location review. Future infrastructure/provider accounts under Veridical Mind SpA; Cristian holds credentials. No spend without a written per-item estimate and owner approval; monthly ceiling remains pending. External beta requires individual accounts, admin-controlled invites, admin MFA, roles, per-identity grants, expiry/revocation and admin audit; initial group about 10.
 
@@ -40,11 +40,23 @@ See `08_DECISIONS/2026-12-19_CRISTIAN_OWNER_DECISIONS_AND_ENGINEERING_RESUMPTION
 
 | Repository | Default branch / SHA | Reviewed state |
 |---|---|---|
-| Core | main / 0dd37be8fd23a92d34991957ccecd62d47a98c64 | PR #77 and PR #78 merged. PR #78 head CI passed 623 tests (run #293); full-history Secret Scan passed (run #320). Post-merge CI on the squash commit was not independently reverified in this snapshot. |
-| Investor Demos | main / 0d19c17877861281d163d04581f730bc85f9f141 | PR #23 merged. Exact disclosure, A/B/C evidence display, expandable source references and responsive bilingual presentation. Application CI and Secret Scan passed. Real-source owner-only access remains disabled pending identity controls and source register. |
-| Knowledge Hub | master / 00aab2d0b8872b769966b6cbd7114d56e9106787 | PR #28 merged the owner-response record and frozen P0 contract; PR #29 merged the implementation status and tooling snapshot. |
+| Core | main / b6103d3b1cfd24c288b0f6b98ced91e50d4f4d82 | PRs #77–#81 merged. PR #80 head CI passed 634 tests (run #298); PR #81 head CI passed 638 tests (run #302); Secret Scan passed on both. |
+| Investor Demos | main / 247f65c2afb267fa75c51776ab8342acf39c9b79 | PR #23 and #24 merged. Separate local owner authentication and identity freeze are implemented but default-disabled. PR #24 head CI passed 71 tests and Secret Scan passed. |
+| Knowledge Hub | master / current 21 Dec status snapshot | PRs #28–#30 merged; PR #31 refreshes the snapshot for latest Core/Investor changes. |
 
 Core PR #78 (https://github.com/Somos-Felices/veridical-mind-core/pull/78) is merged to main at 0dd37be8fd23a92d34991957ccecd62d47a98c64. Its validated PR head 9492688a44f22d74665ab588e9c1f3381726a02d passed Core CI (623 tests) and Secret Scan. This validates repository code and synthetic fixtures only; it does not prove local Qdrant, private source validity, owner-only authentication, review completion or restore readiness. Post-merge CI on the squash commit was not separately confirmed in this snapshot.
+
+## 21 December 2026 — additional merged FMT engineering
+
+Core PR #79 bound the owner evaluation to exact source-line hash → source-version/document/point-source ID/locator mappings. The live Qdrant payload validator and local preflight now reject mismatched versions or unapproved locators.
+
+Core PR #80 added the dedicated `/investor-demo/fmt-owner/query` route. It is loopback-only, bearer-protected, exact-scope-bound, validates the exact owner manifest and live private/pending Qdrant points, requires local Ollama, rejects hosted generation/external telemetry, returns a scope echo and never invokes media. Core PR #80's validated head passed 634 tests and Secret Scan.
+
+Investor PR #24 added a distinct owner credential and short-lived owner session; a shared preview code alone no longer authorizes Cristian's queries or media paths. Investor validates Core's exact scope echo. K/D/M remain gated until the FMT first slice is accepted and individual grants are checked. PR #24's validated head passed 71 tests and Secret Scan.
+
+Core PR #81 completed the P0 aggregate audit: explicit metric numerators/denominators, per-class precision/recall/F1, macro-F1, confusion matrix, EN/ES subgroup metrics, sanitized human-review counts, source/locator traceability and safety violations. It enforces local Ollama and the exact language-specific B section headings. Its validated head passed 638 tests and Secret Scan.
+
+All new source/identity switches in environment examples remain disabled/blank. No real owner record has been loaded, authorized, queried or reviewed in these changes. These are code/test controls, not real-source acceptance or deployment evidence.
 
 ## P0 and FMT state
 
