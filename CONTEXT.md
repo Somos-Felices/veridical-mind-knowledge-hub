@@ -16,10 +16,10 @@ Source artifact + approved manifest → source-governance validation → immutab
 Core: FastAPI/Python, Qdrant and local FastEmbed. Investor: Node.js server/browser app for authentication, sessions, Core proxying and sanitised responses. Public site: separate React/Vite static site.
 
 ## Separate application repositories
-- Core: Somos-Felices/veridical-mind-core, main head inspected at 1d66a757 (provider/avatar/job lifecycle contracts).
-- Investor: Somos-Felices/veridical-mind-investor-demos, main head inspected at 7cc5b7d5 (protected media/job lifecycle).
+- Core: Somos-Felices/veridical-mind-core, main at 0dd37be8fd23a92d34991957ccecd62d47a98c64 (21 Dec P0 tooling, owner-evaluation controls).
+- Investor: Somos-Felices/veridical-mind-investor-demos, main at 0d19c17877861281d163d04581f730bc85f9f141 (21 Dec disclosure, A/B/C evidence display, responsive UI).
 - Public site: Somos-Felices/somos-felices-site, main head inspected at 915d7230; patent-disclosure cleanup at 3080bcc0.
-- Knowledge Hub: this repository, master branch.
+- Knowledge Hub: this repository, master at 00aab2d0b8872b769966b6cbd7114d56e9106787 (21 Dec owner decision and implementation status).
 
 ## Historical 12 December 2026 status snapshot (retained for context)
 - Core implementation and 272 tests were reported in the 6 Dec baseline; they were not rerun by this Hub review. Real approved-corpus E2E remains separate.
@@ -74,7 +74,7 @@ The 21 December owner response and full operative interpretation are recorded in
 
 - Core PR #77 merged to main at 7bb149453036f2e23a571585bca658324cd64894. It adds clear B partial-evidence prompt behavior, deterministic EN/ES routing and Spanish Category C refusal, optional redacted aggregate audit archiving, and retention/deletion/backup documentation updated to the owner defaults. Post-merge Core CI and Secret Scan passed.
 - Investor PR #23 merged to main at 0d19c17877861281d163d04581f730bc85f9f141. It adds the exact representation disclosure, A/B/C presentation, expandable source references, responsive layout and bilingual evidence labels. Investor Application CI and Secret Scan passed.
-- Knowledge Hub PR #28 merged the owner communication and approved P0 contract.
+- Knowledge Hub PR #28 merged the owner communication and approved P0 contract. PR #29 merged the 21 Dec implementation snapshot and tooling status (00aab2d0b8872b769966b6cbd7114d56e9106787).
 
 ### P0 evaluator tooling — merged
 
