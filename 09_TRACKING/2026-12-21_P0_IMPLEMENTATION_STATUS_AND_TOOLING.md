@@ -8,7 +8,7 @@
 
 | Repository | Default branch / commit | Current status |
 |---|---|---|
-| Core | main / 7bb149453036f2e23a571585bca658324cd64894 | PR #77 merged. Its post-merge Core CI and Secret Scan passed. PR #78 contains the new P0 tooling and remains open pending final CI. |
+| Core | main / 0dd37be8fd23a92d34991957ccecd62d47a98c64 | PR #77 and PR #78 merged. PR #78 head Core CI passed (623 tests, run #293); full-history Secret Scan passed (run #320). |
 | Investor Demos | main / 0d19c17877861281d163d04581f730bc85f9f141 | PR #23 merged. Application CI and Secret Scan passed. Real-source owner-only path remains disabled/not authorized in code for actual corpus use. |
 | Knowledge Hub | master / current after PR #28 | PR #28 merged, recording the 21 Dec owner response and frozen P0 contract. |
 
@@ -29,11 +29,12 @@
 - Added responsive and keyboard-focus behavior, plus English/Spanish interface labels for the evidence state.
 - Generic app access is still not proof of Cristian's identity. Do not expose the 38-record private register through the shared demo code or a public route.
 
-### Core PR #78 — new P0 tooling; latest CI pending
+### Core PR #78 — merged
 
 Branch: codex/approved-p0-evaluation-tooling-20261221  
 PR: https://github.com/Somos-Felices/veridical-mind-core/pull/78  
-Current head at this snapshot: b11263bd52cdf6e76f4e22ecd1d8e113d738b2d5.
+Squash merge to main: 0dd37be8fd23a92d34991957ccecd62d47a98c64  
+Validated PR head: 9492688a44f22d74665ab588e9c1f3381726a02d.
 
 The PR adds:
 - Strict manifest validation for exactly 38 source records (28 BIO / 10 TESTIMONY), owner-supplied source-line hashes and locators, unique Qdrant point mappings, and explicit CANONICAL_BIO / PRESERVED_TESTIMONIAL source typing.
@@ -44,7 +45,7 @@ The PR adds:
 - A fail-closed source mapping and BIO/testimony type check in the owner-evaluation retriever/authorization path.
 - Synthetic unit fixtures only. No owner register, case catalog, holdout IDs, source text, or actual evaluation report is included in GitHub.
 
-The latest Core CI and Secret Scan for PR #78 were queued at the time of this snapshot. Do not call the PR merged or validated until both latest-head checks complete successfully.
+Validation on the PR head: Core CI passed 623 tests plus dependency, Python compilation and diff checks (run #293); full-history Secret Scan passed (run #320). The PR was then squash-merged. These checks validate repository code and synthetic fixtures only; no local Qdrant or owner-source run is claimed.
 
 ## Not completed — evidence or external access required
 
