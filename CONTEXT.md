@@ -76,13 +76,14 @@ The 21 December owner response and full operative interpretation are recorded in
 - Investor PR #23 merged to main at 0d19c17877861281d163d04581f730bc85f9f141. It adds the exact representation disclosure, A/B/C presentation, expandable source references, responsive layout and bilingual evidence labels. Investor Application CI and Secret Scan passed.
 - Knowledge Hub PR #28 merged the owner communication and approved P0 contract.
 
-### P0 evaluator tooling in progress
+### P0 evaluator tooling — merged
 
 Core PR #78: https://github.com/Somos-Felices/veridical-mind-core/pull/78  
 Branch: codex/approved-p0-evaluation-tooling-20261221  
-Latest head at this snapshot: b11263bd52cdf6e76f4e22ecd1d8e113d738b2d5.
+Squash merge to main: 0dd37be8fd23a92d34991957ccecd62d47a98c64  
+Validated PR head: 9492688a44f22d74665ab588e9c1f3381726a02d.
 
-The PR adds private-only validation for the exact 38-record owner manifest and source-to-Qdrant mapping (including both canonical BIO and preserved testimony types); validation for the 60-case A/B/C, EN/ES catalogue; seeded and immutable holdout locking (default 30 cases, 10/category); private holdout and NLI-facet materialization; local-only P0 runner thresholds; and aggregate P0 audit checks. It includes synthetic fixtures only. Latest-head CI and Secret Scan were queued at the time this note was drafted; do not claim merge or validation until both pass.
+The PR adds private-only validation for the exact 38-record owner manifest and source-to-Qdrant mapping (including both canonical BIO and preserved testimony types); validation for the 60-case A/B/C, EN/ES catalogue; seeded and immutable holdout locking (default 30 cases, 10/category); private holdout and NLI-facet materialization; local-only P0 runner thresholds; and aggregate P0 audit checks. It includes synthetic fixtures only. On the PR head, Core CI passed 623 tests (run #293) and full-history Secret Scan passed (run #320), after which PR #78 was squash-merged. Post-merge CI on the squash commit was not separately confirmed in this snapshot.
 
 The evaluator is tooling only. It has not been run against private source data because the exact register, source mapping and actual adjudicated cases have not been received. No local Qdrant collection or source inventory was accessed through this GitHub work.
 
