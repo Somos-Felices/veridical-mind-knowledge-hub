@@ -42,7 +42,7 @@ See `08_DECISIONS/2026-12-19_CRISTIAN_OWNER_DECISIONS_AND_ENGINEERING_RESUMPTION
 |---|---|---|
 | Core | main / 0dd37be8fd23a92d34991957ccecd62d47a98c64 | PR #77 and PR #78 merged. PR #78 head CI passed 623 tests (run #293); full-history Secret Scan passed (run #320). Post-merge CI on the squash commit was not independently reverified in this snapshot. |
 | Investor Demos | main / 0d19c17877861281d163d04581f730bc85f9f141 | PR #23 merged. Exact disclosure, A/B/C evidence display, expandable source references and responsive bilingual presentation. Application CI and Secret Scan passed. Real-source owner-only access remains disabled pending identity controls and source register. |
-| Knowledge Hub | master / after PR #28 | PR #28 merged the 21 Dec owner-response record and frozen P0 contract. |
+| Knowledge Hub | master / 00aab2d0b8872b769966b6cbd7114d56e9106787 | PR #28 merged the owner-response record and frozen P0 contract; PR #29 merged the implementation status and tooling snapshot. |
 
 Core PR #78 (https://github.com/Somos-Felices/veridical-mind-core/pull/78) is merged to main at 0dd37be8fd23a92d34991957ccecd62d47a98c64. Its validated PR head 9492688a44f22d74665ab588e9c1f3381726a02d passed Core CI (623 tests) and Secret Scan. This validates repository code and synthetic fixtures only; it does not prove local Qdrant, private source validity, owner-only authentication, review completion or restore readiness. Post-merge CI on the squash commit was not separately confirmed in this snapshot.
 
