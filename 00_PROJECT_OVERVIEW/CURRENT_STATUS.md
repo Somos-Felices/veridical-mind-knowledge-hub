@@ -40,11 +40,11 @@ See `08_DECISIONS/2026-12-19_CRISTIAN_OWNER_DECISIONS_AND_ENGINEERING_RESUMPTION
 
 | Repository | Default branch / SHA | Reviewed state |
 |---|---|---|
-| Core | main / 7bb149453036f2e23a571585bca658324cd64894 | PR #77 merged. Includes the 21 Dec P0 contract, bilingual/partial-evidence updates and retention/backup documentation. Post-merge Core CI and Secret Scan passed. PR #78 adds owner-approved P0 tooling and remains open pending its latest CI. |
+| Core | main / 0dd37be8fd23a92d34991957ccecd62d47a98c64 | PR #77 and PR #78 merged. PR #78 head CI passed 623 tests (run #293); full-history Secret Scan passed (run #320). Post-merge CI on the squash commit was not independently reverified in this snapshot. |
 | Investor Demos | main / 0d19c17877861281d163d04581f730bc85f9f141 | PR #23 merged. Exact disclosure, A/B/C evidence display, expandable source references and responsive bilingual presentation. Application CI and Secret Scan passed. Real-source owner-only access remains disabled pending identity controls and source register. |
 | Knowledge Hub | master / after PR #28 | PR #28 merged the 21 Dec owner-response record and frozen P0 contract. |
 
-Core PR #78 is tracked in 09_TRACKING/2026-12-21_P0_IMPLEMENTATION_STATUS_AND_TOOLING.md. Its current head was b11263bd52cdf6e76f4e22ecd1d8e113d738b2d5 when this status was drafted; the latest PR CI and Secret Scan were queued. Do not report it as merged or validated until both latest-head checks pass. GitHub CI verifies repository code/tests only; it does not prove local Qdrant, private source validity, owner-only authentication, review completion or restore readiness.
+Core PR #78 (https://github.com/Somos-Felices/veridical-mind-core/pull/78) is merged to main at 0dd37be8fd23a92d34991957ccecd62d47a98c64. Its validated PR head 9492688a44f22d74665ab588e9c1f3381726a02d passed Core CI (623 tests) and Secret Scan. This validates repository code and synthetic fixtures only; it does not prove local Qdrant, private source validity, owner-only authentication, review completion or restore readiness. Post-merge CI on the squash commit was not separately confirmed in this snapshot.
 
 ## P0 and FMT state
 
