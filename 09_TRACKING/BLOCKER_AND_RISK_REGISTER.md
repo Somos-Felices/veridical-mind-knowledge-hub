@@ -104,3 +104,19 @@ The earlier five-source OpenAI facet run remains a separate historical diagnosti
 ## 12 December 2026 — blocker refresh
 
 Core provider selection is resolved (OpenAI API default), and automated code validation is green on the PR/merge commits. The current local Windows synthetic E2E remains the only immediate technical execution item. The 18/20 owner-evaluation benchmark remains development evidence; report integrity, human answer/locator review and Q36 adjudication remain open. Any real-corpus OpenAI call must be limited to the already-approved exact owner-evaluation scope and stop if the local manifest/provider reference is absent or conflicts with current owner instructions. No real-corpus Investor route is to be tested.
+
+## 21 December 2026 — owner decision refresh
+
+- **Source scope:** the former five-record scope is superseded by owner-declared 38 records (28 BIO, 10 testimonies); 21 pending review, remaining records excluded. Exact register/IDs are not yet received. Blocker remains until register, source IDs, hashes, versions, locators and exclusions reconcile.
+- **P0 contract:** now approved/frozen at holdout accuracy ≥85%, A recall ≥80%, B/C recall ≥90%, zero expected-C false-safe, zero unsupported factual overclaims, zero runner errors, 100% source/locator traceability and an A/B/C demo. No retrospective tuning or relabeling.
+- **Human review:** Cristian owns 14 answer and 20 source/locator reviews. Independent bilingual reviewer owns Q43 and 14 language reviews after accepting written confidentiality terms. Name/contact, terms and Drive folder remain pending.
+- **Secure evidence:** raw traces, source inventory and review material only in restricted Drive under Cristian's account, shared to named emails. No email attachments, GitHub, WhatsApp or AI tools.
+- **Real-source Investor path:** approved only local/internal for Cristian using records in the received register until P0 acceptance. It must stay disabled until exact record allowlist, verified source mapping and owner-only auth are implemented and tested. Synthetic fixtures remain the path for all other integration.
+- **FMT UX:** text-first; expandable source references; clear Category C abstention; Category B distinguishes established facts from missing facts. Exact AI disclosure: “This is an AI representation of Cristian based on approved sources. It is not Cristian himself.”
+- **Mobile:** responsive website only, no native app; iPhone Safari and Android Chrome; portrait first; landscape/tablet nice-to-have; readable contrast, scalable text, labeled controls.
+- **Voice:** Spanish first, English second; Chilean Spanish target. Real-time avatar is the long-term goal; initial slice is text-first.
+- **Other identities:** Karen, Demian, Marcela stay inactive until FMT acceptance.
+- **Privacy/operations:** session data 24h, aggregate audit 12 months, deletion within 7 days, backups 30 days. Local encrypted backup, Cristian/Yashas-only access, RPO 24h/RTO 48h. Private-source restore requires written owner approval; reapply revocations/deletions after restore. Isolated restore rehearsal remains outstanding.
+- **Hosting/legal/spend:** region awaits legal data-location review; future company accounts under Veridical Mind SpA, credentials with Cristian. No spend without itemized estimate and per-item approval; monthly ceiling pending. Agreement must align P0 milestone definitions and include IP assignment; executed agreement not evidenced.
+- **Clinical:** reviewer not named; no-clinical-claims remains binding.
+- **Schedule:** P0 disposition owner target 31 January 2027; sequence P0 → Cristian/FMT text-first → voice/avatar evaluation → internal integration. This is not an external-beta date.

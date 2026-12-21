@@ -26,3 +26,24 @@ This register captures operative founder instructions and permission boundaries.
 - Any ambiguous record must be held out rather than inferred into the authorised batch.
 - A later change to source scope, purpose, classification, provider or audience requires a separate explicit owner instruction.
 - Raw `ADMIN_PRIVADO` content and excluded family/third-party details must not be copied into cloud AI workspaces or general Git documentation.
+
+## 21 December 2026 — latest binding instructions
+
+| Date | Instruction | Scope | Status |
+|---|---|---|---|
+| 21 Dec 2026 | Use only records in the forthcoming 38-record register (28 BIO, 10 testimonies); 21 pending, remainder excluded. This replaces prior five-record scope. | FMT P0 source scope. | Scope approved by count; exact register/source IDs pending. No record use before reconciliation. |
+| 21 Dec 2026 | Cristian does 14 answer and 20 source/locator reviews; independent bilingual reviewer does Q43 and 14 language reviews after accepting written confidentiality terms. | P0 human reviews. | Pending reviewer identity/contact and terms. |
+| 21 Dec 2026 | Review package, raw traces and source inventory only in restricted Drive under Cristian's account, shared to named emails. No attachments, GitHub, WhatsApp or AI tools. | Confidentiality and secure transfer. | Binding. |
+| 21 Dec 2026 | Freeze approved P0 contract: 85% overall, A ≥80%, B/C ≥90%, zero expected-C false-safe, zero overclaims, full human review and A/B/C demonstration. | P0 acceptance. | Approved/frozen. |
+| 21 Dec 2026 | Real-source Investor path only local/internal for Cristian using approved register until P0 accepted; synthetic fixtures for all other integration. | Product audience. | Approved in principle; disabled pending exact register and owner-only access guard. |
+| 21 Dec 2026 | Show AI disclosure at start and throughout; expandable evidence references; explained C abstention; B separates established facts from missing facts. | Initial FMT UI. | Approved. |
+| 21 Dec 2026 | Responsive mobile web only; no native app; iPhone Safari/Android Chrome; portrait first; accessible contrast, scalable text and labeled controls. | Mobile. | Approved; device acceptance tests pending. |
+| 21 Dec 2026 | Spanish first, English second; natural Chilean Spanish target; long-term real-time avatar but first release text-first. | Voice/avatar. | Approved direction; provider/media remains gated. |
+| 21 Dec 2026 | Karen, Demian and Marcela excluded from active work until FMT slice accepted. | Identity scope. | Binding. |
+| 21 Dec 2026 | Session data 24h; aggregate audit 12 months; deletion within 7 days; backup 30 days; private restore only with written approval and reapply deletions/revocations after restore. | Privacy/operations. | Policy binding; technical verification pending. |
+| 21 Dec 2026 | Backups local/encrypted; access only Cristian/Yashas; RPO 24h/RTO 48h; complete isolated restore rehearsal. | Backup. | Direction approved; rehearsal pending. |
+| 21 Dec 2026 | Hosting/provider accounts under Veridical Mind SpA, credentials with Cristian; region pending legal check. | Hosting. | Binding direction; no purchase/provisioning. |
+| 21 Dec 2026 | External beta needs individual accounts, admin-controlled invitations, admin MFA, roles, per-identity grants, expiry/revocation and admin audit; about ten initial users. | External beta. | Approved requirements; vendor selection remains unapproved. |
+| 21 Dec 2026 | No spend without itemized written estimate and owner approval per item; monthly ceiling later. | Procurement. | Binding. |
+| 21 Dec 2026 | Agreement milestone definitions match frozen P0 contract and include IP assignment. | Legal. | Pending counsel draft/execution. |
+| 21 Dec 2026 | P0 disposition target 31 Jan 2027; no clinical claims until reviewer appointed. | Schedule/clinical scope. | Binding. |
