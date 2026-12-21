@@ -246,3 +246,22 @@ Cristian's latest response supersedes earlier P0 scope, acceptance, privacy and 
 - No FMT clinical reviewer has been named; no-clinical-claims restriction remains binding.
 
 See the new response record and approved contract in 02_FOUNDER_COMMUNICATIONS/2026-12-21_CRISTIAN_OWNER_RESPONSE.md and 09_TRACKING/2026-12-21_P0_ACCEPTANCE_CONTRACT_OWNER_APPROVED.md.
+
+## Engineering implementation update — 21 December 2026
+
+Following Cristian's owner response, implementation changes have been prepared on review branches. They are not treated as merged into the default branches until their PRs pass the repository checks.
+
+| Repository | PR | Work | Validation snapshot |
+|---|---|---|---|
+| Core | [#77](https://github.com/Somos-Felices/veridical-mind-core/pull/77) | Owner-approved P0 contract copy, Category B established/unestablished prompt structure, English/Spanish response-language routing, Spanish deterministic abstention, configurable 365-day UTC aggregate audit archive, retention/backup documentation and Chilean-Spanish synthetic prompt set. | Secret Scan passed on current head. Core CI is being rerun on the corrected head after one new test fixture was fixed; do not call this PR green until current-head CI succeeds. |
+| Investor Demos | [#23](https://github.com/Somos-Felices/veridical-mind-investor-demos/pull/23) | Exact AI disclosure at entry and throughout, A/B/C presentation, expandable source/version/language/locator references, Spanish-localized B/C/source UI, responsive/mobile keyboard-focus improvements and regression coverage. | Investor Application CI and Secret Scan passed on the PR head. No manual iPhone/Android browser session is claimed. |
+| Knowledge Hub | [#28](https://github.com/Somos-Felices/veridical-mind-knowledge-hub/pull/28) | Records Christian's 21 December decisions and frozen P0 acceptance contract; updates founder registers, roadmap, current status and blocker register. | Documentation-only PR; no runtime validation applies. |
+
+### Technical boundaries retained
+
+- No participant source data, register, raw answer/trace, source inventory or review worksheet was added to GitHub. The Knowledge Hub stores only the owner decision record and acceptance contract text.
+- The owner-only real-source Investor path is **not implemented**. The generic Core/Investor integration remains synthetic-only until the restricted approval register is received and reconciled and a verified Cristian-only authentication boundary is built.
+- The 38-record scope is approved by count only; no source IDs have been guessed or used.
+- The 365-day audit archive is code/configuration support, not proof of host encryption or ACL. It must be activated only on a locally encrypted volume with access restricted to Cristian and Yashas.
+- Qdrant restore rehearsal, backup encryption/ACL verification, daily backup scheduling and measured RPO/RTO remain unverified. No local Qdrant data or snapshot was touched.
+- The supplementary Chilean-Spanish prompt set is synthetic and supplemental; no MeloTTS model execution or human listening score is claimed.
