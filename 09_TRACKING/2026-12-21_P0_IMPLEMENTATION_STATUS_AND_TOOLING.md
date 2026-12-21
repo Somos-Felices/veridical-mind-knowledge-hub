@@ -10,7 +10,7 @@
 |---|---|---|
 | Core | main / 0dd37be8fd23a92d34991957ccecd62d47a98c64 | PR #77 and PR #78 merged. PR #78 head Core CI passed (623 tests, run #293); full-history Secret Scan passed (run #320). |
 | Investor Demos | main / 0d19c17877861281d163d04581f730bc85f9f141 | PR #23 merged. Application CI and Secret Scan passed. Real-source owner-only path remains disabled/not authorized in code for actual corpus use. |
-| Knowledge Hub | master / current after PR #28 | PR #28 merged, recording the 21 Dec owner response and frozen P0 contract. |
+| Knowledge Hub | master / 00aab2d0b8872b769966b6cbd7114d56e9106787 | PR #28 recorded the owner response/contract; PR #29 merged the current status and P0 implementation snapshot. |
 
 ## Changes now in Core / Investor / Hub
 
