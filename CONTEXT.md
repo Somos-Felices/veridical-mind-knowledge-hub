@@ -94,7 +94,7 @@ The evaluator remains tooling only. It has not been run against private source d
 - Run the loopback-only local Qdrant preflight and local Ollama evaluation; audit the report against frozen floors.
 - Complete Cristian's reviews, independent confidentiality acceptance, Q43 adjudication and language reviews through the restricted Drive process.
 - Demonstrate A/B/C and obtain Cristian's written P0 disposition.
-- Keep the real-source Investor path disabled until a genuine owner-only identity boundary and the exact register are implemented and tested. The current shared demo access code does not prove the viewer is Cristian.
+- Keep the real-source Investor path disabled. The separate owner-only Core/Investor identity boundary is now implemented but all owner flags/credentials remain false/blank; the exact register, source-version/locator map and live Qdrant preflight are still missing. The shared preview code alone cannot authorize Cristian access.
 - Complete the isolated encrypted local Qdrant restore rehearsal only with the actual local backup, matching Qdrant version/image, verified host ACL/encryption and owner restore authorization. This has not been run or certified.
 - Hosting remains pending legal data-location review. No spending/provider purchase/hosting provisioning is approved. No participant voice/video, paid provider, additional identity or clinical claim is active. No external beta.
 
