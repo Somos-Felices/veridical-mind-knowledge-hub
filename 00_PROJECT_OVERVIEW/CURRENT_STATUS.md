@@ -1,12 +1,26 @@
 # Current Project Status — Evidence Snapshot
 
-**Snapshot date:** 19 December 2026 (Asia/Kolkata).  
-**Authority:** Cristian's latest explicit owner decisions relayed on 19 December; current main-branch code; dated validation results.  
+**Snapshot date:** 21 December 2026 (Asia/Kolkata).  
+**Authority:** Cristian's latest explicit owner decisions supplied on 21 December; current default-branch code; dated GitHub Actions evidence.  
 **Evidence qualification:** This is a reviewed repository/status snapshot, not a live deployment check. No Windows runtime, private environment secrets, local Qdrant data or participant-source files were accessed in this GitHub review.
 
-## Current owner direction
+## 21 December 2026 — latest owner response and operative controls
 
-Cristian's 19 December decisions are controlling for current implementation and supersede conflicting older release/provider plans:
+Cristian's 21 December response supersedes earlier conflicting P0 scope and release/provider assumptions. The full supplied message and interpretation are recorded in 02_FOUNDER_COMMUNICATIONS/2026-12-21_CRISTIAN_OWNER_RESPONSE.md; the frozen acceptance contract is in 09_TRACKING/2026-12-21_P0_ACCEPTANCE_CONTRACT_OWNER_APPROVED.md.
+
+- P0 source scope: 38 owner-approved first-person records (28 BIO, 10 testimonies); 21 pending further owner review; all remaining records excluded. The exact record register, IDs, versions, locators and point mapping are still pending. Do not infer or process sources from counts.
+- P0 evaluation: 60 human-adjudicated cases (20 A / 20 B / 20 C), 30 EN / 30 ES, at least 20 EN-question / ES-source; at least 20% stratified holdout locked before calibration. Frozen gates: accuracy ≥85%; A recall ≥80%; B/C recall ≥90%; zero expected-C false-safe; zero overclaims; zero runner errors; 100% required source/locator traceability; human review and A/B/C demo.
+- Reviews: Cristian owns 14 answer and 20 source/locator reviews. Independent bilingual reviewer owns Q43 and 14 language reviews after accepting written confidentiality terms. Reviewer identity, terms and restricted Drive access are pending. Review materials/traces/source inventory stay only in the restricted project Drive folder shared to named emails.
+- Cristian is the final P0 acceptance authority. Independent report first; then his written email acceptance. P0 disposition target is 31 January 2027, not beta launch approval.
+- FMT first slice: text-first, Cristian-only local/internal real-source journey. Keep real-source access disabled until the exact register and manifest are verified and a genuine owner-only identity boundary is implemented/tested. Shared access code is not proof of Cristian's identity. All other integration tests remain synthetic.
+- Exact AI disclosure: "This is an AI representation of Cristian based on approved sources. It is not Cristian himself." Responsive web only; iPhone Safari and Android Chrome, portrait first. Spanish first, English second, Chilean Spanish target. No native app for the first slice.
+- Karen, Demian and Marcela remain outside active implementation until Cristian/FMT acceptance. No clinical claims until a clinical reviewer is named.
+- Temporary session data ≤24 hours; aggregate audit records 12 months; deletion requests ≤7 days; backups 30 days; private-source restore requires Cristian's written approval, and revocations/deletions must be reapplied after restore. Local encrypted backups only, Cristian/Yashas access, internal RPO 24 hours / RTO 48 hours.
+- Hosting region remains undecided pending legal data-location review. Future infrastructure/provider accounts under Veridical Mind SpA; Cristian holds credentials. No spend without a written per-item estimate and owner approval; monthly ceiling remains pending. External beta requires individual accounts, admin-controlled invites, admin MFA, roles, per-identity grants, expiry/revocation and admin audit; initial group about 10.
+
+## Current owner direction — 19 December decisions retained where not superseded
+
+Cristian's 19 December decisions remain operative where consistent with the 21 December response:
 - One complete Cristian/FMT vertical slice first, then replicate.
 - The 31 December 2026 beta date is withdrawn as unrealistic.
 - No changes to biography, first-person representation or language.
@@ -26,11 +40,11 @@ See `08_DECISIONS/2026-12-19_CRISTIAN_OWNER_DECISIONS_AND_ENGINEERING_RESUMPTION
 
 | Repository | Default branch / SHA | Reviewed state |
 |---|---|---|
-| Core | `main` / `33565497a6ab6ea1e9b958fa1d236c08b8bc7c98` | 19 Dec review confirms provider factory defaults to `LLM_PROVIDER=off`, Category C suppression and a hosted-provider pause for real corpus. |
-| Investor Demos | `main` / `4bec84873355759d244158f15996f94e6c064e3e` | 19 Dec review confirms shared-code internal demo, signed session cookie/rate limiting and media unavailable/provider_not_configured. |
-| Knowledge Hub | `master` / `6026a243b92fc0a110de4f788332dac25dc756ff` | Owner decision record PR #19 merged; latest status/change-history snapshots updated. |
+| Core | main / 7bb149453036f2e23a571585bca658324cd64894 | PR #77 merged. Includes the 21 Dec P0 contract, bilingual/partial-evidence updates and retention/backup documentation. Post-merge Core CI and Secret Scan passed. PR #78 adds owner-approved P0 tooling and remains open pending its latest CI. |
+| Investor Demos | main / 0d19c17877861281d163d04581f730bc85f9f141 | PR #23 merged. Exact disclosure, A/B/C evidence display, expandable source references and responsive bilingual presentation. Application CI and Secret Scan passed. Real-source owner-only access remains disabled pending identity controls and source register. |
+| Knowledge Hub | master / after PR #28 | PR #28 merged the 21 Dec owner-response record and frozen P0 contract. |
 
-Current GitHub Actions on the latest application mains passed: Core CI + Secret Scan at `33565497a6ab6ea1e9b958fa1d236c08b8bc7c98` (511 tests passed, plus dependency/compile/diff checks); Investor Application CI + Secret Scan at `4bec84873355759d244158f15996f94e6c064e3e` (52 tests passed, plus JavaScript syntax checks). Historical synthetic E2E remains separate evidence for synthetic plumbing only; it does not prove FMT corpus correctness, external-beta readiness or live media.
+Core PR #78 is tracked in 09_TRACKING/2026-12-21_P0_IMPLEMENTATION_STATUS_AND_TOOLING.md. Its current head was b11263bd52cdf6e76f4e22ecd1d8e113d738b2d5 when this status was drafted; the latest PR CI and Secret Scan were queued. Do not report it as merged or validated until both latest-head checks pass. GitHub CI verifies repository code/tests only; it does not prove local Qdrant, private source validity, owner-only authentication, review completion or restore readiness.
 
 ## P0 and FMT state
 
