@@ -1,6 +1,6 @@
 # VERIDICAL MIND — PROJECT CONTEXT
 
-**Snapshot:** 12 December 2026 (Asia/Kolkata)  
+**Snapshot:** 21 December 2026 (Asia/Kolkata)  
 **Founder/project owner:** Cristian José Núñez Gana  
 **Technical lead:** Yashas Sadananda  
 **Knowledge Hub:** Somos-Felices/veridical-mind-knowledge-hub
@@ -21,7 +21,7 @@ Core: FastAPI/Python, Qdrant and local FastEmbed. Investor: Node.js server/brows
 - Public site: Somos-Felices/somos-felices-site, main head inspected at 915d7230; patent-disclosure cleanup at 3080bcc0.
 - Knowledge Hub: this repository, master branch.
 
-## Current status snapshot
+## Historical 12 December 2026 status snapshot (retained for context)
 - Core implementation and 272 tests were reported in the 6 Dec baseline; they were not rerun by this Hub review. Real approved-corpus E2E remains separate.
 - Investor implementation and 33 tests were reported in the baseline. Its production entry point does not register a media provider; its docs report media unavailable/provider_not_configured.
 - Provider-neutral avatar contracts and synthetic tests exist; live provider-backed synchronized playback is not accepted.
@@ -56,3 +56,46 @@ Investor routes are synthetic-only by implementation. OpenAI provider default do
 The previously recorded owner-evaluation result (18/20) remains development evidence and overlaps calibration; it is not independent acceptance evidence. Real-corpus OpenAI evaluation may run only if the exact local owner-evaluation manifest and point markers already carry valid separate provider authorization and do not conflict with the latest owner instruction. Do not edit the manifest or source metadata to create permission.
 
 See `08_DECISIONS/2026-12-12_OPENAI_GENERATION_DEFAULT_AND_DATA_GUARD.md` and `09_TRACKING/2026-12-12_P0_AGENT_CLOSEOUT_HANDOFF.md`.
+
+
+## 21 December 2026 — current owner direction and engineering snapshot
+
+The 21 December owner response and full operative interpretation are recorded in 02_FOUNDER_COMMUNICATIONS/2026-12-21_CRISTIAN_OWNER_RESPONSE.md. The frozen P0 contract is 09_TRACKING/2026-12-21_P0_ACCEPTANCE_CONTRACT_OWNER_APPROVED.md. These supersede conflicting older provider, scope, acceptance and release assumptions.
+
+### P0 source scope and acceptance
+
+- Cristian declared 38 approved first-person records: 28 BIO and 10 testimonies; 21 remain pending further owner review; all other records are excluded. The exact register, record IDs, versions, source-line hashes, locator IDs and point mapping remain pending. Never infer actual source membership from the count alone.
+- The frozen evaluation uses 60 owner-adjudicated cases (20 A, 20 B, 20 C), 30 EN / 30 ES, at least 20 EN-question / ES-source, and at least 20% stratified holdout locked before tuning. Floors: accuracy ≥85%, A recall ≥80%, B/C recall ≥90%, zero expected-C false-safe, zero unsupported overclaims, zero runner errors and 100% required source/locator traceability.
+- Cristian completes 14 answer reviews and 20 source/locator reviews. Independent bilingual reviewer completes Q43 and 14 language reviews after accepting written confidentiality terms. Reviewer identity, terms and the restricted Drive folder are pending.
+- Review materials, raw traces and source inventory are restricted to Cristian's project Drive folder, shared only with named emails. No GitHub, AI tools, email attachments or WhatsApp for that material.
+- Independent reviewer report precedes Cristian's final written email acceptance. P0 disposition target is 31 January 2027; it is not permission to launch an external beta.
+
+### Current merged application changes
+
+- Core PR #77 merged to main at 7bb149453036f2e23a571585bca658324cd64894. It adds clear B partial-evidence prompt behavior, deterministic EN/ES routing and Spanish Category C refusal, optional redacted aggregate audit archiving, and retention/deletion/backup documentation updated to the owner defaults. Post-merge Core CI and Secret Scan passed.
+- Investor PR #23 merged to main at 0d19c17877861281d163d04581f730bc85f9f141. It adds the exact representation disclosure, A/B/C presentation, expandable source references, responsive layout and bilingual evidence labels. Investor Application CI and Secret Scan passed.
+- Knowledge Hub PR #28 merged the owner communication and approved P0 contract.
+
+### P0 evaluator tooling — merged
+
+Core PR #78: https://github.com/Somos-Felices/veridical-mind-core/pull/78  
+Branch: codex/approved-p0-evaluation-tooling-20261221  
+Squash merge to main: 0dd37be8fd23a92d34991957ccecd62d47a98c64  
+Validated PR head: 9492688a44f22d74665ab588e9c1f3381726a02d.
+
+The PR adds private-only validation for the exact 38-record owner manifest and source-to-Qdrant mapping (including both canonical BIO and preserved testimony types); validation for the 60-case A/B/C, EN/ES catalogue; seeded and immutable holdout locking (default 30 cases, 10/category); private holdout and NLI-facet materialization; local-only P0 runner thresholds; and aggregate P0 audit checks. It includes synthetic fixtures only. On the PR head, Core CI passed 623 tests (run #293) and full-history Secret Scan passed (run #320), after which PR #78 was squash-merged. Post-merge CI on the squash commit was not separately confirmed in this snapshot.
+
+The evaluator is tooling only. It has not been run against private source data because the exact register, source mapping and actual adjudicated cases have not been received. No local Qdrant collection or source inventory was accessed through this GitHub work.
+
+### Remaining owner/local acceptance blockers
+
+- Receive and verify the exact 38-record register and one-to-one local source point/locator mapping.
+- Build and owner-adjudicate the 60-case catalogue, then lock the holdout before calibration.
+- Run the loopback-only local Qdrant preflight and local Ollama evaluation; audit the report against frozen floors.
+- Complete Cristian's reviews, independent confidentiality acceptance, Q43 adjudication and language reviews through the restricted Drive process.
+- Demonstrate A/B/C and obtain Cristian's written P0 disposition.
+- Keep the real-source Investor path disabled until a genuine owner-only identity boundary and the exact register are implemented and tested. The current shared demo access code does not prove the viewer is Cristian.
+- Complete the isolated encrypted local Qdrant restore rehearsal only with the actual local backup, matching Qdrant version/image, verified host ACL/encryption and owner restore authorization. This has not been run or certified.
+- Hosting remains pending legal data-location review. No spending/provider purchase/hosting provisioning is approved. No participant voice/video, paid provider, additional identity or clinical claim is active. No external beta.
+
+Older sections in this file remain a historical record; this 21 December update controls wherever they conflict.
