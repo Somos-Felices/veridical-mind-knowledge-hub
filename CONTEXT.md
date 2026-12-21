@@ -19,7 +19,7 @@ Core: FastAPI/Python, Qdrant and local FastEmbed. Investor: Node.js server/brows
 - Core: Somos-Felices/veridical-mind-core, main at b6103d3b1cfd24c288b0f6b98ced91e50d4f4d82 (P0 evaluation, source/version/locator binding, local owner route and full acceptance audit).
 - Investor: Somos-Felices/veridical-mind-investor-demos, main at 247f65c2afb267fa75c51776ab8342acf39c9b79 (disclosure/A-B/C UI, local owner-only auth/session, other-identity rollout gate).
 - Public site: Somos-Felices/somos-felices-site, main head inspected at 915d7230; patent-disclosure cleanup at 3080bcc0.
-- Knowledge Hub: this repository, master at 835cb3164d5a659cb05e4d0c6a666f0479045a79 (21 Dec owner decisions, P0 implementation status; this follow-up refreshes current app heads).
+- Knowledge Hub: this repository, master (21 Dec owner decisions and refreshed P0 implementation snapshot in PR #31).
 
 ## Historical 12 December 2026 status snapshot (retained for context)
 - Core implementation and 272 tests were reported in the 6 Dec baseline; they were not rerun by this Hub review. Real approved-corpus E2E remains separate.
