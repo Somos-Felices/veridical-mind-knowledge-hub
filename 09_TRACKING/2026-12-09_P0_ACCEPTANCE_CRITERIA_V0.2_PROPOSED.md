@@ -20,3 +20,7 @@ Founder approval remains false; v0.2 is a proposal, not an approved acceptance c
 Human acceptance remains open at the last recorded counts: 0/14 answer items, 0/20 locator items and 0/14 language items. Q43 independent adjudication, exact approved source/version/locator mapping and written owner P0 disposition remain pending. Q36 source-owner disposition was received; preserve the existing record. Numeric performance alone cannot constitute P0 acceptance.
 
 Cristian's 19 December direction withdrew the 31 December 2026 beta target as unrealistic. P0 owner/human acceptance is the first priority in January 2027; no external-beta date is owner-approved.
+
+## Superseded by owner approval — 21 December 2026
+
+This file is retained as the historical 9 December proposal. Cristian approved and froze the operative P0 acceptance contract on 21 December 2026. Apply the owner-approved thresholds in 2026-12-21_P0_ACCEPTANCE_CONTRACT_OWNER_APPROVED.md: locked-holdout accuracy ≥85%; A recall ≥80%; B and C recall ≥90%; zero expected-C false-safe; zero unsupported factual overclaims; zero runner errors; 100% required source/locator traceability; full human review; and A/B/C demonstration. Do not continue to treat the former proposed 90% floors as current. The source scope is now owner-declared as 38 approved first-person records (28 BIO and 10 testimonies), with 21 pending and remaining records excluded; exact IDs are pending the approval register. The previous five-record scope is superseded. The historical 20-case report remains unchanged and is not the new holdout.
