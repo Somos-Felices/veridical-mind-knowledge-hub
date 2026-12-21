@@ -10,7 +10,7 @@
 |---|---|---|
 | Core | main / b6103d3b1cfd24c288b0f6b98ced91e50d4f4d82 | PRs #77–#81 merged. PR #80 head CI: 634 tests; PR #81 head CI: 638 tests. Full-history Secret Scan passed on both. |
 | Investor Demos | main / 247f65c2afb267fa75c51776ab8342acf39c9b79 | PR #23 and PR #24 merged. PR #24 head Investor CI: 71 tests; full-history Secret Scan passed. Local owner auth code exists but is disabled by default. |
-| Knowledge Hub | master / 835cb3164d5a659cb05e4d0c6a666f0479045a79 | PRs #28–#30 merged owner response, contract and implementation snapshot. This PR updates the snapshot for later Core/Investor engineering. |
+| Knowledge Hub | master / current 21 Dec status snapshot | PRs #28–#30 merged; PR #31 refreshes the status for the later Core/Investor engineering. |
 
 ## Changes now in Core / Investor / Hub
 
