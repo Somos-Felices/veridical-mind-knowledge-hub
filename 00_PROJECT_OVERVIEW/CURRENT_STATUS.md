@@ -374,7 +374,7 @@ A successful result proves the local synthetic snapshot/restore mechanics only. 
 
 ### MeloTTS asset-license research
 
-A separate documentation change is proposed in Core PR #86. Public source research distinguishes the MIT license of the upstream MeloTTS library code from the separate licenses/terms applicable to the model checkpoints and BERT assets. The English BERT model card identifies Apache-2.0. The Spanish BETO model card states that its authors are unsure whether all training datasets have licenses compatible with CC BY 4.0, especially for commercial use. That is an unresolved commercial-use risk, not an automatically cleared asset.
+Core PR #86 is merged at `2c5db2b4d174d558911c7abddaac576e7fa21e1e` (PR-head Core CI #329 and Secret Scan #357 passed); it records a specific Spanish BETO commercial-use license caveat. Public source research distinguishes the MIT license of the upstream MeloTTS library code from the separate licenses/terms applicable to the model checkpoints and BERT assets. The English BERT model card identifies Apache-2.0. The Spanish BETO model card states that its authors are unsure whether all training datasets have licenses compatible with CC BY 4.0, especially for commercial use. That is an unresolved commercial-use risk, not an automatically cleared asset.
 
 The local evaluation must remain offline and fail-closed. Do not mark the Spanish BERT asset license/terms as reviewed or substitute another encoder until the specific asset's rights are resolved and documented. No model was downloaded or executed as part of this research.
 
@@ -386,4 +386,24 @@ The local evaluation must remain offline and fail-closed. Do not mark the Spanis
 - Physical iPhone Safari and Android Chrome checks still require the actual devices.
 - P0 source-register, human-review, reviewer and founder-disposition requirements remain separate and open. No private source was restored, processed by a hosted LLM, or used in this engineering work.
 - Avatar implementation remains deferred to the week of 4 January 2027.
+
+## 22 December 2026 — independent recovery and backup preflight tooling merged
+
+Two further Core-only engineering changes are now merged:
+
+- **Core PR #86** — [Spanish BERT asset-license review gate](https://github.com/Somos-Felices/veridical-mind-core/pull/86), merge commit `2c5db2b4d174d558911c7abddaac576e7fa21e1e`. PR-head Core CI #329 and Secret Scan #357 passed. It records that the MeloTTS library's MIT license does not clear separate model assets, and that the Spanish BETO model-card authors are uncertain whether all training datasets are compatible, especially for commercial use. That asset's commercial-use clearance is therefore unresolved.
+- **Core PR #87** — [read-only Windows Qdrant backup storage preflight](https://github.com/Somos-Felices/veridical-mind-core/pull/87), merge commit `ee99ab4cd3a6dd82061652eff0e42238685dcaaa`. PR-head Core CI #332 passed (650 tests), including the expanded PowerShell parser check; Secret Scan #360 passed. The script `scripts/INSPECT_LOCAL_QDRANT_BACKUP_STORAGE.ps1` reports local/UNC/cloud-sync path hints, BitLocker status, ACL entries and whether the expected daily backup task exists. It does not change host settings, ACLs, tasks, Qdrant collections or backups.
+
+### Final operator-side commands
+
+After the Core merge is available locally, run these two commands in PowerShell from the Core repository:
+
+```powershell
+.\scripts\INSPECT_LOCAL_QDRANT_BACKUP_STORAGE.ps1
+python scripts/rehearse_synthetic_qdrant_restore.py --execute
+```
+
+The first is read-only and checks the proposed backup destination (or its nearest existing parent); it does not declare the ACL compliant automatically. The second exercises only a newly created three-point synthetic collection and a fresh disposable Qdrant target. Neither command restores private snapshots or configures the daily backup task.
+
+The repository engineering work is substantially closed. The remaining pre-January host evidence is local Qdrant restore execution, storage encryption/ACL inspection and then any permitted daily backup setup. MeloTTS still cannot be marked complete without local assets and a completed license/terms review; the Spanish BETO commercial-use caveat is explicit. Physical mobile testing still needs actual devices. P0 owner/reviewer evidence remains externally dependent. Avatar remains deferred to the week of 4 January.
 

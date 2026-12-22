@@ -65,3 +65,13 @@ The MeloTTS library license does not clear separate model checkpoints, BERT weig
 | External beta | NO-GO |
 
 No user/private source contents or credentials are stored in this report.
+
+## 22 December post-report completion update
+
+Core PR #87 (https://github.com/Somos-Felices/veridical-mind-core/pull/87) subsequently merged at `ee99ab4cd3a6dd82061652eff0e42238685dcaaa`. It added the read-only PowerShell backup storage preflight and extended Core CI to parse it. PR-head Core CI #332 passed (650 tests) and Secret Scan #360 passed. The helper reports BitLocker volume state, ACL entries, local/cloud-sync path signals and the expected daily backup task presence, without changing the host.
+
+Operator-side local checks remain:
+1. `.scripts\INSPECT_LOCAL_QDRANT_BACKUP_STORAGE.ps1`
+2. `python scripts/rehearse_synthetic_qdrant_restore.py --execute`
+
+No local restore, backup, ACL, scheduled task, private collection or participant source was accessed by these GitHub changes.
