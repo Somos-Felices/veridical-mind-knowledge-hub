@@ -5,6 +5,7 @@
 The two remaining non-avatar code PRs have been merged:
 
 - **Core PR #83** — [one-command independent engineering closeout](https://github.com/Somos-Felices/veridical-mind-core/pull/83), merge commit `d8d024c6482e268564284a32e104b2a4f9d03ef1`. Adds the Windows operator runner, sanitized JSON/Markdown report, synthetic-public OpenAI E2E orchestration, and PowerShell parser validation in Core CI. PR-head Core CI run #323 and Secret Scan run #351 passed.
+- **Core PR #84** — [restore the operator's PowerShell PATH](https://github.com/Somos-Felices/veridical-mind-core/pull/84), merge commit `e6a547e7e63b5ceef60fca493de510130e165d19`. Core CI run #325 and Secret Scan run #353 passed. This prevents the closeout runner from leaving the interactive PowerShell session with its PATH modified.
 - **Investor Demos PR #25** — [loopback-only synthetic E2E test mode](https://github.com/Somos-Felices/veridical-mind-investor-demos/pull/25), merge commit `4ff68136758be7011ad08a9d12709d607677d0a8`. Investor Application CI run #72 and Secret Scan run #104 passed on the PR head.
 
 Local operator evidence captured on 22 December:
