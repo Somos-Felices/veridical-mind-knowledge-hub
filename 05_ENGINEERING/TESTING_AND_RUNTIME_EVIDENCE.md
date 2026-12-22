@@ -20,3 +20,15 @@ Core suites cover source governance, ingestion validation, retrieval filtering/i
 - Formal owner acceptance of each phase.
 
 A valid acceptance record states commit, command, environment, corpus manifest/version, test count, real vs synthetic data and provider calls, with limitations.
+
+## 22 December 2026 — latest merged Core/Investor validation snapshot
+
+Live default-branch refs were checked:
+- Core main: `b6103d3b1cfd24c288b0f6b98ced91e50d4f4d82`.
+- Investor main: `247f65c2afb267fa75c51776ab8342acf39c9b79`.
+
+Core PRs #77–#81 are merged. PR #80 validated head passed 634 tests; PR #81 validated head passed 638 tests; Secret Scan passed on both. The PR series adds bilingual/partial-evidence handling, strict 38-record/60-case P0 tooling, exact evidence-to-Qdrant mapping, local owner-only FMT query route and full aggregate audit metrics.
+
+Investor PRs #23–#24 are merged. PR #24 validated head passed 71 tests and Secret Scan. The PR series adds exact representation disclosure, A/B/C/source-reference UI and a separate local Cristian owner credential/session with exact Core scope-echo validation.
+
+Qualification: these are GitHub PR-head CI results and synthetic-fixture coverage. No private source or local Qdrant was accessed in this GitHub check. No local Windows evaluation, live provider request, owner-media upload, voice clone, personalized avatar, Qdrant restore rehearsal or formal P0 acceptance is claimed.
