@@ -357,3 +357,33 @@ Following Cristian's owner response, implementation changes have been prepared o
 - The 365-day audit archive is code/configuration support, not proof of host encryption or ACL. It must be activated only on a locally encrypted volume with access restricted to Cristian and Yashas.
 - Qdrant restore rehearsal, backup encryption/ACL verification, daily backup scheduling and measured RPO/RTO remain unverified. No local Qdrant data or snapshot was touched.
 - The supplementary Chilean-Spanish prompt set is synthetic and supplemental; no MeloTTS model execution or human listening score is claimed.
+
+## 22 December 2026 — additional independent recovery tooling and MeloTTS licensing research
+
+### Qdrant synthetic restore rehearsal
+
+Core PR #85, [Add synthetic-only isolated Qdrant restore rehearsal](https://github.com/Somos-Felices/veridical-mind-core/pull/85), merged at `b77f1cad61d87feab826ae4c7532b2f9c4e7e3c4`. Core CI passed on PR head and post-merge `main`; post-merge Core suite reported **650 passed** (run #328). Secret Scan passed on both PR head and `main` (runs #355 and #356).
+
+The new `scripts/rehearse_synthetic_qdrant_restore.py` executes a bounded synthetic-only restore test: it accepts only loopback Qdrant, creates a uniquely named three-point synthetic collection, snapshots only that collection, restores into a fresh disposable exact-version Qdrant container on an internal Docker network, checks health/exact count/vector configuration, and deletes only resources it created. It does not enumerate/read/modify/delete pre-existing collections, use participant data, or call providers. Its unit checks are part of the Core CI run.
+
+**Local runtime execution is still required.** GitHub CI did not access the operator's Windows Qdrant or Docker Desktop. Run the command in the Core repository:
+```powershell
+python scripts/rehearse_synthetic_qdrant_restore.py --execute
+```
+A successful result proves the local synthetic snapshot/restore mechanics only. It does not recover the historical 1 December snapshot, prove private backup integrity, or satisfy encryption/ACL/daily scheduling/30-day retention/RPO/RTO. The historical WAL-deserialization incident remains open. Private-source restore remains gated on Cristian's written approval.
+
+### MeloTTS asset-license research
+
+A separate documentation change is proposed in Core PR #86. Public source research distinguishes the MIT license of the upstream MeloTTS library code from the separate licenses/terms applicable to the model checkpoints and BERT assets. The English BERT model card identifies Apache-2.0. The Spanish BETO model card states that its authors are unsure whether all training datasets have licenses compatible with CC BY 4.0, especially for commercial use. That is an unresolved commercial-use risk, not an automatically cleared asset.
+
+The local evaluation must remain offline and fail-closed. Do not mark the Spanish BERT asset license/terms as reviewed or substitute another encoder until the specific asset's rights are resolved and documented. No model was downloaded or executed as part of this research.
+
+### Remaining locally testable / externally gated work
+
+- The operator must execute the synthetic Qdrant restore command above on the Windows host.
+- Backup volume encryption, ACL restricted to Cristian and Yashas, daily snapshot scheduling, 30-day retention and measured recovery times still need host-specific verification; no backup destination or scheduled task was changed by this PR.
+- MeloTTS execution still requires the exact reviewed upstream checkout, local EN/ES model files, BERT cache and a completed human-reviewed asset record; the current Spanish BETO asset raises a specific commercial-use question.
+- Physical iPhone Safari and Android Chrome checks still require the actual devices.
+- P0 source-register, human-review, reviewer and founder-disposition requirements remain separate and open. No private source was restored, processed by a hosted LLM, or used in this engineering work.
+- Avatar implementation remains deferred to the week of 4 January 2027.
+

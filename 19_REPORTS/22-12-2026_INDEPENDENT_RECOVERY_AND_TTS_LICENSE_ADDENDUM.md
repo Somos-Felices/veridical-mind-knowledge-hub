@@ -1,0 +1,67 @@
+# Independent recovery tooling and TTS asset-license addendum — 22 December 2026
+
+## Executive result
+
+The existing independent Core/Investor repository closeout remains green: 8/8 local closeout checks passed on the operator workstation, with Core 638 tests, Investor 72 tests and synthetic OpenAI E2E passing. The additional work below extends tooling and closes a documentation gap; it does not imply private-data recovery, production backup compliance, human voice acceptance or P0 approval.
+
+## 1. Qdrant synthetic restore rehearsal — merged
+
+Core PR #85: https://github.com/Somos-Felices/veridical-mind-core/pull/85  
+Merge commit: `b77f1cad61d87feab826ae4c7532b2f9c4e7e3c4`
+
+Core CI:
+- PR-head run #327 — passed.
+- Post-merge main run #328 — passed; full suite reported 650 passed.
+- Secret Scan #355 (PR head) and #356 (main) — passed.
+
+Added:
+- `scripts/rehearse_synthetic_qdrant_restore.py`
+- `tests/test_synthetic_qdrant_restore_rehearsal.py`
+- `docs/SYNTHETIC_QDRANT_RESTORE_REHEARSAL.md`
+
+The runner accepts only a loopback Qdrant source, creates a uniquely named collection with three synthetic points, snapshots and downloads only that owned collection, computes SHA-256, starts a fresh disposable Qdrant container using the same exact version on an internal Docker network, restores to a fresh target collection with snapshot priority, and verifies green status, exact point count, vector dimension and distance. It then removes only the container/network/collection/snapshot created by that run. It neither enumerates nor accesses pre-existing collection content and makes no provider calls. The default is dry-run; `--execute` is required.
+
+**Local command** (PowerShell, from Core repository):
+```powershell
+python scripts/rehearse_synthetic_qdrant_restore.py --execute
+```
+This must be executed on the operator's Windows workstation with Docker Desktop/Engine and the local Qdrant service running. GitHub CI validates the code but does not execute against the operator's localhost.
+
+A passing result establishes only synthetic snapshot/restore mechanics for the local Qdrant version. It does not establish that the historical 1 December snapshot is recoverable, nor that private backup encryption, ACL, schedule, retention, RPO or RTO is compliant.
+
+## 2. Private backup operations — still host-dependent
+
+The owner-directed policy remains local encrypted backups, access limited to Cristian and Yashas, daily snapshots, 30-day retention, target RPO 24 hours and target RTO 48 hours. Before creating or using a backup, the host must verify encryption at rest and ACLs. A restore involving private data requires Cristian's written approval; deletion/revocation state must be replayed before service resumes.
+
+No local backup volume, ACL, scheduled task, existing snapshot or private collection was changed or inspected by the GitHub automation. These checks cannot be truthfully marked complete until the host-specific checks and scheduled snapshot operation have been run and evidenced.
+
+## 3. MeloTTS public asset-license research
+
+Core PR #86 documents a preliminary engineering research note in `evals/voice_tts/README.md`.
+
+Public references:
+- MeloTTS upstream library README: https://github.com/myshell-ai/MeloTTS — states the library code is MIT-licensed and supports English and Spanish.
+- English BERT model card: https://huggingface.co/google-bert/bert-base-uncased — identifies Apache-2.0.
+- Spanish BETO model card: https://huggingface.co/dccuchile/bert-base-spanish-wwm-uncased — says CC BY 4.0 best describes the authors' intent, but authors are unsure whether all original training datasets have compatible licenses, especially for commercial use.
+
+The MeloTTS library license does not clear separate model checkpoints, BERT weights, speaker assets, datasets or bundled dependencies. In particular, commercial-use clearance for the Spanish BETO asset is unresolved. Do not mark the Spanish BERT license/terms flags true or substitute another encoder as a workaround. The offline-only runner remains fail-closed on a human-reviewed asset manifest. No weights were downloaded and no local inference/listening evaluation was run.
+
+## 4. Remaining work and boundaries
+
+| Work item | Current state |
+|---|---|
+| Core and Investor automated engineering closeout | Complete on 22 Dec local run |
+| Core synthetic Qdrant restore harness | Merged and CI-green; local execution requested |
+| Historical private Qdrant snapshot recovery | Not proven; separate owner-approved recovery incident |
+| Backup volume encryption / ACL | Needs Windows host evidence |
+| Daily backup schedule / 30-day retention | Not configured or verified |
+| Measured RPO/RTO | Not demonstrated |
+| MeloTTS actual local inference | Requires reviewed assets and BERT cache |
+| MeloTTS commercial use of Spanish BETO | Unresolved, owner/legal review required |
+| Human listening evaluation | Not performed |
+| Physical iPhone Safari / Android Chrome | Requires physical-device testing |
+| P0 human reviews / final founder disposition | Owner/reviewer-dependent, open |
+| Avatar implementation | Deferred to week commencing 4 Jan 2027 |
+| External beta | NO-GO |
+
+No user/private source contents or credentials are stored in this report.

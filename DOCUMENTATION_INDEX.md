@@ -94,3 +94,9 @@
 - Updated voice/avatar workstream: `06_WORKSTREAMS/VOICE_AND_AVATAR/CURRENT_STATUS.md`
 - Updated Core and Investor evidence/status: `06_WORKSTREAMS/CORE/` and `06_WORKSTREAMS/INVESTOR_APPLICATION/`
 - Updated milestone and blocker registers: `07_MILESTONES/MASTER_MILESTONE_REGISTER.md` and `09_TRACKING/BLOCKER_AND_RISK_REGISTER.md`
+
+## 22 December 2026 — recovery rehearsal and TTS asset-license addendum
+
+- `19_REPORTS/22-12-2026_INDEPENDENT_RECOVERY_AND_TTS_LICENSE_ADDENDUM.md`
+- Core synthetic Qdrant restore rehearsal: `docs/SYNTHETIC_QDRANT_RESTORE_REHEARSAL.md`
+- MeloTTS public asset-license note: Core PR #86 and `evals/voice_tts/README.md`
