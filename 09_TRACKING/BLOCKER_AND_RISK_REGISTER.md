@@ -120,3 +120,19 @@ Core provider selection is resolved (OpenAI API default), and automated code val
 - **Hosting/legal/spend:** region awaits legal data-location review; future company accounts under Veridical Mind SpA, credentials with Cristian. No spend without itemized estimate and per-item approval; monthly ceiling pending. Agreement must align P0 milestone definitions and include IP assignment; executed agreement not evidenced.
 - **Clinical:** reviewer not named; no-clinical-claims remains binding.
 - **Schedule:** P0 disposition owner target 31 January 2027; sequence P0 → Cristian/FMT text-first → voice/avatar evaluation → internal integration. This is not an external-beta date.
+
+## 22 December 2026 — avatar authorization and January delivery risks
+
+| ID | Risk / blocker | Current position | Next control/action | Owner |
+|---|---|---|---|---|
+| VA-01 | Live agent/HeyGen/ElevenLabs path not configured | Authorized scope recorded; no implementation or provider call yet | Provision/configure the one-person stack after 4 Jan; verify entitlements and terms | Yashas |
+| VA-02 | HeyGen feature/API entitlement and usage limits | Cristian reports an existing paid account; exact real-time/API features and usable allowance not verified | Confirm entitlement through secure account access; never request password | Yashas |
+| VA-03 | ElevenLabs plan/clone entitlement and provider data terms | Planned; no account/plan/clone operation evidenced | Compare intended plan, voice-clone feature, retention, training/data terms and price | Yashas |
+| VA-04 | Spend approval and budget boundary | Existing funds are the initial planning envelope; balance and quotes are unverified | Itemized written estimate and Cristian's written approval per purchase; request incremental transfer if needed | Yashas / Cristian |
+| VA-05 | Real-source allowlist not reconciled | Exact 38-record register and local Qdrant mapping outstanding | Keep real-source query disabled until IDs/versions/hashes/locators/points match | Yashas / Cristian |
+| VA-06 | Hosted LLM exposure | 22 Dec media authorization does not change local/synthetic-only LLM rule | Keep private-source retrieval/generation local; seek separate written approval before any hosted LLM | Yashas / Cristian |
+| VA-07 | Mother tester access not configured | Mother is authorized as first internal avatar tester only | Create separate least-privilege tester identity; do not share Cristian's credentials or reviewer Drive | Yashas |
+| VA-08 | A/B/C could be bypassed by media layer | Core controls exist; live end-to-end path not tested | Make Core answer the only input to rendering; C suppresses TTS/avatar | Yashas |
+| VA-09 | P0 review/restore work remains open | Reviews, Q43/language review, source mapping, Qdrant preflight and isolated restore remain open | Execute frozen P0 plan and record failures without retuning labels/thresholds | Yashas / Cristian / reviewer |
+
+The first avatar demo target is 11–15 January 2027; P0 disposition remains 31 January. Both are distinct from external-beta authorization.
