@@ -33,3 +33,14 @@ A decision is not closed because a task or document exists. Record who approved 
 ## 19 December 2026 — latest founder decisions
 
 See [full owner decision and engineering resumption record](2026-12-19_CRISTIAN_OWNER_DECISIONS_AND_ENGINEERING_RESUMPTION.md). These decisions supersede conflicting earlier release and provider plans. Proposed downstream engineering dates are not owner-approved commitments.
+
+## 22 December 2026 — Cristian real-time avatar and bilingual voice authorization
+
+- **Decision record:** `08_DECISIONS/2026-12-22_REALTIME_AVATAR_AND_VOICE_WORKSTREAM.md`.
+- **Owner communication:** `02_FOUNDER_COMMUNICATIONS/2026-12-22_CRISTIAN_REALTIME_AVATAR_AUTHORIZATION.md`.
+- **Decision:** proceed with a real-time avatar workstream for Cristian in parallel with P0, using only his own Spanish/English voice recordings and own video footage; initial internal users are Cristian and his mother.
+- **Answering boundary:** exact 38-record approved source scope only, with unchanged A/B/C behaviour and Core as answer authority. Category C suppresses all media.
+- **Implementation owner:** Yashas manages the agent, HeyGen, ElevenLabs, account configuration, integration and testing. Do not ask Cristian to perform setup or provide a password; use scoped team/API access if his existing HeyGen account is used.
+- **Supersession:** narrowly supersedes 19 Dec synthetic-only media and owner-only clone creation restrictions for Cristian's own media and the stated internal audience. All other identities, sources, hosted LLM restrictions, external sharing and spend controls remain unchanged.
+- **Budget:** previously allocated funds are the initial planning envelope for one-person scope; actual balance and estimates must be verified. No new provider plan/credits/upgrades or other purchase without itemized written estimate and Cristian's written approval per item. Additional transfer is required only if approved scope exceeds available funds.
+- **Schedule:** resume week of 4 Jan 2027; first internal demo target 11–15 Jan (engineering target only); P0 disposition remains 31 Jan. No live implementation is claimed by this record.
