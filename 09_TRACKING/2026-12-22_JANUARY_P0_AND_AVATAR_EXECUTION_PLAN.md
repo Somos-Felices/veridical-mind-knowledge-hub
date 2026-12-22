@@ -19,7 +19,7 @@ Yashas is unavailable for active implementation during family travel through the
 
 | Repository | Current default branch / SHA | Latest relevant merged work | Validation evidence |
 |---|---|---|---|
-| Core | main / d8d024c6482e268564284a32e104b2a4f9d03ef1 | PRs #77–#81 and #83 | PR #83 Core CI run #323 and Secret Scan #351 passed; PR #83 adds the local independent closeout runner. Local synthetic OpenAI E2E still needs one operator run. |
+| Core | main / e6a547e7e63b5ceef60fca493de510130e165d19 | PRs #77–#81, #83 and #84 | PR #83 Core CI #323 / Secret Scan #351 and PR #84 Core CI #325 / Secret Scan #353 passed. The local synthetic OpenAI E2E still needs one operator run. |
 | Investor Demos | main / 4ff68136758be7011ad08a9d12709d607677d0a8 | PRs #23–#25 | PR #25 Investor Application CI #72 and Secret Scan #104 passed; local suite reported 72/72. |
 | Knowledge Hub | master / updated by this checkpoint | PRs #28–#31 plus this dated update | Hub docs and indexes updated |
 
