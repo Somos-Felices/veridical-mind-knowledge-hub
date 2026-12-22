@@ -33,3 +33,15 @@ Core PR #69 makes the Core shutdown switch latched until process restart. Invest
 The two hosting research options requested in Cristian's 19 December direction are DigitalOcean Basic Droplet in Bangalore (BLR1) and AWS Lightsail Linux in Mumbai (ap-south-1). The owner-scope shortlist and current official pricing/region references are in `05_ENGINEERING/HOSTING_OPTIONS_OWNER_SCOPE_2026-12-20.md`. No provider is selected, no company account/resource is created, and no purchase is authorized. Continue local hosting pending company ownership, data-location/processor review, written provider/plan/cost/data-terms request, a hard monthly ceiling and Cristian's written approval.
 
 Core PR #69 makes Core shutdown latched until process restart. Investor PR #21 already uses a latched shutdown. Cristian owns the shutdown decision and written restart authorization.
+
+## 22 December 2026 — owner authorization for Cristian's own voice and avatar
+
+- Real-time conversational avatar work is to proceed in parallel with P0, not be deferred to March.
+- Use only Cristian's own Spanish/English recordings and own video footage for his voice clone/avatar.
+- Initial audience is Cristian and his mother only. No external sharing or additional users.
+- Use the approved 38-record scope only; preserve A/B/C and keep Core as the answer authority. Category C must suppress TTS/avatar.
+- The owner message authorizes the project to create Cristian's clone/avatar from his own media. This narrowly supersedes the 19 Dec restriction that Cristian alone create his clone outside Engineering.
+- Yashas owns all technical setup, agent/provider accounts and configuration, integration and tests. Do not delegate setup to Cristian. For the existing HeyGen account use secure scoped team/API access, never password sharing.
+- The 19 Dec local/synthetic-only LLM processing rule for private-source content is not superseded.
+- No new paid plan, credits, upgrade or purchase without itemized written estimate and written owner approval. Previously allocated funds are the initial planning envelope; check balance and request additional transfer only if approved scope exceeds it.
+- Week of 4 Jan: implementation restart. 11–15 Jan: initial internal avatar demo target (not owner-confirmed). 31 Jan: P0 disposition target remains unchanged.
