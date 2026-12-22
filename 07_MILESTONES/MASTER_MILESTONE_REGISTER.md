@@ -58,3 +58,14 @@ The 9 Dec founder message advances the permission gate for the first local evalu
 The V5 Windows runner completed against the dedicated PRECERT collection. The 150-point import and repeat-import idempotency, package verification, ablation, synthetic revocation fixture, correction preservation, audience-negative path and unchanged Core/Investor counts passed on operator-reported local evidence. Full details and digests: `09_TRACKING/2026-12-09_PRECERT_V5_LOCAL_EXECUTION_AND_P0_CLOSURE.md`.
 
 The bounded local staging-ingestion milestone is complete. The 20-case A/B/C diagnostic is 17/20 (85%) and does not meet the proposed criteria; revocation remains synthetic-only; no positive Investor browser journey was performed. P0 is not formally accepted until human adjudication, founder-approved criteria/holdout, any required source approvals, real-source revocation plan/evidence, secure trace transfer and Cristian's written disposition are complete.
+
+## 22 December 2026 — January avatar demo added; P0 remains separate
+
+| Target | Milestone | Exit evidence | Status / qualification |
+|---|---|---|---|
+| Week of 4 Jan 2027 | Restart implementation after Yashas's planned travel break | Agent/provider setup plan, source-gate check, resumption log | Planned |
+| Week of 11–15 Jan 2027 | First Cristian real-time avatar demo | Bilingual live voice/video session; authorized Cristian clone/avatar; 38-record source boundary; A/B/C; internal Cristian + mother access; evaluation and limitation report | Engineering target only; not owner-confirmed commitment |
+| 31 Jan 2027 | P0 owner disposition | Frozen 60-case report, human reviews, independent Q43/language report, source/locator traceability and Cristian's written disposition | Owner-approved target from 21 Dec |
+| External beta | No date | Individual auth, admin MFA, roles, per-identity grants, expiry/revocation, audit, hosting/security/privacy and explicit owner go/no-go | NOT AUTHORIZED |
+
+The January avatar demo supersedes the prior March synthetic voice/avatar evaluation target only for the newly authorized Cristian-specific internal demonstration. It does not supersede P0 acceptance gates or authorize external release.
