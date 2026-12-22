@@ -100,3 +100,9 @@
 - `19_REPORTS/22-12-2026_INDEPENDENT_RECOVERY_AND_TTS_LICENSE_ADDENDUM.md`
 - Core synthetic Qdrant restore rehearsal: `docs/SYNTHETIC_QDRANT_RESTORE_REHEARSAL.md`
 - MeloTTS public asset-license note: Core PR #86 and `evals/voice_tts/README.md`
+
+## 22 December 2026 — local Qdrant timeout and corrected isolation
+
+- `19_REPORTS/22-12-2026_INDEPENDENT_RECOVERY_AND_TTS_LICENSE_ADDENDUM.md` — includes the failed first local test, exact-name guarded cleanup, corrected Core PR #88 and latest storage inspection findings.
+- Core replacement runner: `scripts/rehearse_synthetic_qdrant_restore.py` (two disposable containers; no operator-Qdrant connection).
+- Core backup preflight: `scripts/INSPECT_LOCAL_QDRANT_BACKUP_STORAGE.ps1` (BitLocker cmdlet plus manage-bde fallback).
