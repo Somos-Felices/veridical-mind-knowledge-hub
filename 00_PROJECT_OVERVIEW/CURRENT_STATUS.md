@@ -457,3 +457,16 @@ The first read-only inspection showed that the requested `qdrant-backups` direct
 
 The initial BitLocker cmdlet call returned a `CimException`, so encryption status remains **unverified**, not failed and not proven encrypted. Core PR #88 also adds a read-only `manage-bde -status` fallback. Re-run the inspection after pulling main and review the full ACL. Do not create the backup destination or schedule backups until volume encryption and the owner-approved ACL are proven.
 
+## 22 December 2026 — Qdrant startup diagnostics correction merged
+
+Core PR #89, [Preserve Qdrant rehearsal startup diagnostics](https://github.com/Somos-Felices/veridical-mind-core/pull/89), merged to Core main at `8b5e4c384acf935418e67bd6806fc14341813255`.
+
+The follow-up isolated rehearsal from the PR #88 runner reached internal Docker network creation but the disposable source Qdrant container did not become HTTP-ready within the 90-second readiness window. The run did not create its synthetic source collection or snapshot. Cleanup reported no warnings; subsequent inspection found no containers carrying the run label and no rehearsal network. Docker Desktop/Engine was available (Docker Desktop 4.88.1; Engine 29.7.2, Linux/x86_64), and the pinned Qdrant image was present with the expected digest and linux/amd64 platform. Host TCP port 6333 accepted a connection, which is only a TCP reachability signal, not proof of Qdrant application or collection health.
+
+The diagnostic defect in the first isolated runner is corrected in PR #89: on failure, it preserves the original failing stage and last HTTP probe error, captures disposable-container state and published-port mapping, and records a bounded tail of the container's stdout/stderr logs before removing the disposable resources. Unit tests cover readiness-error retention, diagnostic capture and sanitization.
+
+Validation: PR-head Core CI #342 passed; PR-head Secret Scan #370 passed. Post-merge Core CI #343 and Secret Scan #371 also passed. No live Qdrant or private-source operation was part of CI.
+
+Next local action: after pulling Core main, run `python scripts/rehearse_synthetic_qdrant_restore.py --execute` with Docker Desktop running. If readiness fails again, inspect the new run's `summary.json` under `%LOCALAPPDATA%\VeridicalMind\qdrant-recovery`; it should now include `container_diagnostics`. Do not pass `--source-url`. The prior guarded GET for the exact possible orphan `vm_synthetic_restore_5089fad81dff` failed and deletion was not attempted; its presence remains unverified. Do not inspect or delete any other collection.
+
+The backup storage findings remain unchanged: BitLocker is unverified, `CodexSandboxUsers` ACL membership is unresolved, the daily backup task is absent, and no backup folder, ACL or schedule has been modified. Private-snapshot recovery and external beta remain blocked.
