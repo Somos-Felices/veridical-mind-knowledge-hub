@@ -47,3 +47,17 @@ Core PR #69 and Investor PR #21 provide latched emergency shutdown controls. Cri
 Core PR #74 and Investor PR #22 are merged. Investor query traces are session-bound, in-memory Core MRM vectors/source references and session media-job entries are removed on logout/expiry/emergency shutdown, in-flight Investor query requests are aborted, and Core's bounded tombstone prevents a late query completion from restoring its trace. Investor CI passed 65 tests; Core CI passed 611 tests; both Secret Scans passed.
 
 This is memory/session isolation, not a provider readiness change: no local MeloTTS assets have been evaluated, no quality/latency result exists, HeyGen public Sandbox smoke remains unexecuted against a live account, and ElevenLabs remains disabled. No media/provider call or model download occurred. Core and Investor state is in-process; remain single-instance until an approved shared-state design exists.
+
+## 22 December 2026 — owner-authorized Cristian avatar workstream
+
+Cristian has authorized a real-time conversational avatar in parallel with P0. The authorization permits use of **Cristian's own Spanish and English voice recordings and his own video footage** to create his voice clone and avatar. It does not permit use of any other person's media. Initial internal audience: Cristian and his mother only; no external sharing or other users.
+
+The avatar must answer only from the exact 38-record approved scope (28 BIO, 10 testimonies) and preserve A/B/C. The 21 pending records and all excluded records remain unavailable. Core remains the answerability/evidence authority; Category C must suppress both generation and all downstream TTS/avatar calls.
+
+Yashas owns agent/provider setup, HeyGen/ElevenLabs configuration, account/service provisioning, integration and evaluation. Cristian's existing paid HeyGen account is the stated starting option; use scoped team/API access only if needed, never request/use a password. ElevenLabs is the intended voice-clone/TTS path, subject to current entitlement, plan, data-retention and provider-term checks.
+
+The 22 December instruction narrowly supersedes the 19 December synthetic-only media rule for Cristian's own media and this restricted internal avatar only. The local/synthetic-only LLM rule for private-source content remains binding. New paid plans, credits, upgrades or purchases require an itemized written estimate and Cristian's written approval. Previously allocated funds are the initial planning envelope for one-person scope; remaining balance is not verified.
+
+**Schedule:** Yashas resumes in the week of 4 January 2027. First internal real-time avatar demo target is 11–15 January (engineering target, not a founder commitment). P0 disposition target remains 31 January.
+
+**Not yet done:** no provider setup/configuration, paid purchase, live provider request, voice clone, personalized avatar, media upload, real-source integration or live demo is evidenced as of this snapshot. See the 22 December authorization, decision and January execution plan.
