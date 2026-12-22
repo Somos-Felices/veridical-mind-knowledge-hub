@@ -72,3 +72,12 @@ The Investor routes remain synthetic-only. Do not send real-corpus material thro
 The next local technical action is one current-main synthetic OpenAI Investor/Core E2E rerun from the user's Windows loopback Qdrant environment, using the repository-owned launcher. The execution prompt is linked from the Core repository's `docs/P0_CLOSEOUT_EXECUTION_HANDOFF_2026-12-12.md`. A real-corpus owner-evaluation OpenAI run is permitted only when the exact local scope manifest and all corresponding point markers already contain valid separate provider approval; no scope or source metadata may be changed to force it.
 
 Formal P0 acceptance remains open. The frozen 20-case 18/20 result is development evidence, not an independent holdout. Q36 adjudication, independent human answer/locator review, any separate development set and written milestone acceptance remain outstanding.
+
+## Latest checkpoint — 22 December 2026
+
+The current state is in `00_PROJECT_OVERVIEW/CURRENT_STATUS.md`. The new Cristian-specific real-time avatar authorization, operative decision and January execution plan are:
+- `02_FOUNDER_COMMUNICATIONS/2026-12-22_CRISTIAN_REALTIME_AVATAR_AUTHORIZATION.md`
+- `08_DECISIONS/2026-12-22_REALTIME_AVATAR_AND_VOICE_WORKSTREAM.md`
+- `09_TRACKING/2026-12-22_JANUARY_P0_AND_AVATAR_EXECUTION_PLAN.md`
+
+For the next session, read the dated decision and plan before provider work. The avatar is authorized only for Cristian's own media and internal use by Cristian and his mother. P0 remains open; use only the exact 38-record register after reconciliation, preserve A/B/C, keep private-source LLM processing local, and do not commit new paid spend without itemized written owner approval. No avatar/provider implementation is claimed complete as of this checkpoint.
