@@ -1,5 +1,31 @@
 # Current Project Status — Evidence Snapshot
 
+## Engineering checkpoint — 22 December 2026 (after independent closeout PRs)
+
+The two remaining non-avatar code PRs have been merged:
+
+- **Core PR #83** — [one-command independent engineering closeout](https://github.com/Somos-Felices/veridical-mind-core/pull/83), merge commit `d8d024c6482e268564284a32e104b2a4f9d03ef1`. Adds the Windows operator runner, sanitized JSON/Markdown report, synthetic-public OpenAI E2E orchestration, and PowerShell parser validation in Core CI. PR-head Core CI run #323 and Secret Scan run #351 passed.
+- **Investor Demos PR #25** — [loopback-only synthetic E2E test mode](https://github.com/Somos-Felices/veridical-mind-investor-demos/pull/25), merge commit `4ff68136758be7011ad08a9d12709d607677d0a8`. Investor Application CI run #72 and Secret Scan run #104 passed on the PR head.
+
+Local operator evidence captured on 22 December:
+- Core compilation passed and the Core test suite reported **651 passed** on the isolated Avatar Guard preparation worktree.
+- Investor `npm test` reported **72 passed, 0 failed** on the PR #25 checkout.
+- The LiveAvatar public Sandbox **dry-run only** returned `status=dry_run`, `participant_media_used=false` and `raw_audio_video_saved=false`; it made no provider call. This is not a live avatar test.
+- The one-command independent closeout runner introduced by Core PR #83 has **not yet been executed end-to-end on the local operator machine**. Its final synthetic OpenAI E2E requires the operator's local Core/Investor `.env`, a loopback Qdrant instance and the configured synthetic-only API key. It must be run locally before calling that final local integration check complete. It must never be redirected to private/real source data.
+
+This closes the independently reviewable code/CI tranche, but it does **not** mean every independent operational check or P0 task is complete. Remaining local/operator work includes:
+- Execute the merged Core closeout runner once on the local Windows environment and retain its sanitized report.
+- Diagnose the previously failed Qdrant isolated restore only after the original snapshot, source/target Qdrant versions and image digests, and complete logs are available. Do not overwrite any source collection; private-source restore requires Cristian's written approval.
+- Run the offline MeloTTS evaluation only after the actual local model/BERT assets and the required human-reviewed asset/license record are verified. No real-asset quality, latency or human-listening result is currently evidenced.
+- Perform manual responsive/accessibility checks on iPhone Safari and Android Chrome; CI is not a physical-device test.
+- Confirm local backup encryption/ACL, scheduled backup/retention, deletion/revocation replay and measured RPO/RTO. No successful restore or disaster-recovery claim is made.
+
+P0 remains **OPEN** and external beta remains **NO-GO**. The exact 38-record register/source mapping, owner-adjudicated 60-case catalogue/holdout, Cristian's 14 answer and 20 locator reviews, independent Q43/14 language reviews, final owner disposition, separate hosted-private-source authorization, legal/data-location decisions and executed agreements are still dependencies. Synthetic fixtures and green CI cannot substitute for any of them.
+
+The separate Cristian avatar preparation PR #82 remains draft/unmerged and is not included in the non-avatar merge tranche. Its execution remains on the January plan, beginning the week of 4 January 2027.
+
+---
+
 **Snapshot date:** 22 December 2026 (Asia/Kolkata).  
 **Authority:** Cristian's latest explicit owner decisions supplied on 21 December; current default-branch code; dated GitHub Actions evidence.  
 **Evidence qualification:** This is a reviewed repository/status snapshot, not a live deployment check. No Windows runtime, private environment secrets, local Qdrant data or participant-source files were accessed in this GitHub review.
