@@ -36,3 +36,21 @@ Do not enable a person or media feature because the backend has a route or contr
 Core PR #74 and Investor PR #22 are merged. Logout, expiry and emergency shutdown now abort in-flight Investor queries, revoke the session, remove protected media and session jobs, and request Core deletion of session-bound MRM traces/vectors/source references. Late query completion is blocked by Core tombstones; retries retain only opaque session IDs. Core CI: 611 passed; Investor CI: 65 passed; both Secret Scans passed.
 
 Remaining blockers are unchanged: local MeloTTS model/BERT assets, compatible runtime and license/terms review are still needed for a real local run; HeyGen Free-plan/account and local API credential confirmation are still needed for Sandbox smoke; ElevenLabs/ZRM entitlement, company account, hard spend ceiling and explicit approval remain outstanding. No live provider call, model download or participant recording upload has occurred. Single-instance process-local state remains a deployment constraint.
+
+## 22 December 2026 — updated blockers for authorized personal avatar
+
+The media-permission blocker is cleared only for Cristian's own Spanish/English voice recordings and his own video footage, for the stated avatar/clone purpose and internal testing with Cristian and his mother. It remains a hard blocker for every other person's media and all other identities.
+
+Remaining blockers before live avatar operation:
+- No agent/provider stack has yet been provisioned or integrated.
+- Existing HeyGen account feature/API entitlement and usage limits must be verified before relying on it.
+- ElevenLabs plan/clone entitlement, data-processing/retention terms and cost must be checked before activation or media transfer.
+- The 21 December company-account and credential-control direction must be reconciled with use of the existing HeyGen workspace; never request a password.
+- Actual remaining balance of previously allocated project funding is not established. Prepare per-item cost/terms estimates; obtain Cristian's written approval before any new paid plan, credits, upgrade or purchase. Request additional transfer only if approved scope exceeds available allocation.
+- Exact approved 38-record register, record IDs, source versions, source-line hashes, locator IDs and local Qdrant point mapping remain outstanding.
+- Private-source local-only LLM rule remains binding; no hosted LLM use without separate written approval.
+- Mother tester account/identity is not configured; implement a separate least-privilege internal tester path, not shared credentials or access to the restricted review folder.
+- Real-time session, speech/audio handling, synchronized video, interruption, cancellation, fallback, privacy and deletion acceptance tests remain to be run.
+- No live provider request, participant-media upload, clone creation or real-time demo has occurred.
+
+The 11–15 January 2027 demo is an engineering target only. It does not replace P0 acceptance, which remains targeted for 31 January.
