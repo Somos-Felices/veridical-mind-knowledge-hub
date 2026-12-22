@@ -8,3 +8,11 @@ Investor main head inspected at 7cc5b7d5. Files reviewed: README, docs/ARCHITECT
 
 ## Coverage gaps
 No live browser/Core/provider test was performed by this Hub review. Mock adapter tests prove contracts only. In-memory media/job state is single-process and non-durable. The four UI identities do not mean all four are onboarded.
+
+## 22 December 2026 — current application evidence
+
+- Investor PR #23 merged: exact AI representation disclosure, A/B/C display, expandable sources, responsive bilingual evidence UI.
+- Investor PR #24 merged: separate local Cristian owner credential/session, owner-only query/media enforcement, exact Core scope-echo validation and other-identity freeze.
+- Current Investor main SHA: `247f65c2afb267fa75c51776ab8342acf39c9b79`. PR #24 head passed 71 tests and Secret Scan.
+
+The PR evidence does not establish a live provider-backed avatar. The Investor production entrypoint has no live media adapter registered. The newly authorized Cristian avatar must be integrated and tested separately; all access remains internal and limited to Cristian and his mother.
