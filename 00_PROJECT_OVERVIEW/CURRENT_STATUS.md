@@ -1,8 +1,25 @@
 # Current Project Status — Evidence Snapshot
 
-**Snapshot date:** 21 December 2026 (Asia/Kolkata).  
+**Snapshot date:** 22 December 2026 (Asia/Kolkata).  
 **Authority:** Cristian's latest explicit owner decisions supplied on 21 December; current default-branch code; dated GitHub Actions evidence.  
 **Evidence qualification:** This is a reviewed repository/status snapshot, not a live deployment check. No Windows runtime, private environment secrets, local Qdrant data or participant-source files were accessed in this GitHub review.
+
+## 22 December 2026 — real-time avatar authorization and January execution
+
+Cristian has explicitly authorized a Cristian-specific real-time avatar workstream in parallel with P0. The dated owner message is recorded in `02_FOUNDER_COMMUNICATIONS/2026-12-22_CRISTIAN_REALTIME_AVATAR_AUTHORIZATION.md`; the operative decision is in `08_DECISIONS/2026-12-22_REALTIME_AVATAR_AND_VOICE_WORKSTREAM.md`; the detailed work plan is `09_TRACKING/2026-12-22_JANUARY_P0_AND_AVATAR_EXECUTION_PLAN.md`.
+
+- **Media authorization:** use only Cristian's own Spanish/English voice recordings and own video footage to create his voice clone/avatar. This narrowly supersedes the earlier synthetic-only media restriction for Cristian's own media and this internal avatar use. No other person's media.
+- **Audience:** Cristian and his mother only. Mother is first avatar tester, not the independent P0 reviewer. Independent Q43 and language review remains separate. No external sharing or other users.
+- **Agent/source scope:** exact 38 approved records (28 BIO, 10 testimonies) only, once IDs, immutable source versions, hashes, locators and Qdrant mappings are verified. 21 pending records remain pending; all other records remain excluded.
+- **A/B/C:** Core remains the source and answerability authority. A is grounded; B is qualified; C is clean abstention. Category C must suppress generation and all downstream voice/avatar calls.
+- **Providers and technical ownership:** Yashas owns agent, HeyGen, ElevenLabs, account/service setup, integration and testing. If Cristian's paid HeyGen workspace is used, use scoped team/API access only; never request or use a password. Provider feature entitlements and data terms still require verification.
+- **Processing boundary:** 19 December local/synthetic-only LLM restriction remains binding for private-source content. The avatar authorization does not grant hosted LLM permission.
+- **Budget:** previously allocated project funds are the initial planning envelope for one-person scope; remaining balance and itemized provider costs are not verified. No new paid plan, credits, upgrades or purchases without an itemized written estimate and Cristian's written approval. Additional transfer only if the approved scope exceeds available funds.
+- **Schedule:** active implementation resumes week commencing 4 January 2027. First internal avatar demo target: 11–15 January (engineering target, not owner-confirmed commitment). P0 owner disposition remains 31 January 2027. 31 December beta remains withdrawn.
+- **Implementation status:** authorization and plan are recorded, not implementation. No provider setup, purchase, live provider request, voice clone, personalized avatar, participant-media upload or live demo has occurred. P0 remains OPEN.
+
+All 21 December P0 acceptance, source, reviewer, privacy, local-only and external-beta restrictions remain operative except where the 22 December authorization explicitly narrows the prior media restriction.
+
 
 ## 21 December 2026 — latest owner response and operative controls
 
