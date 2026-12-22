@@ -71,7 +71,58 @@ No user/private source contents or credentials are stored in this report.
 Core PR #87 (https://github.com/Somos-Felices/veridical-mind-core/pull/87) subsequently merged at `ee99ab4cd3a6dd82061652eff0e42238685dcaaa`. It added the read-only PowerShell backup storage preflight and extended Core CI to parse it. PR-head Core CI #332 passed (650 tests) and Secret Scan #360 passed. The helper reports BitLocker volume state, ACL entries, local/cloud-sync path signals and the expected daily backup task presence, without changing the host.
 
 Operator-side local checks remain:
-1. `.scripts\INSPECT_LOCAL_QDRANT_BACKUP_STORAGE.ps1`
+1. `.\scripts\INSPECT_LOCAL_QDRANT_BACKUP_STORAGE.ps1`
 2. `python scripts/rehearse_synthetic_qdrant_restore.py --execute`
 
 No local restore, backup, ACL, scheduled task, private collection or participant source was accessed by these GitHub changes.
+
+## 22 December 2026 — local Qdrant rehearsal timeout and corrected isolation
+
+### First Windows attempt — failed, with a possible synthetic test collection left behind
+
+The operator ran the first version of `scripts/rehearse_synthetic_qdrant_restore.py` with `--source-url http://127.0.0.1:6333`. The report identified local Qdrant **1.19.1** and a temporary collection named `vm_synthetic_restore_5089fad81dff`. The run timed out after the synthetic collection had been created but before snapshot metadata was recorded. The cleanup DELETE request also timed out. The script's report stated that no pre-existing collections were read or modified, no participant content was used, and no provider calls were made. It did not report a target container or completed snapshot.
+
+The collection may or may not remain: a client timeout does not prove the server did not complete the DELETE. Check that exact name before deleting anything. The following PowerShell is deliberately scoped to that one generated test collection; it prints only aggregate status/count and asks for the exact name before deletion:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$collection = 'vm_synthetic_restore_5089fad81dff'
+$uri = "http://127.0.0.1:6333/collections/$collection"
+$headers = @{}
+if ($env:QDRANT_API_KEY) { $headers['api-key'] = $env:QDRANT_API_KEY }
+
+$info = Invoke-RestMethod -Method Get -Uri $uri -Headers $headers -TimeoutSec 10
+$info.result | Select-Object status, points_count
+
+$confirm = Read-Host "Type $collection to delete this exact synthetic test collection"
+if ($confirm -ceq $collection) {
+    Invoke-RestMethod -Method Delete -Uri ($uri + '?wait=true') -Headers $headers -TimeoutSec 30
+} else {
+    Write-Output 'Deletion skipped.'
+}
+```
+
+If the GET fails or times out, no deletion is attempted. Do not change any other collection.
+
+### Corrected runner — merged in Core PR #88
+
+Core PR #88, [Isolate synthetic Qdrant rehearsal from operator database](https://github.com/Somos-Felices/veridical-mind-core/pull/88), merged at `1cc9744a9fcddc6fdab2bbd23a50f12424bff5e3`.
+
+The replacement no longer accepts `--source-url` and cannot contact the operator's Qdrant. It starts two disposable Qdrant 1.19.1 containers from the exact immutable image digest pinned in `compose.production.yaml`, connects them on an internal Docker network, uses tmpfs for Qdrant storage/snapshot paths, and binds test REST ports only to host loopback. It creates three synthetic points, snapshots them, restores into the second container, validates exact count/vector configuration, then removes both containers (including anonymous volumes) and the network. It records a precise failing stage and sanitized error; a failed run preserves only its synthetic snapshot and summary.
+
+PR-head Core CI run #340 passed **650 tests**, including the PowerShell parser job. Secret Scan #368 passed. The post-merge Core CI and Secret Scan were queued at the time this status was recorded.
+
+New operator command after pulling Core `main`:
+
+```powershell
+python scripts/rehearse_synthetic_qdrant_restore.py --execute
+```
+
+Do not pass `--source-url`. Docker Desktop/Engine must be running. This validates snapshot mechanics only; it is not recovery of the historic 1 December private snapshot and does not establish host backup encryption, ACL, schedule, retention or RPO/RTO.
+
+### Backup storage inspection result
+
+The first read-only inspection showed that the requested `qdrant-backups` directory did not yet exist; the ACL inspected was inherited from its existing parent `VeridicalMind`. It showed `Yashas` FullControl, `SYSTEM` and `BUILTIN\\Administrators` FullControl, and `CodexSandboxUsers` ReadAndExecute. The latter principal is not confirmed as part of the approved two-person boundary. No backup folder was created and no ACL was changed. The expected daily scheduled task was `NOT_FOUND`.
+
+The initial BitLocker cmdlet call returned a `CimException`, so encryption status remains **unverified**, not failed and not proven encrypted. Core PR #88 also adds a read-only `manage-bde -status` fallback. Re-run the inspection after pulling main and review the full ACL. Do not create the backup destination or schedule backups until volume encryption and the owner-approved ACL are proven.
+
