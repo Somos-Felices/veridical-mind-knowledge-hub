@@ -24,3 +24,11 @@ The screenshot images themselves are not committed: their surrounding chat list 
 - The actual audio notes were not provided as audio files, so no independent audio transcription or speaker verification was performed.
 - The available `HIST__All mails.pdf.txt` remains a 415-byte stub; this update does not resolve the incomplete email coverage.
 - The 9 Dec owner approval is not a record-level source manifest and does not prove that the local evaluation has been executed.
+
+## 22 December 2026 — real-time avatar authorization received
+
+A recipient-provided copy of Cristian's message authorizing a Cristian-specific bilingual real-time avatar, use of his own Spanish/English voice recordings and own video footage, and initial internal testing by Cristian and his mother is recorded in `2026-12-22_CRISTIAN_REALTIME_AVATAR_AUTHORIZATION.md`.
+
+The message expressly preserves A/B/C, restricts answers to the 38-record approved scope, requires voice/video evaluation, excludes all other users/external sharing and prohibits new paid plans, credits or upgrades without written approval. The mother is a first tester, not the independent Q43/language reviewer.
+
+Evidence limitation: message text was supplied by Yashas in this project conversation; no authenticated mailbox export was inspected. No media files, provider credentials or source material were supplied in this record. Technical setup is owned by Yashas; no password is requested.
