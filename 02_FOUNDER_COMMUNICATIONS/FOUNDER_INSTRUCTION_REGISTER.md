@@ -47,3 +47,15 @@ This register captures operative founder instructions and permission boundaries.
 | 21 Dec 2026 | No spend without itemized written estimate and owner approval per item; monthly ceiling later. | Procurement. | Binding. |
 | 21 Dec 2026 | Agreement milestone definitions match frozen P0 contract and include IP assignment. | Legal. | Pending counsel draft/execution. |
 | 21 Dec 2026 | P0 disposition target 31 Jan 2027; no clinical claims until reviewer appointed. | Schedule/clinical scope. | Binding. |
+
+## 22 December 2026 — avatar and voice authorization
+
+| Date | Instruction | Scope | Status |
+|---|---|---|---|
+| 22 Dec 2026 | Use only Cristian's own Spanish/English voice recordings and his own video footage to create his voice clone and avatar. | Cristian's personal voice/avatar media. | Explicitly authorized for this purpose; no other person's media. No media has yet been uploaded or processed. |
+| 22 Dec 2026 | Build a real-time conversational avatar in parallel with P0; answer only from the approved 38-record scope and preserve A/B/C. | Cristian/FMT internal avatar. | Authorized scope; exact source register/version/locator/Qdrant mapping still gates source use. |
+| 22 Dec 2026 | Internal use only for Cristian and his mother; no external users or sharing. | Avatar audience. | Binding initial audience. Mother is first tester, not an independent P0 reviewer. |
+| 22 Dec 2026 | Run evaluation questions through voice/video avatar, not text alone. | Avatar evaluation. | Authorized; preserve locked P0 holdout and keep expected answers/labels out of the agent. |
+| 22 Dec 2026 | No new paid plans, credits or upgrades without written approval. | HeyGen, ElevenLabs, agent and related services. | Binding; 21 Dec itemized estimate and written owner approval per purchase also remain binding. |
+
+The 22 December record supersedes the 19 December synthetic-only media restriction only for Cristian's own media and the stated Cristian-plus-mother internal avatar use. It does not authorize other participants, hosted LLM processing of private sources, external sharing, other identities or new paid spend without approval. See `2026-12-22_CRISTIAN_REALTIME_AVATAR_AUTHORIZATION.md`.
