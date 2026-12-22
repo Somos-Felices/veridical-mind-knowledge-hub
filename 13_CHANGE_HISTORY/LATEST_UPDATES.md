@@ -368,3 +368,7 @@ PR-head validation: Core CI #348 passed; PowerShell parser passed; Secret Scan #
 Next local action after pulling Core main: rerun `python scripts/rehearse_synthetic_qdrant_restore.py --execute`. A successful run should verify a green restored collection with three exact synthetic points and clean up all three containers and the internal network. On failure, inspect the run's `summary.json`; diagnostic logs and controller stage are preserved, and any generated snapshot is copied out of tmpfs for diagnosis. No `--source-url` argument is accepted or needed.
 
 Backup-storage blockers remain unchanged: BitLocker is unverified, `CodexSandboxUsers` membership in the two-person ACL boundary is unresolved, and the daily backup task is missing. No backup directory, ACL or schedule was modified. Historical 1 December private snapshot recovery remains unproven; external beta remains NO-GO.
+
+### Post-merge CI confirmation
+
+After Core PR #90 merged, post-merge Core CI run #349 completed successfully: **656 tests passed in 10.50 seconds**, and the PowerShell parser job passed. Post-merge Secret Scan #377 also passed. Core PR #90 is merged and the internal-network controller correction is now on `main`. The local Docker rehearsal remains the only next step for validating the live synthetic snapshot/restore path; CI does not run Docker or access an operator Qdrant service.
