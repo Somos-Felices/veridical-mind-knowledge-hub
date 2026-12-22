@@ -128,3 +128,19 @@ Core PR #74 merged at `47dd73fc80ba48b90ce68d1c7d318a4315f51626`. Core now binds
 Core CI passed 611 tests and Secret Scan passed on final main. Investor PR #22 is also merged; its server aborts active session queries and requests Core cleanup on logout, expiry and emergency shutdown. The cleanup retry queue contains opaque session IDs only.
 
 Persistent MRM JSONL and optional Langfuse records remain aggregate-only. In-memory MRM/session/job state is process-local; retain one Core replica. A multi-replica deployment requires a separately reviewed shared state and session ownership design.
+
+## 22 December 2026 — P0 implementation baseline after PRs #77–#81
+
+Live default-branch head checked: `b6103d3b1cfd24c288b0f6b98ced91e50d4f4d82`.
+
+- PR #77: partial-evidence B behaviour, bilingual response routing, aggregate audit archive and retention/deletion policy.
+- PR #78: strict owner manifest, 60-case A/B/C evaluation catalogue, locked holdout tooling and local evaluator.
+- PR #79: exact source-line hash → source-version/document/point-source/locator binding and live Qdrant payload validation/preflight.
+- PR #80: loopback-only, bearer-protected, exact-scope owner FMT query route; local Ollama required; hosted generation/external telemetry rejected; scope echo returned; no media.
+- PR #81: P0 aggregate audit metrics including denominators, per-class precision/recall/F1, macro-F1, confusion matrix, EN/ES subgroup metrics, sanitized review counts, source/locator traceability and safety violations.
+
+PR #80 head passed 634 tests and Secret Scan; PR #81 validated head passed 638 tests and Secret Scan. These are repository CI results on PR heads and synthetic fixtures, not private-source factual evaluation or local user-machine validation.
+
+The current owner-approved scope remains exactly 38 records (28 BIO, 10 testimonies), 21 pending and all others excluded. Exact source register, immutable source versions, line hashes, locators and Qdrant point identity mapping are not yet verified here. The local owner route remains disabled until the exact source and owner-scope gates are complete. The private-source LLM path remains local-only; no hosted provider processing.
+
+P0 remains OPEN. Outstanding work includes exact source mapping, frozen 60-case real-source evaluation, owner and independent human reviews, Qdrant preflight, isolated encrypted restore rehearsal, operational checks and written owner disposition by the 31 January target.
