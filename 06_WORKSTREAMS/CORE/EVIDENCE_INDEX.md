@@ -23,3 +23,14 @@ Core main verified: `e6d1955c1628e3d42d42b8637e3f9a0a4b718929` (runtime/provider
 - Investor PR #34: adversarial negative tests exclude approved-looking points missing either synthetic marker.
 - Current-main local Windows synthetic OpenAI E2E has not yet been rerun after PR #35/#36. The Core repository contains the execution handoff: `docs/P0_CLOSEOUT_EXECUTION_HANDOFF_2026-12-12.md`.
 - Source permissions and Investor audiences remain independent from provider choice. No OpenAI real-corpus call is permitted unless the exact scope manifest and point metadata already demonstrate the separately approved provider authorization.
+
+## 22 December 2026 — latest P0 engineering evidence
+
+- Core PR #77 merged: partial-evidence wording, bilingual response routing, audit archive and privacy retention/deletion policy.
+- Core PR #78 merged: strict 38-record manifest validation, 60-case benchmark catalogue, holdout lock and local evaluator.
+- Core PR #79 merged: exact source-line/source-version/document/Qdrant point/locator identity binding.
+- Core PR #80 merged: local loopback owner-only query route, bearer/scope checks, local Ollama enforcement and hosted-provider/external-telemetry rejection.
+- Core PR #81 merged: aggregate P0 report, per-class and language metrics, traceability and safety-violation audit.
+- Current Core main SHA: `b6103d3b1cfd24c288b0f6b98ced91e50d4f4d82`. PR #81 validated head: 638 CI tests and Secret Scan passed.
+
+These records prove merged implementation and CI coverage only. They do not prove private source registration, real Qdrant point-map validation, real-corpus evaluation, human review, backup/restore or P0 acceptance.
