@@ -126,3 +126,16 @@ The first read-only inspection showed that the requested `qdrant-backups` direct
 
 The initial BitLocker cmdlet call returned a `CimException`, so encryption status remains **unverified**, not failed and not proven encrypted. Core PR #88 also adds a read-only `manage-bde -status` fallback. Re-run the inspection after pulling main and review the full ACL. Do not create the backup destination or schedule backups until volume encryption and the owner-approved ACL are proven.
 
+## 22 December 2026 — isolated Qdrant startup diagnostics corrected and merged
+
+Core PR #89, [Preserve Qdrant rehearsal startup diagnostics](https://github.com/Somos-Felices/veridical-mind-core/pull/89), merged at `8b5e4c384acf935418e67bd6806fc14341813255`.
+
+The operator's corrected isolated run reached internal Docker network creation, but the disposable source Qdrant container did not become HTTP-ready within the 90-second readiness window. No synthetic source collection or snapshot was created. The runner's cleanup reported no warnings. Subsequent Docker inspection found no containers with the run's label and no matching rehearsal network. The Docker environment was available (Docker Desktop 4.88.1, Engine 29.7.2, linux/x86_64); the pinned image was present with its expected digest for linux/amd64. TCP port 6333 on the host accepted a connection, but this does not establish Qdrant application health.
+
+The prior runner deleted failed containers before preserving their logs, so the startup cause cannot be reconstructed from that attempt. PR #89 fixes this: a failed run now preserves the original stage and last HTTP probe failure, captures disposable-container state and published ports, and stores a bounded tail of combined container stdout/stderr before cleanup. Unit tests cover these diagnostics.
+
+Validation is green: PR-head Core CI #342 and Secret Scan #370 passed; post-merge Core CI #343 and Secret Scan #371 passed. CI did not connect to local Qdrant or private sources.
+
+Next local action: pull Core `main` and run the corrected script with `--execute`, without `--source-url`. On another readiness failure, inspect the run's `summary.json` under `%LOCALAPPDATA%\VeridicalMind\qdrant-recovery`; `container_diagnostics` should contain the startup evidence. The earlier GET for the exact possible orphan `vm_synthetic_restore_5089fad81dff` failed and no deletion was attempted, so its presence remains unverified. Do not touch other collections.
+
+The independent backup-security blockers remain open: BitLocker status unverified, `CodexSandboxUsers` access boundary unresolved, daily backup task not found. No backup directory, ACL or scheduled task was created or modified. Historical private snapshot recovery remains unproven; external beta remains NO-GO.
