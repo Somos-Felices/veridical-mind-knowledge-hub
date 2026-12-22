@@ -8,3 +8,11 @@ Core commits 1d66a757 and related contract docs; Investor commit 7cc5b7d5; Core 
 
 ## Remaining gaps
 No live provider call or real participant synchronized playback is evidenced in the Hub. Prior prerecorded fictional prototype is not a real-time conversational path. Consent and media permission are per participant and cannot be inferred from having a recording.
+
+## 22 December 2026 — new owner authorization and execution plan
+
+- `02_FOUNDER_COMMUNICATIONS/2026-12-22_CRISTIAN_REALTIME_AVATAR_AUTHORIZATION.md`: recipient-provided owner message; narrow media authorization and internal audience.
+- `08_DECISIONS/2026-12-22_REALTIME_AVATAR_AND_VOICE_WORKSTREAM.md`: operative decision, supersession boundary, roles, provider/budget gates and target dates.
+- `09_TRACKING/2026-12-22_JANUARY_P0_AND_AVATAR_EXECUTION_PLAN.md`: current engineering baseline, remaining work and January targets.
+
+These are authorization/planning records only. They do not establish live provider integration, account entitlement, clone creation, participant-media upload, real-source retrieval, demo completion or acceptance. No live HeyGen or ElevenLabs request is evidenced as of 22 December.
