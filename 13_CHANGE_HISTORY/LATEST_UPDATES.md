@@ -230,3 +230,14 @@ The frozen FMT result remains 18/20 with Category A recall 0.7143 and is NOT PAS
 Core PR #76 merged at d333771ba2b79faadec6ff47313db6d46b61ef7e. It adds a dated NO-GO external-beta readiness assessment and explicitly withdraws the 31 December beta target per Cristian's 19 December direction. P0/FMT owner and human acceptance in January 2027 is the first priority; no external-beta date is owner-approved. The 30 June 2027 candidate remains non-binding.
 
 Core PR #75 earlier merged the controlled Qdrant snapshot/restore runbook. The procedure remains unexecuted and WAL recovery remains unverified. Latest Core main is d333771ba2b79faadec6ff47313db6d46b61ef7e; PRs #74–#76 are merged and no open Core PRs remain.
+
+## 22 December 2026 — Cristian avatar authorization and January execution plan
+
+- Added the new owner communication record authorizing use of Cristian's own Spanish/English voice recordings and own footage for his personalized avatar/voice clone, with initial internal use by Cristian and his mother only.
+- Recorded the narrow supersession of the 19 December synthetic-only media restriction. The local/synthetic-only LLM rule, exact 38-record allowlist, 21 pending/excluded boundaries, A/B/C suppression, separate independent Q43/language review and no-external-sharing rule remain.
+- Assigned technical setup of the agent, HeyGen, ElevenLabs, accounts, integration and testing to Yashas. The owner is not asked to configure the stack; no password is requested.
+- Recorded the budget rule: previously allocated funds are the initial planning envelope; no paid plan/credit/upgrade or purchase without itemized estimate and written owner approval; additional transfer only if required.
+- Set restart week of 4 January and first internal avatar demo target of 11–15 January (engineering target only); P0 disposition remains 31 January.
+- Added the detailed January execution plan and refreshed key entry points and workstream records.
+
+This is a documentation and authorization update only; no provider account was provisioned, purchase made, participant media uploaded, clone generated, private-source data ingested or live demo completed by this documentation update.
