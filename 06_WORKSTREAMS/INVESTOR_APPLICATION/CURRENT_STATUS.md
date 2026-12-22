@@ -57,3 +57,15 @@ Merged Investor Demos PRs #20–#21 to `main`:
 - PR #21: default-off, latched `INVESTOR_EMERGENCY_SHUTDOWN` blocks all API routes except health and session-end; aborts in-flight Core requests, cancels active media jobs, deletes session-owned protected media and revokes all in-memory sessions. It remains latched until process restart.
 
 Final Investor Demos main: `cf5dba4da4766fe6f943d3b45b4395a1b1e98609`. The post-merge Investor Application CI passed (61 tests) and Secret Scan passed. Static UI assets remain available during shutdown; session/login/query/media APIs are blocked.
+
+## 22 December 2026 — current owner-only application baseline
+
+Live default-branch head checked: `247f65c2afb267fa75c51776ab8342acf39c9b79`.
+
+- PR #23 adds the exact AI representation disclosure, A/B/C presentation, expandable evidence references, responsive UI and bilingual evidence labels.
+- PR #24 adds a distinct local Cristian owner credential/session and protects owner query/media routes; it validates Core's exact scope echo. Karen, Demian and Marcela remain gated until the FMT slice is accepted and each identity's own consent/verification passes.
+- PR #24 head passed 71 tests and Secret Scan.
+
+The production entrypoint still has no live TTS/avatar provider registered. Media provider calls, real-time personalized avatar and end-to-end voice/video integration have not been implemented or accepted. The 22 December owner authorization creates a new Cristian-only avatar workstream; it does not make the provider path live or enable other identities. The internal avatar test audience is Cristian and his mother only, using a separate least-privilege tester identity for the mother. No external sharing.
+
+Real-source use remains blocked until the exact approved 38-record register and source/Qdrant mapping are reconciled. P0 remains open; external beta remains NO-GO.
