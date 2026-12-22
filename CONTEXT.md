@@ -1,6 +1,6 @@
 # VERIDICAL MIND — PROJECT CONTEXT
 
-**Snapshot:** 21 December 2026 (Asia/Kolkata)  
+**Snapshot:** 22 December 2026 (Asia/Kolkata)  
 **Founder/project owner:** Cristian José Núñez Gana  
 **Technical lead:** Yashas Sadananda  
 **Knowledge Hub:** Somos-Felices/veridical-mind-knowledge-hub
@@ -113,3 +113,11 @@ Older sections in this file remain a historical record; this 21 December update 
 **Core PR #81** — merged at `b6103d3b1cfd24c288b0f6b98ced91e50d4f4d82`. Completed the P0 aggregate audit report with explicit metric numerators/denominators, per-category precision/recall/F1, macro-F1, confusion matrix, EN/ES subgroup metrics, sanitized review completion counts, traceability and safety violations. It now requires local Ollama and checks exact bilingual B-section headings; Core prompt specifies those strings. Validated PR head passed 638 Core tests and full-history Secret Scan.
 
 All owner-only environment flags and credentials remain blank/false in repository examples. The exact owner register, private manifest, actual cases and local Qdrant mappings have not been supplied or activated. No private points have been authorized or queried; no real-source evaluation, user-device testing, or restore rehearsal is claimed. This code is not a deployment or P0 acceptance sign-off.
+
+## Latest execution checkpoint — 22 December 2026
+
+The latest owner instruction authorizes a real-time conversational avatar for Cristian in parallel with P0. Only Cristian's own Spanish/English voice recordings and his own video footage may be used. The first internal audience is Cristian and his mother; no other users or external sharing. The avatar must answer only from the exact 38-record approved scope with the existing A/B/C controls. The 21 pending records and all excluded records remain outside scope.
+
+Yashas owns setup of the agent, HeyGen, ElevenLabs, provider configuration, integration and evaluation. Cristian is not being asked to configure the technical stack. Use Cristian's existing paid HeyGen account through scoped team/API access if used; never request or use a password. ElevenLabs configuration and any paid activation remain subject to entitlement/terms review and written spend approval. The 19 December local/synthetic-only LLM restriction for private-source processing remains binding.
+
+Active work resumes in the week of 4 January 2027. The first internal avatar demo target is 11–15 January 2027 (engineering target, not owner-confirmed commitment). The P0 owner-disposition target remains 31 January 2027. No provider account setup, subscription, media upload, voice clone or live demo is claimed complete. See the 22 December founder communication, decision and January execution plan linked in `DOCUMENTATION_INDEX.md`.
