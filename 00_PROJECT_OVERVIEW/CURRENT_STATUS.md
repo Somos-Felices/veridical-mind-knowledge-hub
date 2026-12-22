@@ -1,29 +1,51 @@
 # Current Project Status — Evidence Snapshot
 
-## Engineering checkpoint — 22 December 2026 (after independent closeout PRs)
+## Independent engineering closeout — 22 December 2026
 
-The two remaining non-avatar code PRs have been merged:
+The independently mergeable Core and Investor engineering changes are merged, and the local one-command closeout was executed successfully on the operator's Windows machine.
 
-- **Core PR #83** — [one-command independent engineering closeout](https://github.com/Somos-Felices/veridical-mind-core/pull/83), merge commit `d8d024c6482e268564284a32e104b2a4f9d03ef1`. Adds the Windows operator runner, sanitized JSON/Markdown report, synthetic-public OpenAI E2E orchestration, and PowerShell parser validation in Core CI. PR-head Core CI run #323 and Secret Scan run #351 passed.
-- **Core PR #84** — [restore the operator's PowerShell PATH](https://github.com/Somos-Felices/veridical-mind-core/pull/84), merge commit `e6a547e7e63b5ceef60fca493de510130e165d19`. Core CI run #325 and Secret Scan run #353 passed. This prevents the closeout runner from leaving the interactive PowerShell session with its PATH modified.
-- **Investor Demos PR #25** — [loopback-only synthetic E2E test mode](https://github.com/Somos-Felices/veridical-mind-investor-demos/pull/25), merge commit `4ff68136758be7011ad08a9d12709d607677d0a8`. Investor Application CI run #72 and Secret Scan run #104 passed on the PR head.
+### Merged repository changes
 
-Local operator evidence captured on 22 December:
-- Core compilation passed and the Core test suite reported **651 passed** on the isolated Avatar Guard preparation worktree.
-- Investor `npm test` reported **72 passed, 0 failed** on the PR #25 checkout.
-- The LiveAvatar public Sandbox **dry-run only** returned `status=dry_run`, `participant_media_used=false` and `raw_audio_video_saved=false`; it made no provider call. This is not a live avatar test.
-- The one-command independent closeout runner introduced by Core PR #83 has **not yet been executed end-to-end on the local operator machine**. Its final synthetic OpenAI E2E requires the operator's local Core/Investor `.env`, a loopback Qdrant instance and the configured synthetic-only API key. It must be run locally before calling that final local integration check complete. It must never be redirected to private/real source data.
+- **Core PR #83** — [one-command independent engineering closeout](https://github.com/Somos-Felices/veridical-mind-core/pull/83), merge commit `d8d024c6482e268564284a32e104b2a4f9d03ef1`. Adds the Windows closeout runner, sanitized JSON/Markdown reports, synthetic-public OpenAI E2E orchestration and PowerShell parser validation. PR-head Core CI run #323 and Secret Scan run #351 passed.
+- **Core PR #84** — [restore PowerShell PATH after closeout](https://github.com/Somos-Felices/veridical-mind-core/pull/84), merge commit `e6a547e7e63b5ceef60fca493de510130e165d19`. Core CI run #325 and Secret Scan run #353 passed.
+- **Investor Demos PR #25** — [loopback-only synthetic E2E mode](https://github.com/Somos-Felices/veridical-mind-investor-demos/pull/25), merge commit `4ff68136758be7011ad08a9d12709d607677d0a8`. Investor Application CI run #72 and Secret Scan run #104 passed on the PR head; post-merge CI run #73 and Secret Scan run #105 also passed.
+- **Knowledge Hub PR #32** and **PR #33** merged the prior and current engineering status/plan updates.
 
-This closes the independently reviewable code/CI tranche, but it does **not** mean every independent operational check or P0 task is complete. Remaining local/operator work includes:
-- Execute the merged Core closeout runner once on the local Windows environment and retain its sanitized report.
-- Diagnose the previously failed Qdrant isolated restore only after the original snapshot, source/target Qdrant versions and image digests, and complete logs are available. Do not overwrite any source collection; private-source restore requires Cristian's written approval.
-- Run the offline MeloTTS evaluation only after the actual local model/BERT assets and the required human-reviewed asset/license record are verified. No real-asset quality, latency or human-listening result is currently evidenced.
-- Perform manual responsive/accessibility checks on iPhone Safari and Android Chrome; CI is not a physical-device test.
-- Confirm local backup encryption/ACL, scheduled backup/retention, deletion/revocation replay and measured RPO/RTO. No successful restore or disaster-recovery claim is made.
+### Local closeout result
 
-P0 remains **OPEN** and external beta remains **NO-GO**. The exact 38-record register/source mapping, owner-adjudicated 60-case catalogue/holdout, Cristian's 14 answer and 20 locator reviews, independent Q43/14 language reviews, final owner disposition, separate hosted-private-source authorization, legal/data-location decisions and executed agreements are still dependencies. Synthetic fixtures and green CI cannot substitute for any of them.
+The operator updated Core and Investor to the latest `main` branches and ran `scripts/RUN_INDEPENDENT_ENGINEERING_CLOSEOUT.ps1` on 22 December 2026.
 
-The separate Cristian avatar preparation PR #82 remains draft/unmerged and is not included in the non-avatar merge tranche. Its execution remains on the January plan, beginning the week of 4 January 2027.
+**Result: `INDEPENDENT_CHECKS_PASS` — 8 passed, 0 failed, 0 blocked, 0 skipped.**
+
+| Check | Result |
+|---|---:|
+| Python 3.11 runtime | PASS — 3.11.9 |
+| Core dependency consistency (`pip check`) | PASS |
+| Core compilation | PASS |
+| Core full test suite | PASS — **638 passed** |
+| Core `git diff --check` | PASS |
+| Investor Node runtime | PASS — 26.13.0 |
+| Investor `npm test` | PASS — **72 passed, 0 failed** |
+| Synthetic OpenAI end-to-end | PASS |
+
+The synthetic E2E used generated synthetic-public fixtures and a loopback Qdrant target. It verified the app → Core → isolated Qdrant retrieval → explicit OpenAI generation path, including cross-corpus and invalid-metadata refusals, sourced responses for the two synthetic identities, logout/session revocation and synthetic source revocation. Both temporary synthetic collections were removed, and the existing `veridical_udv` production collection point count was unchanged. No private Cristian/FMT source data was used or sent to OpenAI. The sanitized local reports were written under `%LOCALAPPDATA%\VeridicalMind\independent-closeout\20261222-135634\`; the report files themselves remain local.
+
+A separate earlier Avatar Guard preparation worktree reported 651 Core tests; the authoritative latest-main closeout in this run reported 638. These are different code revisions and are not conflicting counts. The LiveAvatar public Sandbox check performed earlier was a dry-run only, not a provider session.
+
+### What this closes — and what remains
+
+The independent **repository code, automated regression, CI/secret-scan and synthetic app/Core/Qdrant/OpenAI integration tranche is complete** for the current Core and Investor baseline.
+
+This is not 100% project completion. Remaining work is:
+- **Qdrant recovery/operations:** the historical 1 December isolated restore failed with WAL deserialization errors. Source/target versions, image digests, original snapshot artifacts and full logs are needed to diagnose it. Verify local backup encryption/ACL, daily schedule, 30-day retention, deletion/revocation replay and measured RPO/RTO. Do not restore private data without Cristian's written approval.
+- **MeloTTS:** the offline harness is implemented and CI-tested, but the actual EN/ES model/BERT assets and human-reviewed asset/license record must be verified before execution. No real-asset latency, quality or human-listening result is evidenced.
+- **Device/accessibility validation:** manual iPhone Safari and Android Chrome checks remain; automated tests do not substitute for physical-device review.
+- **P0/FMT owner acceptance:** the exact 38-record register and mapping, owner-adjudicated 60-case catalogue/holdout, Cristian's 14 answer and 20 locator reviews, independent Q43/14 language reviews, and final written owner disposition remain outstanding.
+- **Legal/hosting/release:** data-location and legal decisions, formal agreements and external-beta identity/operations gates remain open.
+
+P0 remains **OPEN** and external beta remains **NO-GO**. Synthetic results and green CI do not substitute for owner/reviewer acceptance or private-source evidence.
+
+The Cristian-specific avatar preparation PR #82 remains draft/unmerged and is deferred to the January work window beginning the week of 4 January 2027, as requested.
 
 ---
 
