@@ -19,9 +19,21 @@ Yashas is unavailable for active implementation during family travel through the
 
 | Repository | Current default branch / SHA | Latest relevant merged work | Validation evidence |
 |---|---|---|---|
-| Core | main / e6a547e7e63b5ceef60fca493de510130e165d19 | PRs #77–#81, #83 and #84 | PR #83 Core CI #323 / Secret Scan #351 and PR #84 Core CI #325 / Secret Scan #353 passed. The local synthetic OpenAI E2E still needs one operator run. |
-| Investor Demos | main / 4ff68136758be7011ad08a9d12709d607677d0a8 | PRs #23–#25 | PR #25 Investor Application CI #72 and Secret Scan #104 passed; local suite reported 72/72. |
-| Knowledge Hub | master / updated by this checkpoint | PRs #28–#31 plus this dated update | Hub docs and indexes updated |
+| Core | main / e6a547e7e63b5ceef60fca493de510130e165d19 | PRs #77–#81, #83 and #84 | Core CI #323/#325 and Secret Scan #351/#353 passed. Local latest-main closeout: 638 pytest passed; dependency/compile/whitespace checks passed. |
+| Investor Demos | main / 4ff68136758be7011ad08a9d12709d607677d0a8 | PRs #23–#25 | Investor CI #72/#73 and Secret Scan #104/#105 passed. Local `npm test`: 72/72 passed. |
+| Knowledge Hub | master / updated by this checkpoint | PRs #28–#33 | Current status and January plan updated with local closeout evidence. |
+
+### Local independent closeout — 22 December 2026
+
+The merged `RUN_INDEPENDENT_ENGINEERING_CLOSEOUT.ps1` was executed on the Windows operator machine after updating Core and Investor to latest `main`.
+
+- Overall: **INDEPENDENT_CHECKS_PASS** — 8 PASS, 0 FAIL, 0 BLOCKED, 0 SKIPPED.
+- Core: Python 3.11.9, `pip check`, compile, `git diff --check` all passed; full pytest **638 passed**.
+- Investor: Node 26.13.0; `npm test` **72 passed, 0 failed**.
+- Synthetic OpenAI E2E: passed against generated synthetic-public fixtures and loopback Qdrant. Cross-corpus/invalid-metadata refusals, sourced synthetic responses, session logout/revocation and synthetic source revocation were verified. The two temporary collections were removed; legacy `veridical_udv` point count remained unchanged.
+- No private Cristian/FMT source data was used or sent to OpenAI. Sanitized JSON/Markdown reports remain local under `%LOCALAPPDATA%\VeridicalMind\independent-closeout\`.
+
+This completes the independently runnable Core/Investor repository and synthetic integration tranche. It does not close P0, private-source acceptance, Qdrant restore/recovery, actual MeloTTS evaluation, physical-device testing, legal/hosting gates or external-beta readiness. The separate Avatar track remains on the January schedule.
 
 ### Core PRs #77–#81
 
