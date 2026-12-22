@@ -78,3 +78,13 @@ Core PR #72 merged at cff2eaf766fea20f32336cb07f14463096c6dd0e: operator config 
 - Both implementations remain process-local and single-instance; multi-replica deployment requires a separately reviewed shared-state/session ownership design.
 
 - Core PR #76 merged at d333771ba2b79faadec6ff47313db6d46b61ef7e: dated external-beta NO-GO assessment and FMT schedule note updated to Cristian's 19 December owner direction. 31 December 2026 is withdrawn; P0 acceptance in January 2027 is first priority; no external-beta date is owner-approved.
+
+## 22 December 2026 — new owner-authorized personal avatar workstream
+
+Cristian authorized a real-time conversational avatar in parallel with P0, using only his own Spanish/English voice recordings and his own video footage. Initial internal users are Cristian and his mother; no public access, other users or external sharing. The avatar is restricted to the exact approved 38-record scope and existing A/B/C behaviour. The independent Q43/language reviewer remains separate.
+
+The authorization narrowly supersedes the 19 December synthetic-only participant-media restrictions for Cristian's own media and stated internal avatar scope. It does not change the local/synthetic-only LLM rule, source-register/locator requirements, the 21 pending/excluded records, the no-clinical-claims rule or written approval requirements for new spend.
+
+Yashas owns technical setup and integration for the agent, HeyGen and ElevenLabs. Work resumes the week of 4 January 2027; the first internal avatar demo target is 11–15 January (engineering target, not owner-confirmed). P0 owner disposition remains 31 January. See the dated communication, decision and January execution plan.
+
+This is a documentation and authorization update only; no provider request, subscription, media upload, clone creation, source activation or demo is claimed.
