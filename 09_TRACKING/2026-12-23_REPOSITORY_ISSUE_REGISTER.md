@@ -20,7 +20,7 @@
 - Core PR #94 — [merged](https://github.com/Somos-Felices/veridical-mind-core/pull/94). Refreshes the Cristian custom LiveAvatar LITE configuration and readiness path directly onto current Core `main`. Post-merge Core CI run #359 passed **673 tests in 8.63 seconds**; PowerShell parse passed; Secret Scan run #388 passed.
 - Core PR #82 — [closed as superseded](https://github.com/Somos-Felices/veridical-mind-core/pull/82). Its 12-file change set was refreshed onto current main and merged through PR #94. The old branch reference remains inactive; the available GitHub action set here supports closing the PR but does not expose branch deletion.
 - Public site PR #1 — [merged](https://github.com/Somos-Felices/somos-felices-site/pull/1). Removes the unused Render build variable and local Core proxy, adds pull-request lint/build CI, updates README, and adds lint before FTPS deployment. Site CI run #2 and deploy run #8 succeeded.
-- Public site PR #4 — [merged](https://github.com/Somos-Felices/somos-felices-site/pull/4). Updates the package lock to compatible patched dependency versions; post-merge CI run #9 and Namecheap deploy run #9 succeeded.
+- Public site PR #4 — [merged](https://github.com/Somos-Felices/somos-felices-site/pull/4). Updates the package lock to compatible patched dependency versions; post-merge Site CI run #8 and Namecheap deploy run #9 succeeded.
 - Knowledge Hub PR #41 — [merged](https://github.com/Somos-Felices/veridical-mind-knowledge-hub/pull/41). Captures Cristian's 23 December account/source/Render follow-up and the initial P0/provider/Render preparation.
 - Investor Demos had no open PRs during this audit.
 
@@ -46,7 +46,7 @@ Historical remote branches associated with earlier work are retained as inactive
 - The initial `npm ci` reported 14 advisories (10 moderate, 2 high, 2 critical). The lockfile was updated without `--force`; `npm ci` and `npm audit --audit-level=low` now pass with **0 vulnerabilities**, followed by lint/build and successful Namecheap deployment.
 
 ### Knowledge Hub
-- Current master after PR #41: `d8c79034424b39dab8bda3b804d6529c30051ebf`.
+- Current master has PR #41 and PR #43 merged, with later documentation-only closeout synchronizations also committed.
 - The Hub remains documentation/memory infrastructure, not a runtime service.
 
 ## 3. Active GitHub issue register
