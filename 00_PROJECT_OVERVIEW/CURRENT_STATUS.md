@@ -8,14 +8,14 @@ All four tracked repositories have been reviewed for open pull requests. **Open 
 |---|---|---|
 | Core | `e92913983378945f569a67722635c4bd613a923b` | PR #94 merged; old draft PR #82 closed as superseded. Post-merge Core CI #359: 673 tests passed in 8.63s; PowerShell parser and Secret Scan #388 passed. |
 | Investor Demos | `4ff68136758be7011ad08a9d12709d607677d0a8` | No open PR; latest available CI 72/72 tests and Secret Scan passed. Production media remains unconfigured. |
-| Public site | `f7920f9edd588f3b31dcc7b5c0bc3e5d7716f0f9` | PR #1 merged; Site CI #2 lint/build passed; Namecheap deployment #8 passed. |
+| Public site | `9c8de8941433a29d0d8ad2eeb333618202d552c9` | PRs #1 and #4 merged; post-merge CI #9 and Namecheap deployment #9 passed; npm audit reports 0 vulnerabilities. |
 | Knowledge Hub | master updated after PR #41 and #43; closeout docs synchronized | PR #41 and #43 merged; this repository is documentation/memory infrastructure. |
 
 ### What changed
 - Core PR #94 refreshes Cristian's custom LiveAvatar LITE preparation onto current Core main. It adds separate owner-media and provider/plan approval references, server-selected avatar/configuration, fail-closed readiness and deployment validation, and deterministic regression tests. It does not create a live avatar or activate provider flags.
 - The stale Core PR #82 is closed as superseded by #94; it is no longer an open review request.
 - Public site PR #1 removes an unused Render API build variable and unused local Core proxy, adds pull-request lint/build CI, updates the README and runs lint before FTPS deployment.
-- Site CI reported 14 npm audit advisories (10 moderate, 2 high, 2 critical). Triage is tracked in site issue #3.
+- Public site PR #4 refreshes compatible dependency lockfile versions; post-merge `npm ci` and `npm audit --audit-level=low` pass with 0 vulnerabilities. Site issue #3 is closed; issue #2 remains open for the manual production/accessibility smoke.
 
 ### Remaining work
 Active issues are assigned and cross-linked in the repository issue register: Core #95–#98, Investor #26–#27, Site #2–#3, and Hub #42. P0 remains OPEN; external beta remains NO-GO. The first avatar demo target remains 11–15 January 2027, not a completed milestone.
