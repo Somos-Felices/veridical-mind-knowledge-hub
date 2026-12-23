@@ -1,3 +1,12 @@
+## 23 December 2026 — Avatar Guard runner fix in review
+
+The 22 December Avatar Guard execution was 4/5: Core compilation, Core 651-test suite, Core whitespace check and Investor 72-test suite passed. The only failure occurred before the default LiveAvatar Sandbox dry-run could print JSON: direct script execution raised `ModuleNotFoundError: No module named 'src'` from a temporary worktree. No provider request was made.
+
+- Core issue [#100](https://github.com/Somos-Felices/veridical-mind-core/issues/100) records the failure.
+- Core PR [#101](https://github.com/Somos-Felices/veridical-mind-core/pull/101) adds a script-relative import path and a subprocess regression test that runs the script from outside the repository.
+- PR #101 head: `3975ade619da4c4dc7a6c1ff4442ae67c32a085a`; changed files: the smoke script and its unit test only.
+- PR #101 remains open pending its own Core CI, PowerShell parser and Secret Scan. Do not reuse PR #94's 673-test result as validation for #101. Automated Codex review could not run because the review usage limit was reached.
+
 # Latest Project Updates
 
 ## 23 December 2026 — public-site dependency remediation complete
