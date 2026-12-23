@@ -20,3 +20,13 @@
 ## Evidence discipline
 
 The 18/20 result is a development result, not an independent acceptance pass. No threshold tuning, label changes, source-scope expansion or metadata promotion is permitted to make acceptance appear complete. No full P0 acceptance or production readiness is claimed until each gate has dated evidence.
+
+
+## 23 December 2026 — active GitHub issue references
+
+- [Core #95](https://github.com/Somos-Felices/veridical-mind-core/issues/95): exact 38-record register and source/version/hash/locator/Qdrant mapping, frozen 60-case benchmark/holdout, owner and independent reviews, final P0 disposition.
+- [Core #96](https://github.com/Somos-Felices/veridical-mind-core/issues/96): Core owner session route, TTS/LITE pipeline, A/B/C media suppression and cancellation/failure integration tests.
+- [Core #97](https://github.com/Somos-Felices/veridical-mind-core/issues/97): historical private Qdrant restore and backup encryption/ACL/schedule/retention/RPO/RTO.
+- [Core #98](https://github.com/Somos-Felices/veridical-mind-core/issues/98): local bilingual TTS assets, licensing, offline execution and human quality review.
+
+Core PR #94 has merged on current main; the older draft PR #82 is closed as superseded. Current main passed 673 tests, PowerShell parse and Secret Scan. No private sources or provider sessions were used.
