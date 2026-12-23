@@ -8,3 +8,8 @@ Core src/avatar includes contracts, orchestrator, session, jobs, readiness, audi
 
 ## Current state
 Provider-neutral contracts, job lifecycle and synthetic adapters exist. The Investor application documentation states its production entrypoint currently has no media provider registered and returns media unavailable/provider_not_configured. Live paid-provider E2E and synchronized browser conversation are not verified or accepted.
+
+
+## 23 December 2026 — current implementation checkpoint
+
+Core PR #94 is merged on current main and the older PR #82 is closed as superseded. The new Core code prepares a Cristian-only custom LiveAvatar LITE configuration and separate approval references; all provider flags remain disabled. Current Core CI passed 673 tests; PowerShell parser and Secret Scan passed. Investor production still has no media provider registered and returns `provider_not_configured`. This does not claim a live avatar or voice path. Remaining engineering is tracked in Core #96, Investor #26 and Core #98; owner plan access and source-register access are separate gates.
