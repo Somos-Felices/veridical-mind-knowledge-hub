@@ -124,3 +124,17 @@ The operator's Avatar Guard run on 22 December produced **4/5 PASS**: Core compi
 - Post-merge Core CI #362 on Core `main` also passed **674 tests in 7.20 seconds**, PowerShell parsing passed, and post-merge Secret Scan #391 passed. PR #94's separate 673-test evidence is for the earlier provider-configuration preparation.
 
 The original stale PR #82 validation was not reused as proof of current-main behaviour; the refreshed PR #94 and separate PR #101 validations each ran on current-main-based branches.
+
+
+## 23 December 2026 — latest Cristian clarification (supersedes earlier assumptions)
+
+The later owner message is captured in 02_FOUNDER_COMMUNICATIONS/2026-12-23_CRISTIAN_LATEST_FOLLOWUP.md and 09_TRACKING/2026-12-23_CRISTIAN_FOLLOWUP_EXECUTION.md.
+
+- **LiveAvatar:** first inspect the existing HeyGen plan and determine whether LiveAvatar has a free tier/trial for the first demo. The approximately US$50–80 remaining allocation does not cover the US$99 Essential option cited by the owner. Send an exact plan/cost before buying anything. At most one month, auto-renew off, and only after written approval. Do not assume Essential is necessary.
+- **Voice:** Cristian will create and verify his own ElevenLabs Professional Voice Clone and share it. Yashas handles integration after access; Yashas must not create or verify the owner's clone.
+- **Source register:** Cristian will upload the exact 38-record approved register to restricted VM P0 Review before 4 January. Source-grounded question wording and expected A/B/C labels cannot be finalized until the register and source content arrive.
+- **Render:** Cristian will check whether the workspace is under his account and invite Yashas read-only if so. If Yashas created the service, inspect it directly. **No stop, suspend, deletion or removal** until service contents, dependencies, consumers and payer are verified and Cristian confirms the action.
+- **Budget:** approximate remaining balance is US$50–80, not yet exact. Yashas owes the exact 4 January reconciliation with an expense breakdown and receipts/screenshots in the restricted Drive folder.
+
+No new account, purchase, provider call, clone, media upload, register ingestion, Render shutdown or exact budget balance is claimed. January restart (week of 4 January), internal avatar demo target (11–15 January), and P0 owner-disposition target (31 January) remain unchanged. External beta remains unauthorized.
+
