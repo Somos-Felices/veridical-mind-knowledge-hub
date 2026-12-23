@@ -164,7 +164,7 @@ All four tracked repositories now have **zero open pull requests**. Core PR #94 
 | Investor | [#26](https://github.com/Somos-Felices/veridical-mind-investor-demos/issues/26) | Internal Cristian/mother real-time browser path and session controls |
 | Investor | [#27](https://github.com/Somos-Felices/veridical-mind-investor-demos/issues/27) | External beta individual auth, role/identity grants, durability, mobile and release acceptance |
 | Site | [#2](https://github.com/Somos-Felices/somos-felices-site/issues/2) | Live-domain smoke, responsive/accessibility verification and deployment record |
-| Site | [#3](https://github.com/Somos-Felices/somos-felices-site/issues/3) | npm audit advisory IDs and paths; 14 findings (10 moderate, 2 high, 2 critical) |
+| Site | #3 — CLOSED | Dependency advisories fixed in PR #4; `npm ci` and `npm audit --audit-level=low` report zero vulnerabilities; CI/build/deploy passed |
 | Knowledge Hub | [#42](https://github.com/Somos-Felices/veridical-mind-knowledge-hub/issues/42) | Intake the exact owner register after restricted Drive upload and synchronize only approved metadata/status |
 
 P0 remains OPEN; external beta remains NO-GO. The internal avatar target of 11–15 January is not a completed demo. Owner/account and restricted-source dependencies remain open and are not to be fabricated.
