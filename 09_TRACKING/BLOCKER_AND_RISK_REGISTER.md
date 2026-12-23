@@ -179,3 +179,12 @@ Public-site issue #3 is **CLOSED**: site PR #4 merged the compatible patched pac
 
 - [Core #99](https://github.com/Somos-Felices/veridical-mind-core/issues/99): read-only inspection of the Render Core service, hostname mapping, service health, disk/database state, other consumers and billing payer; evidence-backed reversible stop recommendation only after all dependencies and data are verified.
 - Public site runtime does not call Render. The old unused site build variable and local proxy have been removed. No Render service has been stopped or deleted.
+
+
+## 23 December 2026 — Avatar Guard direct-runner defect
+
+| ID | Workstream | Blocker / risk | State | Exit evidence |
+|---|---|---|---|---|
+| BLK-AVATAR-GUARD-DRY-RUN | Core test tooling | Direct invocation of the LiveAvatar Sandbox default dry-run failed from a temporary worktree with `ModuleNotFoundError: No module named 'src'`. The other four Avatar Guard checks passed. | FIX PROPOSED — Core issue #100; PR #101 open, checks pending | Merge only after Core CI, PowerShell parse and Secret Scan pass; rerun the script from an external working directory and verify dry-run JSON, synthetic-only flags and no provider call. |
+
+This failure is an invocation/import-path issue. It is not evidence of a LiveAvatar provider outage or a failed live session; no provider call occurred.
