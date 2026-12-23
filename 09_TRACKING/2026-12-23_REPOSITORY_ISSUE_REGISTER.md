@@ -11,7 +11,7 @@
 | `Somos-Felices/veridical-mind-core` | `main` | `a9aada47d21df3f6544ff419ea4cd21751d16f05` | 0 | PR #101 merged; PR #94 merged; old PR #82 closed as superseded |
 | `Somos-Felices/veridical-mind-investor-demos` | `main` | `4ff68136758be7011ad08a9d12709d607677d0a8` | 0 | No unmerged PRs |
 | `Somos-Felices/somos-felices-site` | `main` | `9c8de8941433a29d0d8ad2eeb333618202d552c9` | 0 | PRs #1 and #4 merged; CI, npm audit and Namecheap deploy passed |
-| `Somos-Felices/veridical-mind-knowledge-hub` | `master` | updated by PR #44 (this closeout sync) | 0 after PR #44 merge | PRs #41, #43 and #44 merged; closeout docs synchronized |
+| `Somos-Felices/veridical-mind-knowledge-hub` | `master` | current master (PR #45 merged) | 0 | PRs #41, #43, #44 and #45 merged; final Core CI evidence and issue register synchronized |
 
 **Open pull requests across the four repositories after this closeout: zero.** Core PR #101's test-runner fix and this Knowledge Hub status synchronization are both merged.
 
