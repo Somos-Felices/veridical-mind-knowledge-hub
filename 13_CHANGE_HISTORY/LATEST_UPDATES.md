@@ -4,7 +4,8 @@ The 22 December Avatar Guard execution was 4/5: Core compilation, Core 651-test 
 
 - Core issue [#100](https://github.com/Somos-Felices/veridical-mind-core/issues/100) records the failure.
 - Core PR [#101](https://github.com/Somos-Felices/veridical-mind-core/pull/101) merged at `a9aada47d21df3f6544ff419ea4cd21751d16f05`; only the smoke script and its unit test changed.
-- Core CI #361 passed **674 tests in 9.62 seconds**, PowerShell parser passed and Secret Scan #390 passed. The direct-file subprocess test clears `PYTHONPATH` and LiveAvatar environment variables and asserts the expected no-network dry-run JSON.
+- Core PR CI #361 passed **674 tests in 9.62 seconds**, PowerShell parser passed and Secret Scan #390 passed. The direct-file subprocess test clears `PYTHONPATH` and LiveAvatar environment variables and asserts the expected no-network dry-run JSON.
+- Post-merge Core `main` CI #362 also passed **674 tests in 7.20 seconds**, PowerShell parser passed, and Secret Scan #391 passed.
 - Core issue #100 is closed. PR #94's 673-test result remains a separate earlier validation for the LiveAvatar configuration preparation.
 
 # Latest Project Updates
