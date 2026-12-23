@@ -74,3 +74,10 @@ The working estimate supplied by Cristian is approximately US$50–80 remaining.
 ## Latest owner message record
 
 The latest 23 December clarification is recorded in 02_FOUNDER_COMMUNICATIONS/2026-12-23_CRISTIAN_LATEST_FOLLOWUP.md. It supersedes any earlier assumption that a US$99 LiveAvatar Essential plan should be purchased by default, and explicitly assigns Professional Voice Clone creation/verification to Cristian. It also confirms that Render must remain untouched until its contents and dependencies are verified and the owner confirms next steps.
+
+
+## Cross-links after 23 December audit
+
+- Current public plan research: 09_TRACKING/2026-12-23_LIVEAVATAR_AND_ELEVENLABS_PUBLIC_PLAN_RESEARCH.md.
+- Budget/receipts reconciliation: Knowledge Hub issue #46, due 4 January 2027.
+- Current repository issue/PR audit: 09_TRACKING/2026-12-23_REPOSITORY_ISSUE_REGISTER.md.
