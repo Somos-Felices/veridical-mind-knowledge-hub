@@ -1,3 +1,11 @@
+## 23 December 2026 — Avatar Guard follow-up
+
+Core PR #94 remains the merged current-main LiveAvatar configuration/readiness preparation (main `e92913983378945f569a67722635c4bd613a923b`; 673 tests, PowerShell parser and Secret Scan passed). The prior Avatar Guard command then exposed one separate test-runner issue: direct execution of `scripts/smoke_liveavatar_public_sandbox.py` from a temporary worktree failed with `ModuleNotFoundError: No module named 'src'`. The other four checks passed (Core compile, Core 651-test suite on the old PR #82 worktree, Core whitespace check and Investor 72 tests).
+
+Core issue [#100](https://github.com/Somos-Felices/veridical-mind-core/issues/100) and PR [#101](https://github.com/Somos-Felices/veridical-mind-core/pull/101) now track the narrow import-path fix and regression test. PR #101 is the only open PR across the four application/documentation repositories at this snapshot; its own CI/PowerShell/Secret Scan checks are pending. Do not call Avatar Guard fully passed until that PR's checks and the rerun of the safe dry-run succeed.
+
+---
+
 # Current Project Status — Evidence Snapshot
 
 ## 23 December 2026 — cross-repository engineering closeout
