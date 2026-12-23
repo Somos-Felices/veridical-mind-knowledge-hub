@@ -126,8 +126,8 @@ No owner account, private source, Render environment or budget data was accessed
 - Site PR #4 merged at `9c8de8941433a29d0d8ad2eeb333618202d552c9`; site issue #3 closed. Production-domain and accessibility smoke remains tracked in issue #2.
 
 
-## 23 December 2026 — Avatar Guard standalone smoke fix proposed
+## 23 December 2026 — Avatar Guard standalone smoke fix merged
 
 - Reconciled the operator-provided Avatar Guard logs: 4/5 checks passed; the LiveAvatar Sandbox default dry-run failed at import time with `ModuleNotFoundError: No module named 'src'` when invoked directly from a temporary worktree.
-- Created Core issue #100 and opened Core PR #101. The two-file patch adds script-relative repository-root import setup and a subprocess regression test from outside the repository.
-- PR #101 is not merged; its own Core CI, PowerShell parser and Secret Scan must pass. No provider request, real participant media, account access, purchase or production setting was touched.
+- Created Core issue #100 and merged Core PR #101 at `a9aada47d21df3f6544ff419ea4cd21751d16f05`. The two-file change adds script-relative repository-root import setup and a subprocess regression test from outside the repository with `PYTHONPATH`/LiveAvatar variables cleared.
+- Core PR CI #361 passed 674 tests in 9.62 seconds; PowerShell parser passed; Secret Scan #390 passed. Issue #100 auto-closed. No provider request, real participant media, account access, purchase or production setting was touched.
