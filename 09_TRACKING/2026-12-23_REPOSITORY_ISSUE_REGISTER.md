@@ -59,6 +59,7 @@ Historical remote branches associated with earlier work are retained as inactive
 | [#96 — Complete Cristian avatar Core integration](https://github.com/Somos-Felices/veridical-mind-core/issues/96) | Voice/avatar | Core renderer/preparation layer is merged; live conversation route, Core TTS/render orchestration and failure/cancel E2E remain |
 | [#97 — Qdrant private backup/recovery](https://github.com/Somos-Felices/veridical-mind-core/issues/97) | Operations | Synthetic restore passed; historic private snapshot recovery, encryption, ACL, schedule, retention and measured RPO/RTO remain |
 | [#98 — Local bilingual TTS assets and evaluation](https://github.com/Somos-Felices/veridical-mind-core/issues/98) | Voice | Actual pinned EN/ES model assets, license review, offline execution and human listening/quality results remain |
+| [#99 — Render Core service audit](https://github.com/Somos-Felices/veridical-mind-core/issues/99) | Operations | Read-only Render access required to inspect service, persistent data, other consumers and payer before any stop decision |
 
 ### Investor Demos
 
@@ -104,3 +105,8 @@ This register should be updated only when a dated repository, CI, owner, reviewe
 ## Resolved on 23 December 2026 — public-site dependency advisories
 
 Public-site PR #4 merged to main at `9c8de8941433a29d0d8ad2eeb333618202d552c9`. The lockfile was refreshed with non-breaking compatible fixes (no `--force` and no direct package manifest changes). Post-fix `npm ci` and `npm audit --audit-level=low` both reported **0 vulnerabilities**; lint/build passed; Namecheap deployment run #9 succeeded. Site issue #3 is closed as completed. Site issue #2 remains open only for manual production-domain, responsive and accessibility smoke.
+
+
+## Additional owner-dependent infrastructure item — Core #99
+
+The Render service audit is now tracked in [Core #99](https://github.com/Somos-Felices/veridical-mind-core/issues/99). Static-site source review proves only that the public React site does not call Core at runtime. It does not prove that the Render service has no other callers, data or payer. Read-only Render workspace access remains required; no stop/delete action has been taken.
