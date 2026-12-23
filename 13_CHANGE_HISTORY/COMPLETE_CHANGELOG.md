@@ -115,3 +115,12 @@ This is a documentation and authorization update only; no provider request, subs
 - Canonical register: `09_TRACKING/2026-12-23_REPOSITORY_ISSUE_REGISTER.md`.
 
 No owner account, private source, Render environment or budget data was accessed. No provider call, spend, media upload or Render shutdown occurred.
+
+
+## 23 December 2026 — public-site npm advisory remediation
+
+- The first updated Site CI reported 14 vulnerabilities: 10 moderate, 2 high and 2 critical. Diagnostic output identified vulnerable transitive packages, including `cross-spawn`, `minimatch`, `semver`, `source-map-js`, `zod`, the Vite stack and ESLint/TypeScript-ESLint dependencies.
+- The site package lock was updated using non-forced npm audit remediation; root dependency ranges were not changed.
+- Updated lock versions include Vite 8.4.5, cross-spawn 7.1.2, minimatch 11.0.22, semver 6.3.2, source-map-js 1.3.0, Zod 4.6.7, ESLint 10.17.0 and typescript-eslint 8.77.0.
+- Post-merge `npm ci` and `npm audit --audit-level=low` both report zero vulnerabilities. Lint/build pass; Namecheap deployment run #9 succeeds.
+- Site PR #4 merged at `9c8de8941433a29d0d8ad2eeb333618202d552c9`; site issue #3 closed. Production-domain and accessibility smoke remains tracked in issue #2.
