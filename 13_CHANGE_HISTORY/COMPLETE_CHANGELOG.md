@@ -131,3 +131,9 @@ No owner account, private source, Render environment or budget data was accessed
 - Reconciled the operator-provided Avatar Guard logs: 4/5 checks passed; the LiveAvatar Sandbox default dry-run failed at import time with `ModuleNotFoundError: No module named 'src'` when invoked directly from a temporary worktree.
 - Created Core issue #100 and merged Core PR #101 at `a9aada47d21df3f6544ff419ea4cd21751d16f05`. The two-file change adds script-relative repository-root import setup and a subprocess regression test from outside the repository with `PYTHONPATH`/LiveAvatar variables cleared.
 - Core PR CI #361 passed 674 tests in 9.62 seconds; PowerShell parser passed; Secret Scan #390 passed. Issue #100 auto-closed. No provider request, real participant media, account access, purchase or production setting was touched.
+
+
+## 23 December 2026 — Core main post-merge verification
+
+- Post-merge Core CI run #362 on `a9aada47d21df3f6544ff419ea4cd21751d16f05` passed 674 tests in 7.20 seconds; PowerShell parsing passed; post-merge Secret Scan #391 passed.
+- The direct-file LiveAvatar Sandbox dry-run regression is covered on merged Core main. The real provider/avatar/browser integration remains separate and gated.
