@@ -9,7 +9,7 @@ All four tracked repositories have been reviewed for open pull requests. **Open 
 | Core | `e92913983378945f569a67722635c4bd613a923b` | PR #94 merged; old draft PR #82 closed as superseded. Post-merge Core CI #359: 673 tests passed in 8.63s; PowerShell parser and Secret Scan #388 passed. |
 | Investor Demos | `4ff68136758be7011ad08a9d12709d607677d0a8` | No open PR; latest available CI 72/72 tests and Secret Scan passed. Production media remains unconfigured. |
 | Public site | `f7920f9edd588f3b31dcc7b5c0bc3e5d7716f0f9` | PR #1 merged; Site CI #2 lint/build passed; Namecheap deployment #8 passed. |
-| Knowledge Hub | `d8c79034424b39dab8bda3b804d6529c30051ebf` | PR #41 merged; this repository is documentation/memory infrastructure. |
+| Knowledge Hub | `5c7c133b7c644ac14f529c457d2b0538a56b78e3` | PR #41 and #43 merged; this repository is documentation/memory infrastructure. |
 
 ### What changed
 - Core PR #94 refreshes Cristian's custom LiveAvatar LITE preparation onto current Core main. It adds separate owner-media and provider/plan approval references, server-selected avatar/configuration, fail-closed readiness and deployment validation, and deterministic regression tests. It does not create a live avatar or activate provider flags.
