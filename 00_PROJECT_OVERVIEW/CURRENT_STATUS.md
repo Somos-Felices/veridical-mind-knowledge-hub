@@ -44,8 +44,6 @@ No Render, provider, account, source, budget or production setting was changed b
 
 ---
 
----
-
 ## Independent engineering closeout — 22 December 2026
 
 The independently mergeable Core and Investor engineering changes are merged, and the local one-command closeout was executed successfully on the operator's Windows machine.
