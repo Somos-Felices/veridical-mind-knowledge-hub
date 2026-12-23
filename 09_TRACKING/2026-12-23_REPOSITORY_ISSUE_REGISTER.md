@@ -8,15 +8,16 @@
 
 | Repository | Default branch | Current head | Open PRs | Latest disposition |
 |---|---|---|---:|---|
-| `Somos-Felices/veridical-mind-core` | `main` | `e92913983378945f569a67722635c4bd613a923b` | 0 | PR #94 merged; old draft PR #82 closed as superseded |
+| `Somos-Felices/veridical-mind-core` | `main` | `e92913983378945f569a67722635c4bd613a923b` | 1 | PR #94 merged; PR #101 open for Avatar Guard direct-runner fix; old PR #82 superseded |
 | `Somos-Felices/veridical-mind-investor-demos` | `main` | `4ff68136758be7011ad08a9d12709d607677d0a8` | 0 | No unmerged PRs |
 | `Somos-Felices/somos-felices-site` | `main` | `9c8de8941433a29d0d8ad2eeb333618202d552c9` | 0 | PRs #1 and #4 merged; CI, npm audit and Namecheap deploy passed |
 | `Somos-Felices/veridical-mind-knowledge-hub` | `master` | updated after PR #41 and PR #43 merge | 0 | PR #41 and #43 merged; closeout docs synchronized |
 
-**Open pull requests across the four repositories: zero.**
+**Current open pull requests across the four repositories: one — Core PR #101.** The earlier PR #43 closeout recorded zero at its timestamp; this targeted follow-up was opened after the direct-runner defect was reproduced.
 
 ### Pull-request dispositions
 
+- Core PR #101 — [open](https://github.com/Somos-Felices/veridical-mind-core/pull/101), linked to [Core issue #100](https://github.com/Somos-Felices/veridical-mind-core/issues/100). Fixes the Avatar Guard dry-run invocation failure (`ModuleNotFoundError: No module named 'src'`) by resolving the repository root from the script path and adding a direct-file-from-outside-repository regression test. Head `3975ade619da4c4dc7a6c1ff4442ae67c32a085a`; automated CI had not yet reported a run at the time of this Hub update. Do not merge until Core CI, PowerShell parser and Secret Scan pass.
 - Core PR #94 — [merged](https://github.com/Somos-Felices/veridical-mind-core/pull/94). Refreshes the Cristian custom LiveAvatar LITE configuration and readiness path directly onto current Core `main`. Post-merge Core CI run #359 passed **673 tests in 8.63 seconds**; PowerShell parse passed; Secret Scan run #388 passed.
 - Core PR #82 — [closed as superseded](https://github.com/Somos-Felices/veridical-mind-core/pull/82). Its 12-file change set was refreshed onto current main and merged through PR #94. The old branch reference remains inactive; the available GitHub action set here supports closing the PR but does not expose branch deletion.
 - Public site PR #1 — [merged](https://github.com/Somos-Felices/somos-felices-site/pull/1). Removes the unused Render build variable and local Core proxy, adds pull-request lint/build CI, updates README, and adds lint before FTPS deployment. Site CI run #2 and deploy run #8 succeeded.
@@ -54,6 +55,8 @@ Historical remote branches associated with earlier work are retained as inactive
 ### Core
 
 | Issue | Workstream | State / dependency |
+|---|---|---|
+| [#100 — Avatar Guard smoke-script direct execution](https://github.com/Somos-Felices/veridical-mind-core/issues/100) | Test tooling | Open; fix proposed in PR #101, awaiting CI and merge |
 |---|---|---|
 | [#95 — P0 source register and 60-case acceptance](https://github.com/Somos-Felices/veridical-mind-core/issues/95) | P0 | Blocked on exact owner register/source content and restricted reviewer process; 60-slot allocation already prepared |
 | [#96 — Complete Cristian avatar Core integration](https://github.com/Somos-Felices/veridical-mind-core/issues/96) | Voice/avatar | Core renderer/preparation layer is merged; live conversation route, Core TTS/render orchestration and failure/cancel E2E remain |
@@ -110,3 +113,15 @@ Public-site PR #4 merged to main at `9c8de8941433a29d0d8ad2eeb333618202d552c9`. 
 ## Additional owner-dependent infrastructure item — Core #99
 
 The Render service audit is now tracked in [Core #99](https://github.com/Somos-Felices/veridical-mind-core/issues/99). Static-site source review proves only that the public React site does not call Core at runtime. It does not prove that the Render service has no other callers, data or payer. Read-only Render workspace access remains required; no stop/delete action has been taken.
+
+
+## 23 December 2026 — Avatar Guard follow-up defect and fix
+
+The operator's Avatar Guard run on 22 December produced **4/5 PASS**: Core compilation, Core full suite (651), Core whitespace check and Investor full suite (72) passed. The sole failure was the LiveAvatar Sandbox default dry-run, which raised `ModuleNotFoundError: No module named 'src'` when the script was launched by file path from a temporary worktree. This was an import-path defect, not a provider failure; no live provider call was attempted.
+
+- [Core issue #100](https://github.com/Somos-Felices/veridical-mind-core/issues/100) records the exact reproduction and acceptance criteria.
+- [Core PR #101](https://github.com/Somos-Felices/veridical-mind-core/pull/101) adds a script-relative repository-root import path and a subprocess regression test launched outside the repo.
+- PR #101 touches only `scripts/smoke_liveavatar_public_sandbox.py` and `tests/unit/test_liveavatar_free_sandbox_smoke.py`; provider flags and execution mode remain unchanged.
+- PR #101 is open and awaiting Core CI, PowerShell parse and Secret Scan. The automated Codex review attempt was unavailable due to the account's review usage limit; it is not a successful code review.
+
+The 673-test post-merge result belongs to PR #94's current-main baseline, not PR #101. Keep PR #101 separate until its own checks pass. The prior PR #82 branch is superseded.
