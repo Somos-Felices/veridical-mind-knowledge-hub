@@ -1,5 +1,29 @@
 # Current Project Status — Evidence Snapshot
 
+## 23 December 2026 — cross-repository engineering closeout
+
+All four tracked repositories have been reviewed for open pull requests. **Open PR count: zero.** The canonical repository/issue status is in `09_TRACKING/2026-12-23_REPOSITORY_ISSUE_REGISTER.md`.
+
+| Repository | Current default branch SHA | PR disposition / validation |
+|---|---|---|
+| Core | `e92913983378945f569a67722635c4bd613a923b` | PR #94 merged; old draft PR #82 closed as superseded. Post-merge Core CI #359: 673 tests passed in 8.63s; PowerShell parser and Secret Scan #388 passed. |
+| Investor Demos | `4ff68136758be7011ad08a9d12709d607677d0a8` | No open PR; latest available CI 72/72 tests and Secret Scan passed. Production media remains unconfigured. |
+| Public site | `f7920f9edd588f3b31dcc7b5c0bc3e5d7716f0f9` | PR #1 merged; Site CI #2 lint/build passed; Namecheap deployment #8 passed. |
+| Knowledge Hub | `d8c79034424b39dab8bda3b804d6529c30051ebf` | PR #41 merged; this repository is documentation/memory infrastructure. |
+
+### What changed
+- Core PR #94 refreshes Cristian's custom LiveAvatar LITE preparation onto current Core main. It adds separate owner-media and provider/plan approval references, server-selected avatar/configuration, fail-closed readiness and deployment validation, and deterministic regression tests. It does not create a live avatar or activate provider flags.
+- The stale Core PR #82 is closed as superseded by #94; it is no longer an open review request.
+- Public site PR #1 removes an unused Render API build variable and unused local Core proxy, adds pull-request lint/build CI, updates the README and runs lint before FTPS deployment.
+- Site CI reported 14 npm audit advisories (10 moderate, 2 high, 2 critical). Triage is tracked in site issue #3.
+
+### Remaining work
+Active issues are assigned and cross-linked in the repository issue register: Core #95–#98, Investor #26–#27, Site #2–#3, and Hub #42. P0 remains OPEN; external beta remains NO-GO. The first avatar demo target remains 11–15 January 2027, not a completed milestone.
+
+No provider call, paid upgrade, media upload, Render shutdown, private-source ingestion, or budget change occurred in this repository closeout.
+
+---
+
 ## 23 December 2026 — owner follow-up, provider research and Render audit
 
 Cristian's latest follow-up is recorded in `02_FOUNDER_COMMUNICATIONS/2026-12-23_CRISTIAN_ACCOUNTS_SOURCE_RENDER_FOLLOWUP.md`. Execution checklist: `09_TRACKING/2026-12-23_CRISTIAN_FOLLOWUP_EXECUTION.md`.
