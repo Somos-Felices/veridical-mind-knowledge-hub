@@ -11,7 +11,7 @@
 | `Somos-Felices/veridical-mind-core` | `main` | `e92913983378945f569a67722635c4bd613a923b` | 0 | PR #94 merged; old draft PR #82 closed as superseded |
 | `Somos-Felices/veridical-mind-investor-demos` | `main` | `4ff68136758be7011ad08a9d12709d607677d0a8` | 0 | No unmerged PRs |
 | `Somos-Felices/somos-felices-site` | `main` | `f7920f9edd588f3b31dcc7b5c0bc3e5d7716f0f9` | 0 | PR #1 merged; CI and Namecheap deploy passed |
-| `Somos-Felices/veridical-mind-knowledge-hub` | `master` | `d8c79034424b39dab8bda3b804d6529c30051ebf` | 0 | PR #41 merged |
+| `Somos-Felices/veridical-mind-knowledge-hub` | `master` | `5c7c133b7c644ac14f529c457d2b0538a56b78e3` | 0 | PR #41 and PR #43 merged |
 
 **Open pull requests across the four repositories: zero.**
 
