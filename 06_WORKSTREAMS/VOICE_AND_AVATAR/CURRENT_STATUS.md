@@ -61,3 +61,25 @@ The 22 December instruction narrowly supersedes the 19 December synthetic-only m
 **Schedule:** Yashas resumes in the week of 4 January 2027. First internal real-time avatar demo target is 11–15 January (engineering target, not a founder commitment). P0 disposition target remains 31 January.
 
 **Not yet done:** no provider setup/configuration, paid purchase, live provider request, voice clone, personalized avatar, media upload, real-source integration or live demo is evidenced as of this snapshot. See the 22 December authorization, decision and January execution plan.
+
+
+## 23 December 2026 — owner follow-up and provider plan/data review
+
+Cristian confirmed that the existing paid HeyGen and ElevenLabs accounts should be reused and that Yashas will receive a named team invitation or a scoped API key through the restricted Drive folder. No new accounts are to be created. The 23 December owner communication is recorded in `02_FOUNDER_COMMUNICATIONS/2026-12-23_CRISTIAN_ACCOUNTS_SOURCE_RENDER_FOLLOWUP.md`.
+
+Public provider documentation review is recorded in `12_RESEARCH/2026-12-23_PROVIDER_PLAN_AND_DATA_HANDLING_REVIEW.md`. Two critical distinctions apply:
+
+1. Standard HeyGen subscriptions and LiveAvatar subscriptions/credits are separate. A paid HeyGen Video account does not establish the custom LiveAvatar LITE API or credit entitlement. Actual workspace and LiveAvatar account plans, member invitations, credits, custom-avatar slots, session limits and overage settings must be inspected.
+2. ElevenLabs clone training and runtime TTS have different retention rules. Cristian must create and verify his own PVC. ElevenLabs documentation explicitly excludes IVC/PVC cloning endpoints from Zero Retention Mode because the clone must be stored. ZRM itself is available only to selected Enterprise customers for eligible API calls such as TTS. Core's current ElevenLabs adapter requires the ZRM approval gate; do not bypass it or submit private-source answer text without the required vendor approval.
+
+The intended architecture remains Core-authorized evidence answer → approved TTS → LiveAvatar LITE visual rendering. Category C must suppress both audio and video. FULL mode is not selected because it moves the conversational-agent path away from the Core-owned answer authority.
+
+## Implementation status and remaining work
+
+- Existing Core audio/video contracts and adapters remain code-level foundations only.
+- Core PR #82 (custom Cristian LiveAvatar path) is still an open draft and must be rebased/reviewed/tested against current Core main before merge. It is not a deployed or live provider integration.
+- Investor's production entrypoint still registers no media provider; its media result is `provider_not_configured`. Existing protected playback is buffered and session-bound, not a completed live conversational transport.
+- Missing work includes microphone capture, speech recognition/input, LiveKit browser transport, real provider adapter registration and Core route, separate owner/mother media authentication, interruption/cancel/logout checks, and end-to-end bilingual audio/video measurements.
+- No member invitation has yet been accepted in this review; no provider key, custom avatar ID or voice ID was inspected. No provider call, clone creation, footage upload, purchase or live session occurred.
+- Target first internal demo 11–15 January 2027 remains an engineering target. P0 is independent and remains open.
+
