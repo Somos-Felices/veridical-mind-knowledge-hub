@@ -16,7 +16,7 @@ The initial Site CI run reported 14 npm advisories (10 moderate, 2 high, 2 criti
 All four tracked repositories have zero open pull requests; Core issue #99 now tracks the remaining Render service audit.
 
 - Core PR #94 merged to current main `e92913983378945f569a67722635c4bd613a923b`. Post-merge Core CI #359: 673 passed in 8.63s; PowerShell parse and Secret Scan #388 passed. Old draft PR #82 closed as superseded.
-- Site PR #1 merged to `f7920f9edd588f3b31dcc7b5c0bc3e5d7716f0f9`. Site CI #2 and Namecheap deployment #8 passed; unused Render build variable and local Core proxy removed.
+- Site PR #1 merged to `f7920f9edd588f3b31dcc7b5c0bc3e5d7716f0f9`. Site CI #2 and Namecheap deployment #8 passed for PR #1; PR #4 later updated the lockfile, with post-merge Site CI #8 and Namecheap deployment #9 passing.
 - Investor Demos remains at `4ff68136758be7011ad08a9d12709d607677d0a8`; latest available CI 72/72 and Secret Scan pass. Production media remains unconfigured.
 - Knowledge Hub PR #41 merged at `d8c79034424b39dab8bda3b804d6529c30051ebf`.
 - Site `npm ci` reported 14 audit advisories: 10 moderate, 2 high and 2 critical. Advisory triage is tracked in site issue #3.
