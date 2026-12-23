@@ -17,3 +17,11 @@ The following remain open after the 19 December 2026 session/media-lifecycle cha
 - Provider integrations default unavailable; no production media adapter is enabled.
 
 Do not mark a blocker resolved from a generic unit test or synthetic mock where the exit criterion requires owner approval, source evidence, live environment validation or real browser acceptance.
+
+
+## 23 December 2026 — active GitHub issue references
+
+- [Investor #26](https://github.com/Somos-Felices/veridical-mind-investor-demos/issues/26): authorized Cristian/mother live browser path, production media adapter, microphone/ASR, LiveKit transport, separate mother tester and session lifecycle.
+- [Investor #27](https://github.com/Somos-Felices/veridical-mind-investor-demos/issues/27): external-beta individual accounts, admin MFA, roles, per-identity grants, durable state, hosting/security, mobile testing and written go/no-go.
+
+Current main remains 72/72 tests passing with Secret Scan passed. Production media provider is still unregistered; all new media remains disabled.
