@@ -173,3 +173,9 @@ P0 remains OPEN; external beta remains NO-GO. The internal avatar target of 11�
 ## 23 December 2026 — resolved dependency security item
 
 Public-site issue #3 is **CLOSED**: site PR #4 merged the compatible patched package lock; post-merge `npm ci` and `npm audit --audit-level=low` report zero vulnerabilities; lint, build and Namecheap deployment passed. Site issue #2 remains open only for manual production-domain, responsive and accessibility smoke.
+
+
+## 23 December 2026 — Render owner audit now tracked
+
+- [Core #99](https://github.com/Somos-Felices/veridical-mind-core/issues/99): read-only inspection of the Render Core service, hostname mapping, service health, disk/database state, other consumers and billing payer; evidence-backed reversible stop recommendation only after all dependencies and data are verified.
+- Public site runtime does not call Render. The old unused site build variable and local proxy have been removed. No Render service has been stopped or deleted.
