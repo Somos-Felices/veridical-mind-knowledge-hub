@@ -1,7 +1,7 @@
 # Core Engineering and Evidence-Governed Engine — Current Status
 
-**Snapshot:** 19 December 2026 (Asia/Kolkata).  
-**Core main:** `33565497a6ab6ea1e9b958fa1d236c08b8bc7c98`.
+**Snapshot:** 23 December 2026 (Asia/Kolkata).  
+**Core main:** `e92913983378945f569a67722635c4bd613a923b`.
 
 ## Current provider and policy state
 
@@ -35,7 +35,7 @@ The owner-evaluation path for historical five-source private first-person materi
 
 ## Latest verified CI (19 December 2026)
 
-The current Core main SHA 33565497a6ab6ea1e9b958fa1d236c08b8bc7c98 passed Core CI and full-history Secret Scan. Core CI reported 511 passed; dependency check, Python compilation and git diff check also passed. This is repository automation, not a run against the unavailable local Windows/Qdrant/private FMT environment.
+Current Core main `e92913983378945f569a67722635c4bd613a923b` passed Core CI #359 (**673 tests in 8.63 seconds**), PowerShell parsing, and full-history Secret Scan #388. This is repository automation, not a run against the private FMT corpus or local Windows/Qdrant environment.
 
 
 
