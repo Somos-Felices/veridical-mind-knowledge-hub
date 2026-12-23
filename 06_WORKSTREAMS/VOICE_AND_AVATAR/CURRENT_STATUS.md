@@ -1,18 +1,18 @@
 # Voice and Avatar — Current Status
 
-**Snapshot:** 20 December 2026.
+**Snapshot:** 23 December 2026.
 
-Provider-neutral contracts, job lifecycle and synthetic adapters exist. The Investor application documentation states its production entrypoint currently has no media provider registered and returns media unavailable/provider_not_configured. Live paid-provider E2E and synchronized browser conversation are not verified or accepted.
+Core has provider-neutral contracts, TTS/LiveAvatar LITE adapters, and a tested synthetic audiovisual orchestrator. Core PR #94 is merged on current main, adding Cristian-only custom-LITE configuration behind independent owner/provider approvals. Investor production remains `provider_not_configured`; no live provider session or synchronized browser conversation is accepted.
 
 ## Verification boundary
-Core commits 1d66a757 and related contract docs; Investor commit 7cc5b7d5; Core docs BACKEND_READINESS.md and PROVIDER_OPERATIONS.md; Investor docs AVATAR_MEDIA_CONTRACT.md; browser avatar-client.mjs; synthetic adapter tests. Earlier prototype audit and 15 Oct producer spec are historical.
+Core main `e92913983378945f569a67722635c4bd613a923b` and related contract docs; Investor main `4ff68136758be7011ad08a9d12709d607677d0a8`; Core docs BACKEND_READINESS.md and PROVIDER_OPERATIONS.md; Investor docs AVATAR_MEDIA_CONTRACT.md; browser avatar-client.mjs; synthetic adapter tests. Earlier prototype audit and 15 Oct producer spec are historical.
 
 ## 20 December 2026 — owner-directed provider comparison and free public-avatar spike
 
 Cristian's 19 December direction is being implemented narrowly:
 - Local TTS comparison is documented. MeloTTS is the first local bilingual English/Spanish candidate for a synthetic-only evaluation; Kokoro is a secondary English candidate; Piper is held pending GPL engine and per-voice dataset-license review.
-- ElevenLabs remains disabled. ZRM is only available to select Enterprise accounts; `enable_logging=false` is not proof of entitlement. Cristian owns creation and verification of his own clone. Engineering has not uploaded voice recordings or private source text.
-- HeyGen LiveAvatar Free permits a short public-avatar integration test. Core PR #65 merged at `92ad41951f4155c20b35b620b1104a7eb2089df9` (Core CI: 576 passed; Secret Scan passed on the PR head) and adds an opt-in smoke script for the fixed public Sandbox avatar, LITE mode, synthetic non-speech PCM, 120-second cap, no retries and no raw A/V file retention. Dry-run is the default.
+- The owner confirmed an existing paid ElevenLabs workspace and will invite Yashas. Cristian must create and verify his own PVC. Actual seat/API/ZRM eligibility and clone retention terms still need workspace verification; voice cloning itself is not ZRM-eligible. The Core TTS gate remains closed until runtime TTS is demonstrably ZRM-approved.
+- The owner confirmed an existing paid HeyGen workspace and will invite Yashas. Standard HeyGen and LiveAvatar are separate subscriptions/credits. Core PR #94 now prepares the Cristian-only custom LiveAvatar LITE configuration with separate approval references; provider switches remain false. Actual LiveAvatar subscription, credits, custom-avatar slot and API entitlement remain unverified.
 - No external provider request has been made. The smoke script has not been executed because no API credential/account-plan state is available in repository context. It requires manual confirmation that the account is on the Free plan before `--execute`.
 
 The local TTS comparison has not yet been run on the local Windows runtime; no model weights were downloaded. No quality/latency figures are claimed. The Investor production entrypoint continues to have no enabled media provider.
@@ -97,3 +97,12 @@ Active issues:
 - [Core #98](https://github.com/Somos-Felices/veridical-mind-core/issues/98) — local bilingual TTS evaluation.
 
 No provider key, voice ID, custom avatar ID, account entitlement, live session, clone, media upload or purchase has been verified or performed. P0 remains open; external beta remains NO-GO.
+
+
+## 23 December 2026 — current owner, repository and implementation status
+
+- Cristian authorized his own Spanish/English recordings and his own video footage for an internal avatar audience restricted to Cristian and his mother. He will invite Yashas to existing paid HeyGen and ElevenLabs workspaces; no new accounts. No upload, clone or provider call has occurred.
+- Public provider research confirms a standard HeyGen subscription does not prove a separate LiveAvatar plan/credits/custom-avatar slot. ElevenLabs PVC clone creation and runtime TTS retention are separate; cloning itself is not ZRM eligible. Keep Core TTS gated until selected-Enterprise ZRM entitlement and request-level eligibility are confirmed.
+- Core PR #94 merged on current main. It prepares custom Cristian LITE renderer configuration and readiness behind independent approval references. The old PR #82 was closed as superseded. Core post-merge CI passed 673 tests; PowerShell parse and Secret Scan passed.
+- Investor production still does not register a media provider and returns `provider_not_configured`. Missing engineering remains: Core session route and real adapter orchestration, microphone/ASR, LiveKit browser transport, Cristian/mother authentication, interruption/cancel/logout E2E and live bilingual measurements.
+- Track remaining work in Core #96, Investor #26 and Core #98. The 11–15 January internal avatar demo is an engineering target only. P0 remains open; external beta remains NO-GO.
