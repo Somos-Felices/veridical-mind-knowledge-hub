@@ -161,3 +161,10 @@ Active work:
 - [Core #98](https://github.com/Somos-Felices/veridical-mind-core/issues/98): real local bilingual TTS asset/license/quality evaluation.
 
 P0 remains OPEN. The owner source register has not yet been received; do not infer source identities from counts or staging points.
+
+
+## 23 December 2026 — Avatar Guard direct-runner fix in review
+
+The operator's 22 December Avatar Guard run had 4/5 checks pass. Core compilation, the then-current PR #82 full test suite (651), Core whitespace check and Investor tests (72) passed. The default LiveAvatar Sandbox dry-run failed with `ModuleNotFoundError: No module named 'src'` because direct script execution from the temporary worktree did not put the repository root on Python's import path. No provider call was made.
+
+Core issue [#100](https://github.com/Somos-Felices/veridical-mind-core/issues/100) tracks the defect. Core PR [#101](https://github.com/Somos-Felices/veridical-mind-core/pull/101) adds a script-relative repository-root bootstrap and an external-working-directory subprocess regression test. PR #101 is open at head `3975ade619da4c4dc7a6c1ff4442ae67c32a085a`; CI/PowerShell/Secret Scan results are not yet available. The 673-test post-merge evidence is for PR #94, not #101.
