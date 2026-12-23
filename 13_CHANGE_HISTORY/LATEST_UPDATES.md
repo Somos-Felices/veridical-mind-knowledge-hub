@@ -13,7 +13,7 @@ The initial Site CI run reported 14 npm advisories (10 moderate, 2 high, 2 criti
 
 ## 23 December 2026 — cross-repository engineering closeout
 
-All four tracked repositories have zero open pull requests.
+All four tracked repositories have zero open pull requests; Core issue #99 now tracks the remaining Render service audit.
 
 - Core PR #94 merged to current main `e92913983378945f569a67722635c4bd613a923b`. Post-merge Core CI #359: 673 passed in 8.63s; PowerShell parse and Secret Scan #388 passed. Old draft PR #82 closed as superseded.
 - Site PR #1 merged to `f7920f9edd588f3b31dcc7b5c0bc3e5d7716f0f9`. Site CI #2 and Namecheap deployment #8 passed; unused Render build variable and local Core proxy removed.
