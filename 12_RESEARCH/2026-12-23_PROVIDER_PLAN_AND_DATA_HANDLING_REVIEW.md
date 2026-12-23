@@ -85,8 +85,16 @@ The account being paid, a PVC feature being listed, or an `enable_logging=false`
 
 ## 6. Engineering fit and remaining work
 
-Existing Core code includes provider-neutral audio/video contracts, an ElevenLabs streaming TTS adapter with a ZRM approval gate, and a LiveAvatar LITE renderer restricted on main to the public Sandbox avatar. Core PR #82 is an open draft that prepares a separate custom-Cristian LITE path behind owner/provider gates; it is not merged and needs refresh/review against current main before use.
+Existing Core code includes provider-neutral audio/video contracts, an ElevenLabs streaming TTS adapter with a ZRM approval gate, and a LiveAvatar LITE renderer. Core PR #94 is now merged on current main and prepares a separate custom-Cristian LITE path behind owner/provider gates. All provider flags remain off. The older draft PR #82 is closed as superseded. Post-merge Core CI passed 673 tests; PowerShell parsing and full-history Secret Scan also passed. This is preparation code, not a live-provider integration.
 
 The production Investor application still registers no media provider. Its media response is `provider_not_configured`; existing media storage/player support buffered authenticated assets, not a full live conversation. Missing engineering includes the real media provider registration and Core authorization endpoint, local/on-device speech recognition/mic capture, browser LiveKit transport, owner-and-mother-specific authentication, turn interruption/cancel/logout handling in the live path, and a bilingual end-to-end measurement/acceptance run.
 
 No actual plan, seat, custom avatar, voice ID, provider key, provider request, clone, media upload or live session has been verified. The 11–15 January demo remains an engineering target, not a guarantee.
+
+
+## 7. 23 December implementation closeout
+
+- Core PR #94 merged on current Core main; old PR #82 closed as superseded. The custom-Cristian LITE configuration/readiness path is in main, with disabled defaults. No provider account was accessed, no credentials/IDs were entered, and no provider call/media upload/custom avatar was performed.
+- The public static site was reviewed and its unused Render build variable and local Core proxy were removed in PR #1. This proves only that the public site runtime does not call Render; Render service dependencies, storage and billing still require the read-only audit in Core issue #99.
+- Site PR #4 patched the lockfile with compatible, non-forced dependency fixes. Post-merge `npm ci` and `npm audit --audit-level=low` both reported zero vulnerabilities; lint/build and Namecheap deployment passed. Site issue #3 is closed; issue #2 remains for manual production/accessibility smoke.
+- The live Investor provider remains unregistered and responds with `provider_not_configured`. Required Core route orchestration, production media provider registration, microphone/ASR, browser LiveKit transport, separate mother tester and live E2E remain tracked in Core #96 and Investor #26.
