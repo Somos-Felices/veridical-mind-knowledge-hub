@@ -1,3 +1,5 @@
+# Current Project Status — Evidence Snapshot
+
 ## 23 December 2026 — owner follow-up, provider research and Render audit
 
 Cristian's latest follow-up is recorded in `02_FOUNDER_COMMUNICATIONS/2026-12-23_CRISTIAN_ACCOUNTS_SOURCE_RENDER_FOLLOWUP.md`. Execution checklist: `09_TRACKING/2026-12-23_CRISTIAN_FOLLOWUP_EXECUTION.md`.
@@ -42,7 +44,7 @@ No Render, provider, account, source, budget or production setting was changed b
 
 ---
 
-# Current Project Status — Evidence Snapshot
+---
 
 ## Independent engineering closeout — 22 December 2026
 
