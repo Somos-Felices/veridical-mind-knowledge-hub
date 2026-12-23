@@ -8,7 +8,7 @@ All four tracked repositories have been reviewed for open pull requests. **Open 
 |---|---|---|
 | Core | `e92913983378945f569a67722635c4bd613a923b` | PR #94 merged; old draft PR #82 closed as superseded. Post-merge Core CI #359: 673 tests passed in 8.63s; PowerShell parser and Secret Scan #388 passed. |
 | Investor Demos | `4ff68136758be7011ad08a9d12709d607677d0a8` | No open PR; latest available CI 72/72 tests and Secret Scan passed. Production media remains unconfigured. |
-| Public site | `9c8de8941433a29d0d8ad2eeb333618202d552c9` | PRs #1 and #4 merged; post-merge CI #9 and Namecheap deployment #9 passed; npm audit reports 0 vulnerabilities. |
+| Public site | `9c8de8941433a29d0d8ad2eeb333618202d552c9` | PRs #1 and #4 merged; post-merge Site CI #8 and Namecheap deployment #9 passed; npm audit reports 0 vulnerabilities. |
 | Knowledge Hub | master updated after PR #41 and #43; closeout docs synchronized | PR #41 and #43 merged; this repository is documentation/memory infrastructure. |
 
 ### What changed
