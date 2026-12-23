@@ -31,8 +31,8 @@ Historical remote branches associated with earlier work are retained as inactive
 
 ### Core
 - PR #94 refreshed branch CI: **673 passed**, PowerShell parser passed, full-history Secret Scan passed.
-- Post-merge Core CI run #359 on `e92913983378945f569a67722635c4bd613a923b`: **673 passed in 8.63 seconds**, PowerShell parse passed.
-- Post-merge Secret Scan run #388 passed.
+- Post-merge Core CI run #359 on the PR #94 merge head: **673 passed in 8.63 seconds**, PowerShell parse passed; Secret Scan #388 passed.
+- Post-merge Core CI run #362 on current Core `main` (`a9aada47d21df3f6544ff419ea4cd21751d16f05`): **674 passed in 7.20 seconds**, PowerShell parse passed; Secret Scan #391 passed.
 
 ### Investor Demos
 - Current main remains `4ff68136758be7011ad08a9d12709d607677d0a8`.
@@ -120,6 +120,7 @@ The operator's Avatar Guard run on 22 December produced **4/5 PASS**: Core compi
 
 - [Core issue #100](https://github.com/Somos-Felices/veridical-mind-core/issues/100) recorded the reproduction and is now **CLOSED**.
 - [Core PR #101](https://github.com/Somos-Felices/veridical-mind-core/pull/101) merged at `a9aada47d21df3f6544ff419ea4cd21751d16f05`. It adds script-relative repository-root setup and a subprocess regression test launched from an external working directory with `PYTHONPATH`/LiveAvatar variables removed.
-- Core CI #361 passed **674 tests in 9.62 seconds**, including the new direct-file smoke regression test; PowerShell parsing passed and Secret Scan #390 passed. PR #94's separate 673-test evidence is for the earlier provider-configuration preparation.
+- Core CI #361 passed **674 tests in 9.62 seconds**, including the new direct-file smoke regression test; PowerShell parsing passed and Secret Scan #390 passed.
+- Post-merge Core CI #362 on Core `main` also passed **674 tests in 7.20 seconds**, PowerShell parsing passed, and post-merge Secret Scan #391 passed. PR #94's separate 673-test evidence is for the earlier provider-configuration preparation.
 
 The original stale PR #82 validation was not reused as proof of current-main behaviour; the refreshed PR #94 and separate PR #101 validations each ran on current-main-based branches.
