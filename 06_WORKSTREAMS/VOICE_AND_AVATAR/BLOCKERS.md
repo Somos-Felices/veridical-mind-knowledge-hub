@@ -1,5 +1,7 @@
 # Voice and Avatar — Blockers and Exit Criteria
 
+**Updated:** 23 December 2026. Current code state: Core PR #94 merged; Investor production media provider remains unregistered. The earlier historical blocker notes below remain as dated context.
+
 Participant voice/likeness consents; approved identity assets and corpus; provider selection and account terms; retention/training/data transfer review; owner-approved budget; server-side provider registration and secrets; live session; browser sync/interruption/cancellation/fallback tests; durable job/media state for multi-instance deployment.
 
 ## Next steps
@@ -65,3 +67,15 @@ Core PR #94 is now merged on current main, refreshing the custom Cristian LiveAv
 - [Core #98](https://github.com/Somos-Felices/veridical-mind-core/issues/98): offline bilingual TTS asset/license/quality evaluation.
 
 Account entitlement, scoped access, custom avatar and owner-created voice clone remain separate account/owner dependencies. No key, clone, media upload, provider call or purchase has occurred.
+
+
+## Current blockers and owner gates — 23 December 2026
+
+1. **Provider access/entitlements:** accept named invitations to the existing paid accounts and inspect actual seats, API, LiveAvatar-specific subscription/credits/custom-avatar slot, usage limits and overage settings. Do not infer LiveAvatar rights from standard HeyGen paid status.
+2. **Voice clone and runtime retention:** Cristian creates/verifies his own PVC. The voice clone storage/training terms are a separate approval; cloning is not ZRM-eligible. Keep Core TTS closed until actual eligible Enterprise ZRM access and runtime API processing terms are verified.
+3. **Avatar creation:** Cristian operates the LiveAvatar custom video-creation and live-consent flow himself. Return only the resulting avatar ID through the restricted channel; no IDs/keys in Git or browser.
+4. **Engineering:** Core #96 / Investor #26 remain open for Core session route/provider orchestration, mic/ASR, LiveKit browser transport, separate mother tester, session lifecycle and synchronized A/V E2E. Core #98 tracks local bilingual TTS evaluation.
+5. **Source and P0:** exact approved 38-record register and local point/locator mapping are pending. Do not query private sources or use hosted LLM/TTS for private-source-derived text under the current local-only policy. P0 remains independently open.
+6. **Cost:** itemize any incremental plan/credit/add-on/overage and data terms; obtain Cristian's written approval before purchase. No spend is authorized by the paid-account confirmation alone.
+
+No participant upload, clone creation, provider request, paid upgrade, or live avatar demo has occurred. The first internal demo target of 11–15 January is not a guarantee or release approval.
