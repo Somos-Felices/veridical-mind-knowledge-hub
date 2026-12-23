@@ -18,7 +18,7 @@ All four tracked repositories have been reviewed for open pull requests. **Open 
 - Public site PR #4 refreshes compatible dependency lockfile versions; post-merge `npm ci` and `npm audit --audit-level=low` pass with 0 vulnerabilities. Site issue #3 is closed; issue #2 remains open for the manual production/accessibility smoke.
 
 ### Remaining work
-Active issues are assigned and cross-linked in the repository issue register: Core #95–#98, Investor #26–#27, Site #2–#3, and Hub #42. P0 remains OPEN; external beta remains NO-GO. The first avatar demo target remains 11–15 January 2027, not a completed milestone.
+Active issues are assigned and cross-linked in the repository issue register: Core #95–#99, Investor #26–#27, Site #2 (Site #3 closed), and Hub #42. P0 remains OPEN; external beta remains NO-GO. The first avatar demo target remains 11–15 January 2027, not a completed milestone.
 
 No provider call, paid upgrade, media upload, Render shutdown, private-source ingestion, or budget change occurred in this repository closeout.
 
