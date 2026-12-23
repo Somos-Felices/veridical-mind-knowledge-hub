@@ -116,3 +116,8 @@
 - `09_TRACKING/2026-12-23_P0_60_CASE_ALLOCATION_TEMPLATE.csv`
 - `09_TRACKING/2026-12-23_RENDER_SERVICE_INVESTIGATION.md`
 - `12_RESEARCH/2026-12-23_PROVIDER_PLAN_AND_DATA_HANDLING_REVIEW.md`
+
+
+## 23 December 2026 — engineering repository closeout
+
+- `09_TRACKING/2026-12-23_REPOSITORY_ISSUE_REGISTER.md` — repository heads, open-PR disposition, post-merge CI/deploy evidence and all active cross-repository GitHub issues.
