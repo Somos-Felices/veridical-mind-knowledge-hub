@@ -168,3 +168,8 @@ All four tracked repositories now have **zero open pull requests**. Core PR #94 
 | Knowledge Hub | [#42](https://github.com/Somos-Felices/veridical-mind-knowledge-hub/issues/42) | Intake the exact owner register after restricted Drive upload and synchronize only approved metadata/status |
 
 P0 remains OPEN; external beta remains NO-GO. The internal avatar target of 11–15 January is not a completed demo. Owner/account and restricted-source dependencies remain open and are not to be fabricated.
+
+
+## 23 December 2026 — resolved dependency security item
+
+Public-site issue #3 is **CLOSED**: site PR #4 merged the compatible patched package lock; post-merge `npm ci` and `npm audit --audit-level=low` report zero vulnerabilities; lint, build and Namecheap deployment passed. Site issue #2 remains open only for manual production-domain, responsive and accessibility smoke.
