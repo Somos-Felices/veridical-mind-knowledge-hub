@@ -149,3 +149,22 @@ The first avatar demo target is 11–15 January 2027; P0 disposition remains 31 
 | BLK-RENDER-SERVICE-OWNER-AUDIT | Render / infrastructure | Static-site source review found no API call to Render, but live service status, service data, persistent storage, other clients/consumers and billing payer are unknown. Owner and deploy-workflow hostnames differ. | OPEN — Render workspace read access required | Inspect services, dependencies, disks, databases, traffic, logs, domains and invoices with read-only access; stop only after verified no dependency and rollback path. No current shutdown. |
 
 Budget reconciliation is being handled separately by Yashas and is intentionally not recorded in this Hub update. No cost balance is asserted.
+
+
+## 23 December 2026 — all-repository PR closeout and issue cross-reference
+
+All four tracked repositories now have **zero open pull requests**. Core PR #94 is merged; Core PR #82 is closed as superseded. Public-site PR #1 and Knowledge Hub PR #41 are merged. Investor Demos had no open PR.
+
+| Repository | Active issue | Current blocker / exit evidence |
+|---|---|---|
+| Core | [#95](https://github.com/Somos-Felices/veridical-mind-core/issues/95) | Owner 38-record register, immutable source map, 60 case contents/labels/holdout and required human reviews |
+| Core | [#96](https://github.com/Somos-Felices/veridical-mind-core/issues/96) | Real Core session route, provider orchestration, Category C suppression and lifecycle E2E |
+| Core | [#97](https://github.com/Somos-Felices/veridical-mind-core/issues/97) | Private Qdrant restore and operational backup security/RPO/RTO evidence |
+| Core | [#98](https://github.com/Somos-Felices/veridical-mind-core/issues/98) | Real bilingual TTS weights/assets, license and human listening results |
+| Investor | [#26](https://github.com/Somos-Felices/veridical-mind-investor-demos/issues/26) | Internal Cristian/mother real-time browser path and session controls |
+| Investor | [#27](https://github.com/Somos-Felices/veridical-mind-investor-demos/issues/27) | External beta individual auth, role/identity grants, durability, mobile and release acceptance |
+| Site | [#2](https://github.com/Somos-Felices/somos-felices-site/issues/2) | Live-domain smoke, responsive/accessibility verification and deployment record |
+| Site | [#3](https://github.com/Somos-Felices/somos-felices-site/issues/3) | npm audit advisory IDs and paths; 14 findings (10 moderate, 2 high, 2 critical) |
+| Knowledge Hub | [#42](https://github.com/Somos-Felices/veridical-mind-knowledge-hub/issues/42) | Intake the exact owner register after restricted Drive upload and synchronize only approved metadata/status |
+
+P0 remains OPEN; external beta remains NO-GO. The internal avatar target of 11–15 January is not a completed demo. Owner/account and restricted-source dependencies remain open and are not to be fabricated.
