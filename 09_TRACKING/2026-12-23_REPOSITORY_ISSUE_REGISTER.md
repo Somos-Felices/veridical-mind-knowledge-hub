@@ -57,7 +57,6 @@ Historical remote branches associated with earlier work are retained as inactive
 | Issue | Workstream | State / dependency |
 |---|---|---|
 | [#100 — Avatar Guard smoke-script direct execution](https://github.com/Somos-Felices/veridical-mind-core/issues/100) | Test tooling | Open; fix proposed in PR #101, awaiting CI and merge |
-|---|---|---|
 | [#95 — P0 source register and 60-case acceptance](https://github.com/Somos-Felices/veridical-mind-core/issues/95) | P0 | Blocked on exact owner register/source content and restricted reviewer process; 60-slot allocation already prepared |
 | [#96 — Complete Cristian avatar Core integration](https://github.com/Somos-Felices/veridical-mind-core/issues/96) | Voice/avatar | Core renderer/preparation layer is merged; live conversation route, Core TTS/render orchestration and failure/cancel E2E remain |
 | [#97 — Qdrant private backup/recovery](https://github.com/Somos-Felices/veridical-mind-core/issues/97) | Operations | Synthetic restore passed; historic private snapshot recovery, encryption, ACL, schedule, retention and measured RPO/RTO remain |
