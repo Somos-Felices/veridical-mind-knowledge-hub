@@ -106,3 +106,13 @@
 - `19_REPORTS/22-12-2026_INDEPENDENT_RECOVERY_AND_TTS_LICENSE_ADDENDUM.md` — includes the failed first local test, exact-name guarded cleanup, corrected Core PR #88 and latest storage inspection findings.
 - Core replacement runner: `scripts/rehearse_synthetic_qdrant_restore.py` (two disposable containers; no operator-Qdrant connection).
 - Core backup preflight: `scripts/INSPECT_LOCAL_QDRANT_BACKUP_STORAGE.ps1` (BitLocker cmdlet plus manage-bde fallback).
+
+
+## 23 December 2026 — owner follow-up and preparation records
+
+- `02_FOUNDER_COMMUNICATIONS/2026-12-23_CRISTIAN_ACCOUNTS_SOURCE_RENDER_FOLLOWUP.md`
+- `09_TRACKING/2026-12-23_CRISTIAN_FOLLOWUP_EXECUTION.md`
+- `09_TRACKING/2026-12-23_P0_CASE_DRAFTING_PROTOCOL.md`
+- `09_TRACKING/2026-12-23_P0_60_CASE_ALLOCATION_TEMPLATE.csv`
+- `09_TRACKING/2026-12-23_RENDER_SERVICE_INVESTIGATION.md`
+- `12_RESEARCH/2026-12-23_PROVIDER_PLAN_AND_DATA_HANDLING_REVIEW.md`

@@ -69,3 +69,14 @@ The bounded local staging-ingestion milestone is complete. The 20-case A/B/C dia
 | External beta | No date | Individual auth, admin MFA, roles, per-identity grants, expiry/revocation, audit, hosting/security/privacy and explicit owner go/no-go | NOT AUTHORIZED |
 
 The January avatar demo supersedes the prior March synthetic voice/avatar evaluation target only for the newly authorized Cristian-specific internal demonstration. It does not supersede P0 acceptance gates or authorize external release.
+
+
+## 23 December 2026 — owner follow-up and January preparation
+
+Cristian confirmed the existing paid provider accounts should be reused, with team invitations to Yashas or restricted scoped API keys; no new accounts. Actual entitlement and incremental spend remain to be verified. Cristian will upload the exact 38-record register to the restricted `VM P0 Review` folder before 4 January. Yashas is responsible for drafting the 60 A/B/C questions from those approved records for Cristian's review. A 60-slot allocation template and source-bound drafting protocol have been prepared; no source-specific questions are claimed complete until the register is received.
+
+The first internal avatar target remains 11–15 January. Standard HeyGen and LiveAvatar are separate products; ElevenLabs voice cloning is not ZRM eligible and runtime TTS remains gated by the existing Core approval control. Provider setup, purchases, voice/avatar creation and media uploads have not occurred.
+
+A source-level public-site review found no Render API call in the current static site runtime, but did not prove the Render service is unused by other clients. Read-only Render access and a data/dependency/billing audit are required before any stop action. No service has been stopped.
+
+The final 22 December synthetic Qdrant restore rehearsal passed; historical private backup recovery and operational backup controls remain open. P0 remains OPEN; external beta remains NO-GO.

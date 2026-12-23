@@ -136,3 +136,16 @@ Core provider selection is resolved (OpenAI API default), and automated code val
 | VA-09 | P0 review/restore work remains open | Reviews, Q43/language review, source mapping, Qdrant preflight and isolated restore remain open | Execute frozen P0 plan and record failures without retuning labels/thresholds | Yashas / Cristian / reviewer |
 
 The first avatar demo target is 11–15 January 2027; P0 disposition remains 31 January. Both are distinct from external-beta authorization.
+
+
+## 23 December 2026 — new owner follow-up blockers and risks
+
+| ID | Workstream | Blocker / risk | State | Exit evidence |
+|---|---|---|---|---|
+| BLK-PROVIDER-ENTITLEMENTS | HeyGen / LiveAvatar | Existing paid HeyGen account is owner-confirmed, but exact standard plan, LiveAvatar subscription, credits, custom avatar slot, API entitlement, overage state and team-member permission are not yet inspected. | OPEN — owner invitation pending | Accept named invitation; record actual plan and permissions; identify only the incremental features/cost required. No new account or purchase. |
+| BLK-ELEVENLABS-ZRM | Voice / provider privacy | Existing paid ElevenLabs account and team invitation do not establish PVC, TTS API or ZRM entitlement. IVC/PVC clone-training endpoints are not ZRM-eligible; current Core TTS adapter requires the approved ZRM gate. | OPEN — workspace entitlement and clone data terms pending | Verify Full/Basic seat, voice sharing, API and ZRM entitlement; Cristian creates/verifies his own PVC; document retention/deletion for clone training; keep Core gate closed unless approved. |
+| BLK-P0-38-REGISTER | P0 source governance | Exact 38-record owner register is not yet available; source IDs, versions, hashes, locators and Qdrant point map cannot be inferred from the count. | OWNER-UPLOAD EXPECTED BEFORE 4 JAN; NOT RECEIVED | Receive in restricted VM P0 Review Drive; reconcile each record and verify pending/excluded records fail closed. |
+| BLK-P0-60-CASES | P0 evaluation | Owner asked Yashas to draft 60 questions, but source-specific question wording and expected evidence cannot be prepared without the approved register and source content. | ALLOCATION/PROMPT TEMPLATE PREPARED; FACTUAL DRAFT BLOCKED | Populate 60 cases only from the 38 approved records; owner adjudicates labels/facets; lock stratified holdout and seed before calibration. |
+| BLK-RENDER-SERVICE-OWNER-AUDIT | Render / infrastructure | Static-site source review found no API call to Render, but live service status, service data, persistent storage, other clients/consumers and billing payer are unknown. Owner and deploy-workflow hostnames differ. | OPEN — Render workspace read access required | Inspect services, dependencies, disks, databases, traffic, logs, domains and invoices with read-only access; stop only after verified no dependency and rollback path. No current shutdown. |
+
+Budget reconciliation is being handled separately by Yashas and is intentionally not recorded in this Hub update. No cost balance is asserted.

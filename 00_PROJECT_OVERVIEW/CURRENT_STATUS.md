@@ -1,5 +1,49 @@
 # Current Project Status — Evidence Snapshot
 
+## 23 December 2026 — owner follow-up, provider research and Render audit
+
+Cristian's latest follow-up is recorded in `02_FOUNDER_COMMUNICATIONS/2026-12-23_CRISTIAN_ACCOUNTS_SOURCE_RENDER_FOLLOWUP.md`. Execution checklist: `09_TRACKING/2026-12-23_CRISTIAN_FOLLOWUP_EXECUTION.md`.
+
+### Owner direction received
+- Use the existing paid HeyGen and ElevenLabs accounts under `somosfelicesai@gmail.com`; do not create accounts. Cristian will invite `yxshas565@gmail.com`, or provide a restricted Drive API key if a plan cannot add members.
+- Verify actual plan features, API access, seat types, voice cloning, data retention and incremental cost. No extra purchase without an itemized estimate and written approval.
+- Cristian will place the exact 38-record register in the restricted `VM P0 Review` Drive folder before 4 January 2027.
+- Draft the 60 cases and expected A/B/C categories from those approved records for Cristian's review and approval.
+- Inspect the Render Core service, its data and billing owner; stop it only if verified unnecessary.
+- Budget reconciliation is being handled separately by Yashas; no funding balance is asserted in this Hub update.
+
+### New preparation artifacts
+- `12_RESEARCH/2026-12-23_PROVIDER_PLAN_AND_DATA_HANDLING_REVIEW.md` — official plan and feature comparison, architecture, workspace/API considerations and data-retention constraints.
+- `09_TRACKING/2026-12-23_P0_CASE_DRAFTING_PROTOCOL.md` — source-bound case authoring, A/B/C semantics and holdout lock protocol.
+- `09_TRACKING/2026-12-23_P0_60_CASE_ALLOCATION_TEMPLATE.csv` — 60 blank slots: 20 A, 20 B, 20 C; 30 English and 30 Spanish questions; 20 English-question/Spanish-source slots. No question, answer, source ID, hash or locator has been invented.
+- `09_TRACKING/2026-12-23_RENDER_SERVICE_INVESTIGATION.md` — GitHub source-level audit, URL discrepancy and safe Render inspection/shutdown sequence.
+
+### Provider findings requiring account verification
+- Standard HeyGen and LiveAvatar are separate paid/credit products. A paid standard HeyGen subscription does not prove LiveAvatar entitlement. LiveAvatar LITE is the target mode because Core must remain the answer authority; the existing standard account, separate LiveAvatar plan, credits and custom-avatar entitlement must be inspected after invitation.
+- ElevenLabs clone creation and runtime TTS have different data-handling constraints. Cristian must create and verify his own PVC. Official provider documentation says voice-cloning endpoints are not Zero Retention Mode eligible; only selected Enterprise customers have ZRM for eligible TTS/API calls. Core's current ElevenLabs adapter requires the ZRM approval gate. Do not bypass this or send private-source answer text to a non-approved endpoint.
+- No provider credentials, media, API calls, clone, purchase or live session have been made.
+
+### Render source review
+The current public site repository `main` at `915d72307105d3495c3e8fa1299efbe77c74925e` is a static React site deployed by FTPS to Namecheap. The inspected runtime source does not call the Render Core URL. The deployment workflow sets `VITE_API_BASE_URL` to `veridical-mind-core.onrender.com`, but the inspected app does not consume it. Cristian's message names `veridical-mindcore.onrender.com` (without the hyphen between `mind` and `core`), so there is also a hostname discrepancy.
+
+This does not prove the Render instance is unused by Investor Demos, another client, a job or an operator. Live service status, persistent disk/database contents, dependent consumers and billing owner are unknown until read-only Render workspace access is granted. No service was stopped or deleted.
+
+### Current repository and test baseline
+- Core `main`: `379492205e3827cff9e4101bf235a10d84a95312`; latest 660-test GitHub CI and Secret Scan passed. Core PRs #91–#93 merged and corrected the disposable synthetic Qdrant restore controller/cleanup path.
+- Investor Demos `main`: `4ff68136758be7011ad08a9d12709d607677d0a8`; latest CI reported 72/72 tests passing and Secret Scan passed.
+- Public site `main`: `915d72307105d3495c3e8fa1299efbe77c74925e`; latest reviewed deployment workflow run previously succeeded; no fresh live browser audit is claimed.
+- Knowledge Hub update is being prepared on a documentation-only branch.
+
+### Recovery rehearsal — successful synthetic result, private recovery still open
+The final operator-run isolated synthetic Qdrant restore passed on 22 December at 10:01:55 UTC (run `20261222T100155Z-cc9d78e9`). Source and target were Qdrant 1.19.1; restored collection was green with 3/3 points, 8-dimensional Cosine vectors. Snapshot size was 8,539,136 bytes and SHA-256 `ef49c937575563e9773422a164a85b22e97a4a1dc2987f2f04fb775986e79c89`. Only disposable containers/internal Docker network were used; operator Qdrant was not contacted, and ephemeral resources were cleaned. This does not prove recovery of the historical 1 December private snapshot; its WAL deserialization issue remains unresolved. Backup encryption, ACL, daily schedule, retention, revocation replay and measured RPO/RTO remain open.
+
+### P0 and release boundary
+P0 remains **OPEN**. The exact register is not yet available, so the 60 case rows are allocation placeholders only. The historical 20-case diagnostic remains unchanged and is not the new acceptance holdout. Owner reviews, independent Q43/language review, exact source/locator traceability and Cristian's final written disposition remain required. External beta remains **NO-GO**. The first internal avatar demonstration remains an engineering target for 11–15 January 2027, not a promise or external-release authorization.
+
+No Render, provider, account, source, budget or production setting was changed by this preparation.
+
+---
+
 ## Independent engineering closeout — 22 December 2026
 
 The independently mergeable Core and Investor engineering changes are merged, and the local one-command closeout was executed successfully on the operator's Windows machine.

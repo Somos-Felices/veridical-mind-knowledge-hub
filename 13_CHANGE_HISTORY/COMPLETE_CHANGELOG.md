@@ -88,3 +88,17 @@ The authorization narrowly supersedes the 19 December synthetic-only participant
 Yashas owns technical setup and integration for the agent, HeyGen and ElevenLabs. Work resumes the week of 4 January 2027; the first internal avatar demo target is 11–15 January (engineering target, not owner-confirmed). P0 owner disposition remains 31 January. See the dated communication, decision and January execution plan.
 
 This is a documentation and authorization update only; no provider request, subscription, media upload, clone creation, source activation or demo is claimed.
+
+
+## 23 December 2026 — Cristian account/source/Render follow-up
+
+- Owner confirmed existing paid HeyGen and ElevenLabs accounts should be reused; Yashas will receive named invitations or scoped API access through the restricted Drive folder. No new accounts.
+- Owner will upload the exact 38-record register to `VM P0 Review` before 4 January 2027 and asked Yashas to draft the 60 source-grounded A/B/C questions for review.
+- Added a blank 60-case matrix allocation (20 each A/B/C; 30 EN/30 ES; 20 EN-question/ES-source slots), authoring protocol and execution checklist. No source-specific questions, IDs, locators or answer keys were fabricated before receipt of the approved register.
+- Public provider documentation review identified separate LiveAvatar subscription/credits and the ElevenLabs Zero Retention restriction on voice-clone training. No account setup, purchase, clone or provider call occurred.
+- Source-level Render audit found no Render API call in the inspected public site runtime. Owner and workflow hostnames differ. Live service status, stored data, other consumers and payer remain unverified pending read-only Render workspace access. No shutdown was performed.
+
+## 22 December 2026 — Core PR #91–#93 and final synthetic Qdrant restore
+
+- Core PR #91 preserved sanitized Docker controller exec diagnostics; PR #92 corrected controller script staging outside the `/work` tmpfs; PR #93 avoided unnecessary snapshot export after a successful synthetic restore. PR #93 is the current Core main merge commit `379492205e3827cff9e4101bf235a10d84a95312`.
+- The final local synthetic Qdrant restore passed (run `20261222T100155Z-cc9d78e9`): Qdrant 1.19.1 source/target, green restored target, 3/3 points, dimension 8, Cosine, snapshot 8,539,136 bytes, SHA-256 `ef49c937575563e9773422a164a85b22e97a4a1dc2987f2f04fb775986e79c89`. Disposable containers/network cleaned; operator Qdrant not contacted. Historic private snapshot recovery and operational backup gates remain open.

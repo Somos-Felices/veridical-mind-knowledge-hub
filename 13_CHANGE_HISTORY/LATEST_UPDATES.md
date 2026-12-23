@@ -1,6 +1,35 @@
 # Latest Project Updates
 
-**Snapshot:** 19 December 2026 (Asia/Kolkata). Historical entries below remain dated and are not overwritten. This is a source-linked decision/documentation update, not a live production service check.
+**Snapshot:** 23 December 2026 (Asia/Kolkata). Historical entries below remain dated and are not overwritten. This is a source-linked decision/documentation update, not a live production service check.
+
+## 23 December 2026 — Cristian's account/source/Render follow-up
+
+Cristian confirmed that the existing paid HeyGen and ElevenLabs accounts must be reused, with a named invitation to `yxshas565@gmail.com` (or a scoped API key delivered only through the restricted Drive folder if members are unavailable). No new accounts are to be created. Yashas must inspect actual plan capabilities and present itemized incremental costs before any purchase. The budget reconciliation remains separate and is not recorded here.
+
+Cristian will upload the exact 38-record register to `VM P0 Review` before 4 January. Yashas is to draft the 60 source-grounded evaluation questions and expected A/B/C labels for Cristian's approval. A blank, balanced 60-row allocation worksheet and source-bound authoring protocol have been prepared; actual questions are intentionally not invented before the exact register/source content arrives.
+
+Cristian also asked for an audit of the Render Core instance. Source review of `somos-felices-site` indicates the current static React site does not use the Render URL in its runtime code, despite a `VITE_API_BASE_URL` setting in the deployment workflow. The owner-reported hostname `veridical-mindcore.onrender.com` differs from the workflow hostname `veridical-mind-core.onrender.com`. Render service health/data/dependencies/payer remain unknown without read-only workspace access. No shutdown was performed.
+
+Official provider research identifies a separate LiveAvatar plan/credit product (not included automatically with a standard paid HeyGen subscription) and a critical ElevenLabs retention distinction: voice-cloning endpoints are not Zero Retention Mode eligible, while eligible TTS calls require an approved ZRM Enterprise workspace. Core's current ElevenLabs adapter retains its ZRM approval gate. See `12_RESEARCH/2026-12-23_PROVIDER_PLAN_AND_DATA_HANDLING_REVIEW.md`.
+
+New records:
+- `02_FOUNDER_COMMUNICATIONS/2026-12-23_CRISTIAN_ACCOUNTS_SOURCE_RENDER_FOLLOWUP.md`
+- `09_TRACKING/2026-12-23_CRISTIAN_FOLLOWUP_EXECUTION.md`
+- `09_TRACKING/2026-12-23_P0_CASE_DRAFTING_PROTOCOL.md`
+- `09_TRACKING/2026-12-23_P0_60_CASE_ALLOCATION_TEMPLATE.csv`
+- `09_TRACKING/2026-12-23_RENDER_SERVICE_INVESTIGATION.md`
+- `12_RESEARCH/2026-12-23_PROVIDER_PLAN_AND_DATA_HANDLING_REVIEW.md`
+
+## 22 December 2026 — engineering and recovery evidence reconciliation
+
+Core PRs #91–#93 are now merged. #91 preserves bounded diagnostics from a failed internal controller Docker exec; #92 stages the controller script outside the `/work` tmpfs; #93 avoids exporting the disposable snapshot after a successful restore. Final Core `main` is `379492205e3827cff9e4101bf235a10d84a95312`; current Core CI passed 660 tests and Secret Scan passed.
+
+The final isolated synthetic Qdrant rehearsal passed on the operator's Windows machine (run `20261222T100155Z-cc9d78e9`). Source/target Qdrant 1.19.1; restored target green; 3/3 points; vector dimension 8; Cosine distance; 8,539,136-byte snapshot with SHA-256 `ef49c937575563e9773422a164a85b22e97a4a1dc2987f2f04fb775986e79c89`. Internal disposable Docker network only, no operator Qdrant contact, no private sources/provider calls, zero cleanup warnings. The old 1 December private snapshot restore is still unresolved; synthetic recovery does not close private backup/recovery gates.
+
+Investor Demos current main CI remains 72/72 passing and Secret Scan passed. P0 remains OPEN and external beta remains NO-GO.
+
+
+**Snapshot:** 23 December 2026 (Asia/Kolkata). Historical entries below remain dated and are not overwritten. This is a source-linked decision/documentation update, not a live production service check.
 
 ## 19 December 2026 — Cristian's latest owner decisions
 
