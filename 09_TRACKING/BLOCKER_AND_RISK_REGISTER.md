@@ -181,10 +181,10 @@ Public-site issue #3 is **CLOSED**: site PR #4 merged the compatible patched pac
 - Public site runtime does not call Render. The old unused site build variable and local proxy have been removed. No Render service has been stopped or deleted.
 
 
-## 23 December 2026 — Avatar Guard direct-runner defect
+## 23 December 2026 — Avatar Guard direct-runner defect resolved
 
 | ID | Workstream | Blocker / risk | State | Exit evidence |
 |---|---|---|---|---|
-| BLK-AVATAR-GUARD-DRY-RUN | Core test tooling | Direct invocation of the LiveAvatar Sandbox default dry-run failed from a temporary worktree with `ModuleNotFoundError: No module named 'src'`. The other four Avatar Guard checks passed. | FIX PROPOSED — Core issue #100; PR #101 open, checks pending | Merge only after Core CI, PowerShell parse and Secret Scan pass; rerun the script from an external working directory and verify dry-run JSON, synthetic-only flags and no provider call. |
+| BLK-AVATAR-GUARD-DRY-RUN | Core test tooling | Direct invocation failed with `ModuleNotFoundError: No module named 'src'`. | RESOLVED IN CODE — Core PR #101 merged; issue #100 closed. Core CI #361 (674 tests), PowerShell parse and Secret Scan #390 passed. | The direct-file subprocess regression test launches from an external working directory with `PYTHONPATH`/LiveAvatar variables removed and confirms dry-run JSON, synthetic-only flags and no provider call. |
 
-This failure is an invocation/import-path issue. It is not evidence of a LiveAvatar provider outage or a failed live session; no provider call occurred.
+This was an invocation/import-path issue, not evidence of a LiveAvatar provider outage or failed live session. The fix keeps the default path no-network. Real-provider entitlement, custom-avatar creation and live browser acceptance remain separate open work.
