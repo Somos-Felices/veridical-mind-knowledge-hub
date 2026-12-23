@@ -54,3 +54,14 @@ Remaining blockers before live avatar operation:
 - No live provider request, participant-media upload, clone creation or real-time demo has occurred.
 
 The 11–15 January 2027 demo is an engineering target only. It does not replace P0 acceptance, which remains targeted for 31 January.
+
+
+## 23 December 2026 — merged Core preparation and remaining issue links
+
+Core PR #94 is now merged on current main, refreshing the custom Cristian LiveAvatar LITE configuration/readiness path. The old draft PR #82 is closed as superseded. This does not enable a provider or constitute live-avatar integration.
+
+- [Core #96](https://github.com/Somos-Felices/veridical-mind-core/issues/96): Core session route and A/B/C → TTS → LITE orchestration.
+- [Investor #26](https://github.com/Somos-Felices/veridical-mind-investor-demos/issues/26): production media adapter, microphone/ASR, LiveKit browser transport and two-person session controls.
+- [Core #98](https://github.com/Somos-Felices/veridical-mind-core/issues/98): offline bilingual TTS asset/license/quality evaluation.
+
+Account entitlement, scoped access, custom avatar and owner-created voice clone remain separate account/owner dependencies. No key, clone, media upload, provider call or purchase has occurred.

@@ -69,3 +69,16 @@ Live default-branch head checked: `247f65c2afb267fa75c51776ab8342acf39c9b79`.
 The production entrypoint still has no live TTS/avatar provider registered. Media provider calls, real-time personalized avatar and end-to-end voice/video integration have not been implemented or accepted. The 22 December owner authorization creates a new Cristian-only avatar workstream; it does not make the provider path live or enable other identities. The internal avatar test audience is Cristian and his mother only, using a separate least-privilege tester identity for the mother. No external sharing.
 
 Real-source use remains blocked until the exact approved 38-record register and source/Qdrant mapping are reconciled. P0 remains open; external beta remains NO-GO.
+
+
+## 23 December 2026 — current Investor status and issue tracking
+
+**Current Investor Demos main:** `4ff68136758be7011ad08a9d12709d607677d0a8`. Latest reviewed CI baseline is **72/72 tests passed**, with full-history Secret Scan passed. There are no open Investor Demos PRs.
+
+The production entrypoint still registers no media provider and returns `provider_not_configured`. Existing protected-media storage/player and session lifecycle are reusable foundations, but not a real-time conversational avatar.
+
+Active issues:
+- [Investor #26](https://github.com/Somos-Felices/veridical-mind-investor-demos/issues/26): Cristian/mother internal real-time browser path, microphone/ASR, LiveKit, media-provider registration and session lifecycle.
+- [Investor #27](https://github.com/Somos-Felices/veridical-mind-investor-demos/issues/27): external-beta accounts, admin MFA, roles, per-identity grants, durable shared state, deployment/security and device acceptance.
+
+P0/source scope remains disabled pending the exact owner register and mapping. Shared preview access remains internal-only; no external beta authorization.

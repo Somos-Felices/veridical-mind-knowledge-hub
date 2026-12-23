@@ -77,9 +77,23 @@ The intended architecture remains Core-authorized evidence answer → approved T
 ## Implementation status and remaining work
 
 - Existing Core audio/video contracts and adapters remain code-level foundations only.
-- Core PR #82 (custom Cristian LiveAvatar path) is still an open draft and must be rebased/reviewed/tested against current Core main before merge. It is not a deployed or live provider integration.
+- Core PR #94 (custom Cristian LiveAvatar path) has merged onto current Core main. It prepares the gated LITE renderer/configuration only; it is not a deployed or live provider integration.
 - Investor's production entrypoint still registers no media provider; its media result is `provider_not_configured`. Existing protected playback is buffered and session-bound, not a completed live conversational transport.
 - Missing work includes microphone capture, speech recognition/input, LiveKit browser transport, real provider adapter registration and Core route, separate owner/mother media authentication, interruption/cancel/logout checks, and end-to-end bilingual audio/video measurements.
 - No member invitation has yet been accepted in this review; no provider key, custom avatar ID or voice ID was inspected. No provider call, clone creation, footage upload, purchase or live session occurred.
 - Target first internal demo 11–15 January 2027 remains an engineering target. P0 is independent and remains open.
 
+
+
+## 23 December 2026 — refreshed Core avatar preparation
+
+Core PR #94 is merged on current main and the old draft PR #82 is closed as superseded. The merged change prepares a Cristian-only custom LiveAvatar LITE configuration behind separate owner-media and provider/plan approval references. It retains fail-closed defaults; it is not a live provider integration.
+
+The production Investor entrypoint still has no media provider registered and returns `provider_not_configured`. Missing engineering includes the Core participant session route and orchestration, TTS registration, microphone/ASR, browser LiveKit transport, authenticated access for Cristian and a separate mother tester, interruption/cancel/logout handling, and bilingual live evaluation.
+
+Active issues:
+- [Core #96](https://github.com/Somos-Felices/veridical-mind-core/issues/96) — Core real-time session/provider integration.
+- [Investor #26](https://github.com/Somos-Felices/veridical-mind-investor-demos/issues/26) — browser/live conversation and two-person access.
+- [Core #98](https://github.com/Somos-Felices/veridical-mind-core/issues/98) — local bilingual TTS evaluation.
+
+No provider key, voice ID, custom avatar ID, account entitlement, live session, clone, media upload or purchase has been verified or performed. P0 remains open; external beta remains NO-GO.

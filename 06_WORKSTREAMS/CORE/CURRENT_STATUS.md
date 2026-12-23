@@ -144,3 +144,20 @@ PR #80 head passed 634 tests and Secret Scan; PR #81 validated head passed 638 t
 The current owner-approved scope remains exactly 38 records (28 BIO, 10 testimonies), 21 pending and all others excluded. Exact source register, immutable source versions, line hashes, locators and Qdrant point identity mapping are not yet verified here. The local owner route remains disabled until the exact source and owner-scope gates are complete. The private-source LLM path remains local-only; no hosted provider processing.
 
 P0 remains OPEN. Outstanding work includes exact source mapping, frozen 60-case real-source evaluation, owner and independent human reviews, Qdrant preflight, isolated encrypted restore rehearsal, operational checks and written owner disposition by the 31 January target.
+
+
+## 23 December 2026 — current-main PR and CI closeout
+
+**Current Core main:** `e92913983378945f569a67722635c4bd613a923b`.
+
+Core PR #94 is merged and supersedes the old draft PR #82, which is now closed. PR #94 refreshes the Cristian-only custom LiveAvatar LITE path onto current main. The change keeps all media flags false and requires separate owner-likeness and provider/plan approval references. It is preparation code; no provider key, voice ID, custom avatar ID, live session, participant media or provider request was used.
+
+Post-merge Core CI run #359 passed **673 tests in 8.63 seconds**; PowerShell parse passed; full-history Secret Scan #388 passed.
+
+Active work:
+- [Core #95](https://github.com/Somos-Felices/veridical-mind-core/issues/95): exact 38-record register, source/version/hash/locator/Qdrant mapping, frozen 60-case evaluation and reviews.
+- [Core #96](https://github.com/Somos-Felices/veridical-mind-core/issues/96): Core session route, A/B/C → TTS → LiveAvatar LITE integration and lifecycle tests.
+- [Core #97](https://github.com/Somos-Felices/veridical-mind-core/issues/97): private Qdrant restore and operational backup controls.
+- [Core #98](https://github.com/Somos-Felices/veridical-mind-core/issues/98): real local bilingual TTS asset/license/quality evaluation.
+
+P0 remains OPEN. The owner source register has not yet been received; do not infer source identities from counts or staging points.

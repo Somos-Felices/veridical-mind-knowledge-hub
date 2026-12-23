@@ -86,3 +86,8 @@ For the next session, read the dated decision and plan before provider work. The
 ## Latest checkpoint — 23 December 2026
 
 Read `00_PROJECT_OVERVIEW/CURRENT_STATUS.md`, then `09_TRACKING/2026-12-23_CRISTIAN_FOLLOWUP_EXECUTION.md` before the January restart. The latest owner instructions, account and provider-plan research, 60-case allocation/protocol, and Render service audit are indexed in `DOCUMENTATION_INDEX.md`. The exact 38-record register is expected in the restricted `VM P0 Review` Drive folder before 4 January; do not create case questions, labels, source IDs, hashes or locators until the approved records are received. Existing paid HeyGen and ElevenLabs accounts must be reused; no new accounts or purchases. Read-only Render access is required before any shutdown decision. P0 remains open; external beta remains no-go.
+
+
+## Repository closeout — 23 December 2026
+
+There are currently zero open pull requests across Core, Investor Demos, the public site and this Knowledge Hub. Read `09_TRACKING/2026-12-23_REPOSITORY_ISSUE_REGISTER.md` for current repository heads, merged/closed PR dispositions, CI/deployment results and all active issues. Core PR #94 and site PR #1 are merged; Core draft PR #82 is closed as superseded. P0 remains open; external beta remains no-go.

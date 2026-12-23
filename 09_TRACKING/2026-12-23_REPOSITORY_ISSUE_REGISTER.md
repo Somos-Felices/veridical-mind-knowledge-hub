@@ -1,0 +1,100 @@
+# Repository closeout and issue register — 23 December 2026
+
+**Snapshot:** 23 December 2026 (Asia/Kolkata)  
+**Scope:** Core, Investor Demos, public website and Knowledge Hub.  
+**Purpose:** One source-linked place to see active pull requests, current heads, CI state and the remaining work tracked as GitHub issues.
+
+## 1. Repository closeout
+
+| Repository | Default branch | Current head | Open PRs | Latest disposition |
+|---|---|---|---:|---|
+| `Somos-Felices/veridical-mind-core` | `main` | `e92913983378945f569a67722635c4bd613a923b` | 0 | PR #94 merged; old draft PR #82 closed as superseded |
+| `Somos-Felices/veridical-mind-investor-demos` | `main` | `4ff68136758be7011ad08a9d12709d607677d0a8` | 0 | No unmerged PRs |
+| `Somos-Felices/somos-felices-site` | `main` | `f7920f9edd588f3b31dcc7b5c0bc3e5d7716f0f9` | 0 | PR #1 merged; CI and Namecheap deploy passed |
+| `Somos-Felices/veridical-mind-knowledge-hub` | `master` | `d8c79034424b39dab8bda3b804d6529c30051ebf` | 0 | PR #41 merged |
+
+**Open pull requests across the four repositories: zero.**
+
+### Pull-request dispositions
+
+- Core PR #94 — [merged](https://github.com/Somos-Felices/veridical-mind-core/pull/94). Refreshes the Cristian custom LiveAvatar LITE configuration and readiness path directly onto current Core `main`. Post-merge Core CI run #359 passed **673 tests in 8.63 seconds**; PowerShell parse passed; Secret Scan run #388 passed.
+- Core PR #82 — [closed as superseded](https://github.com/Somos-Felices/veridical-mind-core/pull/82). Its 12-file change set was refreshed onto current main and merged through PR #94. The old branch reference remains inactive; the available GitHub action set here supports closing the PR but does not expose branch deletion.
+- Public site PR #1 — [merged](https://github.com/Somos-Felices/somos-felices-site/pull/1). Removes the unused Render build variable and local Core proxy, adds pull-request lint/build CI, updates README, and adds lint before FTPS deployment. Site CI run #2 and deploy run #8 succeeded on the merged SHA.
+- Knowledge Hub PR #41 — [merged](https://github.com/Somos-Felices/veridical-mind-knowledge-hub/pull/41). Captures Cristian's 23 December account/source/Render follow-up and the initial P0/provider/Render preparation.
+- Investor Demos had no open PRs during this audit.
+
+Historical remote branches associated with earlier work are retained as inactive history; no active review request is attached to them. Do not treat a stale branch ref as a pending PR or merge-ready change.
+
+## 2. CI and deployment evidence
+
+### Core
+- PR #94 refreshed branch CI: **673 passed**, PowerShell parser passed, full-history Secret Scan passed.
+- Post-merge Core CI run #359 on `e92913983378945f569a67722635c4bd613a923b`: **673 passed in 8.63 seconds**, PowerShell parse passed.
+- Post-merge Secret Scan run #388 passed.
+
+### Investor Demos
+- Current main remains `4ff68136758be7011ad08a9d12709d607677d0a8`.
+- Latest reviewed Investor CI baseline: **72/72 tests passed**; full-history Secret Scan passed.
+- Production media adapter remains unregistered; current production media state is `provider_not_configured`.
+
+### Public website
+- Current main: `f7920f9edd588f3b31dcc7b5c0bc3e5d7716f0f9`.
+- Site CI run #2 passed lint and TypeScript/Vite production build.
+- Namecheap deploy run #8 passed, including FTPS deployment.
+- Runtime is a static React site. The unused `VITE_API_BASE_URL` pointing at Render and unused local Vite `/api` proxy were removed.
+- `npm ci` reported **14 npm audit vulnerabilities (10 moderate, 2 high, 2 critical)**. Lint/build passed, but dependency advisory triage remains open as site issue #3.
+
+### Knowledge Hub
+- Current master after PR #41: `d8c79034424b39dab8bda3b804d6529c30051ebf`.
+- The Hub remains documentation/memory infrastructure, not a runtime service.
+
+## 3. Active GitHub issue register
+
+### Core
+
+| Issue | Workstream | State / dependency |
+|---|---|---|
+| [#95 — P0 source register and 60-case acceptance](https://github.com/Somos-Felices/veridical-mind-core/issues/95) | P0 | Blocked on exact owner register/source content and restricted reviewer process; 60-slot allocation already prepared |
+| [#96 — Complete Cristian avatar Core integration](https://github.com/Somos-Felices/veridical-mind-core/issues/96) | Voice/avatar | Core renderer/preparation layer is merged; live conversation route, Core TTS/render orchestration and failure/cancel E2E remain |
+| [#97 — Qdrant private backup/recovery](https://github.com/Somos-Felices/veridical-mind-core/issues/97) | Operations | Synthetic restore passed; historic private snapshot recovery, encryption, ACL, schedule, retention and measured RPO/RTO remain |
+| [#98 — Local bilingual TTS assets and evaluation](https://github.com/Somos-Felices/veridical-mind-core/issues/98) | Voice | Actual pinned EN/ES model assets, license review, offline execution and human listening/quality results remain |
+
+### Investor Demos
+
+| Issue | Workstream | State / dependency |
+|---|---|---|
+| [#26 — Cristian/mother real-time browser path](https://github.com/Somos-Felices/veridical-mind-investor-demos/issues/26) | Voice/avatar | Production adapter, microphone/ASR, LiveKit transport, separate mother tester and live session controls remain |
+| [#27 — External beta identity/durability/mobile gate](https://github.com/Somos-Felices/veridical-mind-investor-demos/issues/27) | Release/security | Individual accounts, admin MFA, roles, grants, durable shared state, deployment, privacy and physical-device acceptance remain |
+
+### Public website
+
+| Issue | Workstream | State / dependency |
+|---|---|---|
+| [#2 — Production deploy and responsive/accessibility smoke](https://github.com/Somos-Felices/somos-felices-site/issues/2) | Website | Deploy workflow passes; production/browser and accessibility smoke still needs recording |
+| [#3 — Triage npm advisories](https://github.com/Somos-Felices/somos-felices-site/issues/3) | Dependencies/security | 14 advisories reported (10 moderate, 2 high, 2 critical); advisory IDs and dependency paths must be captured before upgrades |
+
+### Knowledge Hub
+
+| Issue | Workstream | State / dependency |
+|---|---|---|
+| [#42 — Intake exact 38-record register and sync P0](https://github.com/Somos-Felices/veridical-mind-knowledge-hub/issues/42) | Documentation/governance | Triggered after the owner deposits the register in restricted Drive; no private source material belongs in Git |
+
+## 4. Owner/access dependencies — not engineering tasks to fabricate
+
+The following are still pending from Cristian or his restricted systems:
+
+1. HeyGen and ElevenLabs named invitations (or scoped API key via restricted Drive) and actual workspace entitlements.
+2. Exact 38-record approved source register and approved source artifacts/mappings in `VM P0 Review`.
+3. Read-only Render workspace access to inspect service health, other consumers, persistent storage, logs and billing payer. The static-site code does not appear to call Render, but that does not prove no other service uses it.
+4. Any incremental paid-plan/credit cost approval after exact account entitlements are inspected.
+
+No new accounts were created, no password was requested, no provider keys were stored, no purchases/provider calls/media uploads occurred, and no Render service was stopped.
+
+## 5. Release status
+
+- P0: **OPEN** until the 38-record register, exact source mapping, frozen 60-case review/holdout, owner reviews, independent review and Cristian's written disposition are complete.
+- Avatar: engineering preparation merged, but no live provider/avatar session is implemented or accepted.
+- External beta: **NO-GO**. It remains separate from the 11–15 January internal avatar demo target.
+- Budget: reconciled separately by Yashas; this register does not assert an unverified balance.
+
+This register should be updated only when a dated repository, CI, owner, reviewer or operational artifact changes the evidence state.
