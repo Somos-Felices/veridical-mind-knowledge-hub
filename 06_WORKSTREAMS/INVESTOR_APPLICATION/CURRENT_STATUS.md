@@ -5,7 +5,7 @@
 
 ## Current state
 
-The application remains an internal shared-access-code demonstration. The production entry point has no registered provider adapter, so media remains unavailable by default. Cristian remains a development target until separately verified; other identities remain unavailable until their own onboarding and written-consent requirements are satisfied.
+The application remains an internal shared-access-code demonstration. The production entry point has no registered provider adapter, so media remains unavailable by default (`provider_not_configured`). Cristian remains a development target until separately verified; other identities remain unavailable until their own onboarding and written-consent requirements are satisfied.
 
 ## Runtime controls now merged
 
@@ -82,3 +82,8 @@ Active issues:
 - [Investor #27](https://github.com/Somos-Felices/veridical-mind-investor-demos/issues/27): external-beta accounts, admin MFA, roles, per-identity grants, durable shared state, deployment/security and device acceptance.
 
 P0/source scope remains disabled pending the exact owner register and mapping. Shared preview access remains internal-only; no external beta authorization.
+
+
+## 23 December 2026 — current-main closeout
+
+Investor Demos main is `4ff68136758be7011ad08a9d12709d607677d0a8`. The latest reviewed CI baseline is 72/72 tests passed and Secret Scan passed. There are no open PRs. Owner follow-up and remaining browser/avatar implementation are tracked in Investor #26 and #27; Core integration in Core #96. Production still has no media provider registered. No live provider action or avatar session is claimed.
