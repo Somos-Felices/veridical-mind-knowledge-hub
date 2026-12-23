@@ -1,6 +1,6 @@
 # Core Engineering and Evidence-Governed Engine — Blockers and Dependencies
 
-**Updated:** 12 December 2026.
+**Updated:** 23 December 2026.
 
 ## Engineering gates
 
@@ -30,3 +30,14 @@ The 18/20 result is a development result, not an independent acceptance pass. No
 - [Core #98](https://github.com/Somos-Felices/veridical-mind-core/issues/98): local bilingual TTS assets, licensing, offline execution and human quality review.
 
 Core PR #94 has merged on current main; the older draft PR #82 is closed as superseded. Current main passed 673 tests, PowerShell parse and Secret Scan. No private sources or provider sessions were used.
+
+
+## 23 December 2026 — repository issue closeout
+
+- [Core #95](https://github.com/Somos-Felices/veridical-mind-core/issues/95) — source register and P0 60-case acceptance.
+- [Core #96](https://github.com/Somos-Felices/veridical-mind-core/issues/96) — live Cristian avatar Core integration.
+- [Core #97](https://github.com/Somos-Felices/veridical-mind-core/issues/97) — Qdrant private restore and operational backups.
+- [Core #98](https://github.com/Somos-Felices/veridical-mind-core/issues/98) — offline bilingual TTS assets/license/quality review.
+- [Core #99](https://github.com/Somos-Felices/veridical-mind-core/issues/99) — Render service data/dependency/billing audit before any stop decision.
+
+Core PR #94 is merged on current main; old draft PR #82 is closed as superseded. Core post-merge CI passed 673 tests; PowerShell parse and Secret Scan passed. P0 remains OPEN. No private-source run or provider call is claimed.
