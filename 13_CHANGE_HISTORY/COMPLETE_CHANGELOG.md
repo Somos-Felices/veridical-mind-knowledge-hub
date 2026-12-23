@@ -102,3 +102,16 @@ This is a documentation and authorization update only; no provider request, subs
 
 - Core PR #91 preserved sanitized Docker controller exec diagnostics; PR #92 corrected controller script staging outside the `/work` tmpfs; PR #93 avoided unnecessary snapshot export after a successful synthetic restore. PR #93 is the current Core main merge commit `379492205e3827cff9e4101bf235a10d84a95312`.
 - The final local synthetic Qdrant restore passed (run `20261222T100155Z-cc9d78e9`): Qdrant 1.19.1 source/target, green restored target, 3/3 points, dimension 8, Cosine, snapshot 8,539,136 bytes, SHA-256 `ef49c937575563e9773422a164a85b22e97a4a1dc2987f2f04fb775986e79c89`. Disposable containers/network cleaned; operator Qdrant not contacted. Historic private snapshot recovery and operational backup gates remain open.
+
+
+## 23 December 2026 — all-repository PR closeout and issue tracking
+
+- Core PR #94 merged to current main `e92913983378945f569a67722635c4bd613a923b`, refreshing Cristian's guarded custom LiveAvatar LITE preparation. Post-merge CI #359 passed 673 tests in 8.63 seconds; PowerShell parse and Secret Scan #388 passed. Stale Core draft PR #82 was closed as superseded.
+- Public site PR #1 merged to `f7920f9edd588f3b31dcc7b5c0bc3e5d7716f0f9`; removed unused Render URL build variable and Vite local Core proxy, added PR CI and lint-before-deploy. Site CI #2 and Namecheap deployment #8 passed.
+- Site install reported 14 npm audit advisories (10 moderate, 2 high, 2 critical); site issue #3 created for dependency-path triage.
+- Investor Demos had no open PR and remains at `4ff68136758be7011ad08a9d12709d607677d0a8`; latest available CI reported 72/72 tests and Secret Scan passed.
+- Knowledge Hub PR #41 merged at `d8c79034424b39dab8bda3b804d6529c30051ebf`.
+- Verified zero open PRs across all four repositories. Created and assigned remaining work issues: Core #95–#98, Investor #26–#27, Site #2–#3 and Knowledge Hub #42.
+- Canonical register: `09_TRACKING/2026-12-23_REPOSITORY_ISSUE_REGISTER.md`.
+
+No owner account, private source, Render environment or budget data was accessed. No provider call, spend, media upload or Render shutdown occurred.
