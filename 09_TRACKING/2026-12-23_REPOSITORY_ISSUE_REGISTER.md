@@ -10,7 +10,7 @@
 |---|---|---|---:|---|
 | `Somos-Felices/veridical-mind-core` | `main` | `e92913983378945f569a67722635c4bd613a923b` | 0 | PR #94 merged; old draft PR #82 closed as superseded |
 | `Somos-Felices/veridical-mind-investor-demos` | `main` | `4ff68136758be7011ad08a9d12709d607677d0a8` | 0 | No unmerged PRs |
-| `Somos-Felices/somos-felices-site` | `main` | `f7920f9edd588f3b31dcc7b5c0bc3e5d7716f0f9` | 0 | PR #1 merged; CI and Namecheap deploy passed |
+| `Somos-Felices/somos-felices-site` | `main` | `9c8de8941433a29d0d8ad2eeb333618202d552c9` | 0 | PRs #1 and #4 merged; CI, npm audit and Namecheap deploy passed |
 | `Somos-Felices/veridical-mind-knowledge-hub` | `master` | updated after PR #41 and PR #43 merge | 0 | PR #41 and #43 merged; closeout docs synchronized |
 
 **Open pull requests across the four repositories: zero.**
@@ -19,7 +19,8 @@
 
 - Core PR #94 — [merged](https://github.com/Somos-Felices/veridical-mind-core/pull/94). Refreshes the Cristian custom LiveAvatar LITE configuration and readiness path directly onto current Core `main`. Post-merge Core CI run #359 passed **673 tests in 8.63 seconds**; PowerShell parse passed; Secret Scan run #388 passed.
 - Core PR #82 — [closed as superseded](https://github.com/Somos-Felices/veridical-mind-core/pull/82). Its 12-file change set was refreshed onto current main and merged through PR #94. The old branch reference remains inactive; the available GitHub action set here supports closing the PR but does not expose branch deletion.
-- Public site PR #1 — [merged](https://github.com/Somos-Felices/somos-felices-site/pull/1). Removes the unused Render build variable and local Core proxy, adds pull-request lint/build CI, updates README, and adds lint before FTPS deployment. Site CI run #2 and deploy run #8 succeeded on the merged SHA.
+- Public site PR #1 — [merged](https://github.com/Somos-Felices/somos-felices-site/pull/1). Removes the unused Render build variable and local Core proxy, adds pull-request lint/build CI, updates README, and adds lint before FTPS deployment. Site CI run #2 and deploy run #8 succeeded.
+- Public site PR #4 — [merged](https://github.com/Somos-Felices/somos-felices-site/pull/4). Updates the package lock to compatible patched dependency versions; post-merge CI run #9 and Namecheap deploy run #9 succeeded.
 - Knowledge Hub PR #41 — [merged](https://github.com/Somos-Felices/veridical-mind-knowledge-hub/pull/41). Captures Cristian's 23 December account/source/Render follow-up and the initial P0/provider/Render preparation.
 - Investor Demos had no open PRs during this audit.
 
@@ -38,11 +39,11 @@ Historical remote branches associated with earlier work are retained as inactive
 - Production media adapter remains unregistered; current production media state is `provider_not_configured`.
 
 ### Public website
-- Current main: `f7920f9edd588f3b31dcc7b5c0bc3e5d7716f0f9`.
+- Current main: `9c8de8941433a29d0d8ad2eeb333618202d552c9`.
 - Site CI run #2 passed lint and TypeScript/Vite production build.
 - Namecheap deploy run #8 passed, including FTPS deployment.
 - Runtime is a static React site. The unused `VITE_API_BASE_URL` pointing at Render and unused local Vite `/api` proxy were removed.
-- `npm ci` reported **14 npm audit vulnerabilities (10 moderate, 2 high, 2 critical)**. Lint/build passed, but dependency advisory triage remains open as site issue #3.
+- The initial `npm ci` reported 14 advisories (10 moderate, 2 high, 2 critical). The lockfile was updated without `--force`; `npm ci` and `npm audit --audit-level=low` now pass with **0 vulnerabilities**, followed by lint/build and successful Namecheap deployment.
 
 ### Knowledge Hub
 - Current master after PR #41: `d8c79034424b39dab8bda3b804d6529c30051ebf`.
@@ -71,7 +72,7 @@ Historical remote branches associated with earlier work are retained as inactive
 | Issue | Workstream | State / dependency |
 |---|---|---|
 | [#2 — Production deploy and responsive/accessibility smoke](https://github.com/Somos-Felices/somos-felices-site/issues/2) | Website | Deploy workflow passes; production/browser and accessibility smoke still needs recording |
-| [#3 — Triage npm advisories](https://github.com/Somos-Felices/somos-felices-site/issues/3) | Dependencies/security | 14 advisories reported (10 moderate, 2 high, 2 critical); advisory IDs and dependency paths must be captured before upgrades |
+| #3 — Triage npm advisories | Dependencies/security | **CLOSED 23 Dec** — lockfile updated to compatible patched versions; npm audit reports 0 vulnerabilities |
 
 ### Knowledge Hub
 
@@ -98,3 +99,8 @@ No new accounts were created, no password was requested, no provider keys were s
 - Budget: reconciled separately by Yashas; this register does not assert an unverified balance.
 
 This register should be updated only when a dated repository, CI, owner, reviewer or operational artifact changes the evidence state.
+
+
+## Resolved on 23 December 2026 — public-site dependency advisories
+
+Public-site PR #4 merged to main at `9c8de8941433a29d0d8ad2eeb333618202d552c9`. The lockfile was refreshed with non-breaking compatible fixes (no `--force` and no direct package manifest changes). Post-fix `npm ci` and `npm audit --audit-level=low` both reported **0 vulnerabilities**; lint/build passed; Namecheap deployment run #9 succeeded. Site issue #3 is closed as completed. Site issue #2 remains open only for manual production-domain, responsive and accessibility smoke.
