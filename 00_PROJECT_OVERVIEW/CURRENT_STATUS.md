@@ -1,8 +1,8 @@
 ## 23 December 2026 — Avatar Guard follow-up
 
-Core PR #94 remains the merged current-main LiveAvatar configuration/readiness preparation (main `e92913983378945f569a67722635c4bd613a923b`; 673 tests, PowerShell parser and Secret Scan passed). The prior Avatar Guard command then exposed one separate test-runner issue: direct execution of `scripts/smoke_liveavatar_public_sandbox.py` from a temporary worktree failed with `ModuleNotFoundError: No module named 'src'`. The other four checks passed (Core compile, Core 651-test suite on the old PR #82 worktree, Core whitespace check and Investor 72 tests).
+Core PR #94 merged the Cristian custom LiveAvatar configuration/readiness preparation. Core PR #101 then fixed the Avatar Guard standalone smoke-script import-path failure and merged to `main` at `a9aada47d21df3f6544ff419ea4cd21751d16f05`. PR CI #361 passed **674 tests in 9.62 seconds**, PowerShell parsing passed, and Secret Scan #390 passed. Issue #100 is closed. The regression test launches the script by file path from an external working directory with `PYTHONPATH` removed and verifies the expected no-network dry-run JSON.
 
-Core issue [#100](https://github.com/Somos-Felices/veridical-mind-core/issues/100) and PR [#101](https://github.com/Somos-Felices/veridical-mind-core/pull/101) now track the narrow import-path fix and regression test. PR #101 is the only open PR across the four application/documentation repositories at this snapshot; its own CI/PowerShell/Secret Scan checks are pending. Do not call Avatar Guard fully passed until that PR's checks and the rerun of the safe dry-run succeed.
+No provider API call, participant media upload, purchase or avatar creation was part of this fix. The real Cristian/mother live avatar and source-driven session path remain open under Core #96 and Investor #26; account/provider entitlement and the exact approved source register remain external dependencies.
 
 ---
 
