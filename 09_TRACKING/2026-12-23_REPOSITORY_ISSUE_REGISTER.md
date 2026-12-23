@@ -138,3 +138,29 @@ The later owner message is captured in 02_FOUNDER_COMMUNICATIONS/2026-12-23_CRIS
 
 No new account, purchase, provider call, clone, media upload, register ingestion, Render shutdown or exact budget balance is claimed. January restart (week of 4 January), internal avatar demo target (11–15 January), and P0 owner-disposition target (31 January) remain unchanged. External beta remains unauthorized.
 
+
+
+## 23 December 2026 — issue audit and budget issue added
+
+After checking GitHub directly, the current active issue set is **10 open issues** and the four repositories have **0 open PRs**:
+
+- Core: #95–#99 (5 open).
+- Investor Demos: #26–#27 (2 open).
+- Public site: #2 (1 open; #3 is closed).
+- Knowledge Hub: #42 and [#46 — 4 January budget reconciliation](https://github.com/Somos-Felices/veridical-mind-knowledge-hub/issues/46) (2 open).
+
+No duplicate mock-E2E issue was created because the existing Core and Investor test suites already cover most offline/mock lifecycle and A/B/C behavior. The production live path remains open under Core #96 and Investor #26. Core #96 and Investor #26 now have evidence-based comments describing what is already tested and what is still absent from production.
+
+### Added preparation evidence
+
+- [Public provider-plan research](09_TRACKING/2026-12-23_LIVEAVATAR_AND_ELEVENLABS_PUBLIC_PLAN_RESEARCH.md) documents current public LiveAvatar Free vs Essential plan boundaries and ElevenLabs PVC/ZRM limits.
+- The owner's latest message was recorded in [the founder communication file](../02_FOUNDER_COMMUNICATIONS/2026-12-23_CRISTIAN_LATEST_FOLLOWUP.md).
+- Budget reconciliation is now tracked explicitly in Hub issue #46; it is due 4 January and requires actual transfer/spend evidence and restricted-Drive receipts/screenshots. The approximate US$50–80 estimate is not an audited exact amount.
+
+### Updated acceptance boundary
+
+LiveAvatar Free can validate a short preset-avatar API path (10 credits/month; max one concurrent session; two-minute session cap; watermark). It does not provide the custom Cristian likeness. Essential is published at US$99/month and includes one 720p custom avatar; any paid one-month use requires exact account verification, itemized approval and auto-renew disabled. No provider activation or purchase is claimed.
+
+Cristian will create and verify his Professional Voice Clone and share it. Private-source runtime TTS remains gated on actual ElevenLabs API permissions and a valid approved Zero Retention configuration; PVC creation/training itself is not ZRM-eligible.
+
+Render remains read-only until the service/data/dependents/payer are established. Do not stop or delete anything before Cristian confirms the action. Source-specific 60-case drafting remains blocked on the approved register and source content. January dates remain 4 Jan restart, 11–15 Jan internal avatar target and 31 Jan P0 owner-disposition target. External beta remains NO-GO.
