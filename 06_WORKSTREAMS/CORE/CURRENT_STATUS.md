@@ -148,7 +148,7 @@ P0 remains OPEN. Outstanding work includes exact source mapping, frozen 60-case 
 
 ## 23 December 2026 — current-main PR and CI closeout
 
-**Current Core main:** `e92913983378945f569a67722635c4bd613a923b`.
+**Current Core main:** `a9aada47d21df3f6544ff419ea4cd21751d16f05`.
 
 Core PR #94 is merged and supersedes the old draft PR #82, which is now closed. PR #94 refreshes the Cristian-only custom LiveAvatar LITE path onto current main. The change keeps all media flags false and requires separate owner-likeness and provider/plan approval references. It is preparation code; no provider key, voice ID, custom avatar ID, live session, participant media or provider request was used.
 
@@ -161,3 +161,10 @@ Active work:
 - [Core #98](https://github.com/Somos-Felices/veridical-mind-core/issues/98): real local bilingual TTS asset/license/quality evaluation.
 
 P0 remains OPEN. The owner source register has not yet been received; do not infer source identities from counts or staging points.
+
+
+## 23 December 2026 — Avatar Guard direct-runner fix merged
+
+The operator's 22 December Avatar Guard run had 4/5 checks pass. Core compilation, the then-current PR #82 full test suite (651), Core whitespace check and Investor tests (72) passed. The default LiveAvatar Sandbox dry-run failed with `ModuleNotFoundError: No module named 'src'` because direct script execution from the temporary worktree did not put the repository root on Python's import path. No provider call was made.
+
+Core issue [#100](https://github.com/Somos-Felices/veridical-mind-core/issues/100) is closed by Core PR [#101](https://github.com/Somos-Felices/veridical-mind-core/pull/101), merged at `a9aada47d21df3f6544ff419ea4cd21751d16f05`. The fix uses a script-relative repository-root bootstrap and adds an external-working-directory subprocess regression test with `PYTHONPATH` removed. PR CI #361 passed **674 tests in 9.62 seconds**, PowerShell parsing passed and Secret Scan #390 passed. PR #94's separate 673-test evidence is for the earlier provider-configuration preparation.

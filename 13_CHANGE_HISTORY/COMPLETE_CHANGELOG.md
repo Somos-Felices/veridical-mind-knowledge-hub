@@ -124,3 +124,10 @@ No owner account, private source, Render environment or budget data was accessed
 - Updated lock versions include Vite 8.4.5, cross-spawn 7.1.2, minimatch 11.0.22, semver 6.3.2, source-map-js 1.3.0, Zod 4.6.7, ESLint 10.17.0 and typescript-eslint 8.77.0.
 - Post-merge `npm ci` and `npm audit --audit-level=low` both report zero vulnerabilities. Lint/build pass; Namecheap deployment run #9 succeeds.
 - Site PR #4 merged at `9c8de8941433a29d0d8ad2eeb333618202d552c9`; site issue #3 closed. Production-domain and accessibility smoke remains tracked in issue #2.
+
+
+## 23 December 2026 — Avatar Guard standalone smoke fix merged
+
+- Reconciled the operator-provided Avatar Guard logs: 4/5 checks passed; the LiveAvatar Sandbox default dry-run failed at import time with `ModuleNotFoundError: No module named 'src'` when invoked directly from a temporary worktree.
+- Created Core issue #100 and merged Core PR #101 at `a9aada47d21df3f6544ff419ea4cd21751d16f05`. The two-file change adds script-relative repository-root import setup and a subprocess regression test from outside the repository with `PYTHONPATH`/LiveAvatar variables cleared.
+- Core PR CI #361 passed 674 tests in 9.62 seconds; PowerShell parser passed; Secret Scan #390 passed. Issue #100 auto-closed. No provider request, real participant media, account access, purchase or production setting was touched.
