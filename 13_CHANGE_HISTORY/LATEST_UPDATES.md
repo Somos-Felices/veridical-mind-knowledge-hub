@@ -1,5 +1,16 @@
 # Latest Project Updates
 
+## 23 December 2026 — public-site dependency remediation complete
+
+The initial Site CI run reported 14 npm advisories (10 moderate, 2 high, 2 critical). A targeted diagnostic identified affected transitive packages; the lockfile was updated using npm's compatible non-breaking remediation (no `--force`, no direct dependency-range changes).
+
+- Public site PR #4 merged to main at `9c8de8941433a29d0d8ad2eeb333618202d552c9`.
+- Post-merge `npm ci`: passed; **0 vulnerabilities**.
+- `npm audit --audit-level=low`: passed; **0 vulnerabilities**.
+- Lint and TypeScript/Vite build passed.
+- Namecheap deployment run #9 succeeded.
+- Site issue #3 closed as completed. Site issue #2 remains open for manual production-domain, mobile/responsive and accessibility smoke.
+
 ## 23 December 2026 — cross-repository engineering closeout
 
 All four tracked repositories have zero open pull requests.
